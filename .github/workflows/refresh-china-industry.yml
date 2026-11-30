@@ -2,7 +2,7 @@ name: Refresh mainland China industry data
 
 on:
   push:
-    branches: [main]
+    branches: [codex/china-yearbook-validation-20261130]
     paths:
       - '.github/workflows/refresh-china-industry.yml'
       - 'scripts/update_china_industry.py'
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-china-industry
+  group: china-yearbook-validation-20261130
   cancel-in-progress: false
 
 permissions:
@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/china-yearbook-validation-20261130'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -64,15 +64,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: ${{ github.ref_name }}
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/china-industry/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/china-yearbook-validation/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A China industry PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/china-industry/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/china-yearbook-validation/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/china-industry-snapshot.js scripts/china-industry-yearbook-watch.json
