@@ -24,15 +24,22 @@ HEADERS = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://www.cninfo.com.cn/'}
 NOTE = '候選年報僅供審核；須人工核對期間、來源、報表範圍、財務數值及修訂，再另外更新網站案例。'
 EXTRACTION_ISSUERS = {'agriculture': '牧原食品股份有限公司', 'other': '爱尔眼科医院集团股份有限公司'}
 CHINA_TIME = timezone(timedelta(hours=8))
+CNINFO_ORG_IDS = {
+    '002714': '9900022995', '601857': '9900003825', '600519': 'gssh0600519',
+    '601390': '9900003904', '601933': '9900016367', '601919': '9900003201',
+    '601988': 'jjxt0000028', '600048': '9900000161', '600941': 'gshk0000941',
+    '300015': '9900008390',
+}
 
 
-def cninfo(case):
+def cninfo_once(case):
     today = datetime.now(CHINA_TIME).date()
+    org_id = CNINFO_ORG_IDS[case['code']]
     payload = urlencode({'pageNum': 1, 'pageSize': 100, 'column': case['column'], 'tabName': 'fulltext',
-                         'stock': '', 'searchkey': case['name'], 'category': 'category_ndbg_szsh',
+                         'stock': f"{case['code']},{org_id}", 'searchkey': '', 'category': 'category_ndbg_szsh',
                          'seDate': f"{case['year'] - 1}-01-01~{today.isoformat()}"}).encode('utf-8')
     request = Request(CNINFO, data=payload, headers=HEADERS)
-    with urlopen(request, timeout=45) as response:
+    with urlopen(request, timeout=20) as response:
         if response.status != 200 or response.geturl() != CNINFO:
             raise ValueError('官方搜尋回應或網址異常')
         data = json.load(response)
@@ -40,7 +47,7 @@ def cninfo(case):
         raise ValueError('年報搜尋結果缺失或不完整')
     reports = []
     for row in data['announcements']:
-        if row.get('secCode') != case['code'] or row.get('secName') != case['name']:
+        if row.get('secCode') != case['code'] or row.get('secName') != case['name'] or row.get('orgId') != org_id:
             continue
         title = html.unescape(re.sub(r'<[^>]+>', '', row.get('announcementTitle', ''))).strip()
         if title.startswith('H股公告') or any(word in title for word in ('摘要', '英文', '取消', '更正')):
@@ -61,6 +68,16 @@ def cninfo(case):
         reports.append({'year': year, 'title': title, 'published': published.isoformat(),
                         'url': 'https://static.cninfo.com.cn/' + path})
     return newest(case, reports)
+
+
+def cninfo(case):
+    for attempt in range(3):
+        try:
+            return cninfo_once(case)
+        except (OSError, ValueError) as error:
+            if attempt == 2:
+                raise
+            print(f"::warning::{case['id']} 巨潮搜尋未能確認，重試 {attempt + 1}/2：{error}", file=sys.stderr)
 
 
 def hkex(case, stocks):
