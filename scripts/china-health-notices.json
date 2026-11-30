@@ -1,7 +1,31 @@
 {
   "indexUrl": "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/ghjh/",
-  "note": "此清單監測山西省衛健委索引收錄的全國衛生公報及相關公告；標題、連結或文件內容變動只表示待人工核對，不代表統計數據已修訂。索引未收錄的公告無法保證發現。",
+  "note": "此清單監測山西省及平頂山市衛健委索引收錄的全國衛生公報及相關公告；標題、連結或文件內容變動只表示待人工核對，不代表統計數據已修訂。索引未收錄的公告無法保證發現。",
   "documents": [
+    {
+      "title": "2024年我国卫生健康事业发展统计公报",
+      "year": 2024,
+      "sourceUrl": "https://wjw.pds.gov.cn/contents/10097/729692.html",
+      "format": "html",
+      "sha256": "3be865a62fbae4180735c1400f097f9881fb7399e643682d1f042a2db94cec1e",
+      "attachments": [
+        {
+          "sourceUrl": "https://wjw.pds.gov.cn/upload/files/2025/12/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+          "sha256": "af6c3ff0c3b8954fd2a75164f0340051ac41b4f4bcd5476e5dbf4dc55fab36f6",
+          "linked": true
+        }
+      ],
+      "detectedAt": "2026-11-30"
+    },
+    {
+      "title": "2024年我国卫生健康事业发展统计公报新闻解读稿",
+      "year": 2024,
+      "sourceUrl": "https://wjw.pds.gov.cn/contents/10099/729690.html",
+      "format": "html",
+      "sha256": "589e5c3d61780d09ce36714be0ca78137d3ad3f2440436b44f5e97e2313e97af",
+      "attachments": [],
+      "detectedAt": "2026-11-30"
+    },
     {
       "title": "2025年我国卫生健康事业发展统计公报",
       "year": 2025,
