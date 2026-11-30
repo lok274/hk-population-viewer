@@ -2,9 +2,20 @@ const metricInfo = {
   valueAdded: {label: '現價行業增加值', unit: '百萬美元', source: 'bea', note: '現價金額；不是營收或利潤。'},
   share: {label: '增加值佔 GDP 比例', unit: '%', source: 'bea', note: '由同期 BEA 現價行業增加值除以全國 GDP 計算，並非實質增長。'},
   realGrowth: {label: '實質增加值按年增長', unit: '%', source: 'growth', note: '扣除價格變動；負數表示實質產出下降。使用 BEA 同一版本的官方表列數字，保留最近十年。'},
-  employment: {label: '私營行業年度平均職位', unit: '個職位', source: 'bls', note: 'BLS QCEW 為受失業保險保障的私營職位，不包括自僱人士；一人可佔多個職位，與 BEA 口徑不同。行業分類及僱主歸類可能隨時間改變。'},
-  annualPay: {label: '私營行業平均年薪', unit: '美元／年', source: 'bls', note: 'BLS QCEW 的私營平均工資為名義金額，不包括自僱人士；並非中位數或每名員工的實際薪金。行業分類及僱主歸類可能隨時間改變。'}
+  employment: {label: '年度平均受保障職位', unit: '個職位', source: 'bls', note: '私營按行業分類；政府按僱主計算所有行業，包括公立學校及醫院，不包括軍人及部分人員。與 BEA 政府行業口徑不同；分類及僱主歸類會影響跨年比較。'},
+  annualPay: {label: '平均年薪（名義）', unit: '美元／年', source: 'bls', note: '名義平均工資並非中位數或個人實際薪金。私營按行業分類；政府按僱主計算所有行業，包括公立學校及醫院，不包括軍人及部分人員，與 BEA 政府行業口徑不同。'}
 };
+
+function detailMetric(key, id) {
+  const metric = metricInfo[key];
+  if (!['employment', 'annualPay'].includes(key)) return metric;
+  if (id === 'government') return {...metric, source: 'blsGovernment',
+    label: key === 'employment' ? '政府僱主年度平均受保障職位' : '政府僱主平均年薪（名義）',
+    note: 'BLS 按聯邦、州及地方政府僱主統計所有行業，包括公立學校及醫院；不包括軍人及部分人員。這不是 BEA 政府行業的相同口徑；平均年薪並非中位數或個人實際薪金。'};
+  return {...metric,
+    label: key === 'employment' ? '私營行業年度平均職位' : '私營行業平均年薪（名義）',
+    note: 'BLS 按私營僱主的行業統計，不包括自僱人士；一人可佔多個職位。平均年薪並非中位數或個人實際薪金。行業分類及僱主歸類可能隨時間改變。'};
+}
 
 const introductions = {
   agriculture: '種植、畜牧、林業、漁業及相關活動提供食品和原材料。',
@@ -32,7 +43,7 @@ const introductions = {
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const number = value => Number.isFinite(value) ? new Intl.NumberFormat('en-US', {maximumFractionDigits: 4}).format(value) : '—';
 const valueText = (value, unit) => Number.isFinite(value) ? `${number(value)} ${unit}` : '—';
-const cellStatus = value => ({calculated: '根據官方數值計算', published: '官方表列', reported: '官方表列', revised: '修訂數字', preliminary: '初步數字'}[value] || (value == null || value === '' ? '—' : String(value)));
+const cellStatus = value => ({calculated: '根據官方數值計算', published: '官方表列', reported: '官方表列', revised: '修訂數字', preliminary: '初步數字', N: '保密未公布'}[value] || (value == null || value === '' ? '—' : String(value)));
 const validSeries = list => Array.isArray(list) ? list.filter(row => Array.isArray(row) && /^\d{4}$/.test(String(row[0])) && (row[1] === null || Number.isFinite(row[1]))) : [];
 const chartData = rows => rows.filter(row => Number.isFinite(row.value));
 
@@ -65,8 +76,8 @@ function sourceLink(snapshot, metric) {
   return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.name)} ↗</a>${source.notes ? ` · ${escapeHtml(source.notes)}` : ''}`;
 }
 
-function renderMetric(snapshot, industry, key) {
-  const metric = metricInfo[key];
+function renderMetric(snapshot, industry, key, id) {
+  const metric = detailMetric(key, id);
   const data = validSeries(industry.series?.[key]);
   const rows = data.map(([year, value, status]) => ({label: `${year} 年`, value, status})).reverse();
   const latest = rows[0];
@@ -92,13 +103,14 @@ function renderComparison(snapshot, key) {
   const year = years.length ? Math.max(...years) : null;
   const rows = entries.map(([id, industry]) => {
     const observation = validSeries(industry.series?.[key]).find(row => Number(row[0]) === year);
-    return {id, label: industry.nameZh, value: observation?.[1] ?? null, status: observation?.[2] ?? '該年缺數'};
+    const label = id === 'government' && ['employment', 'annualPay'].includes(key) ? '政府僱主（所有行業）' : industry.nameZh;
+    return {id, label, value: observation?.[1] ?? null, status: observation?.[2] ?? '該年缺數'};
   }).sort((a, b) => (Number.isFinite(b.value) ? b.value : -Infinity) - (Number.isFinite(a.value) ? a.value : -Infinity));
   document.querySelector('#comparison-title').textContent = `${metric.label} · ${year ? year + ' 年' : '暫無數據'}`;
   document.querySelector('#comparison-description').textContent = `${metric.note} ${year ? '只比較同一年。' : ''}`;
   document.querySelector('#comparison-chart').innerHTML = bars(rows, metric.unit, true);
   document.querySelector('#comparison-table').innerHTML = table(`${metric.label} ${year ?? ''}年`, rows, metric.unit);
-  document.querySelector('#comparison-source').innerHTML = sourceLink(snapshot, metric);
+  document.querySelector('#comparison-source').innerHTML = sourceLink(snapshot, metric) + (['employment', 'annualPay'].includes(key) ? `<br>${sourceLink(snapshot, detailMetric(key, 'government'))}` : '');
 }
 
 function openHash() {
@@ -114,7 +126,7 @@ function openHash() {
 
 async function main() {
   try {
-    const {default: snapshot} = await import('./us-industry-snapshot.js?v=20261130-jobs10');
+    const {default: snapshot} = await import('./us-industry-snapshot.js?v=20261130-government');
     if (!snapshot || !snapshot.industries || !Object.keys(snapshot.industries).length) throw new Error('missing industry data');
     document.querySelector('#industry-snapshot-date').textContent = `固定快照 · 數據核對日期：${snapshot.checkedAt || '見資料來源'}`;
     const entries = Object.entries(snapshot.industries);
@@ -131,7 +143,7 @@ async function main() {
       if (!detail || detail.childElementCount) return;
       const id = event.target.closest('.industry-item').id;
       const industry = snapshot.industries[id];
-      detail.innerHTML = `<div class="industry-metrics">${Object.keys(metricInfo).map(key => renderMetric(snapshot, industry, key)).join('')}</div>${renderCase(id)}`;
+      detail.innerHTML = `<div class="industry-metrics">${Object.keys(metricInfo).map(key => renderMetric(snapshot, industry, key, id)).join('')}</div>${renderCase(id)}`;
     }, true);
     window.addEventListener('hashchange', openHash);
     openHash();

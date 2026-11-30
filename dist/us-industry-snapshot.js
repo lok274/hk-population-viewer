@@ -9,7 +9,12 @@ export default {
     "bls": {
       "name": "BLS · 季度就業及工資普查（年度數據）",
       "url": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-      "notes": "私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。"
+      "notes": "私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。"
+    },
+    "blsGovernment": {
+      "name": "BLS · 政府僱主合計（季度就業及工資普查年度數據）",
+      "url": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
+      "notes": "聯邦、州及地方政府僱主的所有行業合計，包括公立學校、醫院及郵政；不包括現役軍人。職位數及名義平均年薪為官方表列，未季調。按僱主所有權分類，與 BEA 政府及政府企業增加值的行業範圍不同。"
     },
     "growth": {
       "name": "BEA · 各行業實質增加值按年變動（TVA101-A）",
@@ -5233,8 +5238,110 @@ export default {
             "published"
           ]
         ],
-        "employment": [],
-        "annualPay": []
+        "employment": [
+          [
+            "2016",
+            21365445,
+            "published"
+          ],
+          [
+            "2017",
+            21473291,
+            "published"
+          ],
+          [
+            "2018",
+            21579916,
+            "published"
+          ],
+          [
+            "2019",
+            21746349,
+            "published"
+          ],
+          [
+            "2020",
+            21163762,
+            "published"
+          ],
+          [
+            "2021",
+            21063416,
+            "published"
+          ],
+          [
+            "2022",
+            21307595,
+            "published"
+          ],
+          [
+            "2023",
+            21851218,
+            "published"
+          ],
+          [
+            "2024",
+            22420670,
+            "published"
+          ],
+          [
+            "2025",
+            22572089,
+            "published"
+          ]
+        ],
+        "annualPay": [
+          [
+            "2016",
+            54221,
+            "published"
+          ],
+          [
+            "2017",
+            55686,
+            "published"
+          ],
+          [
+            "2018",
+            57658,
+            "published"
+          ],
+          [
+            "2019",
+            59249,
+            "published"
+          ],
+          [
+            "2020",
+            62765,
+            "published"
+          ],
+          [
+            "2021",
+            65170,
+            "published"
+          ],
+          [
+            "2022",
+            67811,
+            "published"
+          ],
+          [
+            "2023",
+            70869,
+            "published"
+          ],
+          [
+            "2024",
+            74015,
+            "published"
+          ],
+          [
+            "2025",
+            76512,
+            "published"
+          ]
+        ]
       }
     }
   }
