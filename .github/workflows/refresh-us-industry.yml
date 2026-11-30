@@ -2,7 +2,7 @@ name: Refresh U.S. industry data
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-government-update]
     paths:
       - '.github/workflows/refresh-us-industry.yml'
       - 'scripts/update_us_industry.py'
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-us-industry
+  group: verify-us-industry-isolated
   cancel-in-progress: false
 
 permissions:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-government-update'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -52,15 +52,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-government-update
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/us-industry/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/us-industry-validation/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A data PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/us-industry/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/us-industry-validation/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/us-industry-snapshot.js
@@ -68,8 +68,8 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title 'Refresh U.S. industry observations' \
-            --body 'Updates the industry snapshot from BEA and BLS. Review periods, values, sources and coverage before merging.'; then
+            --title '[隔離驗證，請勿合併] Refresh U.S. industry observations' \
+            --body 'Temporary isolated verification PR. Do not merge. The base contains a deliberately altered government observation; this restores official source data.'; then
             echo '::error::Could not open the data PR. Check Actions permissions; the validated snapshot is available as an artifact.'
             exit 1
           fi
