@@ -190,7 +190,7 @@ export default {
     {
       "year": 2026,
       "total": {
-        "thousands": 7518.2,
+        "thousands": 7518.3,
         "status": "含暫定數字",
         "source": {
           "title": "政府統計處表 110-01001：按性別及年齡組別劃分的人口",
