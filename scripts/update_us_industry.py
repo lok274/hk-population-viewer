@@ -73,7 +73,7 @@ SOURCES = {
             'notes': '現價百萬美元；GDP 比例由同期行業值除以同表全國總額計算。美國行並非各州加總：政府及總額包含海外聯邦軍事與文職活動。'},
     'bls': {'name': 'BLS · 季度就業及工資普查（年度數據）',
             'url': 'https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm',
-            'notes': '私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。'},
+            'notes': '私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。'},
 }
 
 
@@ -175,7 +175,7 @@ def parse_growth():
 
 def parse_bls(today):
     by_year = []
-    for year in range(today.year - 6, today.year):
+    for year in range(today.year - 11, today.year):
         try:
             text = download(BLS_URL.format(year)).decode('utf-8-sig')
         except ValueError as exc:
@@ -188,10 +188,13 @@ def parse_bls(today):
             code = row['industry_code']
             if row['area_fips'] != 'US000' or row['own_code'] != '5' or row['agglvl_code'] != '14' or code not in wanted:
                 continue
-            if row['qtr'] != 'A' or row['year'] != str(year) or code in rows:
+            if row['size_code'] != '0' or row['qtr'] != 'A' or row['year'] != str(year) or code in rows:
                 raise ValueError(f'Unexpected BLS annual row {code} {year}')
-            if row['disclosure_code']:
-                rows[code] = (None, None, row['disclosure_code'])
+            disclosure = row['disclosure_code'].strip()
+            if disclosure not in ('', 'N'):
+                raise ValueError(f'Unexpected BLS disclosure code for {code} {year}')
+            if disclosure:
+                rows[code] = (None, None, disclosure)
             else:
                 employment, pay = int(row['annual_avg_emplvl']), int(row['avg_annual_pay'])
                 if employment < 0 or pay < 0:
@@ -200,9 +203,9 @@ def parse_bls(today):
         if set(rows) != wanted:
             raise ValueError(f'BLS is missing a private industry for {year}')
         by_year.append((str(year), rows))
-    by_year = by_year[-5:]
-    if len(by_year) != 5:
-        raise ValueError('BLS did not provide five annual observations')
+    by_year = by_year[-10:]
+    if len(by_year) != 10:
+        raise ValueError('BLS did not provide ten annual observations')
     result = {}
     for key, (_, _, _, code) in INDUSTRIES.items():
         result[key] = {'employment': [[year, rows[code][0], rows[code][2]] for year, rows in by_year] if code else [],
