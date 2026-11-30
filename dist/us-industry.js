@@ -76,14 +76,26 @@ function sourceLink(snapshot, metric) {
   return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.name)} ↗</a>${source.notes ? ` · ${escapeHtml(source.notes)}` : ''}`;
 }
 
-function renderMetric(snapshot, industry, key, id) {
-  const metric = detailMetric(key, id);
+function renderMetric(snapshot, industry, key, id, override = null) {
+  const metric = override || detailMetric(key, id);
   const data = validSeries(industry.series?.[key]);
   const rows = data.map(([year, value, status]) => ({label: `${year} 年`, value, status})).reverse();
   const latest = rows[0];
   const title = `${industry.nameZh}：${metric.label}`;
   const summary = latest ? `${latest.label} · ${valueText(latest.value, metric.unit)} · ${cellStatus(latest.status)}` : '暫無已核對數據';
   return `<section class="industry-chart"><h4>${escapeHtml(metric.label)}</h4><p>${escapeHtml(metric.note)}</p><p class="industry-latest">${escapeHtml(summary)}</p>${bars(rows, metric.unit)}<details><summary>查看${escapeHtml(metric.label)}數據表</summary>${table(title, rows, metric.unit)}<p>${sourceLink(snapshot, metric)}</p></details></section>`;
+}
+
+function renderGovernmentBreakdown(snapshot, industry) {
+  const groups = [['federal', '聯邦政府'], ['state', '州政府'], ['local', '地方政府']];
+  const charts = groups.flatMap(([id, label]) => ['employment', 'annualPay'].map(key => {
+    const metric = {...detailMetric(key, 'government'),
+      label: key === 'employment' ? `${label}年度平均受保障職位` : `${label}平均年薪（名義）`,
+      note: key === 'employment' ? '按僱主所屬政府層級統計所有行業的受保障職位；聯邦數據不包括現役軍人。'
+        : '按僱主所屬政府層級統計所有行業的名義平均年薪；不是工資中位數，不應將各層級平均數相加。'};
+    return renderMetric(snapshot, {nameZh: '政府僱主分項', series: industry.breakdown?.[id]}, key, 'government', metric);
+  })).join('');
+  return `<section><p><strong>按政府層級細分</strong></p><p>聯邦、州和地方政府分別按僱主分類，涵蓋各自行業；州及地方政府數字分別是各州或各地方政府僱主合計，並非逐個州份或地方的數據。BLS 全國數字不包括波多黎各及美屬維京群島。職位屬年度平均；分項四捨五入後相加可能與官方總計相差一個職位，總計採官方表列。年薪為名義平均數，各層級平均薪金不可相加。</p><div class="industry-metrics">${charts}</div></section>`;
 }
 
 function renderCase(id) {
@@ -126,7 +138,7 @@ function openHash() {
 
 async function main() {
   try {
-    const {default: snapshot} = await import('./us-industry-snapshot.js?v=20261130-government');
+    const {default: snapshot} = await import('./us-industry-snapshot.js?v=20261130-government-levels');
     if (!snapshot || !snapshot.industries || !Object.keys(snapshot.industries).length) throw new Error('missing industry data');
     document.querySelector('#industry-snapshot-date').textContent = `固定快照 · 數據核對日期：${snapshot.checkedAt || '見資料來源'}`;
     const entries = Object.entries(snapshot.industries);
@@ -143,7 +155,7 @@ async function main() {
       if (!detail || detail.childElementCount) return;
       const id = event.target.closest('.industry-item').id;
       const industry = snapshot.industries[id];
-      detail.innerHTML = `<div class="industry-metrics">${Object.keys(metricInfo).map(key => renderMetric(snapshot, industry, key, id)).join('')}</div>${renderCase(id)}`;
+      detail.innerHTML = `<div class="industry-metrics">${Object.keys(metricInfo).map(key => renderMetric(snapshot, industry, key, id)).join('')}</div>${id === 'government' ? renderGovernmentBreakdown(snapshot, industry) : ''}${renderCase(id)}`;
     }, true);
     window.addEventListener('hashchange', openHash);
     openHash();
