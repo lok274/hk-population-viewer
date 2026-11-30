@@ -2,7 +2,7 @@ name: Refresh mainland China indicators
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-cn-data-pr-20261130]
     paths:
       - '.github/workflows/refresh-china-snapshot.yml'
       - 'scripts/refresh_china_snapshot.py'
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-china-snapshot
+  group: verify-china-data-pr-20261130
   cancel-in-progress: false
 
 permissions:
@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-cn-data-pr-20261130'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -36,6 +36,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - name: Inspect official health index connectivity
+        run: |
+          python - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          for url in ('https://www.nhc.gov.cn/zwgk/tjxx1/ejflist_4.shtml', 'https://www.nhc.gov.cn/guihuaxxs/c100133/new_list.shtml'):
+              try:
+                  with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as response:
+                      print(url, response.status)
+              except HTTPError as error:
+                  print(url, error.code)
+              except (URLError, TimeoutError) as error:
+                  print(url, type(error).__name__, str(error))
+          PY
       - name: Check official sources independently
         id: refresh
         run: |
@@ -60,15 +74,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-cn-data-pr-20261130
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/china-indicators/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/china-verify-20261130/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A China indicator PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/china-indicators/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/china-verify-20261130/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/china-snapshot.js
@@ -76,8 +90,8 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '更新中國內地人口、經濟及社會指標' \
-            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
+            --title '隔離驗證：中國數據自動更新（勿合併）' \
+            --body '此 PR 屬隔離驗證，基底包含一筆模擬舊值，候選由正式更新器還原官方數字；不會合併至正式分支。'; then
             echo '::error::Could not open the PR; the candidate snapshot is available as an artifact.'
             exit 1
           fi
