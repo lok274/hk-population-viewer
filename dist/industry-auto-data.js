@@ -129,7 +129,7 @@ export default {
     "ind_ASBCRE_F": {
       "period": "2024",
       "values": {
-        "feeSubcontracting": 217017,
+        "feeSubcontracting": 217016,
         "grossSurplus": 33621,
         "grossConstructionWork": 463949,
         "companies": 26019,
@@ -664,7 +664,7 @@ export default {
     "ind_ASBCRE_711": {
       "period": "2024",
       "values": {
-        "architecturalSurveyingEngineeringFees": 3413,
+        "architecturalSurveyingEngineeringFees": 3412,
         "otherBusinessReceipts": 1503,
         "compensation": 16944,
         "grossSurplus": 3552,
@@ -754,7 +754,7 @@ export default {
           "id": "TR",
           "label": "總收益",
           "unit": "HK$ million",
-          "value": 462930
+          "value": 462929
         },
         {
           "id": "OE",
@@ -802,7 +802,7 @@ export default {
           "id": "TR",
           "label": "總收益",
           "unit": "HK$ million",
-          "value": 28426
+          "value": 28425
         },
         {
           "id": "OE",
