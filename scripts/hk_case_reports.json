@@ -1,0 +1,41 @@
+{
+  "purpose": "Monitor official report indexes only. Financial observations, business descriptions, citations and website cases remain subject to human review.",
+  "cases": [
+    {
+      "id": "kfbg",
+      "section": "A",
+      "name": "嘉道理農場暨植物園",
+      "index": "https://www.kfbg.org/en/annual-report",
+      "kind": "kfbg",
+      "displayed_end_year": 2026,
+      "note": "The published report contains financial highlights; do not treat these as complete audited financial statements."
+    },
+    {
+      "id": "hksar-government",
+      "section": "O",
+      "name": "香港特別行政區政府",
+      "index": "https://www.try.gov.hk/internet/ehpubl_acco_annual.html",
+      "kind": "treasury_accrual",
+      "displayed_end_year": 2025,
+      "note": "Only accrual-based consolidated financial statements match the existing case; the cash-based accounts are different."
+    },
+    {
+      "id": "hospital-authority",
+      "section": "Q",
+      "name": "醫院管理局",
+      "index": "https://www.ha.org.hk/visitor/template106.asp?Change_Page=1&Content_ID=212441&Dimension=100&Lang=ENG&Parent_ID=10221&Ver=HTML",
+      "kind": "hospital_authority",
+      "displayed_end_year": 2025,
+      "note": "The index points to each annual-report landing page; confirm the report and audited statements before changing the case."
+    },
+    {
+      "id": "bis",
+      "section": "U",
+      "name": "國際結算銀行",
+      "index": "https://www.bis.org/about/annual-report",
+      "kind": "bis",
+      "displayed_end_year": 2026,
+      "note": "BIS financial data are global, not specific to its Hong Kong office."
+    }
+  ]
+}

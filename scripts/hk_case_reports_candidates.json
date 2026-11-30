@@ -1,0 +1,38 @@
+{
+  "bis": {
+    "end_year": 2026,
+    "index_url": "https://www.bis.org/about/annual-report",
+    "name": "國際結算銀行",
+    "note": "BIS financial data are global, not specific to its Hong Kong office.",
+    "report_label": "Annual Report 2026",
+    "report_url": "https://www.bis.org/publications/annual-report-2026",
+    "section": "U"
+  },
+  "hksar-government": {
+    "end_year": 2025,
+    "index_url": "https://www.try.gov.hk/internet/ehpubl_acco_annual.html",
+    "name": "香港特別行政區政府",
+    "note": "Only accrual-based consolidated financial statements match the existing case; the cash-based accounts are different.",
+    "report_label": "Accrual-based consolidated financial statements of the Government for the year ended 31 March 2025",
+    "report_url": "https://www.try.gov.hk/internet/eharch_annu_accr0325.html",
+    "section": "O"
+  },
+  "hospital-authority": {
+    "end_year": 2025,
+    "index_url": "https://www.ha.org.hk/visitor/template106.asp?Change_Page=1&Content_ID=212441&Dimension=100&Lang=ENG&Parent_ID=10221&Ver=HTML",
+    "name": "醫院管理局",
+    "note": "The index points to each annual-report landing page; confirm the report and audited statements before changing the case.",
+    "report_label": "HA Annual Report 2024-2025",
+    "report_url": "https://www.ha.org.hk/visitor/ha_view_content.asp?Parent_ID=212441&Content_ID=282050&Ver=HTML",
+    "section": "Q"
+  },
+  "kfbg": {
+    "end_year": 2026,
+    "index_url": "https://www.kfbg.org/en/annual-report",
+    "name": "嘉道理農場暨植物園",
+    "note": "The published report contains financial highlights; do not treat these as complete audited financial statements.",
+    "report_label": "2025 / 2026",
+    "report_url": "https://www.kfbg.org/images/ar/report/kfbg_annual_report_2025_26.pdf",
+    "section": "A"
+  }
+}
