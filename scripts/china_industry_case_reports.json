@@ -1,6 +1,6 @@
 {
   "cases": [
-    {"id":"agriculture","name":"牧原股份","provider":"cninfo","code":"002714","column":"szse","year":2025},
+    {"id":"agriculture","name":"牧原股份","provider":"cninfo","code":"002714","column":"szse","year":2024},
     {"id":"industry","name":"中国石油","provider":"cninfo","code":"601857","column":"sse","year":2025},
     {"id":"manufacturing","name":"贵州茅台","provider":"cninfo","code":"600519","column":"sse","year":2025},
     {"id":"construction","name":"中国中铁","provider":"cninfo","code":"601390","column":"sse","year":2025},
