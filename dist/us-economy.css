@@ -91,10 +91,6 @@
   text-decoration: none;
 }
 
-.us-economy-page .us-headline:hover {
-  background: #dff3e8;
-}
-
 .us-economy-page .us-hero a:focus-visible {
   outline-color: #fff;
 }

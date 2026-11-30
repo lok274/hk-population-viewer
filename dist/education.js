@@ -75,7 +75,7 @@ function showLoadError(error) {
   const target = document.querySelector('#education-error');
   target.hidden = false;
   target.className = 'education-error';
-  target.innerHTML = '<h2>教育資料暫時未能載入</h2><p>請檢查網絡後<a href="./education.html">重新載入教育概覽</a>。你亦可先閱讀上方說明，或<a href="./index.html">返回人口與經濟首頁</a>。</p>';
+  target.innerHTML = '<h2>教育資料暫時未能載入</h2><p>請檢查網絡後<a href="./education.html">重新載入教育概覽</a>。</p>';
   document.querySelector('#education-version').textContent = '資料未能載入';
 }
 

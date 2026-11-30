@@ -2,7 +2,6 @@ const regions = [
   {
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業及科技', href: './hk-population.html#total',
     map: {longitude: 114.17, latitude: 22.32},
-    previewTopics: ['人口', '經濟', '教育', '行業', '科技'], previewButton: '進入香港人口頁 →',
     topics: [
       ['公共衛生', './hk-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './hk-society.html#transport', '交通 運輸 基建'],
@@ -36,8 +35,6 @@ const regions = [
   {
     id: 'us', label: '美國', english: 'United States', summary: '全國經濟、行業、各州及社會數據', href: './us-economy.html',
     map: {longitude: -98.58, latitude: 39.83, shape: 'USA'},
-    previewTopics: ['GDP', '物價', '就業', '消費', '貿易', '利率', '財政', '行業'], previewButton: '進入美國經濟頁 →',
-    previewTargets: {GDP: '經濟產出', 消費: '收入與消費', 財政: '聯邦財政', 行業: '美國行業發展'},
     topics: [
       ['公共衛生', './us-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './us-society.html#transport', '交通 運輸 基建'],
@@ -91,22 +88,11 @@ if (pageModules) {
   const page = location.pathname.split('/').pop();
   const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page);
   const currentRegion = regions.find(region => region.id === pageRegion);
-  const breadcrumb = document.createElement('nav');
+  const breadcrumb = document.createElement('p');
   breadcrumb.className = 'level-breadcrumb';
-  breadcrumb.setAttribute('aria-label', '所在位置');
-  const trail = document.createElement('ol');
-  const crumbs = [['各地總覽', './index.html#world-economies'], [currentRegion.label, currentRegion.href]];
-  if (activeModule) crumbs.push(activeModule);
-  for (const [index, [name, href]] of crumbs.entries()) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = href;
-    link.textContent = name;
-    if (index === crumbs.length - 1) link.setAttribute('aria-current', 'page');
-    item.append(link);
-    trail.append(item);
-  }
-  breadcrumb.append(trail);
+  const crumbs = ['各地總覽', currentRegion.label];
+  if (activeModule) crumbs.push(activeModule[0]);
+  breadcrumb.textContent = `所在位置：${crumbs.join(' / ')}`;
   const nav = document.createElement('nav');
   nav.className = 'hk-module-nav';
   nav.setAttribute('aria-label', `${currentRegion.label}主題`);
@@ -152,24 +138,6 @@ if (regionNav) {
     link.textContent = region.label;
     if (region.id === currentRegion) link.setAttribute('aria-current', 'location');
     regionNav.append(link);
-  }
-}
-
-const regionCards = document.querySelector('[data-region-cards]');
-if (regionCards) {
-  regionCards.replaceChildren();
-  for (const region of regions) {
-    const link = document.createElement('a');
-    const title = document.createElement('strong');
-    const description = document.createElement('span');
-    const action = document.createElement('span');
-    link.href = region.href;
-    title.textContent = `${region.label} ${region.english}`;
-    description.textContent = region.summary;
-    action.textContent = `查看${region.label} →`;
-    action.setAttribute('aria-hidden', 'true');
-    link.append(title, description, action);
-    regionCards.append(link);
   }
 }
 
@@ -220,7 +188,7 @@ if (worldMap) {
     })
     .catch(() => {
       const mapStatus = document.querySelector('[data-map-status]');
-      if (mapStatus) mapStatus.textContent = '地圖暫時未能載入，請使用下方地區卡片。';
+      if (mapStatus) mapStatus.textContent = '地圖暫時未能載入，請使用頂部 L1 地區導覽。';
     });
 }
 
