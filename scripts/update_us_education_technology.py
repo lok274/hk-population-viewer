@@ -174,6 +174,7 @@ def ccd(existing):
     index_url = 'https://nces.ed.gov/ccd/data_tables.asp'
     index = Links()
     index.feed(fetch(index_url, limit=4_000_000).decode('utf-8-sig'))
+    print('NCES INDEX RELEVANT LINKS', [href for href in index.hrefs if 'table' in href.lower() or '2024' in href.lower()])
     urls = {}
     for href in index.hrefs:
         url = urljoin(index_url, href)
