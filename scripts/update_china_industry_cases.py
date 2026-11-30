@@ -2,7 +2,7 @@
 """Find official annual reports for review; never edit website case values."""
 
 import argparse
-from datetime import date, datetime, timezone
+from datetime import datetime, timedelta, timezone
 import html
 import hashlib
 from io import BytesIO
@@ -23,10 +23,11 @@ CNINFO = 'https://www.cninfo.com.cn/new/hisAnnouncement/query'
 HEADERS = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://www.cninfo.com.cn/'}
 NOTE = '候選年報僅供審核；須人工核對期間、來源、報表範圍、財務數值及修訂，再另外更新網站案例。'
 EXTRACTION_ISSUERS = {'agriculture': '牧原食品股份有限公司', 'other': '爱尔眼科医院集团股份有限公司'}
+CHINA_TIME = timezone(timedelta(hours=8))
 
 
 def cninfo(case):
-    today = date.today()
+    today = datetime.now(CHINA_TIME).date()
     payload = urlencode({'pageNum': 1, 'pageSize': 100, 'column': case['column'], 'tabName': 'fulltext',
                          'stock': '', 'searchkey': case['name'], 'category': 'category_ndbg_szsh',
                          'seDate': f"{case['year'] - 1}-01-01~{today.isoformat()}"}).encode('utf-8')
@@ -54,7 +55,7 @@ def cninfo(case):
         timestamp = row.get('announcementTime')
         if type(timestamp) is not int:
             raise ValueError('年報發布時間缺失')
-        published = datetime.fromtimestamp(timestamp / 1000, timezone.utc).date()
+        published = datetime.fromtimestamp(timestamp / 1000, CHINA_TIME).date()
         if year > published.year or published > today:
             raise ValueError('年報年度或發布日期異常')
         reports.append({'year': year, 'title': title, 'published': published.isoformat(),
@@ -66,7 +67,7 @@ def hkex(case, stocks):
     matches = [row for row in stocks if row.get('c') == case['code']]
     if len(matches) != 1 or matches[0].get('n') != case['name'] or type(matches[0].get('i')) is not int:
         raise ValueError('披露易股份代號或名稱不符')
-    today = date.today()
+    today = datetime.now(CHINA_TIME).date()
     params = {'sortDir': '0', 'sortByOptions': 'DateTime', 'category': '0', 'market': 'SEHK',
               'stockId': str(matches[0]['i']), 'documentType': '-1', 'fromDate': f"{case['year'] - 1}0101",
               'toDate': today.strftime('%Y%m%d'), 'title': 'annual report', 'searchType': '0',
