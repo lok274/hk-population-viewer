@@ -13,6 +13,7 @@ on:
       - 'scripts/update_china_health.py'
       - 'scripts/monitor_china_health.py'
       - 'scripts/monitor_china_health_notices.py'
+      - 'scripts/china_health_notice_match.py'
       - 'scripts/china-health-watch.json'
       - 'scripts/china-health-notices.json'
       - 'dist/china-snapshot.js'
@@ -93,7 +94,7 @@ jobs:
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title '核對中國內地數據及衛生公報變動' \
-            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。衛生公報監測檔的網址或雜湊改變只代表文件變動，不代表統計數據一定修訂；請核對原文。如候選來自山西省衛健委轉載，須另核對國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
+            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。衛生公報監測檔的網址、附件或雜湊改變只代表文件變動；簡稱及更正公告可能無關，不代表統計數據一定修訂。請核對原文及國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
             echo '::error::Could not open the PR; the candidate snapshot is available as an artifact.'
             exit 1
           fi
