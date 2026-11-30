@@ -104,7 +104,30 @@ function renderCase(id) {
   let url;
   try { url = new URL(example.sourceUrl); } catch { return '<section class="industry-case"><h4>機構案例</h4><p>案例來源待核對。</p></section>'; }
   if (url.protocol !== 'https:') return '<section class="industry-case"><h4>機構案例</h4><p>案例來源待核對。</p></section>';
-  return `<section class="industry-case"><h4>案例：${escapeHtml(example.name)}</h4><p>${escapeHtml(example.description)}</p><p>${escapeHtml(example.scope)} ${escapeHtml(example.period)}</p><p><a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(example.sourceLabel)} ↗</a></p></section>`;
+  const financials = Array.isArray(example.financials) ? example.financials : [];
+  const rows = financials.map(item => {
+    let source = '來源待核對';
+    try {
+      const link = new URL(item.sourceUrl);
+      if (link.protocol === 'https:') source = `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceLabel || '官方來源')} ↗</a>`;
+    } catch {}
+    return [escapeHtml(item.label || '—'), escapeHtml(item.period || '—'), escapeHtml(item.value ?? '—'), escapeHtml(item.unit || ''), escapeHtml(item.note || '—'), source];
+  });
+  const financialTable = rows.length ? `<details><summary>查看案例財務數字及來源</summary><div class="industry-table industry-financial-table" role="region" tabindex="0" aria-label="案例財務數據表"><table><caption>案例財務數據</caption><thead><tr><th scope="col">指標</th><th scope="col">財政期間</th><th scope="col">數值</th><th scope="col">單位</th><th scope="col">口徑</th><th scope="col">來源</th></tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(value => `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>` : id === 'government' ? '<p>國家公園管理局是政府部門，並非企業，沒有可直接對應的企業收入及淨利表。</p>' : '<p>財務數字待核對。</p>';
+  return `<section class="industry-case"><h4>案例：${escapeHtml(example.name)}</h4><p>${escapeHtml(example.description)}</p><p>${escapeHtml(example.scope)} ${escapeHtml(example.period)}</p><p><a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(example.sourceLabel)} ↗</a></p><p>案例財務數字反映個別機構，不是行業總量。</p>${financialTable}</section>`;
+}
+
+function renderPrivateHouseholds(snapshot) {
+  const metrics = [
+    ['establishments', '受保障家庭僱主機構', '個機構'],
+    ['employment', '年度平均受保障職位', '個職位'],
+    ['annualPay', '受保障職位平均年薪（名義）', '美元／年']
+  ];
+  const note = 'BLS QCEW 按 NAICS 814110 統計有受保障僱員的家庭僱主，不包括部分家庭僱工；職位不等於獨立人數。薪金為名義平均數，並非中位數。';
+  const charts = metrics.map(([key, label, unit]) => renderMetric(snapshot,
+    {nameZh:'家庭住戶僱工', series:snapshot.privateHouseholds}, key, 'private-households',
+    {label, unit, source:'blsHouseholds', note})).join('');
+  return `<article class="industry-item" id="private-households"><h3>家庭住戶僱工</h3><p>家庭直接僱用照顧、家務或園藝等人員。</p><details><summary>查看家庭住戶僱工數據</summary><div class="industry-detail"><p>此分項屬於「其他服務」的一部分，與其他服務總數重疊，不可相加；其範圍亦不等於全部家庭僱工。沒有獨立的 BEA 增加值及實質增長數字。</p><div class="industry-metrics">${charts}</div></div></details></article>`;
 }
 
 function renderComparison(snapshot, key) {
@@ -149,6 +172,10 @@ async function main() {
     document.querySelector('#industry-index').innerHTML = entries.map(([id, item]) => `<a href="#${escapeHtml(id)}">${escapeHtml(item.nameZh)}</a>`).join('');
     const list = document.querySelector('#industry-list');
     list.innerHTML = entries.map(([id, item]) => `<article class="industry-item" id="${escapeHtml(id)}"><h3>${escapeHtml(item.nameZh)}</h3><p>${escapeHtml(introductions[id] || '查看該行業的官方數據及案例。')}</p><details><summary>查看${escapeHtml(item.nameZh)}發展及案例</summary><div class="industry-detail"></div></details></article>`).join('');
+    if (snapshot.privateHouseholds) {
+      document.querySelector('#industry-index').insertAdjacentHTML('beforeend', '<a href="#private-households">家庭住戶僱工</a>');
+      list.insertAdjacentHTML('beforeend', renderPrivateHouseholds(snapshot));
+    }
     list.addEventListener('toggle', event => {
       if (!(event.target instanceof HTMLDetailsElement) || !event.target.open) return;
       const detail = event.target.querySelector(':scope > .industry-detail');

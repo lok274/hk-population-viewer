@@ -37,10 +37,14 @@ jobs:
       - name: Refresh and validate candidate
         id: refresh
         run: |
+          set +e
           python scripts/update_us_industry.py --write
+          result=$?
+          set -e
           if ! git diff --quiet -- dist/us-industry-snapshot.js; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+          if [[ $result -ne 0 ]]; then echo "source_failed=true" >> "$GITHUB_OUTPUT"; fi
       - name: Keep validated snapshot
         if: steps.refresh.outputs.changed == 'true'
         uses: actions/upload-artifact@v6
@@ -73,3 +77,8 @@ jobs:
             echo '::error::Could not open the data PR. Check Actions permissions; the validated snapshot is available as an artifact.'
             exit 1
           fi
+      - name: Report source failures
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::An official industry source failed. Previous values were retained; any successful candidate is available for review.'
+          exit 1

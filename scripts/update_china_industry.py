@@ -212,7 +212,9 @@ def yearbook_observations():
         row = {'year': int(year), 'status': '2025年鑑修訂數字' if not changed else '年鑑來源有變，數字待核對',
                'sourceUrl': data['valueSource'], 'growthSourceUrl': data['growthSource'], 'total': total,
                'growthBasis': '按官方不變價指數（上年＝100）減 100 計算',
-               'shareBasis': '按同年增加值除以 GDP 計算', 'industries': industries}
+               'shareBasis': '按同年增加值除以 GDP 計算', 'industries': industries,
+               'detailedIndustries': [{'id': id_, 'label': label, 'value': amounts[id_]}
+                                      for id_, _, label in WAGES]}
         if changed:
             row['sourceReview'] = {'valueSha256': hashes['value'], 'growthSha256': hashes['growth']}
         result.append(row)

@@ -151,15 +151,23 @@ def extract_financial(case, report):
         text = re.sub(r'\s+', '', page.extract_text() or '')
         if '主要会计数据和财务指标' not in text:
             continue
-        sequence = rf"{report['year']}年{report['year'] - 1}年"
-        match = re.search(sequence + r'.{0,100}?营业收入[（(]元[）)](\d{1,3}(?:,\d{3})+\.\d{2})', text)
+        # Only extract the known unadjusted three-year layout. A restatement or
+        # layout change requires a human to determine the comparable columns.
+        if not re.search(r'公司是否需追溯调整或重述以前年度会计数据□是[√☑]否', text):
+            continue
+        year = report['year']
+        sequence = rf"{year}年{year - 1}年本年比上年增减{year - 2}年"
+        amount = r'(\d{1,3}(?:,\d{3})+\.\d{2})'
+        match = re.search(sequence + r'营业收入[（(]元[）)]' + amount + amount + r'-?\d+(?:\.\d+)?%' + amount, text)
         if match:
-            values.append((index + 1, match.group(1)))
+            values.append((index + 1, match.groups()))
     if len(values) != 1:
-        raise ValueError('營業收入表格未能唯一核實，須人手檢查')
-    page, value = values[0]
-    return {'status': '待審候選', 'metric': '營業收入', 'value': value, 'unit': '人民幣元',
-            'scope': '集團合併報表，仍須人工核對', 'pdfPage': page, 'sha256': hashlib.sha256(data).hexdigest()}
+        raise ValueError('三年營業收入或重列狀態未能唯一核實，須人手檢查')
+    page, amounts = values[0]
+    observations = [{'period': str(report['year'] - index), 'value': amount} for index, amount in enumerate(amounts)]
+    return {'status': '待審候選', 'metric': '營業收入', 'value': amounts[0], 'unit': '人民幣元',
+            'observations': observations, 'scope': '集團合併報表，仍須人工核對',
+            'pdfPage': page, 'sha256': hashlib.sha256(data).hexdigest()}
 
 
 def main():

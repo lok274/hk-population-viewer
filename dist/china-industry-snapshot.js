@@ -96,6 +96,103 @@ window.CHINA_INDUSTRY_SNAPSHOT = {
           "share": 16.87,
           "valueBasis": "按年鑑表列分項相加，四捨五入可能有差異"
         }
+      ],
+      "detailedIndustries": [
+        {
+          "id": "agriculture",
+          "label": "農、林、牧、漁業",
+          "value": 81396.5
+        },
+        {
+          "id": "mining",
+          "label": "採礦業",
+          "value": 20516.6
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造業",
+          "value": 264729.3
+        },
+        {
+          "id": "utilities",
+          "label": "電力、熱力、燃氣及水生產和供應業",
+          "value": 25985.3
+        },
+        {
+          "id": "construction",
+          "label": "建築業",
+          "value": 72751.2
+        },
+        {
+          "id": "wholesale",
+          "label": "批發和零售業",
+          "value": 98569.1
+        },
+        {
+          "id": "transport",
+          "label": "交通運輸、倉儲和郵政業",
+          "value": 40712.1
+        },
+        {
+          "id": "accommodation",
+          "label": "住宿和餐飲業",
+          "value": 15855.5
+        },
+        {
+          "id": "information",
+          "label": "資訊傳輸、軟件和資訊技術服務業",
+          "value": 38843.2
+        },
+        {
+          "id": "finance",
+          "label": "金融業",
+          "value": 81159.0
+        },
+        {
+          "id": "real-estate",
+          "label": "房地產業",
+          "value": 85533.9
+        },
+        {
+          "id": "business",
+          "label": "租賃和商務服務業",
+          "value": 34283.1
+        },
+        {
+          "id": "scientific",
+          "label": "科學研究和技術服務業",
+          "value": 24853.8
+        },
+        {
+          "id": "environment",
+          "label": "水利、環境和公共設施管理業",
+          "value": 6550.2
+        },
+        {
+          "id": "personal-services",
+          "label": "居民服務、修理和其他服務業",
+          "value": 17115.4
+        },
+        {
+          "id": "education",
+          "label": "教育",
+          "value": 40485.8
+        },
+        {
+          "id": "health",
+          "label": "衛生和社會工作",
+          "value": 24095.1
+        },
+        {
+          "id": "culture",
+          "label": "文化、體育和娛樂業",
+          "value": 7332.9
+        },
+        {
+          "id": "public-administration",
+          "label": "公共管理、社會保障和社會組織",
+          "value": 54099.4
+        }
       ]
     },
     {
@@ -192,6 +289,103 @@ window.CHINA_INDUSTRY_SNAPSHOT = {
           "growth": null,
           "share": 16.43,
           "valueBasis": "按年鑑表列分項相加，四捨五入可能有差異"
+        }
+      ],
+      "detailedIndustries": [
+        {
+          "id": "agriculture",
+          "label": "農、林、牧、漁業",
+          "value": 86994.8
+        },
+        {
+          "id": "mining",
+          "label": "採礦業",
+          "value": 32012.1
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造業",
+          "value": 312494.4
+        },
+        {
+          "id": "utilities",
+          "label": "電力、熱力、燃氣及水生產和供應業",
+          "value": 25397.3
+        },
+        {
+          "id": "construction",
+          "label": "建築業",
+          "value": 79269.8
+        },
+        {
+          "id": "wholesale",
+          "label": "批發和零售業",
+          "value": 114358.0
+        },
+        {
+          "id": "transport",
+          "label": "交通運輸、倉儲和郵政業",
+          "value": 48439.0
+        },
+        {
+          "id": "accommodation",
+          "label": "住宿和餐飲業",
+          "value": 19064.4
+        },
+        {
+          "id": "information",
+          "label": "資訊傳輸、軟件和資訊技術服務業",
+          "value": 45506.6
+        },
+        {
+          "id": "finance",
+          "label": "金融業",
+          "value": 86409.2
+        },
+        {
+          "id": "real-estate",
+          "label": "房地產業",
+          "value": 90397.5
+        },
+        {
+          "id": "business",
+          "label": "租賃和商務服務業",
+          "value": 40581.5
+        },
+        {
+          "id": "scientific",
+          "label": "科學研究和技術服務業",
+          "value": 29406.5
+        },
+        {
+          "id": "environment",
+          "label": "水利、環境和公共設施管理業",
+          "value": 7081.8
+        },
+        {
+          "id": "personal-services",
+          "label": "居民服務、修理和其他服務業",
+          "value": 19708.6
+        },
+        {
+          "id": "education",
+          "label": "教育",
+          "value": 44523.6
+        },
+        {
+          "id": "health",
+          "label": "衛生和社會工作",
+          "value": 27003.1
+        },
+        {
+          "id": "culture",
+          "label": "文化、體育和娛樂業",
+          "value": 9232.0
+        },
+        {
+          "id": "public-administration",
+          "label": "公共管理、社會保障和社會組織",
+          "value": 55943.5
         }
       ]
     },
@@ -290,6 +484,103 @@ window.CHINA_INDUSTRY_SNAPSHOT = {
           "share": 16.84,
           "valueBasis": "按年鑑表列分項相加，四捨五入可能有差異"
         }
+      ],
+      "detailedIndustries": [
+        {
+          "id": "agriculture",
+          "label": "農、林、牧、漁業",
+          "value": 92576.8
+        },
+        {
+          "id": "mining",
+          "label": "採礦業",
+          "value": 38303.4
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造業",
+          "value": 320609.1
+        },
+        {
+          "id": "utilities",
+          "label": "電力、熱力、燃氣及水生產和供應業",
+          "value": 29739.1
+        },
+        {
+          "id": "construction",
+          "label": "建築業",
+          "value": 81439.8
+        },
+        {
+          "id": "wholesale",
+          "label": "批發和零售業",
+          "value": 122177.5
+        },
+        {
+          "id": "transport",
+          "label": "交通運輸、倉儲和郵政業",
+          "value": 50967.7
+        },
+        {
+          "id": "accommodation",
+          "label": "住宿和餐飲業",
+          "value": 19146.2
+        },
+        {
+          "id": "information",
+          "label": "資訊傳輸、軟件和資訊技術服務業",
+          "value": 51036.3
+        },
+        {
+          "id": "finance",
+          "label": "金融業",
+          "value": 88051.5
+        },
+        {
+          "id": "real-estate",
+          "label": "房地產業",
+          "value": 88015.2
+        },
+        {
+          "id": "business",
+          "label": "租賃和商務服務業",
+          "value": 44164.9
+        },
+        {
+          "id": "scientific",
+          "label": "科學研究和技術服務業",
+          "value": 31525.8
+        },
+        {
+          "id": "environment",
+          "label": "水利、環境和公共設施管理業",
+          "value": 7604.2
+        },
+        {
+          "id": "personal-services",
+          "label": "居民服務、修理和其他服務業",
+          "value": 20998.2
+        },
+        {
+          "id": "education",
+          "label": "教育",
+          "value": 47629.3
+        },
+        {
+          "id": "health",
+          "label": "衛生和社會工作",
+          "value": 30056.5
+        },
+        {
+          "id": "culture",
+          "label": "文化、體育和娛樂業",
+          "value": 9678.3
+        },
+        {
+          "id": "public-administration",
+          "label": "公共管理、社會保障和社會組織",
+          "value": 60309.6
+        }
       ]
     },
     {
@@ -386,6 +677,103 @@ window.CHINA_INDUSTRY_SNAPSHOT = {
           "growth": null,
           "share": 17.1,
           "valueBasis": "按年鑑表列分項相加，四捨五入可能有差異"
+        }
+      ],
+      "detailedIndustries": [
+        {
+          "id": "agriculture",
+          "label": "農、林、牧、漁業",
+          "value": 93967.0
+        },
+        {
+          "id": "mining",
+          "label": "採礦業",
+          "value": 35613.9
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造業",
+          "value": 323754.6
+        },
+        {
+          "id": "utilities",
+          "label": "電力、熱力、燃氣及水生產和供應業",
+          "value": 32814.5
+        },
+        {
+          "id": "construction",
+          "label": "建築業",
+          "value": 86640.6
+        },
+        {
+          "id": "wholesale",
+          "label": "批發和零售業",
+          "value": 130809.7
+        },
+        {
+          "id": "transport",
+          "label": "交通運輸、倉儲和郵政業",
+          "value": 56438.3
+        },
+        {
+          "id": "accommodation",
+          "label": "住宿和餐飲業",
+          "value": 23084.2
+        },
+        {
+          "id": "information",
+          "label": "資訊傳輸、軟件和資訊技術服務業",
+          "value": 57498.4
+        },
+        {
+          "id": "finance",
+          "label": "金融業",
+          "value": 93926.9
+        },
+        {
+          "id": "real-estate",
+          "label": "房地產業",
+          "value": 87981.5
+        },
+        {
+          "id": "business",
+          "label": "租賃和商務服務業",
+          "value": 50438.9
+        },
+        {
+          "id": "scientific",
+          "label": "科學研究和技術服務業",
+          "value": 34088.4
+        },
+        {
+          "id": "environment",
+          "label": "水利、環境和公共設施管理業",
+          "value": 7997.9
+        },
+        {
+          "id": "personal-services",
+          "label": "居民服務、修理和其他服務業",
+          "value": 23418.2
+        },
+        {
+          "id": "education",
+          "label": "教育",
+          "value": 49398.6
+        },
+        {
+          "id": "health",
+          "label": "衛生和社會工作",
+          "value": 31970.2
+        },
+        {
+          "id": "culture",
+          "label": "文化、體育和娛樂業",
+          "value": 10692.8
+        },
+        {
+          "id": "public-administration",
+          "label": "公共管理、社會保障和社會組織",
+          "value": 63737.2
         }
       ]
     },

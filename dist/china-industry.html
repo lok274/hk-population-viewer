@@ -10,14 +10,14 @@
   <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
   <link rel="stylesheet" href="./us-economy.css">
   <link rel="stylesheet" href="./us-industry.css">
-  <link rel="stylesheet" href="./china-industry.css">
+  <link rel="stylesheet" href="./china-industry.css?v=20261130-detail2">
   <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
   <link rel="stylesheet" href="./dark-mode.css?v=20261127">
   <script defer src="./site-navigation.js?v=20261130-china-industry"></script>
   <script defer src="./theme.js?v=20261127"></script>
-  <script defer src="./china-industry-snapshot.js"></script>
-  <script defer src="./china-industry-cases.js"></script>
-  <script defer src="./china-industry.js"></script>
+  <script defer src="./china-industry-snapshot.js?v=20261130-detail"></script>
+  <script defer src="./china-industry-cases.js?v=20261130-detail2"></script>
+  <script defer src="./china-industry.js?v=20261130-detail2"></script>
 </head>
 <body class="us-economy-page us-industry-page china-industry-page" data-region="cn">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -37,10 +37,13 @@
     <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">中國內地 · 官方統計</p><h1 id="page-title">中國行業總覽</h1><p>從增加值、增長及工資認識行業，並以企業案例了解不同業務。</p></div><p class="us-version" id="industry-snapshot-date">正在讀取數據快照…</p></section>
     <p class="us-notice">國家統計局的全國 GDP 數據不包括香港、澳門及台灣地區。工資按城鎮單位統計，與 GDP 行業分類並不完全相同。</p>
     <noscript><p class="us-notice">開啟 JavaScript 才可查看行業圖表及詳細資料。可參閱<a href="https://www.stats.gov.cn/sj/zxfbhjd/202601/t20260120_1962349.html">國家統計局 GDP 公告</a>。</p></noscript>
-    <nav class="us-topics" aria-label="本頁主題"><a href="#compare">行業產出比較</a><a href="#wages">行業工資</a><a href="#industries">行業及企業案例</a><a href="#methods">如何閱讀</a></nav>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#compare">行業產出比較</a><a href="#detailed-industries">行業細分增加值</a><a href="#wages">行業工資</a><a href="#industries">行業及企業案例</a><a href="#methods">如何閱讀</a></nav>
     <section class="us-topic" id="compare" aria-labelledby="compare-title"><h2 id="compare-title">比較行業產出</h2><p class="us-lead">選擇指標及年度，查看同一年度官方核算結果。製造業是工業的子項，不能和工業總額相加。</p>
       <div class="china-industry-controls"><div class="industry-control"><label for="industry-metric">比較指標</label><select id="industry-metric"><option value="value">增加值（現價）</option><option value="share">GDP 佔比</option><option value="growth">實質增長</option></select></div><div class="industry-control"><label for="industry-year">統計年份</label><select id="industry-year"></select></div></div>
       <div class="industry-panel"><h3 id="comparison-title">行業產出比較</h3><p id="comparison-description"></p><div id="comparison-chart"></div><details><summary>查看比較數據表及來源</summary><div id="comparison-table"></div><p id="comparison-source"></p></details></div>
+    </section>
+    <section class="us-topic" id="detailed-industries" aria-labelledby="detailed-industries-title"><h2 id="detailed-industries-title">行業細分增加值</h2><p class="us-lead">按《中國統計年鑑 2025》原有的 19 個行業門類，分別顯示 2020–2023 年現價增加值；2024 及 2025 年的同口徑細分數據尚未核實。這些金額未扣除物價變動，不能直接當作實質增長。</p><p class="us-lead">工資另按下方的城鎮私營或非私營單位公布，範圍與全國增加值不同，兩者不可直接相加或視為同一批機構。</p>
+      <div class="industry-panel"><div class="industry-control"><label for="detailed-year">統計年份</label><select id="detailed-year"></select></div><h3 id="detailed-chart-title">行業細分增加值</h3><p id="detailed-description">正在讀取數據。</p><div id="detailed-chart"></div><details><summary>查看細分數據表及來源</summary><div id="detailed-table"></div><p id="detailed-source"></p></details></div>
     </section>
     <section class="us-topic" id="wages" aria-labelledby="wages-title"><h2 id="wages-title">城鎮單位行業工資</h2><p class="us-lead">按官方行業門類分別展示私營和非私營單位的名義年平均工資；不代表所有就業人口，亦不是工資中位數。</p><p class="us-lead">2024 年統計因經濟普查新增了較多小微單位，與先前年度的覆蓋範圍不同；年與年之間的差額不等於同一批人的工資變動。詳見<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">國家統計局說明</a>。</p>
       <div class="china-industry-controls"><div class="industry-control"><label for="wage-sector">單位類型</label><select id="wage-sector"><option value="nonPrivate">城鎮非私營單位</option><option value="private">城鎮私營單位</option></select></div><div class="industry-control"><label for="wage-year">統計年份</label><select id="wage-year"></select></div></div>
