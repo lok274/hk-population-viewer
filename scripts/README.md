@@ -1,3 +1,15 @@
+# 更新香港人口、經濟、教育、行業及科技
+
+GitHub Actions 分別每日按香港時間 08:17 檢查人口、08:19 檢查常住及流動居民、08:27 檢查經濟、教育及科技、08:47 檢查行業；亦可從 Actions 手動執行。各工作流只在官方資料驗證成功而快照有變動時建立數據 PR；需審核並合併後，GitHub Pages 才會發布。已有同主題數據 PR 時，新的候選快照保存在該次執行的 artifact，不覆蓋待審 PR。排程時間可能延遲。
+
+- 人口：`python scripts/update_hk_population.py --dry-run` 從統計處表 110-01001 檢查 2020 年起的年中總人口、性別及年齡。四個年齡大組由五歲組加總，來源數字已四捨五入；保留原表暫定狀態。`python scripts/update_hk_residents.py --dry-run` 另從人口公告檢查常住及流動居民的年中暫定及年終修訂數字；比例使用同一公告的總數作分母。
+- 經濟：`python scripts/update_hk_population_economy.py --dry-run` 檢查 GDP、綜合消費物價指數、失業率、第一季就業收入中位數及商品貿易。使用統計處表 310-30001、310-31001、510-60001、210-06101、210-06319 及 410-50001，保留各自期間及原表狀態。
+- 教育：安裝 `python -m pip install openpyxl==3.1.5`，分別執行 `python scripts/update_hk_education_industry.py`、`python scripts/update_hk_attainment.py` 及 `python scripts/update_hk_education_extra.py`，檢查教育局的學校數目、師生比例、人口教育程度、學生人數及教育開支活頁簿。財政預算案中未由教育局活頁簿提供的預算仍須人工核對；實際開支、修訂預算及預算分開處理。
+- 行業：`python scripts/update_hk_industry.py` 檢查統計處表 610-72001、630-76001、635-74002、625-76101、640-75101、645-75001、615-73031 及 660-78001 的已映射組別。建造業、建築測量工程的個別組別及企業或機構案例仍需人工維護。
+- 科技：`python scripts/update_hk_technology.py --dry-run` 檢查統計處表 710-86001 的本地研發總開支及 710-86003 的全職當量研發人員。研究及應用案例的歷史結果仍需人工核對；這些案例不是可直接替換的年度統計。
+
+上述命令預設或以 `--dry-run` 只下載及驗證；加 `--write` 才寫入快照。來源失敗、欄位／註記變更或期間倒退時停止並保留既有資料。人工審核應核對來源、統計期間、口徑、缺值與修訂狀態；官方來源格式改變時可能需要維護程式。
+
 # 更新美國經濟快照
 
 GitHub Actions 每日按香港時間上午 7:17 排程檢查。亦可以在 Actions 選擇 **Refresh U.S. economy data**，在預設分支按 **Run workflow**。有新數字或修訂才建立更新 PR。審查並合併 PR 後，原有 GitHub Pages 流程會發布新快照。

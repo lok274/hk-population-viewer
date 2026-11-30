@@ -44,7 +44,7 @@ function renderCase(item, themes) {
 function renderTechnology(technology) {
   const cases = technology.themes.flatMap(theme => theme.cases);
   const dates = [...cases.map(item => item.checkedOn), ...technology.themes.flatMap(theme => theme.sources.map(source => source.checkedOn))].sort();
-  const html = `<nav class="technology-index" aria-labelledby="technology-index-title"><h2 id="technology-index-title">L3 主題 · 由你感興趣的主題開始</h2><p>每題先讀摘要；想知道原理、成本與來源，再展開詳情。</p><ol>${technology.themes.map((theme, index) => `<li><a href="#theme-${escapeHtml(theme.id)}"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(theme.title)}</a></li>`).join('')}</ol></nav>${technology.themes.map((theme, index) => {
+  const html = `<nav class="technology-index" aria-labelledby="technology-index-title"><h2 id="technology-index-title">L3 主題 · 由你感興趣的主題開始</h2><p>每題先讀摘要；想知道原理、成本與來源，再展開詳情。</p><ol><li><a href="#statistics">香港研發統計</a></li>${technology.themes.map((theme, index) => `<li><a href="#theme-${escapeHtml(theme.id)}"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(theme.title)}</a></li>`).join('')}</ol></nav>${technology.themes.map((theme, index) => {
     const related = cases.filter(item => item.tags.includes(theme.id) && !theme.cases.includes(item));
     return `<section class="technology-theme" id="theme-${escapeHtml(theme.id)}" aria-labelledby="theme-title-${escapeHtml(theme.id)}"><header><p class="section-kicker">${String(index + 1).padStart(2, '0')} / 科技主題</p><h2 id="theme-title-${escapeHtml(theme.id)}" tabindex="-1">${escapeHtml(theme.title)}</h2><p>${escapeHtml(theme.introduction)}</p></header>${theme.cases.map(item => renderCase(item, technology.themes)).join('')}${related.length ? `<div class="technology-related"><span>亦可參閱：</span>${related.map(item => `<a href="#case-${escapeHtml(item.id)}">${escapeHtml(item.title)}</a>`).join('')}</div>` : ''}${theme.background.length ? `<aside class="technology-background"><h3>政策與設施背景</h3><ul>${theme.background.map(event => `<li>${dated(event)} · ${escapeHtml(event.text)}${event.refs.map(ref => `<p><a href="${escapeHtml(ref.source.url)}" target="_blank" rel="noreferrer">${escapeHtml(ref.source.publisher)}：${escapeHtml(ref.source.title)} ↗</a><br>${sourceDates(ref.source)}<br>原文位置：${escapeHtml(ref.locator)}</p>`).join('')}</li>`).join('')}</ul></aside>` : ''}</section>`;
   }).join('')}`;
@@ -58,13 +58,13 @@ function revealFragment(hash, focus = false) {
   if (!hash || hash === '#') return;
   let id;
   try { id = decodeURIComponent(hash.slice(1)); } catch { status.textContent = '這個連結的格式不完整，請由主題目錄選擇。'; return; }
-  const target = /^(theme-|case-|source-)/.test(id) || ['main', 'top'].includes(id) ? document.getElementById(id) : null;
+  const target = /^(theme-|case-|source-)/.test(id) || ['main', 'top', 'statistics'].includes(id) ? document.getElementById(id) : null;
   if (!target) { status.textContent = '找不到這個主題或個案連結，請由主題目錄選擇。'; return; }
-  const article = target.closest('.technology-case');
+  const article = target.closest('article.technology-case');
   if (article) article.querySelector('details').open = true;
   target.scrollIntoView({ block: 'start', behavior: 'instant' });
   if (focus) {
-    const heading = /^(theme-|case-)/.test(id) ? target.querySelector('h2, h3') || target : target;
+    const heading = /^(theme-|case-)/.test(id) || id === 'statistics' ? target.querySelector('h2, h3') || target : target;
     heading.setAttribute('tabindex', '-1');
     heading.focus({ preventScroll: true });
   }
@@ -78,6 +78,17 @@ function showLoadError(error) {
   target.hidden = false;
   target.innerHTML = '<h2>科技資料暫時未能載入</h2><p>請檢查網絡後<a href="./technology.html">重新載入科技發展</a>。</p>';
 }
+
+import('./technology-statistics.js?v=20261130-rd-statistics').then(({ default: snapshot }) => {
+  const section = document.getElementById('technology-statistics');
+  const specs = [['expenditure', '開支是香港境內進行的研發活動，單位為名義港元；2018 年起的估算方法與更早年份不同。'], ['personnel', '全職當量按投放在研發的工作時間估計，並非參與人數。']];
+  section.innerHTML = `<p>快照核對日期：${escapeHtml(snapshot.checkedAt)}</p><div class="technology-metrics">${specs.map(([key, note]) => {
+    const series = snapshot.series[key];
+    const latest = series.observations.at(-1);
+    const format = value => value === null ? '未有數據' : new Intl.NumberFormat('zh-HK', {maximumFractionDigits: 1}).format(value);
+    return `<section class="technology-metric"><h3>${escapeHtml(series.label)}</h3><strong>${escapeHtml(format(latest.value))} ${escapeHtml(series.unit)}</strong><p>${escapeHtml(latest.year)} 年 · ${escapeHtml(latest.status)}</p><p>${escapeHtml(note)}</p><details><summary>查看歷年數據及來源</summary><div class="technology-statistics-table" role="region" tabindex="0" aria-label="${escapeHtml(series.label)}歷年數據"><table><caption>${escapeHtml(series.label)}（${escapeHtml(series.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${[...series.observations].reverse().map(row => `<tr><th scope="row">${escapeHtml(row.year)}</th><td>${escapeHtml(format(row.value))}</td><td>${escapeHtml(row.status)}</td></tr>`).join('')}</tbody></table></div><p><a href="${escapeHtml(series.source)}" target="_blank" rel="noopener noreferrer">政府統計處官方統計表 ↗</a></p></details></section>`;
+  }).join('')}</div>`;
+}).catch(() => { document.getElementById('technology-statistics').textContent = '研發統計暫時未能載入；科技案例仍可閱讀。'; });
 
 import('./technology-data.js?v=20261022-technology')
   .then(({ technology }) => {

@@ -70,6 +70,7 @@
 .technology-metric{padding:18px;border:1px solid #d5e7df;border-radius:12px;background:#f6faf8}
 .technology-metric>strong{display:block;font-size:25px;color:#08765b;line-height:1.6}
 .technology-metric h5{font-size:16px;margin:0 0 6px}
+.technology-statistics-table{overflow:auto;max-width:100%}.technology-statistics-table table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}.technology-statistics-table th,.technology-statistics-table td{padding:8px;border-bottom:1px solid #d5e7df}.technology-statistics-table:focus-visible{outline:2px solid #1f89c4;outline-offset:3px}
 .technology-metric dl{font-size:14px;margin:10px 0 0}
 .technology-metric dt{font-weight:700;margin-top:6px}.technology-metric dd{margin:0}
 .technology-limits{padding-left:22px}.technology-limits li{margin:9px 0}

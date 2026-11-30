@@ -9,7 +9,7 @@
   <meta name="description" content="用圖表認識香港的學生人數、學校數目、人口教育程度、師生比例及政府教育開支。各項數字附期間、單位、狀態與官方來源。">
   <title>香港教育概覽｜學生、學校、師生比例與政府開支</title>
   <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
-  <script type="module" src="./education.js?v=20261130-navclean"></script>
+  <script type="module" src="./education.js?v=20261130-auto"></script>
   <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
   <script defer src="./site-navigation.js?v=20261130-navclean"></script>
   <link rel="stylesheet" href="./dark-mode.css?v=20261127">
@@ -43,27 +43,27 @@
       <div class="education-guide"><p>由這裏開始</p><a href="#students"><span>01</span> 學生人數 <small>各學段的變化 ↓</small></a><a href="#schools"><span>02</span> 學校數目 <small>按學校類別比較 ↓</small></a><a href="#attainment"><span>03</span> 教育程度 <small>人口的最高就讀程度 ↓</small></a><a href="#teacher-ratios"><span>04</span> 師生比例 <small>每位教師對應多少學生 ↓</small></a><a href="#expenditure"><span>05</span> 政府教育開支 <small>實際開支與預算 ↓</small></a></div>
       <div class="hero-foot"><p>學生、學校及師生比例按學年；人口教育程度按曆年；開支按財政年度。</p><p id="education-version">資料核對日期載入中…</p></div>
     </section>
-    <div class="intro-strip"><span class="intro-icon" aria-hidden="true">i</span><p>人數和學校數目反映教育規模，單靠這些數字無法判斷教學質素。圖表只比較官方列載的期間，不補估中間年份。</p></div>
+    <div class="intro-strip"><span class="intro-icon" aria-hidden="true">i</span><p>學生、學校、師生比例、教育程度及政府教育開支定期檢查教育局資料，經審核才發布；預算案原預算另保留獨立來源。人數和學校數目反映教育規模，單靠這些數字無法判斷教學質素；不補估中間年份。</p></div>
     <noscript><div class="education-error"><p>請開啟 JavaScript 以查看教育圖表。你亦可直接閱讀<a href="https://www.censtatd.gov.hk/en/data/stat_report/product/B1010006/att/B10100062026AN26B0100.pdf">政府統計處教育數據</a>、<a href="https://www.edb.gov.hk/en/about-edb/publications-stat/figures/index.html">教育局教育統計數字</a>及<a href="https://www.budget.gov.hk/2026/eng/pdf/e_budget_speech_2026-27.pdf">《2026–27年度財政預算案》</a>。</p></div></noscript>
     <div id="education-error" role="alert" hidden></div>
     <section class="dashboard-section" id="students" aria-labelledby="students-title">
-      <div class="section-heading"><div><p class="section-kicker">01 / 學生規模</p><h2 id="students-title">各學段學生人數 <span class="chart-tag">分組直條圖</span></h2><p class="section-lead">比較約五年前、上一學年及最新學年，各學段共用由零開始的刻度。</p></div><p class="section-note">2020/21 · 2024/25 · 2025/26<br>單位 · 千人</p></div>
+      <div class="section-heading"><div><p class="section-kicker">01 / 學生規模</p><h2 id="students-title">各學段學生人數 <span class="chart-tag">分組直條圖</span></h2><p class="section-lead">比較原表最早、上一學年及最新學年，各學段共用由零開始的刻度。</p></div><p class="section-note">各系列顯示所屬學年<br>單位 · 千人</p></div>
       <div class="chart-panel" id="students-chart" aria-live="polite"><p class="loading">載入學生人數…</p></div>
     </section>
     <section class="dashboard-section" id="schools" aria-labelledby="schools-title">
-      <div class="section-heading"><div><p class="section-kicker">02 / 學校規模</p><h2 id="schools-title">按類別看學校數目 <span class="chart-tag blue">橫向條形圖</span></h2><p class="section-lead">先看最新學年，再比較各類學校的歷年數目。</p></div><p class="section-note">2025/26 學年<br>單位 · 所</p></div>
+      <div class="section-heading"><div><p class="section-kicker">02 / 學校規模</p><h2 id="schools-title">按類別看學校數目 <span class="chart-tag blue">橫向條形圖</span></h2><p class="section-lead">先看最新學年，再比較各類學校的歷年數目。</p></div><p class="section-note">各系列顯示所屬學年<br>單位 · 所</p></div>
       <div class="chart-panel" id="schools-chart" aria-live="polite"><p class="loading">載入學校數目…</p></div>
     </section>
     <section class="dashboard-section" id="attainment" aria-labelledby="attainment-title">
-      <div class="section-heading"><div><p class="section-kicker">03 / 人口教育程度</p><h2 id="attainment-title">市民最高曾讀到哪一級？ <span class="chart-tag pink">百分比堆疊圖</span></h2><p class="section-lead">15 歲及以上人口的最高就讀程度，包括未完成的正式課程。</p></div><p class="section-note">2020 · 2024 · 2025 年<br>單位 · %</p></div>
+      <div class="section-heading"><div><p class="section-kicker">03 / 人口教育程度</p><h2 id="attainment-title">市民最高曾讀到哪一級？ <span class="chart-tag pink">百分比堆疊圖</span></h2><p class="section-lead">15 歲及以上人口的最高就讀程度，包括未完成的正式課程。</p></div><p class="section-note">各系列顯示所屬年份<br>單位 · %</p></div>
       <div class="chart-panel" id="attainment-chart" aria-live="polite"><p class="loading">載入教育程度…</p></div>
     </section>
     <section class="dashboard-section" id="teacher-ratios" aria-labelledby="teacher-ratios-title">
-      <div class="section-heading"><div><p class="section-kicker">04 / 教育資源</p><h2 id="teacher-ratios-title">一位教師對應多少學生？ <span class="chart-tag">師生比例</span></h2><p class="section-lead">按學校類別看六個學年的官方比例；這不是每班人數。</p></div><p class="section-note">2020/21–2025/26 學年<br>單位 · 學生／教師</p></div>
+      <div class="section-heading"><div><p class="section-kicker">04 / 教育資源</p><h2 id="teacher-ratios-title">一位教師對應多少學生？ <span class="chart-tag">師生比例</span></h2><p class="section-lead">按學校類別看六個學年的官方比例；這不是每班人數。</p></div><p class="section-note">最近六個學年<br>單位 · 學生／教師</p></div>
       <div class="chart-panel" id="teacher-ratios-chart" aria-live="polite"><p class="loading">載入師生比例…</p></div>
     </section>
     <section class="dashboard-section" id="expenditure" aria-labelledby="expenditure-title">
-      <div class="section-heading"><div><p class="section-kicker">05 / 教育資源</p><h2 id="expenditure-title">政府花多少錢在教育？ <span class="chart-tag amber">實際開支與預算</span></h2><p class="section-lead">已發生的實際開支與其後兩年的預算分開看；金額以當時價格計算。</p></div><p class="section-note">2020/21–2026/27 財政年度<br>圖表 · 億港元；明細 · 百萬港元</p></div>
+      <div class="section-heading"><div><p class="section-kicker">05 / 教育資源</p><h2 id="expenditure-title">政府花多少錢在教育？ <span class="chart-tag amber">實際開支與預算</span></h2><p class="section-lead">已發生的實際開支與預算分開看；金額以當時價格計算。</p></div><p class="section-note">各系列顯示所屬財政年度<br>圖表 · 億港元；明細 · 百萬港元</p></div>
       <div class="chart-panel" id="expenditure-chart" aria-live="polite"><p class="loading">載入政府教育開支…</p></div>
     </section>
     <section class="method-note" aria-labelledby="method-title"><span class="method-symbol" aria-hidden="true">▥</span><div><h2 id="method-title">讀圖與資料版本</h2><p>這是固定版本的官方統計整理，並非即時數字。每張圖下方可展開詳細數據，核對每項觀測的期間、單位、狀態、涵蓋範圍和來源。學年、曆年與財政年度分開展示；學生統計與學校統計涵蓋範圍不同，不能直接計算平均每校學生人數。</p></div></section>

@@ -55,24 +55,109 @@ function validateEconomy(data) {
 }
 
 export const economy = validateEconomy({
-  annualRealGrowth: [
-    { year: 2020, percent: -6.5, unit: '%', status: '表列數字', source: growthSource },
-    { year: 2021, percent: 6.5, unit: '%', status: '表列數字', source: growthSource },
-    { year: 2022, percent: -3.7, unit: '%', status: '表列數字', source: growthSource },
-    { year: 2023, percent: 3.2, unit: '%', status: '表列數字', source: growthSource },
-    { year: 2024, percent: 2.6, unit: '%', status: '修訂數字', source: growthSource },
-    { year: 2025, percent: 3.6, unit: '%', status: '修訂數字', source: growthSource },
+  "annualRealGrowth": [
+    {
+      "year": 2020,
+      "percent": -6.5,
+      "unit": "%",
+      "status": "表列數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    },
+    {
+      "year": 2021,
+      "percent": 6.5,
+      "unit": "%",
+      "status": "表列數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    },
+    {
+      "year": 2022,
+      "percent": -3.7,
+      "unit": "%",
+      "status": "表列數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    },
+    {
+      "year": 2023,
+      "percent": 3.2,
+      "unit": "%",
+      "status": "表列數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    },
+    {
+      "year": 2024,
+      "percent": 2.6,
+      "unit": "%",
+      "status": "修訂數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    },
+    {
+      "year": 2025,
+      "percent": 3.6,
+      "unit": "%",
+      "status": "修訂數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    }
   ],
-  annualSnapshot: {
-    year: 2025,
-    currentPriceGdp: { value: 3329843, unit: '百萬港元', status: '修訂數字', source: levelsSource },
-    perCapitaGdp: { value: 444044, unit: '港元', status: '修訂數字', source: levelsSource },
+  "annualSnapshot": {
+    "year": 2025,
+    "currentPriceGdp": {
+      "value": 3329843,
+      "unit": "百萬港元",
+      "status": "修訂數字",
+      "source": {
+        "title": "政府統計處：表 310-31001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-31001"
+      }
+    },
+    "perCapitaGdp": {
+      "value": 444044,
+      "unit": "港元",
+      "status": "修訂數字",
+      "source": {
+        "title": "政府統計處：表 310-31001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-31001"
+      }
+    }
   },
-  latestQuarter: {
-    year: 2026,
-    quarter: 2,
-    yearOnYear: { percent: 4.3, unit: '%', status: '修訂數字', source: growthSource },
-    seasonallyAdjustedQuarterOnQuarter: { percent: -0.6, unit: '%', status: '修訂數字', source: growthSource },
-  },
+  "latestQuarter": {
+    "year": 2026,
+    "quarter": 3,
+    "yearOnYear": {
+      "percent": 5.2,
+      "unit": "%",
+      "status": "修訂數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    },
+    "seasonallyAdjustedQuarterOnQuarter": {
+      "percent": 1.9,
+      "unit": "%",
+      "status": "修訂數字",
+      "source": {
+        "title": "政府統計處：表 310-30001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+      }
+    }
+  }
 });
-

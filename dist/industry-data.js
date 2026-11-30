@@ -1,3 +1,5 @@
+import autoIndustry from './industry-auto-data.js';
+
 export const catalogue = {
   checkedOn: '2026-10-22',
   sections: [
@@ -64,6 +66,44 @@ function change(metric, index) {
   };
 }
 
+function applyIndustrySnapshot(raw) {
+  const updates = autoIndustry[raw.code];
+  if (!updates) return raw;
+  const known = new Set(raw.groups.map(group => group.id));
+  if (Object.keys(updates).some(id => !known.has(id))) fail(raw.code, '自動更新的行業組別不明');
+  for (const group of raw.groups) {
+    const update = updates[group.id];
+    if (!update) continue;
+    if (!/^\d{4}$/.test(update.period) || update.period < group.period ||
+        Object.keys(update.values).sort().join(',') !== group.metrics.map(metric => metric.key).sort().join(',')) fail(group.id, '自動更新的年度或指標不完整');
+    const earlier = group.period;
+    group.period = update.period;
+    group.scope = group.scope.replaceAll(earlier, update.period);
+    for (const metric of group.metrics) {
+      const value = update.values[metric.key];
+      if (metric.value === null ? value !== null : !Number.isFinite(value)) fail(group.id, '自動更新的數值狀態不符');
+      metric.value = value;
+      metric.rawFigure = value;
+      metric.basis = metric.basis.replaceAll(earlier, update.period);
+      if (earlier !== update.period) {
+        delete metric.definitionUrl;
+        delete metric.definitionSourceId;
+      }
+    }
+    const source = raw.sources.find(item => item.id === group.metrics[0].sourceId);
+    if (source) {
+      source.period = update.period;
+      if (earlier !== update.period) {
+        delete source.lastModifiedDate;
+        delete source.reportId;
+        delete source.reportUrl;
+      }
+    }
+  }
+  raw.coverage.reason = raw.coverage.reason.replace('表列 2024', '各組已公布');
+  return raw;
+}
+
 function validate(raw, entry) {
   if (raw.code !== entry.id || raw.title !== entry.title) fail(entry.id, '主類與目錄不符');
   if (!raw.classification?.intro || !goodUrl(raw.classification.source?.url) || !raw.classification.pdfPage) fail(entry.id, '分類說明來源不完整');
@@ -84,7 +124,7 @@ function validate(raw, entry) {
     }
   }
   for (const group of raw.groups) {
-    if (group.period !== '2024' || !group.scope || !Array.isArray(group.metrics)) fail(group.id, '官方期間或範圍不完整');
+    if (!/^\d{4}$/.test(group.period) || !group.scope || !Array.isArray(group.metrics)) fail(group.id, '官方期間或範圍不完整');
     for (const metric of group.metrics) {
       const where = `${group.id}/${metric.key}`;
       if (!officialSources.has(metric.sourceId) || metric.definitionUrl && !goodUrl(metric.definitionUrl)) fail(where, '來源無效');
@@ -137,6 +177,6 @@ function validate(raw, entry) {
 export function loadIndustry(id) {
   const entry = catalogue.sections.find(section => section.id === id);
   if (!entry) return Promise.reject(Error(`未知行業主類：${id}`));
-  if (!cached.has(id)) cached.set(id, loaders[id]().then(module => validate(module.default, entry)));
+  if (!cached.has(id)) cached.set(id, loaders[id]().then(module => validate(applyIndustrySnapshot(module.default), entry)));
   return cached.get(id);
 }

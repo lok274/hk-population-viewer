@@ -23,7 +23,7 @@ function hkMetrics() {
   return [
     metric('年中人口', new Intl.NumberFormat('zh-Hant-HK').format(pop.total.thousands * 1000) + ' 人', `${pop.year} 年中 · ${pop.total.status}`, pop.total.source.url),
     metric('實質 GDP 按年增長', number.format(gdp.yearOnYear.percent) + '%', `${gdp.year} 年第 ${gdp.quarter} 季 · ${gdp.yearOnYear.status}`, gdp.yearOnYear.source.url),
-    metric('經季調失業率', number.format(jobs.value) + '%', `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月 · ${jobs.status}`, jobs.source.url),
+    metric('經季調失業率', number.format(jobs.value) + '%', `${jobs.period.startYear && jobs.period.startYear !== jobs.period.year ? `${jobs.period.startYear} 年 ${jobs.period.startMonth} 月至 ${jobs.period.year} 年 ${jobs.period.endMonth} 月` : `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月`} · ${jobs.status}`, jobs.source.url),
   ];
 }
 function usMetrics() {

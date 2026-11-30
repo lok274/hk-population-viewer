@@ -5,46 +5,622 @@ const sources = {
   trade: { title: '政府統計處：表 410-50001', url: 'https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001' },
 };
 
-const checkedOn = '2026-10-18';
-const observation = (period, value, unit, status, basis, source) => ({ period, value, unit, status, basis, source });
+const checkedOn = '2026-11-30';
 const inflation = {
-  checkedOn,
-  annual: [
-    [2020, 0.3], [2021, 1.6], [2022, 1.9], [2023, 2.1], [2024, 1.7], [2025, 1.4],
-  ].map(row => Array.isArray(row) ? observation({ year: row[0] }, row[1], '%', '表列數字', '全年平均綜合消費物價指數較上年', sources.inflation) : row),
-  latestYoY: observation({ year: 2026, month: 8 }, 1.7, '%', '表列數字', '綜合消費物價指數較2025年8月', sources.inflation),
-  latestIndex: observation({ year: 2026, month: 8 }, 110.8, '指數（2019年10月至2020年9月=100）', '表列數字', '2026年8月綜合消費物價指數水平', sources.inflation),
+  "checkedOn": "2026-11-30",
+  "annual": [
+    {
+      "period": {
+        "year": 2020
+      },
+      "value": 0.3,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "全年平均綜合消費物價指數較上年",
+      "source": {
+        "title": "政府統計處：表 510-60001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+      }
+    },
+    {
+      "period": {
+        "year": 2021
+      },
+      "value": 1.6,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "全年平均綜合消費物價指數較上年",
+      "source": {
+        "title": "政府統計處：表 510-60001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+      }
+    },
+    {
+      "period": {
+        "year": 2022
+      },
+      "value": 1.9,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "全年平均綜合消費物價指數較上年",
+      "source": {
+        "title": "政府統計處：表 510-60001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+      }
+    },
+    {
+      "period": {
+        "year": 2023
+      },
+      "value": 2.1,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "全年平均綜合消費物價指數較上年",
+      "source": {
+        "title": "政府統計處：表 510-60001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+      }
+    },
+    {
+      "period": {
+        "year": 2024
+      },
+      "value": 1.7,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "全年平均綜合消費物價指數較上年",
+      "source": {
+        "title": "政府統計處：表 510-60001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+      }
+    },
+    {
+      "period": {
+        "year": 2025
+      },
+      "value": 1.4,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "全年平均綜合消費物價指數較上年",
+      "source": {
+        "title": "政府統計處：表 510-60001",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+      }
+    }
+  ],
+  "latestYoY": {
+    "period": {
+      "year": 2026,
+      "month": 10
+    },
+    "value": 2.2,
+    "unit": "%",
+    "status": "表列數字",
+    "basis": "綜合消費物價指數較2025年10月",
+    "source": {
+      "title": "政府統計處：表 510-60001",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+    }
+  },
+  "latestIndex": {
+    "period": {
+      "year": 2026,
+      "month": 10
+    },
+    "value": 111.8,
+    "unit": "指數（2019年10月至2020年9月=100）",
+    "status": "表列數字",
+    "basis": "2026年10月綜合消費物價指數水平",
+    "source": {
+      "title": "政府統計處：表 510-60001",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=510-60001"
+    }
+  }
 };
 const unemployment = {
-  checkedOn,
-  rolling: [
-    [1, 3, 3.7], [2, 4, 3.7], [3, 5, 3.7], [4, 6, 3.7], [5, 7, 3.7], [6, 8, 3.8],
-  ].map(row => Array.isArray(row) ? observation(
-    { year: 2026, startMonth: row[0], endMonth: row[1] }, row[2], '%', row[1] === 8 ? '臨時數字' : '表列數字',
-    '經季節性調整；該三個月期間的失業人口佔勞動人口比例', sources.unemployment,
-  ) : row),
+  "checkedOn": "2026-11-30",
+  "rolling": [
+    {
+      "period": {
+        "year": 2026,
+        "startYear": 2026,
+        "startMonth": 3,
+        "endMonth": 5
+      },
+      "value": 3.7,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "經季節性調整；該三個月期間的失業人口佔勞動人口比例",
+      "source": {
+        "title": "政府統計處：表 210-06101",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+      }
+    },
+    {
+      "period": {
+        "year": 2026,
+        "startYear": 2026,
+        "startMonth": 4,
+        "endMonth": 6
+      },
+      "value": 3.7,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "經季節性調整；該三個月期間的失業人口佔勞動人口比例",
+      "source": {
+        "title": "政府統計處：表 210-06101",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+      }
+    },
+    {
+      "period": {
+        "year": 2026,
+        "startYear": 2026,
+        "startMonth": 5,
+        "endMonth": 7
+      },
+      "value": 3.7,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "經季節性調整；該三個月期間的失業人口佔勞動人口比例",
+      "source": {
+        "title": "政府統計處：表 210-06101",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+      }
+    },
+    {
+      "period": {
+        "year": 2026,
+        "startYear": 2026,
+        "startMonth": 6,
+        "endMonth": 8
+      },
+      "value": 3.8,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "經季節性調整；該三個月期間的失業人口佔勞動人口比例",
+      "source": {
+        "title": "政府統計處：表 210-06101",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+      }
+    },
+    {
+      "period": {
+        "year": 2026,
+        "startYear": 2026,
+        "startMonth": 7,
+        "endMonth": 9
+      },
+      "value": 3.9,
+      "unit": "%",
+      "status": "表列數字",
+      "basis": "經季節性調整；該三個月期間的失業人口佔勞動人口比例",
+      "source": {
+        "title": "政府統計處：表 210-06101",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+      }
+    },
+    {
+      "period": {
+        "year": 2026,
+        "startYear": 2026,
+        "startMonth": 8,
+        "endMonth": 10
+      },
+      "value": 3.8,
+      "unit": "%",
+      "status": "臨時數字",
+      "basis": "經季節性調整；該三個月期間的失業人口佔勞動人口比例",
+      "source": {
+        "title": "政府統計處：表 210-06101",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+      }
+    }
+  ]
 };
-const earningsBasis = '第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）';
 const earnings = {
-  checkedOn,
-  total: [
-    [2021, 17700], [2022, 18000], [2023, 20000], [2024, 20000], [2025, 20000], [2026, 20900],
-  ].map(row => Array.isArray(row) ? observation({ year: row[0], quarter: 1 }, row[1], '港元／月', '表列數字', `${earningsBasis}：合計`, sources.earnings) : row),
-  female: observation({ year: 2026, quarter: 1 }, 18000, '港元／月', '表列數字', `${earningsBasis}：女性`, sources.earnings),
-  male: observation({ year: 2026, quarter: 1 }, 25000, '港元／月', '表列數字', `${earningsBasis}：男性`, sources.earnings),
+  "checkedOn": "2026-11-30",
+  "total": [
+    {
+      "period": {
+        "year": 2021,
+        "quarter": 1
+      },
+      "value": 17700,
+      "unit": "港元／月",
+      "status": "表列數字",
+      "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：合計",
+      "source": {
+        "title": "政府統計處：表 210-06319",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+      }
+    },
+    {
+      "period": {
+        "year": 2022,
+        "quarter": 1
+      },
+      "value": 18000,
+      "unit": "港元／月",
+      "status": "表列數字",
+      "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：合計",
+      "source": {
+        "title": "政府統計處：表 210-06319",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+      }
+    },
+    {
+      "period": {
+        "year": 2023,
+        "quarter": 1
+      },
+      "value": 20000,
+      "unit": "港元／月",
+      "status": "表列數字",
+      "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：合計",
+      "source": {
+        "title": "政府統計處：表 210-06319",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+      }
+    },
+    {
+      "period": {
+        "year": 2024,
+        "quarter": 1
+      },
+      "value": 20000,
+      "unit": "港元／月",
+      "status": "表列數字",
+      "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：合計",
+      "source": {
+        "title": "政府統計處：表 210-06319",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+      }
+    },
+    {
+      "period": {
+        "year": 2025,
+        "quarter": 1
+      },
+      "value": 20000,
+      "unit": "港元／月",
+      "status": "表列數字",
+      "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：合計",
+      "source": {
+        "title": "政府統計處：表 210-06319",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+      }
+    },
+    {
+      "period": {
+        "year": 2026,
+        "quarter": 1
+      },
+      "value": 20900,
+      "unit": "港元／月",
+      "status": "表列數字",
+      "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：合計",
+      "source": {
+        "title": "政府統計處：表 210-06319",
+        "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+      }
+    }
+  ],
+  "female": {
+    "period": {
+      "year": 2026,
+      "quarter": 1
+    },
+    "value": 18000,
+    "unit": "港元／月",
+    "status": "表列數字",
+    "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：女性",
+    "source": {
+      "title": "政府統計處：表 210-06319",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+    }
+  },
+  "male": {
+    "period": {
+      "year": 2026,
+      "quarter": 1
+    },
+    "value": 25000,
+    "unit": "港元／月",
+    "status": "表列數字",
+    "basis": "第一季每月就業收入中位數（不包括農曆年花紅／雙糧，名義金額）：男性",
+    "source": {
+      "title": "政府統計處：表 210-06319",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06319"
+    }
+  }
 };
 const trade = {
-  checkedOn,
-  monthly: [
-    [1, 534659, 520564], [2, 472946, 408795], [3, 707484, 618401], [4, 650368, 620884],
-    [5, 655377, 611198], [6, 693037, 641085], [7, 677405, 672518], [8, 739093, 667851],
-  ].map(row => Array.isArray(row) ? ({
-    imports: observation({ year: 2026, month: row[0] }, row[1], '百萬港元', '表列數字', '當月商品進口貨值（到岸價）', sources.trade),
-    exports: observation({ year: 2026, month: row[0] }, row[2], '百萬港元', '表列數字', '當月商品整體出口貨值（離岸價）', sources.trade),
-  }) : row),
-  importYoY: observation({ year: 2026, month: 8 }, 60.0, '%', '表列數字', '與2025年8月比較', sources.trade),
-  exportYoY: observation({ year: 2026, month: 8 }, 53.0, '%', '表列數字', '與2025年8月比較', sources.trade),
-  balance: observation({ year: 2026, month: 8 }, -71243, '百萬港元', '表列數字', '2026年8月商品整體出口貨值減商品進口貨值（官方表列；分項四捨五入後相減可能相差1百萬港元）', sources.trade),
+  "checkedOn": "2026-11-30",
+  "monthly": [
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 3
+        },
+        "value": 707484,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 3
+        },
+        "value": 618401,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 4
+        },
+        "value": 650368,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 4
+        },
+        "value": 620884,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 5
+        },
+        "value": 655377,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 5
+        },
+        "value": 611198,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 6
+        },
+        "value": 693037,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 6
+        },
+        "value": 641085,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 7
+        },
+        "value": 677405,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 7
+        },
+        "value": 672518,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 8
+        },
+        "value": 739093,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 8
+        },
+        "value": 667851,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 9
+        },
+        "value": 808903,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 9
+        },
+        "value": 762570,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    },
+    {
+      "imports": {
+        "period": {
+          "year": 2026,
+          "month": 10
+        },
+        "value": 783838,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品進口貨值（到岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      },
+      "exports": {
+        "period": {
+          "year": 2026,
+          "month": 10
+        },
+        "value": 764545,
+        "unit": "百萬港元",
+        "status": "表列數字",
+        "basis": "當月商品整體出口貨值（離岸價）",
+        "source": {
+          "title": "政府統計處：表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      }
+    }
+  ],
+  "importYoY": {
+    "period": {
+      "year": 2026,
+      "month": 10
+    },
+    "value": 56.2,
+    "unit": "%",
+    "status": "表列數字",
+    "basis": "與2025年10月比較",
+    "source": {
+      "title": "政府統計處：表 410-50001",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+    }
+  },
+  "exportYoY": {
+    "period": {
+      "year": 2026,
+      "month": 10
+    },
+    "value": 65.6,
+    "unit": "%",
+    "status": "表列數字",
+    "basis": "與2025年10月比較",
+    "source": {
+      "title": "政府統計處：表 410-50001",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+    }
+  },
+  "balance": {
+    "period": {
+      "year": 2026,
+      "month": 10
+    },
+    "value": -19293,
+    "unit": "百萬港元",
+    "status": "表列數字",
+    "basis": "2026年10月商品整體出口貨值減商品進口貨值（官方表列；分項四捨五入後相減可能不同）",
+    "source": {
+      "title": "政府統計處：表 410-50001",
+      "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+    }
+  }
 };
 
 const domains = { inflation, unemployment, earnings, trade };
@@ -54,7 +630,7 @@ function requirePeriod(period, kind, path) {
   if (!period || !validYear(period.year) ||
       (kind === 'month' && !validMonth(period.month)) ||
       (kind === 'quarter' && (!Number.isInteger(period.quarter) || period.quarter < 1 || period.quarter > 4)) ||
-      (kind === 'rolling' && (!validMonth(period.startMonth) || !validMonth(period.endMonth) || period.endMonth - period.startMonth !== 2))) {
+      (kind === 'rolling' && (!validMonth(period.startMonth) || !validMonth(period.endMonth) || !validYear(period.startYear ?? period.year) || period.year * 12 + period.endMonth - ((period.startYear ?? period.year) * 12 + period.startMonth) !== 2))) {
     throw new Error(`${path}: invalid calendar period`);
   }
 }
@@ -85,24 +661,23 @@ function validate(key, data) {
     requireSeries(data.annual, 'year', '%', source, 'inflation.annual');
     requireObservation(data.latestYoY, 'month', '%', source, 'inflation.latestYoY');
     requireObservation(data.latestIndex, 'month', '指數（2019年10月至2020年9月=100）', source, 'inflation.latestIndex');
-    if (data.annual.length !== 6 || data.annual.some((row, index) => row.period.year !== 2020 + index) ||
-        data.latestYoY.period.year !== 2026 || data.latestYoY.period.month !== 8 ||
-        data.latestIndex.period.year !== 2026 || data.latestIndex.period.month !== 8) {
-      throw new Error('inflation: incomplete annual or August series');
+    if (data.annual.length !== 6 || data.annual.some((row, index) => index && row.period.year !== data.annual[index - 1].period.year + 1) ||
+        data.latestYoY.period.year !== data.latestIndex.period.year || data.latestYoY.period.month !== data.latestIndex.period.month) {
+      throw new Error('inflation: incomplete annual or monthly series');
     }
   } else if (key === 'unemployment') {
     requireSeries(data.rolling, 'rolling', '%', source, 'unemployment.rolling');
-    if (data.rolling.length !== 6 || data.rolling.some((row, index) =>
-      row.period.year !== 2026 || row.period.startMonth !== index + 1 || row.period.endMonth !== index + 3)) {
+    if (data.rolling.length !== 6 || data.rolling.some((row, index) => index &&
+      row.period.year * 12 + row.period.endMonth !== data.rolling[index - 1].period.year * 12 + data.rolling[index - 1].period.endMonth + 1)) {
       throw new Error('unemployment: incomplete rolling series');
     }
   } else if (key === 'earnings') {
     requireSeries(data.total, 'quarter', '港元／月', source, 'earnings.total');
     requireObservation(data.female, 'quarter', '港元／月', source, 'earnings.female');
     requireObservation(data.male, 'quarter', '港元／月', source, 'earnings.male');
-    if (data.total.length !== 6 || data.total.some((row, index) => row.period.year !== 2021 + index || row.period.quarter !== 1) ||
-        data.female.period.year !== 2026 || data.female.period.quarter !== 1 ||
-        data.male.period.year !== 2026 || data.male.period.quarter !== 1) {
+    if (data.total.length !== 6 || data.total.some((row, index) => (index && row.period.year !== data.total[index - 1].period.year + 1) || row.period.quarter !== 1) ||
+        data.female.period.year !== data.total.at(-1).period.year || data.female.period.quarter !== 1 ||
+        data.male.period.year !== data.total.at(-1).period.year || data.male.period.quarter !== 1) {
       throw new Error('earnings: incomplete first-quarter series');
     }
   } else if (key === 'trade') {
@@ -112,14 +687,14 @@ function validate(key, data) {
     requireObservation(data.exportYoY, 'month', '%', source, 'trade.exportYoY');
     requireObservation(data.balance, 'month', '百萬港元', source, 'trade.balance');
     data.monthly.forEach((row, index) => {
-      if (row.imports.period.year !== 2026 || row.imports.period.month !== index + 1 ||
-          row.exports.period.year !== 2026 || row.exports.period.month !== index + 1) {
+      if (row.imports.period.year !== row.exports.period.year || row.imports.period.month !== row.exports.period.month ||
+          (index && row.imports.period.year * 12 + row.imports.period.month !== data.monthly[index - 1].imports.period.year * 12 + data.monthly[index - 1].imports.period.month + 1)) {
         throw new Error(`trade.monthly[${index}]: unmatched periods`);
       }
     });
     if (data.monthly.length !== 8 || [data.importYoY, data.exportYoY, data.balance].some(row =>
-      row.period.year !== 2026 || row.period.month !== 8)) {
-      throw new Error('trade: incomplete monthly or August observations');
+      row.period.year !== data.monthly.at(-1).imports.period.year || row.period.month !== data.monthly.at(-1).imports.period.month)) {
+      throw new Error('trade: incomplete monthly observations');
     }
   }
   return data;

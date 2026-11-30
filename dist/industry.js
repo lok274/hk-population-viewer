@@ -40,11 +40,11 @@ function officialSource(metric, group) {
 }
 
 function officialTable(group) {
-  return `<div class="industry-table-wrap" role="region" aria-label="${escapeHtml(group.label)}官方數據，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(group.label)} · 2024 年 · 香港官方行業統計</caption><thead><tr><th scope="col">指標</th><th scope="col">原表數字</th><th scope="col">狀態</th></tr></thead><tbody>${group.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}</th><td>${metric.value === null ? '未有數字' : escapeHtml(valueText(metric.value, officialUnit(metric)))}</td><td>${escapeHtml(readable(metric.status))}${metric.sdValue ? ` · ${escapeHtml(metric.sdValue)}` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="industry-table-wrap" role="region" aria-label="${escapeHtml(group.label)}官方數據，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(group.label)} · ${escapeHtml(group.period)} 年 · 香港官方行業統計</caption><thead><tr><th scope="col">指標</th><th scope="col">原表數字</th><th scope="col">狀態</th></tr></thead><tbody>${group.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}</th><td>${metric.value === null ? '未有數字' : escapeHtml(valueText(metric.value, officialUnit(metric)))}</td><td>${escapeHtml(readable(metric.status))}${metric.sdValue ? ` · ${escapeHtml(metric.sdValue)}` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function officialDetails(group) {
-  return `<details class="industry-details"><summary>核對全部 ${group.metrics.length} 項官方數據與來源</summary><div class="industry-table-wrap" role="region" aria-label="${escapeHtml(group.label)}來源明細，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(group.label)} · 原表明細</caption><thead><tr><th scope="col">指標</th><th scope="col">原值及單位</th><th scope="col">期間、範圍與基準</th><th scope="col">狀態、註記與來源</th></tr></thead><tbody>${group.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}</th><td>${metric.value === null ? '缺失' : escapeHtml(valueText(metric.rawFigure, officialUnit(metric)))}</td><td>2024 年 · ${escapeHtml(group.scope)}<small>${escapeHtml(metric.basis)}</small></td><td>${escapeHtml(readable(metric.status))}${metric.sdValue ? ` · ${escapeHtml(metric.sdValue)}` : ''}${metric.missingReason ? `<small>${escapeHtml(metric.missingReason)}</small>` : ''}<small>${officialSource(metric, group)}</small></td></tr>`).join('')}</tbody></table></div></details>`;
+  return `<details class="industry-details"><summary>核對全部 ${group.metrics.length} 項官方數據與來源</summary><div class="industry-table-wrap" role="region" aria-label="${escapeHtml(group.label)}來源明細，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(group.label)} · 原表明細</caption><thead><tr><th scope="col">指標</th><th scope="col">原值及單位</th><th scope="col">期間、範圍與基準</th><th scope="col">狀態、註記與來源</th></tr></thead><tbody>${group.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}</th><td>${metric.value === null ? '缺失' : escapeHtml(valueText(metric.rawFigure, officialUnit(metric)))}</td><td>${escapeHtml(group.period)} 年 · ${escapeHtml(group.scope)}<small>${escapeHtml(metric.basis)}</small></td><td>${escapeHtml(readable(metric.status))}${metric.sdValue ? ` · ${escapeHtml(metric.sdValue)}` : ''}${metric.missingReason ? `<small>${escapeHtml(metric.missingReason)}</small>` : ''}<small>${officialSource(metric, group)}</small></td></tr>`).join('')}</tbody></table></div></details>`;
 }
 
 function officialBars(group) {
@@ -52,7 +52,7 @@ function officialBars(group) {
   const parts = group.costComponents.map(key => group.metrics.find(metric => metric.key === key)).filter(metric => metric?.value != null && metric.value >= 0);
   if (parts.length < 2) return '';
   const maximum = Math.max(...parts.map(metric => metric.value));
-  return `<h4>同一組別的已公布成本項目</h4><p class="industry-muted">各條以最大一項為滿格；項目互不相加成另一個總數。單位：百萬港元，2024 年。</p><div class="industry-bars">${parts.map(metric => `<div class="industry-bar"><span>${escapeHtml(metric.label)}</span><span class="industry-bar-track" aria-hidden="true"><i style="width:${maximum ? metric.value / maximum * 100 : 0}%"></i></span><strong>${number(metric.value)} 百萬港元</strong></div>`).join('')}</div>`;
+  return `<h4>同一組別的已公布成本項目</h4><p class="industry-muted">各條以最大一項為滿格；項目互不相加成另一個總數。單位：百萬港元，${escapeHtml(group.period)} 年。</p><div class="industry-bars">${parts.map(metric => `<div class="industry-bar"><span>${escapeHtml(metric.label)}</span><span class="industry-bar-track" aria-hidden="true"><i style="width:${maximum ? metric.value / maximum * 100 : 0}%"></i></span><strong>${number(metric.value)} 百萬港元</strong></div>`).join('')}</div>`;
 }
 
 function renderOfficial(section) {
@@ -72,7 +72,7 @@ function renderOfficial(section) {
 
 function renderGroup(group) {
   const highlights = ['totalReceipts', 'grossConstructionWork', 'serviceAndRentalIncome', 'grossSurplus', 'companies', 'personsEngaged'].map(key => group.metrics.find(metric => metric.key === key && metric.value !== null)).filter(Boolean).slice(0, 3);
-  return `<h4>${escapeHtml(group.label)}</h4><p class="industry-muted">${escapeHtml(group.scope)}</p>${highlights.length ? `<div class="industry-stat-cards">${highlights.map(metric => `<div><span>${escapeHtml(metric.label)} · 2024 年</span><strong>${escapeHtml(valueText(metric.value, officialUnit(metric)))}</strong><small>${escapeHtml(readable(metric.status))} · 香港 · ${escapeHtml(metric.table)}</small></div>`).join('')}</div>` : ''}${officialBars(group)}${officialTable(group)}${officialDetails(group)}`;
+  return `<h4>${escapeHtml(group.label)}</h4><p class="industry-muted">${escapeHtml(group.scope)}</p>${highlights.length ? `<div class="industry-stat-cards">${highlights.map(metric => `<div><span>${escapeHtml(metric.label)} · ${escapeHtml(group.period)} 年</span><strong>${escapeHtml(valueText(metric.value, officialUnit(metric)))}</strong><small>${escapeHtml(readable(metric.status))} · 香港 · ${escapeHtml(metric.table)}</small></div>`).join('')}</div>` : ''}${officialBars(group)}${officialTable(group)}${officialDetails(group)}`;
 }
 
 function renderBusiness(item) {
@@ -115,7 +115,7 @@ function renderContext(context) {
 function renderArticle(section) {
   const manual = section.classification;
   const manualLink = link(manual.source, `香港標準行業分類手冊 · 印刷頁 ${manual.printedPage}／PDF 頁 ${manual.pdfPage}`, manual.pdfPage);
-  return `<p class="article-kicker">香港標準行業分類 · ${section.code} 類</p><h2 id="article-title" tabindex="-1">${escapeHtml(section.title)}</h2><p class="article-lead">${escapeHtml(manual.intro)}</p><p class="industry-source">分類說明：${manualLink}</p><section class="article-section"><h3>這類活動怎樣運作？</h3><div class="industry-models">${manual.models.map(model => `<div><h4>${escapeHtml(model.title)}</h4><p>${escapeHtml(model.text)}</p></div>`).join('')}</div><p class="industry-muted">以上是分類手冊支持的活動描述。客戶、收費和成本因機構而異；下方個案說明其中一家機構的實際做法。${escapeHtml(manual.readFor)}</p></section><section class="article-section"><h3>香港官方行業統計</h3><p>以下來自政府統計處 2024 年經濟活動按年統計調查。只讀這個組別的定義，不把不同表格或父子組別自行湊成「整個行業」。</p>${renderOfficial(section)}</section>${section.context ? renderContext(section.context) : ''}<section class="article-section"><h3>機構個案與三年帳目</h3>${section.cases.map(renderCase).join('')}${section.gap ? renderGap(section.gap) : ''}</section>`;
+  return `<p class="article-kicker">香港標準行業分類 · ${section.code} 類</p><h2 id="article-title" tabindex="-1">${escapeHtml(section.title)}</h2><p class="article-lead">${escapeHtml(manual.intro)}</p><p class="industry-source">分類說明：${manualLink}</p><section class="article-section"><h3>這類活動怎樣運作？</h3><div class="industry-models">${manual.models.map(model => `<div><h4>${escapeHtml(model.title)}</h4><p>${escapeHtml(model.text)}</p></div>`).join('')}</div><p class="industry-muted">以上是分類手冊支持的活動描述。客戶、收費和成本因機構而異；下方個案說明其中一家機構的實際做法。${escapeHtml(manual.readFor)}</p></section><section class="article-section"><h3>香港官方行業統計</h3><p>以下來自政府統計處經濟活動按年統計調查，期間按各組別資料顯示。只讀這個組別的定義，不把不同表格或父子組別自行湊成「整個行業」。</p>${renderOfficial(section)}</section>${section.context ? renderContext(section.context) : ''}<section class="article-section"><h3>機構個案與三年帳目</h3>${section.cases.map(renderCase).join('')}${section.gap ? renderGap(section.gap) : ''}</section>`;
 }
 
 function selectedId() {
@@ -155,7 +155,7 @@ async function selectFromHash() {
   focusAfterSelection = false;
 }
 
-import('./industry-data.js?v=20261022-industry').then(module => {
+import('./industry-data.js?v=20261130-auto').then(module => {
   ({ catalogue, loadIndustry } = module);
   document.querySelector('.skip-link').addEventListener('click', event => {
     event.preventDefault();
@@ -163,7 +163,7 @@ import('./industry-data.js?v=20261022-industry').then(module => {
   });
   document.querySelector('#back-to-top').addEventListener('click', () => document.querySelector('#top').scrollIntoView());
   directoryTarget.innerHTML = catalogue.sections.map(section => `<a href="#industry=${section.id}" data-industry="${section.id}"><strong>${section.id} · ${escapeHtml(section.title)}</strong><small>${escapeHtml(section.availability)}</small></a>`).join('');
-  document.querySelector('#industry-version').textContent = `資料核對 ${catalogue.checkedOn}`;
+  document.querySelector('#industry-version').textContent = `分類及案例資料核對 ${catalogue.checkedOn}；部分行業原表定期檢查`;
   directoryTarget.addEventListener('click', event => {
     const anchor = event.target.closest('a[data-industry]');
     if (!anchor) return;

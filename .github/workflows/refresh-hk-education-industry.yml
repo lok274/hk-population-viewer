@@ -1,0 +1,81 @@
+name: Refresh Hong Kong education data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-hk-education-industry.yml'
+      - 'scripts/update_hk_education_industry.py'
+      - 'scripts/update_hk_attainment.py'
+      - 'scripts/update_hk_education_extra.py'
+  schedule:
+    - cron: '27 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-hk-education
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Refresh and validate candidate
+        id: refresh
+        run: |
+          python scripts/update_hk_education_industry.py --write
+          python scripts/update_hk_attainment.py --write
+          python scripts/update_hk_education_extra.py --write
+          if ! git diff --quiet -- dist/education-auto-data.js dist/education-attainment-data.js dist/education-extra-data.js; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated snapshot
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: hk-education-snapshot
+          path: |
+            dist/education-auto-data.js
+            dist/education-attainment-data.js
+            dist/education-extra-data.js
+          if-no-files-found: error
+      - name: Propose data update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/hk-education/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A data PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/hk-education/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/education-auto-data.js dist/education-attainment-data.js dist/education-extra-data.js
+          git commit -m 'Refresh Hong Kong school statistics'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title 'Refresh Hong Kong school statistics' \
+            --body 'Updates student numbers, school counts, pupil-teacher ratios, educational attainment and expenditure from Education Bureau workbooks. Review periods, values, revision marks and sources before merging.'; then
+            echo '::error::Could not open the data PR. Check Actions permissions; the validated snapshot is available as an artifact.'
+            exit 1
+          fi
