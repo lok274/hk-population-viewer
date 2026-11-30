@@ -3230,7 +3230,7 @@ export default {
         },
         {
           "id": "hktv2024",
-          "title": "Hong Kong Technology Venture Company Limited Annual Report 2024",
+      "title": "Hong Kong Technology Venture Company Limited Revised Annual Report 2024",
           "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042402279.pdf",
           "publicationDate": "2025-04-24"
         }
