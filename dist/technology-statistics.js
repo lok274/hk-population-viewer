@@ -39,7 +39,7 @@ export default {
         },
         {
           "year": "2024",
-          "value": 35771.8,
+          "value": 35771.9,
           "status": "官方表列"
         }
       ]
