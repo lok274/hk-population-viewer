@@ -2,7 +2,7 @@ name: Refresh Hong Kong education data
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-hk-education-pr]
     paths:
       - '.github/workflows/refresh-hk-education-industry.yml'
       - 'scripts/update_hk_education_industry.py'
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-hk-education
+  group: verify-hk-education-pr-isolated
   cancel-in-progress: false
 
 permissions:
@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-hk-education-pr'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -58,15 +58,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-hk-education-pr
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/hk-education/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/hk-education-validation/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A data PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/hk-education/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/hk-education-validation/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/education-auto-data.js dist/education-attainment-data.js dist/education-extra-data.js
@@ -74,8 +74,8 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title 'Refresh Hong Kong school statistics' \
-            --body 'Updates student numbers, school counts, pupil-teacher ratios, educational attainment and expenditure from Education Bureau workbooks. Review periods, values, revision marks and sources before merging.'; then
+            --title '[隔離驗證，請勿合併] Refresh Hong Kong school statistics' \
+            --body 'Temporary isolated verification PR. Do not merge. The base has a deliberately altered school count; this restores official data.'; then
             echo '::error::Could not open the data PR. Check Actions permissions; the validated snapshot is available as an artifact.'
             exit 1
           fi
