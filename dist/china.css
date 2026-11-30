@@ -1,0 +1,14 @@
+.china-page .china-scope { max-width: 76ch; padding: 1rem 1.2rem; border-inline-start: .3rem solid #00775b; background: #e8f3ed; color: #143e35; line-height: 1.7; }
+.china-page .society-card { overflow-wrap: anywhere; }
+.china-page .society-card h3 { font-size: 1.08rem; }
+.china-page .society-stat { margin: .7rem 0; }
+.china-page .china-metadata { font-size: .92rem; }
+.china-page .society-table-wrap { max-inline-size: 100%; }
+.china-page .society-card table { min-inline-size: 28rem; }
+.china-page .society-card thead { position: sticky; inset-block-start: 0; background: var(--surface, #fff); }
+.china-page .society-card tbody th { position: sticky; inset-inline-start: 0; background: var(--surface, #fff); }
+.china-page .society-card caption { text-align: left; font-weight: 700; padding: .6rem; }
+.china-page .population-chart { margin-bottom: 1rem; }
+.china-page .china-footer { padding: 2rem 1rem; text-align: center; }
+.china-page .china-footer a { color: inherit; }
+.china-page .society-bars strong { text-align: end; }

@@ -47,3 +47,9 @@ GitHub Actions 每日香港時間早上 7:57 分別檢查香港及美國資料�
 BEA SAGDP2 使用 `00000` 的 United States 行而不是各州加總，保留十年現價增加值；比重以同年同表全國總值計算。按 [BEA 原表註解](https://apps.bea.gov/iTable/index.html?Area=XX&Drill=1&Major_Area=3&Rank=1&State=06000&Statistic=81&TableId=505&Unit_Of_Measure=levels&Year=2024&YearBegin=-1&Year_End=-1&appid=70&nRange=5&stepnum=40)，美國行的政府及全行業總額包含海外聯邦軍事及文職活動，與州份加總不同。各行業對照由表列行號和名稱雙重核對。BLS QCEW 使用全國私人僱主、NAICS 兩位數行業最近十年年度資料，分別保留年平均受保障職位數和每份職位平均年薪（名義美元）；不含自僱，私營教育及醫療與整個教育或醫療行業不同。政府資料使用 QCEW 政府僱主全行業合計及聯邦、州、地方各級原表，非逐州統計；涵蓋公立學校及醫院，不包括軍人及部分人員。BLS 全國數字不包括波多黎各及美屬維京群島。年薪是各組官方平均值，不能相加；QCEW 全國範圍及擁有權分類與 BEA 政府行業的範圍不同。NAICS 於 2017 及 2022 年更新，行業分類及僱主歸類可能隨時間改變，跨年比較應留意；參考 [BLS 說明](https://www.bls.gov/cew/questions-and-answers.htm)。保密數字保留缺值，不以零代替。
 
 實質行業增長使用 [BEA 官方行業增加值活頁簿](https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx) 的 TVA101-A 年度表，直接讀取各行業鏈式數量指數的按年變動百分比，保留最近十年。每日排程下載最新活頁簿，從同一版本重新讀取整個窗口，涵蓋歷史修訂；更新器核對表標題、單位、年份、行業名稱及窗口不得倒退，來源失敗或格式不符時保留舊快照並報錯。不要用 BEA 表列的「對 GDP 增長貢獻（百分點）」冒充行業實質增長率，亦不要以四捨五入的鏈式美元重算。企業或機構案例另以原始來源人工維護，不由此排程更新。
+
+## 更新中國內地年末人口
+
+**Refresh mainland China population** 每日香港時間上午 8:37 檢查國家統計局 [NSDP 年度表](https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html)；十年快照有新數字或既有數值變動時建立待審 PR，合併後才由 Pages 發布。執行 `python scripts/update_china_population.py --dry-run` 可下載並檢查候選資料而不寫檔；`--write` 只有通過檢查且資料有變才更新 `dist/china-population-snapshot.js`。來源失敗、表頭及單位不符、年份不連續、數字缺失或最新期倒退均報錯並保留舊檔；數值沒有變化時不會僅因核對日期製造 PR。已有待審 PR 時，新候選檔保留為該次 Actions artifact。
+
+NSDP 表中人口欄的地域與年末定義不在欄名完整列明，審核新 PR 時須以同年度的國家統計局官方公報核對人口範圍、單位、期間、數值及暫定或修訂狀態。新數值未由來源明示暫定或修訂時只列「官方表列」，不可擅自推斷；2011–2019 年按該表的第七次人口普查註腳標示。其他人口分項、經濟、教育、醫療和環境資料不由此流程更新，仍須人工核對並更新快照。官方網站可能拒絕 GitHub 伺服器存取或改版，失敗時需查看 Actions 記錄並處理，不能當作無更新。
