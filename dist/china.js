@@ -7,7 +7,7 @@ function periodText(period) {
   if (/^\d{4}$/.test(period)) return `${period} 年`;
   if (/^\d{4}-Q[1-4]$/.test(period)) return `${period.slice(0, 4)} 年第 ${period.slice(-1)} 季`;
   if (/^\d{4}-\d{2}$/.test(period)) return `${period.slice(0, 4)} 年 ${Number(period.slice(5))} 月`;
-  if (/^\d{4}-Q1–Q3$/.test(period)) return `${period.slice(0, 4)} 年首三季`;
+  if (/^\d{4}-Q1–Q[23]$/.test(period)) return `${period.slice(0, 4)} 年首${period.endsWith('Q2') ? '兩' : '三'}季`;
   return period;
 }
 const node = (tag, text, className) => {
@@ -41,7 +41,7 @@ function table(title, rows) {
     const tr = node('tr'), th = node('th', row.label);
     th.scope = 'row';
     const source = node('td'); source.append(sourceLink(row.sourceUrl));
-    tr.append(th, node('td', valueText(row)), node('td', `${periodText(row.period)} · ${row.status}`), source);
+    tr.append(th, node('td', valueText(row)), node('td', `${periodText(row.period)} · ${row.status} · 核對 ${row.checkedAt || chinaSnapshot.checkedAt}`), source);
     tbody.append(tr);
   }
   table.append(thead, tbody); wrap.append(table);
@@ -64,7 +64,7 @@ function bars(rows, label) {
 }
 function dataCard(item) {
   const card = node('article', undefined, 'society-card');
-  card.append(node('h3', item.label), node('p', valueText(item), 'society-stat'), node('p', `${periodText(item.period)} · ${item.status}`, 'china-metadata'));
+  card.append(node('h3', item.label), node('p', valueText(item), 'society-stat'), node('p', `${periodText(item.period)} · ${item.status} · 核對 ${item.checkedAt || chinaSnapshot.checkedAt}`, 'china-metadata'));
   if (item.description) card.append(node('p', item.description));
   const source = node('p'); source.append(sourceLink(item.sourceUrl)); card.append(source);
   return card;
@@ -72,7 +72,7 @@ function dataCard(item) {
 function groupCard(name, items) {
   const card = node('article', undefined, 'society-card');
   const status = items.every(item => item.status === items[0].status) ? items[0].status : '狀態見數據表';
-  card.append(node('h3', name), node('p', `${periodText(items[0].period)} · ${status} · ${items[0].unit}；橫條由零開始，最長一條代表圖中最大數值。`));
+  card.append(node('h3', name), node('p', `${periodText(items[0].period)} · ${status} · ${items[0].unit}；各項核對日期見數據表。橫條由零開始，最長一條代表圖中最大數值。`));
   card.append(bars(items, name));
   for (const item of items) if (item.description) card.append(node('p', `${item.label}：${item.description}`, 'china-metadata'));
   const details = node('details'); details.append(node('summary', '查看數據表及來源'), table(name, items)); card.append(details);
@@ -80,8 +80,8 @@ function groupCard(name, items) {
 }
 try {
   if (!chinaSnapshot || !Array.isArray(chinaPopulation.population) || !Array.isArray(chinaSnapshot.topics)) throw new Error('Invalid snapshot');
-  document.querySelector('#snapshot-meta').textContent = `其他主題固定快照 · 核對日期 ${chinaSnapshot.checkedAt}。各數字的統計期間及發布狀態分別列出；年末人口另設更新流程。`;
-  const population = chinaPopulation.population.map(item => ({...item, label: item.period, unit: '萬人'}));
+  document.querySelector('#snapshot-meta').textContent = '各項數據分別列出統計期間、狀態和核對日期；部分資料仍需人工更新。';
+  const population = chinaPopulation.population.map(item => ({...item, label: item.period, unit: '萬人', checkedAt: chinaPopulation.checkedAt}));
   if (!population.length) throw new Error('Missing population');
   const chart = node('article', undefined, 'society-card population-chart');
   chart.append(node('h3', '年末人口走勢'), node('p', chinaSnapshot.populationNote), node('p', `人口快照核對日期 ${chinaPopulation.checkedAt}；有更新時先建立待審 PR。橫條由零開始；歷史數字依官方表列版本，可能修訂。`));

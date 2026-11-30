@@ -13,7 +13,7 @@ export const chinaSnapshot = {
   geographyNote: '此頁統計涵蓋中國大陸31個省、自治區、直轄市；不包括香港、澳門及台灣。人口另包括現役軍人，並不包括居住在大陸的港澳台居民及外籍人員。',
   populationNote: '人口為各年年末數，以萬人為單位。2011–2019年已按第七次人口普查結果修訂；2020年年末數與2020年11月1日普查時點數不同。',
   highlights: {
-    gdpGrowth: { value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '第三季按年實質增長，不是首三季累計增長。' },
+    gdpGrowth: { value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '當季按年實質增長，不是累計增長。' },
     cpi: { value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '居民消費價格按年變動。' }
   },
   topics: [
@@ -39,7 +39,7 @@ export const chinaSnapshot = {
         { id: 'gdp-annual', label: '全年現價GDP', value: 1401879, unit: '億元人民幣', period: '2025', status: '初步核算', sourceUrl: annual, description: '全年的現價總量，不是季度數字。' },
         { id: 'gdp-annual-growth', label: '全年實質GDP增長', value: 5.0, unit: '%', period: '2025', status: '初步核算', sourceUrl: annual, description: '與上年比較，按不變價格計算，不是季度增長。' },
         { id: 'gdp-quarter-growth', label: '第三季實質GDP按年增長', value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '與上年同一季度比較，不是季度累計或年率化。' },
-        { id: 'gdp-quarter', label: '第三季現價GDP', value: 375367, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '當季現價，不是前三季累計。' },
+        { id: 'gdp-quarter', label: '第三季現價GDP', value: 375367, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '當季現價，並非全年總量。' },
         { id: 'primary-gdp', label: '第一產業增加值', value: 27472, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價，三次產業可能因四捨五入而與總額略有差異。' },
         { id: 'secondary-gdp', label: '第二產業增加值', value: 133349, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價。' },
         { id: 'tertiary-gdp', label: '第三產業增加值', value: 214546, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價。' },
@@ -51,7 +51,7 @@ export const chinaSnapshot = {
     },
     {
       id: 'living', title: '物價與居民收入',
-      description: '物價是與上年同月比較；收入為2026年首三季累計的人均金額，並非每月薪金。',
+      description: '物價是與上年同月比較；收入是標示期間累計的人均金額，並非每月薪金。',
       series: [
         { id: 'cpi', label: '居民消費價格按年變動', value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '全國居民消費價格同比增幅。' },
         { id: 'cpi-core', label: '核心消費價格按年變動', value: 0.8, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '扣除食品和能源後的同比變動。' },

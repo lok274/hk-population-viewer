@@ -1,0 +1,243 @@
+"""Read reviewable social indicators from the national annual bulletin.
+
+Each group is independent; this program does not write the published snapshot.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+
+from update_china_population_detail import Bulletin, Index, discover_annual, fetch_html
+
+
+NUMBER = r'(\d+(?:\.\d+)?)'
+
+
+def official_html(url, host):
+    parsed = urlparse(url)
+    if parsed.scheme != 'https' or parsed.hostname != host:
+        raise ValueError('Unexpected official URL')
+    with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40) as response:
+        final = urlparse(response.geturl())
+        if response.status != 200 or final.scheme != 'https' or final.hostname != host:
+            raise ValueError('Unexpected official response')
+        data = response.read(4_000_001)
+        if len(data) > 4_000_000:
+            raise ValueError('Official response too large')
+        return data.decode(response.headers.get_content_charset() or 'utf-8')
+
+
+def latest_link(index_url, title_pattern, host):
+    html = official_html(index_url, host)
+    cdata = re.findall(r'<!\[CDATA\[(.*?)\]\]>', html, re.S)
+    if cdata:
+        html = ''.join(cdata)
+    parser = Index()
+    parser.feed(html)
+    found = {}
+    for title, href in parser.links:
+        match = re.fullmatch(title_pattern, re.sub(r'\s+', '', title))
+        if not match:
+            continue
+        year = int(match.group(1))
+        url = urljoin(index_url, href)
+        parsed = urlparse(url)
+        if parsed.scheme != 'https' or parsed.hostname != host:
+            raise ValueError('Unexpected announcement link')
+        if year in found and found[year] != url:
+            raise ValueError('Ambiguous announcement link')
+        found[year] = url
+    if not found:
+        raise ValueError('No announcement in official index')
+    year = max(found)
+    if not 2025 <= year < dt.datetime.now(dt.timezone.utc).year:
+        raise ValueError('Unexpected announcement year')
+    return year, found[year]
+
+
+def text_of(html):
+    parser = Bulletin()
+    parser.feed(html)
+    return re.sub(r'\[\d+\]', '', re.sub(r'\s+', '', ''.join(parser.chunks)))
+
+
+def official_group(group, previous_url=None):
+    if group == 'research-final':
+        base = 'https://www.stats.gov.cn/sj/zxfb/'
+        host = 'www.stats.gov.cn'
+        found = []
+        for page in range(7):
+            index = base if page == 0 else f'{base}index_{page}.html'
+            parser = Index()
+            parser.feed(official_html(index, host))
+            for title, href in parser.links:
+                match = re.fullmatch(r'(\d{4})年全国科技经费投入统计公报', re.sub(r'\s+', '', title))
+                if match:
+                    year = int(match.group(1))
+                    url = urljoin(index, href)
+                    if urlparse(url).scheme != 'https' or urlparse(url).hostname != host:
+                        raise ValueError('Unexpected research bulletin URL')
+                    found.append((year, url))
+            if found:
+                break
+        if not found:
+            fallback = previous_url or 'https://www.stats.gov.cn/sj/zxfb/202610/t20261016_1965512.html'
+            fallback_text = text_of(official_html(fallback, host))
+            matches = {int(value) for value in re.findall(r'(\d{4})年全国科技经费投入统计公报', fallback_text)}
+            if len(matches) != 1:
+                raise ValueError('Previous research bulletin unavailable or ambiguous')
+            found.append((matches.pop(), fallback))
+        year = max(item[0] for item in found)
+        urls = {url for candidate_year, url in found if candidate_year == year}
+        if len(urls) != 1 or not 2025 <= year < dt.datetime.now(dt.timezone.utc).year:
+            raise ValueError('Research bulletin link is ambiguous or outdated')
+        url = urls.pop()
+        text = text_of(official_html(url, host))
+        if f'{year}年全国科技经费投入统计公报' not in text or '未包括香港特别行政区、澳门特别行政区和台湾省' not in text:
+            raise ValueError('Research bulletin year or geography mismatch')
+        fields = [
+            ('rd-spending', r'全国共投入研究与试验发展（R&D）经费' + NUMBER + r'亿元', 500000),
+            ('rd-gdp-share', r'研究与试验发展（R&D）经费投入强度（与国内生产总值之比）为' + NUMBER + r'%', 20),
+        ]
+    elif group == 'education-final':
+        index = 'https://hudong.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/'
+        host = 'hudong.moe.gov.cn'
+        year, url = latest_link(index, r'(\d{4})年全国教育事业发展统计公报', host)
+        text = text_of(official_html(url, host))
+        if f'{year}年全国教育事业发展统计公报' not in text or '未包括香港特别行政区、澳门特别行政区和台湾地区' not in text:
+            raise ValueError('Education bulletin year or geography mismatch')
+        fields = [
+            ('compulsory-retention', r'九年义务教育巩固率' + NUMBER + r'%', 100),
+            ('high-school-enrollment', r'高中阶段毛入学率' + NUMBER + r'%', 120),
+            ('primary-students', r'全国小学阶段教育招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('junior-students', r'全国初中阶段教育招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('senior-students', r'全国普通高中教育招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('tertiary-students', r'全国普通、职业本专科共有在校生' + NUMBER + r'万人', 50000),
+        ]
+    elif group == 'insurance-final':
+        index = 'https://www.nhsa.gov.cn/col/col7/index.html'
+        host = 'www.nhsa.gov.cn'
+        year, url = latest_link(index, r'(\d{4})年全国医疗保障事业发展统计公报', host)
+        text = text_of(official_html(url, host))
+        if f'{year}年全国医疗保障事业发展统计公报' not in text:
+            raise ValueError('Insurance bulletin year mismatch')
+        fields = [('medical-insurance', rf'截至{year}年底，全国基本医疗保险（以下简称基本医保）参保' + NUMBER + r'万人', 200000)]
+    else:
+        raise ValueError('Unknown formal group')
+    result = []
+    for field, expression, upper in fields:
+        row = {'id': field, 'value': number(text, expression, field, upper), 'period': str(year), 'status': '已公布', 'sourceUrl': url}
+        if field == 'medical-insurance':
+            row['description'] = '年末參保人數，採國家醫療保障局發布的公報。'
+        if field == 'rd-spending':
+            row['description'] = '全年研發支出，採科技經費統計公報。'
+        result.append(row)
+    return result
+
+
+def number(text, expression, field, upper):
+    matches = {float(value) for value in re.findall(expression, text)}
+    if len(matches) != 1:
+        raise ValueError(f'{field}: missing or ambiguous official value')
+    value = matches.pop()
+    if not 0 < value <= upper:
+        raise ValueError(f'{field}: outside plausible range')
+    return value
+
+
+def extract(group, year, url, html):
+    parser = Bulletin()
+    parser.feed(html)
+    text = re.sub(r'\s+', '', ''.join(parser.chunks))
+    if f'中华人民共和国{year}年国民经济和社会发展统计公报' not in text:
+        raise ValueError('Bulletin title/year mismatch')
+    if '本公报中数据均为初步统计数' not in text or '未包括香港特别行政区、澳门特别行政区和台湾省' not in text:
+        raise ValueError('Bulletin status or geographical scope missing')
+    # Strip numbered reference markers without removing actual figures.
+    text = re.sub(r'\[\d+\]', '', text)
+    fields = {
+        'education': [
+            ('compulsory-retention', r'九年义务教育巩固率为' + NUMBER + r'%', 100),
+            ('high-school-enrollment', r'高中阶段毛入学率为' + NUMBER + r'%', 120),
+            ('primary-students', r'小学招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('junior-students', r'初中招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('senior-students', r'普通高中招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('tertiary-students', r'普通、职业本专科招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
+            ('years-schooling', r'16[—–-]59岁人口平均受教育年限为' + NUMBER + r'年', 30),
+        ],
+        'health': [
+            ('doctors', r'执业医师和执业助理医师' + NUMBER + r'万人', 2000),
+            ('nurses', r'注册护士' + NUMBER + r'万人', 2000),
+            ('beds', r'医疗卫生机构床位' + NUMBER + r'万张', 5000),
+            ('health-visits', r'全年总诊疗人次' + NUMBER + r'亿人次', 1000),
+            ('medical-insurance', r'参加基本医疗保险人数' + NUMBER + r'万人', 200000),
+        ],
+        'environment': [
+            ('pm25', r'细颗粒物（PM2\.5）年平均浓度' + NUMBER + r'微克/立方米', 500),
+            ('air-quality', r'空气质量达标的城市占' + NUMBER + r'%', 100),
+            ('water-quality', r'水质优良（Ⅰ～Ⅲ类）断面比例为' + NUMBER + r'%', 100),
+            ('coal-share', r'煤炭消费量占能源消费总量比重为' + NUMBER + r'%', 100),
+            ('clean-energy-share', r'天然气、水电、核电、风电、太阳能发电等清洁能源消费量占能源消费总量比重为' + NUMBER + r'%', 100),
+            ('energy-total', r'全年能源消费总量' + NUMBER + r'亿吨标准煤', 1000),
+        ],
+        'technology': [
+            ('rd-spending', r'全年研究与试验发展（R&D）经费支出' + NUMBER + r'亿元', 500000),
+            ('rd-gdp-share', r'研究与试验发展（R&D）经费支出\d+(?:\.\d+)?亿元[^。]*?与国内生产总值之比为' + NUMBER + r'%', 20),
+            ('valid-patents', r'截至年末，有效发明专利' + NUMBER + r'万件', 50000),
+        ],
+        'culture': [
+            ('public-libraries', r'全国共有公共图书馆' + NUMBER + r'个', 100000),
+            ('domestic-trips', r'全年国内出游' + NUMBER + r'亿人次', 1000),
+        ],
+    }
+    result = []
+    for field, expression, upper in fields[group]:
+        value = number(text, expression, field, upper)
+        row = {'id': field, 'value': value, 'period': str(year), 'status': '初步數字', 'sourceUrl': url}
+        if field == 'energy-total':
+            row['status'] = '初步核算'
+        if field in ('rd-spending', 'rd-gdp-share'):
+            row['description'] = '全年初步統計數，研發經費統計公報發布後可能修訂。' if field == 'rd-spending' else '研發支出與當年現價GDP的比例。'
+        if field == 'medical-insurance':
+            row['description'] = '年末參保人數；年度公報為初步數字。'
+        result.append(row)
+    if group == 'environment':
+        cities = number(text, r'在监测的(\d+)个地级及以上城市中，细颗粒物（PM2\.5）年平均浓度', 'monitoring cities', 1000)
+        compliance_cities = number(text, r'在监测的(\d+)个地级及以上城市中，空气质量达标的城市占', 'compliance cities', 1000)
+        sections = number(text, r'(\d+)个国家地表水考核断面中，水质优良（Ⅰ～Ⅲ类）', 'water sections', 100000)
+        by_id = {row['id']: row for row in result}
+        by_id['pm25']['description'] = f'{int(cities)}個地級及以上監測城市的年平均濃度，不是每個城市皆相同。'
+        by_id['air-quality']['description'] = f'{int(compliance_cities)}個受監測地級及以上城市，不是土地面積比例。'
+        by_id['water-quality']['description'] = f'{int(sections)}個國家考核斷面中，水質達I–III類的比例。'
+    if group == 'culture':
+        if not re.search(rf'表\d+{year}年各种运输方式完成旅客运输量及其增长速度', text):
+            raise ValueError('Rail transport table title/year missing')
+        candidates = [row for row in parser.rows if len(row) >= 3 and row[0] == '铁路' and row[1] == '亿人次' and re.fullmatch(r'\d+(?:\.\d+)?', row[2])]
+        if len(candidates) != 1 or not 0 < float(candidates[0][2]) < 1000:
+            raise ValueError('Rail passenger table row or unit missing/ambiguous')
+        result.append({'id': 'rail-passengers', 'value': float(candidates[0][2]), 'period': str(year), 'status': '初步數字', 'sourceUrl': url})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--json', action='store_true', required=True)
+    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'education-final', 'insurance-final', 'research-final'])
+    parser.add_argument('--previous-url', help='Last reviewed official research bulletin URL, for index fallback')
+    args = parser.parse_args()
+    if args.group.endswith('-final'):
+        print(json.dumps(official_group(args.group, args.previous_url), ensure_ascii=False))
+        return
+    year, url = discover_annual()
+    print(json.dumps(extract(args.group, year, url, fetch_html(url)), ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as error:
+        print(f'China social extraction failed: {error}', file=sys.stderr)
+        sys.exit(1)
