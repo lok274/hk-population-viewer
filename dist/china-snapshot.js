@@ -90,7 +90,7 @@ export const chinaSnapshot = {
       id: 'environment', title: '環境與能源',
       description: '空氣質素依監測城市統計；清潔能源的官方定義包括天然氣，不等同可再生能源。',
       series: [
-        { id: 'pm25', label: '監測城市PM2.5年均濃度', value: 27.0, unit: '微克／立方米', period: '2025', status: '初步數字', sourceUrl: annual, description: '339個地級及以上監測城市的年平均濃度，不是每個城市皆相同。' },
+        { id: 'pm25', label: '監測城市PM2.5年均濃度', value: 28.0, unit: '微克／立方米', period: "2025", status: "初步數字", sourceUrl: "https://www.stats.gov.cn/xxgk/sjfb/tjgb2020/202602/t20260228_1962662.html", description: "339個地級及以上監測城市的年平均濃度，不是每個城市皆相同。", checkedAt: "2026-11-30" },
         { id: 'air-quality', label: '空氣質量達標城市比例', value: 72.6, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, description: '339個受監測地級及以上城市，不是土地面積比例。' },
         { id: 'water-quality', label: '地表水優良斷面比例', value: 91.4, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, description: '3641個國家考核斷面中，水質達I–III類的比例。' },
         { id: 'coal-share', label: '煤炭佔能源消費比例', value: 51.4, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, group: 'energy-share', description: '按能源消費總量計算。' },
