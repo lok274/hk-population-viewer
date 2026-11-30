@@ -10,6 +10,6 @@ export const chinaPopulation = {
     { "period": "2022", "value": 141175, "status": "已公布", "sourceUrl": "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html" },
     { "period": "2023", "value": 140967, "status": "已公布", "sourceUrl": "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html" },
     { "period": "2024", "value": 140828, "status": "已公布", "sourceUrl": "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html" },
-    { "period": "2025", "value": 140489, "status": "初步數字", "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html" }
+    { "period": "2025", "value": 140488, "status": "初步數字", "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html" }
   ]
 };

@@ -2,7 +2,7 @@ name: Refresh mainland China population
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-cn-population-pr-20261130]
     paths:
       - '.github/workflows/refresh-china-population.yml'
       - 'scripts/update_china_population.py'
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-china-population
+  group: verify-china-population-pr-20261130
   cancel-in-progress: false
 
 permissions:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-cn-population-pr-20261130'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -50,15 +50,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-cn-population-pr-20261130
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/china-population/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/china-population-verify-20261130/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A population PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/china-population/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/china-population-verify-20261130/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/china-population-snapshot.js
@@ -66,8 +66,8 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '更新中國內地年末人口' \
-            --body '更新國家統計局年末人口的十年快照；請先核對年份、地理範圍、單位、修訂和暫定狀態，審核後才合併。其他中國主題及人口分項不會由本流程更新。'; then
+            --title '隔離驗證：中國年末人口自動更新（勿合併）' \
+            --body '此 PR 屬隔離驗證，基底包含一筆模擬舊值，候選由正式更新器還原官方數字；不會合併至正式分支。'; then
             echo '::error::Could not open the population PR. Check Actions permissions; the validated snapshot is available as an artifact.'
             exit 1
           fi
