@@ -68,6 +68,19 @@ function changes(series, months) {
   };
 }
 
+function annualChanges(series) {
+  const original = new Map(series.observations.map(row => [row.period, row.value]));
+  return {
+    label: series.labelZh + '按年變動', unit: '%', frequency: 'annual', derived: true,
+    points: visible(series).map(row => {
+      const previousPeriod = String(Number(row.period) - 1);
+      const previous = original.get(previousPeriod) ?? null;
+      const value = row.value === null || previous === null ? null : (row.value / previous - 1) * 100;
+      return {...row, previous, previousPeriod, value};
+    }),
+  };
+}
+
 function pairedDifference(first, second, label, unit) {
   const comparison = new Map(second.observations.map(row => [row.period, row]));
   return {
@@ -221,7 +234,7 @@ function sourceTable(series, comparison) {
     + '</p><p>來源核對於 ' + source.retrievedAt + '。未核實個別發布日期的欄位以「—」顯示。</p>'
     + '<div class="us-table-scroll" tabindex="0" role="region" aria-labelledby="us-table-' + series.id + '"><table aria-labelledby="us-table-' + series.id + '">'
     + '<thead><tr><th scope="col">統計期間</th><th scope="col">原始數值</th>'
-    + (comparison ? '<th scope="col">' + (comparison.unit === '%' ? '上年同月' : '上月') + '原值</th><th scope="col">' + (comparison.unit === '%' ? '按年變動' : '按月變化') + '</th>' : '')
+    + (comparison ? '<th scope="col">' + (series.frequency === 'annual' ? '上年平均' : comparison.unit === '%' ? '上年同月' : '上月') + '原值</th><th scope="col">' + (comparison.unit === '%' ? '按年變動' : '按月變化') + '</th>' : '')
     + '<th scope="col">資料狀態</th><th scope="col">發布日期</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
 }
 
@@ -235,22 +248,23 @@ function headline(id, value, period) {
   document.getElementById('period-' + id).textContent = period;
 }
 
-function renderOutput({gdpNominal, gdpAnnual, gdpQuarter, gdpConsumption, gdpInvestment, gdpGovernment, gdpNetExports, contributionConsumption, contributionInvestment, contributionGovernment, contributionNetExports}) {
+function renderOutput({gdpNominal, gdpPerCapita, gdpAnnual, gdpQuarter, gdpConsumption, gdpInvestment, gdpGovernment, gdpNetExports, contributionConsumption, contributionInvestment, contributionGovernment, contributionNetExports}) {
   const latest = gdpQuarter.observations.at(-1);
   headline('gdp', formatted(latest.value, '%'), periodLabel(latest.period, gdpQuarter.frequency) + ' · 按季年率化 · ' + statusLabels[latest.status]);
   return topicContent([
     signedBars('季度實質 GDP · 按季年率化', levels(gdpQuarter)),
     signedBars('年度實質 GDP · 按年增長', levels(gdpAnnual)),
     lineChart('年度現價 GDP', [levels(gdpNominal, '萬億美元', 1_000_000)]),
+    lineChart('年度人均現價 GDP', [levels(gdpPerCapita)]),
     lineChart('GDP 組成：個人消費', [levels(gdpConsumption, '萬億美元／年', 1_000_000)]),
     lineChart('GDP 組成：私人投資及政府支出', [levels(gdpInvestment, '萬億美元／年', 1_000_000), levels(gdpGovernment, '萬億美元／年', 1_000_000)]),
     signedBars('GDP 組成：商品及服務淨出口', levels(gdpNetExports, '萬億美元／年', 1_000_000)),
     lineChart('實質 GDP 增長貢獻：消費及私人投資', [levels(contributionConsumption), levels(contributionInvestment)]),
     lineChart('實質 GDP 增長貢獻：政府及淨出口', [levels(contributionGovernment), levels(contributionNetExports)]),
-  ], [gdpQuarter, gdpAnnual, gdpNominal, gdpConsumption, gdpInvestment, gdpGovernment, gdpNetExports, contributionConsumption, contributionInvestment, contributionGovernment, contributionNetExports]);
+  ], [gdpQuarter, gdpAnnual, gdpNominal, gdpPerCapita, gdpConsumption, gdpInvestment, gdpGovernment, gdpNetExports, contributionConsumption, contributionInvestment, contributionGovernment, contributionNetExports]);
 }
 
-function renderPrices({cpi, coreCpi, cpiFood, cpiShelter, cpiEnergy, cpiFoodHome, cpiFoodAway, cpiTransport, cpiMedical, pcePrices, corePcePrices}) {
+function renderPrices({cpiAnnual, cpi, coreCpi, cpiFood, cpiShelter, cpiEnergy, cpiFoodHome, cpiFoodAway, cpiTransport, cpiMedical, pcePrices, corePcePrices}) {
   const cpiChange = changes(cpi, 12);
   const coreCpiChange = changes(coreCpi, 12);
   const pceChange = changes(pcePrices, 12);
@@ -261,16 +275,17 @@ function renderPrices({cpi, coreCpi, cpiFood, cpiShelter, cpiEnergy, cpiFoodHome
   const latest = cpiChange.points.at(-1);
   headline('cpi', formatted(latest.value, '%', true), periodLabel(latest.period, cpi.frequency) + (latest.value === null ? ' · 按年缺少上年同月數據' : ' · 按年'));
   return topicContent([
+    signedBars('全年平均 CPI-U · 按年變動', annualChanges(cpiAnnual)),
     lineChart('CPI-U · 按年變動', [cpiChange, coreCpiChange]),
     lineChart('PCE 物價 · 按年變動', [pceChange, corePceChange]),
     lineChart('食品及居住物價 · 按年變動', [foodChange, shelterChange]),
     lineChart('能源物價 · 按年變動', [energyChange]),
     lineChart('家用食品及外出用餐 · 按年變動', [changes(cpiFoodHome, 12), changes(cpiFoodAway, 12)]),
     lineChart('交通及醫療 · 按年變動', [changes(cpiTransport, 12), changes(cpiMedical, 12)]),
-  ], [[cpi, cpiChange], [coreCpi, coreCpiChange], [cpiFood, foodChange], [cpiShelter, shelterChange], [cpiEnergy, energyChange], [cpiFoodHome, changes(cpiFoodHome, 12)], [cpiFoodAway, changes(cpiFoodAway, 12)], [cpiTransport, changes(cpiTransport, 12)], [cpiMedical, changes(cpiMedical, 12)], [pcePrices, pceChange], [corePcePrices, corePceChange]]);
+  ], [[cpiAnnual, annualChanges(cpiAnnual)], [cpi, cpiChange], [coreCpi, coreCpiChange], [cpiFood, foodChange], [cpiShelter, shelterChange], [cpiEnergy, energyChange], [cpiFoodHome, changes(cpiFoodHome, 12)], [cpiFoodAway, changes(cpiFoodAway, 12)], [cpiTransport, changes(cpiTransport, 12)], [cpiMedical, changes(cpiMedical, 12)], [pcePrices, pceChange], [corePcePrices, corePceChange]]);
 }
 
-function renderLabour({unemployment, participation, unemploymentMen, unemploymentWomen, unemploymentYouth, payroll, earnings, jobsManufacturing, jobsEducationHealth, jobsProfessional, jobsGovernment, jobsConstruction, jobsLeisure, wageManufacturing, wageLeisure}) {
+function renderLabour({medianWeekly, medianWeeklyMen, medianWeeklyWomen, unemployment, participation, unemploymentMen, unemploymentWomen, unemploymentYouth, payroll, earnings, jobsManufacturing, jobsEducationHealth, jobsProfessional, jobsGovernment, jobsConstruction, jobsLeisure, wageManufacturing, wageLeisure}) {
   const payrollChange = changes(payroll, 1);
   const wageChange = changes(earnings, 12);
   const manufacturingChange = changes(jobsManufacturing, 1);
@@ -286,12 +301,13 @@ function renderLabour({unemployment, participation, unemploymentMen, unemploymen
     lineChart('16 至 19 歲失業率', [levels(unemploymentYouth)]),
     signedBars('非農就業職位 · 按月變化', payrollChange),
     lineChart('私營非農平均時薪', [levels(earnings)]),
+    lineChart('全職僱員每週收入中位數', [levels(medianWeekly), levels(medianWeeklyMen), levels(medianWeeklyWomen)]),
     lineChart('平均時薪 · 按年變動', [wageChange]),
     lineChart('製造業及政府職位 · 按月變化', [manufacturingChange, governmentChange]),
     lineChart('私營教育醫療及專業服務職位 · 按月變化', [educationHealthChange, professionalChange]),
     lineChart('建造業及休閒酒店餐飲職位 · 按月變化', [changes(jobsConstruction, 1), changes(jobsLeisure, 1)]),
     lineChart('製造業及休閒酒店餐飲平均時薪', [levels(wageManufacturing), levels(wageLeisure)]),
-  ], [unemployment, participation, [payroll, payrollChange], [earnings, wageChange], [jobsManufacturing, manufacturingChange], [jobsEducationHealth, educationHealthChange], [jobsProfessional, professionalChange], [jobsGovernment, governmentChange], unemploymentMen, unemploymentWomen, unemploymentYouth, [jobsConstruction, changes(jobsConstruction, 1)], [jobsLeisure, changes(jobsLeisure, 1)], [wageManufacturing, changes(wageManufacturing, 12)], [wageLeisure, changes(wageLeisure, 12)]]);
+  ], [unemployment, participation, [payroll, payrollChange], [earnings, wageChange], medianWeekly, medianWeeklyMen, medianWeeklyWomen, [jobsManufacturing, manufacturingChange], [jobsEducationHealth, educationHealthChange], [jobsProfessional, professionalChange], [jobsGovernment, governmentChange], unemploymentMen, unemploymentWomen, unemploymentYouth, [jobsConstruction, changes(jobsConstruction, 1)], [jobsLeisure, changes(jobsLeisure, 1)], [wageManufacturing, changes(wageManufacturing, 12)], [wageLeisure, changes(wageLeisure, 12)]]);
 }
 
 function renderHouseholds({consumption, disposableIncome, saving, pceDurable, pceNondurable, pceServices, incomeWages, incomeTransfers}) {
@@ -396,7 +412,7 @@ async function showDashboard() {
   let data;
   let meta;
   try {
-    data = await import('./us-economy-data.js?v=20261127-fiscal');
+    data = await import('./us-economy-data.js?v=20261130-parity');
     meta = data.getSnapshotMeta();
   } catch (error) {
     console.error('Unable to load the U.S. economy snapshot', error);

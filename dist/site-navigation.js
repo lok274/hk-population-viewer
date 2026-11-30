@@ -45,6 +45,7 @@ const regions = [
       ['醫療健康', './china.html#health', '醫療 健康 醫院'],
       ['環境', './china.html#environment', '環境 氣候 污染 能源'],
       ['科技與研究', './china.html#technology', '研發 專利 科技'],
+      ['司法與公共安全', './china.html#safety', '法院 刑事案件 結案 公共安全'],
       ['文化與出行', './china.html#culture', '文化 圖書館 旅遊 交通']
     ]
   },

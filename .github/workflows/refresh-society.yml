@@ -9,6 +9,7 @@ on:
       - 'scripts/update_us_ghg.py'
       - 'scripts/update_us_crime.py'
       - 'scripts/update_us_health.py'
+      - 'scripts/update_us_society_detail.py'
   schedule:
     - cron: '57 23 * * *'
   workflow_dispatch:
@@ -26,13 +27,31 @@ jobs:
           - region: hk
             source: society
           - region: us
-            source: society
+            source: park
           - region: us
-            source: reports
+            source: transit
+          - region: us
+            source: climate
+          - region: us
+            source: generation
+          - region: us
+            source: population
+          - region: us
+            source: households
+          - region: us
+            source: ghg
+          - region: us
+            source: crime
+          - region: us
+            source: health
+          - region: us
+            source: air
+          - region: us
+            source: electricity
     name: refresh (${{ matrix.region }}, ${{ matrix.source }})
     concurrency:
       group: society-${{ matrix.region }}
-      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -41,23 +60,33 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Install PDF reader
-        if: matrix.source == 'reports'
+        if: matrix.source == 'ghg' || matrix.source == 'crime' || matrix.source == 'health'
         run: python -m pip install pypdf==6.1.0
+      - name: Install spreadsheet reader
+        if: matrix.source == 'air'
+        run: python -m pip install openpyxl==3.1.5
       - name: Refresh official data
         id: refresh
         env:
           REGION: ${{ matrix.region }}
           SOURCE: ${{ matrix.source }}
         run: |
-          if [[ "$SOURCE" == 'reports' ]]; then
+          if [[ "$SOURCE" == 'ghg' ]]; then
             python scripts/update_us_ghg.py --write
+          elif [[ "$SOURCE" == 'crime' ]]; then
             python scripts/update_us_crime.py --write
+          elif [[ "$SOURCE" == 'health' ]]; then
             python scripts/update_us_health.py --write
+          elif [[ "$SOURCE" == 'air' || "$SOURCE" == 'electricity' ]]; then
+            python scripts/update_us_society_detail.py --source "$SOURCE" --write
+          elif [[ "$REGION" == 'us' ]]; then
+            python scripts/update_society.py --region us --source "$SOURCE" --write
           else
             python scripts/update_society.py --region "$REGION" --write
           fi
@@ -68,7 +97,7 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: society-${{ matrix.region }}-candidate
+          name: society-${{ matrix.region }}-${{ matrix.source }}-candidate
           path: dist/${{ matrix.region }}-society.html
           if-no-files-found: error
       - name: Propose update
@@ -77,20 +106,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           REGION: ${{ matrix.region }}
+          SOURCE: ${{ matrix.source }}
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
             --jq ".[] | select(.headRefName | startswith(\"automation/society/$REGION/\")) | .url")
           if [[ -n "$existing" ]]; then
-            printf 'A data PR is already open: %s\n' "$existing"
+            printf 'A data PR is already open: %s\nThis source candidate is retained as an artifact. It will be checked again on the next run.\n' "$existing"
             exit 0
           fi
-          branch="automation/society/$REGION/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/society/$REGION/$SOURCE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "dist/$REGION-society.html"
-          git commit -m "Refresh $REGION society observations"
+          git commit -m "Refresh $REGION society $SOURCE observations"
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title "Refresh $REGION society observations" \
+            --title "Refresh $REGION society $SOURCE observations" \
             --body 'Updates selected official data. Review the period, values and source before merging.'

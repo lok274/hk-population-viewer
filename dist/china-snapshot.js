@@ -14,6 +14,10 @@ export const chinaSnapshot = {
   checkedAt: '2026-11-30',
   geographyNote: '此頁統計涵蓋中國大陸31個省、自治區、直轄市；不包括香港、澳門及台灣。人口另包括現役軍人，並不包括居住在大陸的港澳台居民及外籍人員。',
   populationNote: '人口為各年年末數，以萬人為單位。2011–2019年已按第七次人口普查結果修訂；2020年年末數與2020年11月1日普查時點數不同。',
+  history: {
+    "rail-passengers": [{"period":"2023","value":38.5,"status":"初步數字","sourceUrl":"https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html"},{"period":"2024","value":43.1,"status":"初步數字","sourceUrl":"https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html"}],
+    "library-loans": [{"period":"2023","value":7.8299,"status":"已公布","sourceUrl":"https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202408/t20240830_954981.html"},{"period":"2024","value":8.4,"status":"已公布","sourceUrl":"https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202505/t20250530_960335.html"}]
+  },
   highlights: {
     gdpGrowth: { value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '當季按年實質增長，不是累計增長。' },
     cpi: { value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '居民消費價格按年變動。' }
@@ -47,6 +51,9 @@ export const chinaSnapshot = {
         { id: 'primary-gdp', label: '第一產業增加值', value: 27472, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價，三次產業可能因四捨五入而與總額略有差異。' },
         { id: 'secondary-gdp', label: '第二產業增加值', value: 133349, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價。' },
         { id: 'tertiary-gdp', label: '第三產業增加值', value: 214546, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價。' },
+        { id: 'gdp-per-capita', label: '人均國內生產總值', value: 99665, unit: '元人民幣', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年現價經濟產出按人口平均，不等於個人收入。' },
+        { id: 'fiscal-revenue', label: '一般公共預算收入', value: 216045, unit: '億元人民幣', period: '2025', status: '初步數字', sourceUrl: annual, group: 'fiscal', description: '中央及地方一般公共預算，不涵蓋其他預算；全年執行數，非全部政府收入。' },
+        { id: 'fiscal-expenditure', label: '一般公共預算支出', value: 287395, unit: '億元人民幣', period: '2025', status: '初步數字', sourceUrl: annual, group: 'fiscal', description: '中央及地方一般公共預算，不涵蓋其他預算；全年執行數，非全部政府開支。' },
         { id: 'urban-unemployment', label: '城鎮調查失業率', value: 5.1, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '只涵蓋城鎮調查範圍，不能視為包括全部農村人口的失業率。' },
         { id: 'employment', label: '年末全國就業人員', value: 72504, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, description: '年末就業人員數，與月度城鎮失業率不是同一口徑。' },
         { id: 'exports', label: '貨物出口', value: 27905, unit: '億元人民幣', period: '2026-10', status: '已公布', sourceUrl: month, group: 'trade', description: '當月貨物出口，原始來源為海關總署。' },
@@ -57,6 +64,7 @@ export const chinaSnapshot = {
       id: 'living', title: '物價與居民收入',
       description: '物價是與上年同月比較；收入是標示期間累計的人均金額，並非每月薪金。',
       series: [
+        { id: 'cpi-annual', label: '全年居民消費價格變動', value: 0, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年平均價格與上年平均相比；與單月按年變動不同。' },
         { id: 'cpi', label: '居民消費價格按年變動', value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '全國居民消費價格同比增幅。' },
         { id: 'cpi-core', label: '核心消費價格按年變動', value: 0.8, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '扣除食品和能源後的同比變動。' },
         { id: 'income-national', label: '全國居民人均可支配收入', value: 34230, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, description: '前三季累計平均數，並非全年或月薪；不等於中位數。' },
@@ -135,9 +143,20 @@ export const chinaSnapshot = {
       id: 'culture', title: '文化與出行',
       description: '圖書館為年末機構數，旅遊數據是全年出遊人次。',
       series: [
+        { id: 'library-loans', label: '公共圖書館書刊文獻外借', value: 8.3, unit: '億冊次', period: '2025', status: '已公布', sourceUrl: 'https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202606/t20260602_966073.html', description: '全年外借冊次，不是借閱人數；範圍按文化和旅遊部公報，與香港統計定義可能不同。' },
         { id: 'public-libraries', label: '公共圖書館', value: 3253, unit: '間', period: '2025', status: '初步數字', sourceUrl: annual, description: '全國公共圖書館數；來源文化和旅遊部。' },
         { id: 'domestic-trips', label: '國內出遊', value: 65.2, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年出遊人次，同一人可計多次；來源文化和旅遊部。' },
-        { id: 'rail-passengers', label: '鐵路客運量', value: 46.0, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年鐵路旅客運輸量；同一人可計多次。' }
+        { id: 'rail-passengers', label: '鐵路客運量', value: 46.0, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, group: 'passengers', description: '全年旅客運輸量，不是本地公共交通每日乘客量。' },
+        { id: 'road-passengers', label: '公路客運量', value: 114.9, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, group: 'passengers', description: '全年運輸人次。2024年起統計範圍擴大，與2023年原數字不能直接比較。' },
+        { id: 'water-passengers', label: '水路客運量', value: 2.6, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, group: 'passengers', description: '全年運輸人次，乘搭多次分別計算。' },
+        { id: 'air-passengers', label: '民航客運量', value: 7.7, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, group: 'passengers', description: '全年運輸人次，並非獨立旅客人數。' }
+      ]
+    },
+    {
+      id: 'safety', title: '司法與公共安全',
+      description: '法院審結案件和警方記錄罪案的範圍、程序和時間不同，不能直接比較。',
+      series: [
+        { id: 'criminal-first-instance', label: '法院審結一審刑事案件', value: 105.6, unit: '萬件', period: '2025', status: '已公布', sourceUrl: 'https://www.court.gov.cn/zixun/xiangqing/517401.html', description: '全國法院當年審結的一審刑事案件；不是當年警方記錄的罪案，也不是犯罪人數。此項由人工核對更新。' }
       ]
     }
   ]

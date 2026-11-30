@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'dist' / 'china-snapshot.js'
-ALLOWED_HOSTS = {'www.stats.gov.cn', 'www.moe.gov.cn', 'hudong.moe.gov.cn', 'www.nhc.gov.cn', 'www.nhsa.gov.cn', 'wjw.shanxi.gov.cn'}
+ALLOWED_HOSTS = {'www.stats.gov.cn', 'www.moe.gov.cn', 'hudong.moe.gov.cn', 'www.nhc.gov.cn', 'www.nhsa.gov.cn', 'wjw.shanxi.gov.cn', 'zwgk.mct.gov.cn'}
 GROUPS = (
     {'age-0-15', 'age-16-59', 'age-60-plus'}, {'male', 'female'},
     {'urban-population', 'rural-population'}, {'births', 'deaths'},
@@ -25,11 +25,13 @@ GROUPS = (
     {'sample-university', 'sample-high-school', 'sample-junior-school', 'sample-primary-school'},
     {'rd-basic', 'rd-applied', 'rd-experimental'}, {'rd-business', 'rd-government', 'rd-universities'},
     {'doctors', 'nurses'}, {'coal-share', 'clean-energy-share'},
+    {'fiscal-revenue', 'fiscal-expenditure'},
+    {'rail-passengers', 'road-passengers', 'water-passengers', 'air-passengers'},
 )
 MONTHLY = {'urban-unemployment', 'exports', 'imports', 'cpi', 'cpi-core'}
 QUARTERLY = {'gdp-quarter-growth', 'gdp-quarter', 'primary-gdp', 'secondary-gdp', 'tertiary-gdp'}
 INCOME = {'income-national', 'income-urban', 'income-rural', 'income-median'}
-SIGNED = {'gdp-annual-growth', 'gdp-quarter-growth', 'cpi', 'cpi-core'}
+SIGNED = {'gdp-annual-growth', 'gdp-quarter-growth', 'cpi', 'cpi-core', 'cpi-annual'}
 POPULATION_SAMPLE = {'sample-households', 'sample-household-size', 'sample-university',
                      'sample-high-school', 'sample-junior-school', 'sample-primary-school'}
 FIELD = r"(?:'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|[-A-Za-z0-9_.]+)"
@@ -76,6 +78,13 @@ def main():
     content = SNAPSHOT.read_text(encoding='utf-8')
     lines = content.splitlines(keepends=True)
     constants = dict(re.findall(r"^const (\w+) = '([^']+)';$", content, re.M))
+    history_locations = {}
+    for index, line in enumerate(lines):
+        match = re.fullmatch(r'\s*"(rail-passengers|library-loans)":\s*(\[.*\])(,?)\s*', line)
+        if match:
+            history_locations[match.group(1)] = index
+    if set(history_locations) != {'rail-passengers', 'library-loans'}:
+        raise ValueError('Missing historical series')
     locations = {}
     for index, line in enumerate(lines):
         match = re.search(r"\{ id: '([^']+)'", line)
@@ -144,8 +153,21 @@ def main():
         quarter_source_changed = key in QUARTERLY and urlsplit(url).path.rsplit('/', 1)[-1] != urlsplit(old_source).path.rsplit('/', 1)[-1]
         health_source_changed = key in {'life-expectancy', 'beds', 'doctors', 'nurses', 'health-visits'} and parsed.hostname == 'www.nhc.gov.cn' and old_source != url
         sample_source_changed = key in POPULATION_SAMPLE and url != old_source
-        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed and not sample_source_changed:
+        culture_source_changed = key == 'library-loans' and url != old_source
+        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed and not sample_source_changed and not culture_source_changed:
             continue
+        if key in history_locations and period_end(period) > period_end(old_period):
+            history_index = history_locations[key]
+            match = re.fullmatch(r'(\s*"[^\"]+":\s*)(\[.*\])(,?)(\s*)', lines[history_index])
+            if not match:
+                raise ValueError(f'Invalid historical series: {key}')
+            records = json.loads(match.group(2))
+            if not isinstance(records, list) or any(not isinstance(item, dict) or set(item) != {'period', 'value', 'status', 'sourceUrl'} for item in records):
+                raise ValueError(f'Invalid historical record: {key}')
+            records = [item for item in records if item['period'] != old_period]
+            records.append({'period': old_period, 'value': old_value, 'status': string(field(line, 'status')), 'sourceUrl': old_source})
+            records.sort(key=lambda item: period_end(item['period']))
+            lines[history_index] = match.group(1) + json.dumps(records[-9:], ensure_ascii=False, separators=(',', ':')) + match.group(3) + match.group(4)
         for name, val in fields.items():
             line = replace_field(line, name, val)
         if re.search(r'\bcheckedAt:', line):

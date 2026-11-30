@@ -1,8 +1,9 @@
-import snapshot from './us-economy-snapshot.js?v=20261127-fiscal';
+import snapshot from './us-economy-snapshot.js?v=20261130-parity';
 
 const topics = {
   output: {
     gdpNominal: ['年度現價 GDP', 'annual', '百萬美元', '年度總量', '現價', '全年', 'gdpAnnual', 'NIPA 1.1.5／A191RC', 0, 0, 100_000_000],
+    gdpPerCapita: ['年度人均現價 GDP', 'annual', '美元／人', '年度平均', '現價', '全國 GDP 除以期中人口，不是個人收入', 'gdpAnnual', 'NIPA 7.1／A939RC', 0, 0, 1_000_000],
     gdpAnnual: ['年度實質 GDP 增長', 'annual', '%', '年度總量', '實質', '與上年全年比較', 'gdpAnnual', 'NIPA 1.1.1／A191RL', 0, -100, 100],
     gdpQuarter: ['季度實質 GDP 增長', 'quarterly', '%', '經季節性調整', '實質', '按季變動，年率化', 'gdpQuarter', 'NIPA 1.1.1／A191RL', 0, -100, 100],
     gdpConsumption: ['個人消費支出', 'quarterly', '百萬美元／年', '經季節性調整', '現價', '季度估算的年率水平', 'gdpQuarter', 'NIPA 1.1.5／DPCERC', 0, 0, 100_000_000],
@@ -15,6 +16,7 @@ const topics = {
     contributionNetExports: ['淨出口對實質 GDP 增長的貢獻', 'quarterly', '百分點', '經季節性調整', '實質', '按季增長貢獻，年率化', 'gdpQuarter', 'NIPA 1.1.2／A019RY', 0, -100, 100],
   },
   prices: {
+    cpiAnnual: ['全年平均 CPI-U', 'annual', '指數（1982–84 = 100）', '未經季節性調整', '城市消費者物價', '官方全年平均；2025 年採 11 個月', 'cpiAnnual', 'CUUR0000SA0', 1, 1, 1_000],
     cpi: ['整體 CPI-U', 'monthly', '指數（1982–84 = 100）', '未經季節性調整', '城市消費者物價', '月度指數', 'cpi', 'CUUR0000SA0', 12, 1, 1_000],
     coreCpi: ['核心 CPI-U', 'monthly', '指數（1982–84 = 100）', '未經季節性調整', '城市消費者物價（不計食品和能源）', '月度指數', 'cpi', 'CUUR0000SA0L1E', 12, 1, 1_000],
     cpiFood: ['食品 CPI-U', 'monthly', '指數（1982–84 = 100）', '未經季節性調整', '城市消費者食品物價', '月度指數', 'cpi', 'CUUR0000SAF1', 12, 1, 1_000],
@@ -28,6 +30,9 @@ const topics = {
     corePcePrices: ['核心 PCE 物價', 'monthly', '指數（2017 = 100）', '經季節性調整', '個人消費開支鏈式物價指數（不計食品和能源）', '月度指數', 'income', 'NIPA 2.8.4／DPCCRG', 12, 1, 1_000],
   },
   labour: {
+    medianWeekly: ['全職僱員每週收入中位數', 'quarterly', '美元／週', '未經季節性調整', '名義收入', '16 歲及以上全職工資及薪金僱員通常每週收入', 'weeklyEarnings', 'LEU0252881500', 0, 0, 100_000],
+    medianWeeklyMen: ['男性全職僱員每週收入中位數', 'quarterly', '美元／週', '未經季節性調整', '名義收入', '16 歲及以上男性全職工資及薪金僱員通常每週收入', 'weeklyEarnings', 'LEU0252881800', 0, 0, 100_000],
+    medianWeeklyWomen: ['女性全職僱員每週收入中位數', 'quarterly', '美元／週', '未經季節性調整', '名義收入', '16 歲及以上女性全職工資及薪金僱員通常每週收入', 'weeklyEarnings', 'LEU0252882700', 0, 0, 100_000],
     unemployment: ['失業率 U-3', 'monthly', '%', '經季節性調整', '不適用', '失業人口佔勞動人口比例', 'employment', 'LNS14000000', 0, 0, 100],
     participation: ['勞動人口參與率', 'monthly', '%', '經季節性調整', '不適用', '勞動人口佔 16 歲及以上非機構平民人口比例', 'employment', 'LNS11300000', 0, 0, 100],
     unemploymentMen: ['男性失業率（16 歲及以上）', 'monthly', '%', '經季節性調整', '不適用', '男性失業人口佔男性勞動人口比例', 'employment', 'LNS14000001', 0, 0, 100],
@@ -131,6 +136,8 @@ const sources = {
   gdpQuarter: ['BEA', 'https://www.bea.gov/data/gdp/gross-domestic-product', 'https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt'],
   income: ['BEA', 'https://www.bea.gov/data/income-saving/personal-income', 'https://apps.bea.gov/national/Release/TXT/NipaDataM.txt'],
   cpi: ['BLS', 'https://www.bls.gov/news.release/cpi.nr0.htm'],
+  cpiAnnual: ['BLS', 'https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm'],
+  weeklyEarnings: ['BLS', 'https://www.bls.gov/news.release/wkyeng.htm'],
   employment: ['BLS', 'https://www.bls.gov/news.release/empsit.nr0.htm'],
   productivity: ['BLS', 'https://www.bls.gov/news.release/prod2.nr0.htm'],
   retail: ['Census', 'https://www.census.gov/retail/index.html', 'https://www.census.gov/econ_getzippedfile/?programCode=MRTS', 'https://www.census.gov/econ_getzippedfile/?programCode=MARTS'],
@@ -193,7 +200,7 @@ function seriesSource(id, sourceId, code) {
     ? 'https://www.census.gov/foreign-trade/statistics/historical/' + (id.startsWith('export') ? 'SAEXP.xlsx' : 'SAIMP.xlsx')
     : sourceId === 'housing'
     ? 'https://www.census.gov/construction/nrc/xls/' + (id.startsWith('starts') ? 'starts' : 'permits') + '_cust.xlsx'
-    : sourceId === 'cpi' || sourceId === 'employment' || sourceId === 'productivity'
+    : ['cpi', 'cpiAnnual', 'weeklyEarnings', 'employment', 'productivity'].includes(sourceId)
       ? 'https://data.bls.gov/timeseries/' + code
       : download ?? url;
   const advanceUrl = sourceId === 'retail' ? sources.retail[3] : undefined;
@@ -224,7 +231,8 @@ function readSeries(id, definition, data) {
     const [period, value, status = 'published', releaseDate = null, asOf = null, provider = null] = row;
     const position = ordinal(period, frequency);
     const missing = status === 'shutdown';
-    const expectedGap = period === '2025-10' && (sourceId === 'cpi' || (sourceId === 'employment' && code.startsWith('LNS')));
+    const expectedGap = (period === '2025-10' && (sourceId === 'cpi' || (sourceId === 'employment' && code.startsWith('LNS'))))
+      || (period === '2025-Q4' && sourceId === 'weeklyEarnings');
     const missingUrl = sourceId === 'cpi' ? missingSources.cpi : missingSources.unemployment;
     if (!Number.isFinite(position) || period > periodLimit || (previous !== undefined && (position <= previous || (fixed && position !== previous + 1)))
       || !statuses.has(status) || missing !== expectedGap
@@ -240,12 +248,13 @@ function readSeries(id, definition, data) {
       : provider === 'MARTS'
         ? sources.retail[3]
         : dataUrl;
-    return {period, value, status, releaseDate, missingReason: missing ? '2025 年聯邦政府撥款中斷，BLS 沒有這個月的數字。' : null, asOf, sourceUrl};
+    return {period, value, status, releaseDate, missingReason: missing ? (frequency === 'quarterly' ? '2025 年 10 月住戶調查沒有進行，BLS 無法公布第四季可靠估計。' : '2025 年聯邦政府撥款中斷，BLS 沒有這個月的數字。') : null, asOf, sourceUrl};
   });
 
   return {
     id, labelZh, geography: '美國全國', frequency, unit, seasonalAdjustment, priceBasis, annualization,
-    source: {...source, retrievedAt: sourceId === 'budgetOutlays' && data.checkedAt < '2026-11-27' ? '2026-11-27' : data.checkedAt}, observations, context,
+    source: {...source, retrievedAt: ['gdpPerCapita', 'cpiAnnual', 'medianWeekly', 'medianWeeklyMen', 'medianWeeklyWomen'].includes(id) && data.checkedAt < '2026-11-30'
+      ? '2026-11-30' : sourceId === 'budgetOutlays' && data.checkedAt < '2026-11-27' ? '2026-11-27' : data.checkedAt}, observations, context,
   };
 }
 
