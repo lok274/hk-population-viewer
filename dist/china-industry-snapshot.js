@@ -492,7 +492,7 @@ window.CHINA_INDUSTRY_SNAPSHOT = {
         {
           "id": "agriculture",
           "label": "農林牧漁業",
-          "value": 99107,
+          "value": 99106,
           "growth": 4.1,
           "share": 7.07
         },
