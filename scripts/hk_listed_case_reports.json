@@ -1,20 +1,108 @@
 {
   "cases": [
-    {"id":"wai-kee-quarrying","section":"b","stockCode":"00610","stockName":"WAI KEE HOLD"},
-    {"id":"vtech","section":"c","stockCode":"00303","stockName":"VTECH HOLDINGS"},
-    {"id":"clp","section":"d","stockCode":"00002","stockName":"CLP HOLDINGS"},
-    {"id":"baguio","section":"e","stockCode":"01397","stockName":"BAGUIO GREEN"},
-    {"id":"buildking","section":"f","stockCode":"00240","stockName":"BUILD KING HOLD"},
-    {"id":"hktv","section":"g","stockCode":"01137","stockName":"HK TECH VENTURE"},
-    {"id":"mtr","section":"h","stockCode":"00066","stockName":"MTR CORPORATION"},
-    {"id":"cafedecoral","section":"i","stockCode":"00341","stockName":"CAFE DE CORAL H"},
-    {"id":"hkt","section":"j","stockCode":"06823","stockName":"HKT-SS"},
-    {"id":"aia","section":"k","stockCode":"01299","stockName":"AIA"},
-    {"id":"hsbc","section":"k","stockCode":"00005","stockName":"HSBC HOLDINGS"},
-    {"id":"linkreit","section":"l","stockCode":"00823","stockName":"LINK REIT"},
-    {"id":"aec","section":"m","stockCode":"08320","stockName":"AEC GROUP"},
-    {"id":"manpower","section":"n","stockCode":"02180","stockName":"MANPOWER GRC"},
-    {"id":"sausantong","section":"s","stockCode":"08200","stockName":"SAU SAN TONG"}
+    {
+      "id": "wai-kee-quarrying",
+      "section": "b",
+      "stockCode": "00610",
+      "stockName": "WAI KEE HOLD"
+    },
+    {
+      "id": "vtech",
+      "section": "c",
+      "stockCode": "00303",
+      "stockName": "VTECH HOLDINGS"
+    },
+    {
+      "id": "clp",
+      "section": "d",
+      "stockCode": "00002",
+      "stockName": "CLP HOLDINGS"
+    },
+    {
+      "id": "baguio",
+      "section": "e",
+      "stockCode": "01397",
+      "stockName": "BAGUIO GREEN"
+    },
+    {
+      "id": "buildking",
+      "section": "f",
+      "stockCode": "00240",
+      "stockName": "BUILD KING HOLD"
+    },
+    {
+      "id": "hktv",
+      "section": "g",
+      "stockCode": "01137",
+      "stockName": "HK TECH VENTURE"
+    },
+    {
+      "id": "mtr",
+      "section": "h",
+      "stockCode": "00066",
+      "stockName": "MTR CORPORATION"
+    },
+    {
+      "id": "cafedecoral",
+      "section": "i",
+      "stockCode": "00341",
+      "stockName": "CAFE DE CORAL H"
+    },
+    {
+      "id": "hkt",
+      "section": "j",
+      "stockCode": "06823",
+      "stockName": "HKT-SS"
+    },
+    {
+      "id": "aia",
+      "section": "k",
+      "stockCode": "01299",
+      "stockName": "AIA"
+    },
+    {
+      "id": "hsbc",
+      "section": "k",
+      "stockCode": "00005",
+      "stockName": "HSBC HOLDINGS"
+    },
+    {
+      "id": "linkreit",
+      "section": "l",
+      "stockCode": "00823",
+      "stockName": "LINK REIT"
+    },
+    {
+      "id": "aec",
+      "section": "m",
+      "stockCode": "08320",
+      "stockName": "AEC GROUP"
+    },
+    {
+      "id": "manpower",
+      "section": "n",
+      "stockCode": "02180",
+      "stockName": "MANPOWER GRC"
+    },
+    {
+      "id": "sausantong",
+      "section": "s",
+      "stockCode": "08200",
+      "stockName": "SAU SAN TONG"
+    }
   ],
-  "candidates": []
+  "candidates": [
+    {
+      "caseId": "aec",
+      "entity": "沛然環保顧問有限公司 Allied Sustainability and Environmental Consultants Group Limited",
+      "stockCode": "08320",
+      "currentFiscalYear": "2025",
+      "reportFiscalEndYear": 2026,
+      "year": 2026,
+      "title": "Annual Report 2025/26",
+      "published": "2026-06-18",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/0618/2026061802306.pdf",
+      "note": "候選年報；須人手核對財政期間、財務數值、審計、頁碼及說明後才可更新網站。"
+    }
+  ]
 }

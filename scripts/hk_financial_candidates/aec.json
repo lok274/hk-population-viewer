@@ -1,0 +1,211 @@
+{
+  "caseId": "aec",
+  "fiscalYear": "2026",
+  "periodStart": "2025-04-01",
+  "periodEnd": "2026-03-31",
+  "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/0618/2026061802306.pdf",
+  "status": "review candidate; not published",
+  "reviewNote": "待人工核對數值、財政期間、審計、修訂、來源及頁碼；未修改網站或歷史說明。",
+  "metrics": [
+    {
+      "key": "revenue",
+      "originalLabel": "Revenue",
+      "statement": "Consolidated Statement of Profit or Loss and",
+      "unit": "HK$ thousand",
+      "pdfPage": 71,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 49660,
+          "previousValue": 49660,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": 47583,
+          "previousValue": 47583,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "costOfServices",
+      "originalLabel": "Cost of services provided",
+      "statement": "Consolidated Statement of Profit or Loss and",
+      "unit": "HK$ thousand",
+      "pdfPage": 71,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": -27397,
+          "previousValue": -27397,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": -29742,
+          "previousValue": -29742,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "grossProfit",
+      "originalLabel": "Gross profit",
+      "statement": "Consolidated Statement of Profit or Loss and",
+      "unit": "HK$ thousand",
+      "pdfPage": 71,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 22263,
+          "previousValue": 22263,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": 17841,
+          "previousValue": 17841,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "administrativeExpenses",
+      "originalLabel": "Administrative expenses",
+      "statement": "Consolidated Statement of Profit or Loss and",
+      "unit": "HK$ thousand",
+      "pdfPage": 71,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": -21878,
+          "previousValue": -21878,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": -26149,
+          "previousValue": -26149,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "attributableProfit",
+      "originalLabel": "Owners of the Company",
+      "statement": "Consolidated Statement of Profit or Loss and",
+      "unit": "HK$ thousand",
+      "pdfPage": 71,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 1104,
+          "previousValue": 1104,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": -9578,
+          "previousValue": -9578,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "operatingCashFlow",
+      "originalLabel": "Net cash from/(used in) operating activities",
+      "statement": "Consolidated Statement of Cash Flows",
+      "unit": "HK$ thousand",
+      "pdfPage": 76,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 1410,
+          "previousValue": 1410,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": -3212,
+          "previousValue": -3212,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "cash",
+      "originalLabel": "Cash and cash equivalents",
+      "statement": "Consolidated Statement of Financial Position",
+      "unit": "HK$ thousand",
+      "pdfPage": 72,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 7575,
+          "previousValue": 7575,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": 11903,
+          "previousValue": 11903,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "borrowings",
+      "originalLabel": "Bank loans",
+      "statement": "Consolidated Statement of Financial Position",
+      "unit": "HK$ thousand",
+      "pdfPage": 72,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 19043,
+          "previousValue": 19043,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": 19043,
+          "previousValue": 19043,
+          "comparison": "matches snapshot"
+        }
+      ]
+    },
+    {
+      "key": "contractAssets",
+      "originalLabel": "Contract assets",
+      "statement": "Consolidated Statement of Financial Position",
+      "unit": "HK$ thousand",
+      "pdfPage": 72,
+      "printedPage": null,
+      "observations": [
+        {
+          "year": "2026",
+          "value": 58336,
+          "previousValue": 58336,
+          "comparison": "matches snapshot"
+        },
+        {
+          "year": "2025",
+          "value": 54696,
+          "previousValue": 54696,
+          "comparison": "matches snapshot"
+        }
+      ]
+    }
+  ],
+  "reportTitle": "Annual Report 2025/26",
+  "publicationDate": "2026-06-18"
+}
