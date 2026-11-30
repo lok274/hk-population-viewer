@@ -39,7 +39,7 @@ def cninfo_once(case):
                          'stock': f"{case['code']},{org_id}", 'searchkey': '', 'category': 'category_ndbg_szsh',
                          'seDate': f"{case['year'] - 1}-01-01~{today.isoformat()}"}).encode('utf-8')
     request = Request(CNINFO, data=payload, headers=HEADERS)
-    with urlopen(request, timeout=45) as response:
+    with urlopen(request, timeout=20) as response:
         if response.status != 200 or response.geturl() != CNINFO:
             raise ValueError('官方搜尋回應或網址異常')
         data = json.load(response)
