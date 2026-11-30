@@ -272,7 +272,9 @@ def main():
                     raise ValueError('Source year outside supported window')
                 if key == 'wages':
                     for row in extract_wages(year, url):
-                        wages[row['year']] = row
+                        current = wages.get(row['year'])
+                        if not current or row['reportYear'] >= current.get('reportYear', current['year']):
+                            wages[row['year']] = row
                 else:
                     row = extract_gdp(year, url, '最終核實' if key == 'final' else '初步核算')
                     current = gdp.get(year)
