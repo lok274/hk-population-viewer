@@ -6,15 +6,15 @@ export default {
       "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
       "notes": "現價百萬美元；GDP 比例由同期行業值除以同表全國總額計算。美國行並非各州加總：政府及總額包含海外聯邦軍事與文職活動。"
     },
-    "growth": {
-      "name": "BEA · 2026 年度更新報告表 10",
-      "url": "https://apps.bea.gov/scb/issues/2026/09-september/0926-nea-annual-update.htm",
-      "notes": "實質增加值按年增長為官方表列；報告涵蓋 2021–2025 年。現時更新器固定讀取此報告，須人工檢查及接入較新報告。"
-    },
     "bls": {
       "name": "BLS · 季度就業及工資普查（年度數據）",
       "url": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
       "notes": "私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。"
+    },
+    "growth": {
+      "name": "BEA · 2026 年度更新報告表 10",
+      "url": "https://apps.bea.gov/scb/issues/2026/09-september/0926-nea-annual-update.htm",
+      "notes": "實質增加值按年增長為官方表列；採 2026 年度報告的 2021–2025 年數字。按官方文章索引尋找更新；若新報告格式改變，會保留舊快照。"
     }
   },
   "industries": {

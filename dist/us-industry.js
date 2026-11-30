@@ -1,7 +1,7 @@
 const metricInfo = {
   valueAdded: {label: '現價行業增加值', unit: '百萬美元', source: 'bea', note: '現價金額；不是營收或利潤。'},
   share: {label: '增加值佔 GDP 比例', unit: '%', source: 'bea', note: '由同期 BEA 現價行業增加值除以全國 GDP 計算，並非實質增長。'},
-  realGrowth: {label: '實質增加值按年增長', unit: '%', source: 'growth', note: '扣除價格變動；負數表示實質產出下降。此系列暫為手動快照。'},
+  realGrowth: {label: '實質增加值按年增長', unit: '%', source: 'growth', note: '扣除價格變動；負數表示實質產出下降。定期檢查官方年度更新報告，年報之間的修訂可能未反映。'},
   employment: {label: '私營行業年度平均職位', unit: '個職位', source: 'bls', note: 'BLS QCEW 為受失業保險保障的私營職位，不包括自僱人士；一人可佔多個職位，與 BEA 口徑不同。'},
   annualPay: {label: '私營行業平均年薪', unit: '美元／年', source: 'bls', note: 'BLS QCEW 的私營平均工資，不包括自僱人士；並非中位數或每名員工的實際薪金。'}
 };
@@ -114,7 +114,7 @@ function openHash() {
 
 async function main() {
   try {
-    const {default: snapshot} = await import('./us-industry-snapshot.js');
+    const {default: snapshot} = await import('./us-industry-snapshot.js?v=20261130-growth');
     if (!snapshot || !snapshot.industries || !Object.keys(snapshot.industries).length) throw new Error('missing industry data');
     document.querySelector('#industry-snapshot-date').textContent = `固定快照 · 數據核對日期：${snapshot.checkedAt || '見資料來源'}`;
     const entries = Object.entries(snapshot.industries);
