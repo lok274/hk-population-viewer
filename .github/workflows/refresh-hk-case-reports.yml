@@ -8,6 +8,9 @@ on:
       - 'scripts/update_hk_case_reports.py'
       - 'scripts/update_hk_listed_case_reports.py'
       - 'scripts/extract_hk_buildking_report.py'
+      - 'scripts/extract_hk_cases_a_g.py'
+      - 'scripts/extract_hk_cases_h_m.py'
+      - 'scripts/extract_hk_cases_n_u.py'
   schedule:
     - cron: '7 1 * * *'
   workflow_dispatch:
@@ -51,10 +54,25 @@ jobs:
         if: steps.dependency.outcome == 'success'
         continue-on-error: true
         run: python scripts/extract_hk_buildking_report.py --candidate
+      - name: Extract A–G review candidates
+        id: extract_ag
+        if: steps.dependency.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/extract_hk_cases_a_g.py --candidate
+      - name: Extract H–M review candidates
+        id: extract_hm
+        if: steps.dependency.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/extract_hk_cases_h_m.py --candidate
+      - name: Extract N–U review candidates
+        id: extract_nu
+        if: steps.dependency.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/extract_hk_cases_n_u.py --candidate
       - name: Check for changed candidates
         id: changed
         run: |
-          if [[ -n "$(git status --porcelain -- scripts/hk_case_reports_candidates.json scripts/hk_listed_case_reports.json scripts/hk_buildking_candidate.json)" ]]; then
+          if [[ -n "$(git status --porcelain -- scripts/hk_case_reports_candidates.json scripts/hk_listed_case_reports.json scripts/hk_buildking_candidate.json scripts/hk_financial_candidates)" ]]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Keep review candidates
@@ -66,6 +84,7 @@ jobs:
             scripts/hk_case_reports_candidates.json
             scripts/hk_listed_case_reports.json
             scripts/hk_buildking_candidate.json
+            scripts/hk_financial_candidates/*.json
           if-no-files-found: error
       - name: Propose reports for review
         if: steps.changed.outputs.changed == 'true'
@@ -84,6 +103,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- scripts/hk_case_reports_candidates.json scripts/hk_listed_case_reports.json
           if [[ -f scripts/hk_buildking_candidate.json ]]; then git add -- scripts/hk_buildking_candidate.json; fi
+          if [[ -d scripts/hk_financial_candidates ]]; then git add -A -- scripts/hk_financial_candidates; fi
           git commit -m 'Find Hong Kong industry case reports for review'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
@@ -91,7 +111,7 @@ jobs:
             --title 'Review new Hong Kong industry case reports' \
             --body 'Official report candidates require human review. These files do not update or publish website case figures. Check the issuer, fiscal period, consolidation, audited values, restatements, source pages and explanations before separately updating a case. If a source failed, consult the workflow log; other sources may still have candidates.'
       - name: Report incomplete source checks
-        if: always() && (steps.institutions.outcome == 'failure' || steps.listed.outcome == 'failure' || steps.dependency.outcome == 'failure' || steps.extract.outcome == 'failure')
+        if: always() && (steps.institutions.outcome == 'failure' || steps.listed.outcome == 'failure' || steps.dependency.outcome == 'failure' || steps.extract.outcome == 'failure' || steps.extract_ag.outcome == 'failure' || steps.extract_hm.outcome == 'failure' || steps.extract_nu.outcome == 'failure')
         run: |
           echo '::error::One or more case report sources or extraction steps failed. Review the log; existing website cases were not changed.'
           exit 1
