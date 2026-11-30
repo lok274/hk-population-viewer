@@ -29,7 +29,7 @@ export default {
       "ind_ASBCRE_711",
       "ind_ASSB_M"
     ],
-    "reason": "645-75001 的 M 排除 711；已另取 615-73002 的建築、測量及工程服務，兩組口徑分列。"
+    "reason": "645-75001 的 M 排除 711；已另取 615-73051 的建築、測量及工程服務，兩組口徑分列。"
   },
   "sources": [
     {
@@ -97,6 +97,14 @@ export default {
       "coverageSection": "Survey methodology / Survey coverage",
       "publisher": "香港政府統計處",
       "period": "2024"
+    },
+    {
+      "id": "615-73051",
+      "title": "Principal statistics for all companies in the architectural, surveying and engineering services industry",
+      "url": "https://www.censtatd.gov.hk/en/web_table.html?id=615-73051",
+      "urlTc": "https://www.censtatd.gov.hk/tc/web_table.html?id=615-73051",
+      "publisher": "香港政府統計處",
+      "period": "2024"
     }
   ],
   "groups": [
@@ -117,8 +125,8 @@ export default {
           "value": 3412,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。",
           "sourceSeries": "ASE_FEE",
@@ -135,8 +143,8 @@ export default {
           "value": 1503,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。",
           "sourceSeries": "BR_OTH",
@@ -153,8 +161,8 @@ export default {
           "value": 16944,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。",
           "sourceSeries": "COMP",
@@ -171,8 +179,8 @@ export default {
           "value": 3552,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。盈餘總額不是會計淨利潤；以該行業官方定義為準。",
           "sourceSeries": "GS",
@@ -189,8 +197,8 @@ export default {
           "value": 2439,
           "unit": "Number",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。公司是統計調查單位，不是門店數或公司註冊處法人總數。",
           "sourceSeries": "HC",
@@ -207,8 +215,8 @@ export default {
           "value": 4887,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。",
           "sourceSeries": "MIS_EXP",
@@ -225,8 +233,8 @@ export default {
           "value": 28135,
           "unit": "Number",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。按填報年度終結時人數編製；不是住戶調查就業人口。",
           "sourceSeries": "PE_ASEA",
@@ -243,8 +251,8 @@ export default {
           "value": 27600,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。",
           "sourceSeries": "SERV_INC",
@@ -261,8 +269,8 @@ export default {
           "value": 19650,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。這是 ASEA 行業增加價值，不是 GDP 框架數值或 GDP 比重。",
           "sourceSeries": "IVA",
@@ -279,8 +287,8 @@ export default {
           "value": 307,
           "unit": "HK$ million",
           "status": "published",
-          "sourceId": "615-73002",
-          "table": "615-73002",
+          "sourceId": "615-73051",
+          "table": "615-73051",
           "page": null,
           "basis": "2024 ASEA；香港；Architectural, Surveying and Engineering Services Industry；採用原表定義。",
           "sourceSeries": "CONSUM",
@@ -295,7 +303,7 @@ export default {
       "parentGroupingCode": null,
       "hsicBoundary": "711",
       "sourceTables": [
-        "615-73002"
+        "615-73051"
       ],
       "coverageSource": "https://www.censtatd.gov.hk/en/wbr.html?ecode=B10800112024AN24",
       "costComponents": [
@@ -319,7 +327,7 @@ export default {
       "hsicSections": [
         "M"
       ],
-      "scope": "香港；2024 經濟活動按年統計調查。HSIC 69-75，但不包括 711 建築、測量及工程服務。711 另見 615-73002。",
+      "scope": "香港；2024 經濟活動按年統計調查。HSIC 69-75，但不包括 711 建築、測量及工程服務。711 另見 615-73051。",
       "period": "2024",
       "metrics": [
         {

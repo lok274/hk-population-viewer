@@ -125,6 +125,23 @@ export default {
       }
     }
   },
+  "F": {
+    "ind_ASBCRE_F": {
+      "period": "2024",
+      "values": {
+        "feeSubcontracting": 217016,
+        "grossSurplus": 33621,
+        "grossConstructionWork": 463949,
+        "companies": 26019,
+        "miscellaneousOperatingExpenses": 35119,
+        "personsDirectlyEngaged": 197454,
+        "valueAdded": 138280,
+        "otherBusinessReceipts": 9751,
+        "compensationAndLabourSubcontracting": 108440,
+        "materialsUtilitiesMaintenance": 79504
+      }
+    }
+  },
   "G": {
     "ind_ASW_1_45_others": {
       "period": "2024",
@@ -644,6 +661,21 @@ export default {
     }
   },
   "M": {
+    "ind_ASBCRE_711": {
+      "period": "2024",
+      "values": {
+        "architecturalSurveyingEngineeringFees": 3412,
+        "otherBusinessReceipts": 1503,
+        "compensation": 16944,
+        "grossSurplus": 3552,
+        "companies": 2439,
+        "miscellaneousOperatingExpenses": 4887,
+        "personsEngaged": 28135,
+        "serviceIncome": 27600,
+        "valueAdded": 19650,
+        "materialsUtilitiesMaintenance": 307
+      }
+    },
     "ind_ASSB_M": {
       "period": "2024",
       "values": {
@@ -711,6 +743,104 @@ export default {
         "medianProfitRatio": null,
         "compensationShareOfOperatingExpenses": null
       }
+    }
+  },
+  "summaries": {
+    "F": {
+      "period": "2025",
+      "table": "615-73001",
+      "metrics": [
+        {
+          "id": "TR",
+          "label": "總收益",
+          "unit": "HK$ million",
+          "value": 462929
+        },
+        {
+          "id": "OE",
+          "label": "經營開支",
+          "unit": "HK$ million",
+          "value": 326521
+        },
+        {
+          "id": "IVA",
+          "label": "行業增加價值",
+          "unit": "HK$ million",
+          "value": 133834
+        },
+        {
+          "id": "COMP_LAB",
+          "label": "僱員薪酬及只供應勞工的分判費用",
+          "unit": "HK$ million",
+          "value": 104302
+        },
+        {
+          "id": "GS",
+          "label": "盈餘總額",
+          "unit": "HK$ million",
+          "value": 32106
+        },
+        {
+          "id": "HC",
+          "label": "公司數目",
+          "unit": "Number",
+          "value": 26091
+        },
+        {
+          "id": "PE_D_ASEA",
+          "label": "直接從業人數",
+          "unit": "Number",
+          "value": 191855
+        }
+      ]
+    },
+    "M": {
+      "period": "2025",
+      "table": "615-73002",
+      "metrics": [
+        {
+          "id": "TR",
+          "label": "總收益",
+          "unit": "HK$ million",
+          "value": 28425
+        },
+        {
+          "id": "OE",
+          "label": "經營開支",
+          "unit": "HK$ million",
+          "value": 8585
+        },
+        {
+          "id": "IVA",
+          "label": "行業增加價值",
+          "unit": "HK$ million",
+          "value": 19226
+        },
+        {
+          "id": "COMP",
+          "label": "僱員薪酬",
+          "unit": "HK$ million",
+          "value": 16998
+        },
+        {
+          "id": "GS",
+          "label": "盈餘總額",
+          "unit": "HK$ million",
+          "value": 2842
+        },
+        {
+          "id": "HC",
+          "label": "公司數目",
+          "unit": "Number",
+          "value": 2439
+        },
+        {
+          "id": "PE_ASEA",
+          "label": "從業人數",
+          "unit": "Number",
+          "value": 28333
+        }
+      ]
     }
   }
 };

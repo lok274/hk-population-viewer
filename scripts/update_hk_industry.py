@@ -13,8 +13,18 @@ from update_us_economy import download
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'export default '
 TARGET = ROOT / 'dist' / 'industry-auto-data.js'
-SECTIONS = 'CDEGHIJKLMNPQRS'
-TABLES = {'610-72001', '630-76001', '635-74002', '625-76101', '640-75101', '645-75001', '615-73031', '660-78001'}
+SECTIONS = 'CDEFGHIJKLMNPQRS'
+TABLES = {'610-72001', '630-76001', '635-74002', '625-76101', '640-75101', '645-75001', '615-73031', '660-78001', '615-73012', '615-73051', '615-73001', '615-73002'}
+SUMMARY_SPECS = {
+    'F': ('615-73001', 'ind_ASBCRE_F', 'Construction', 'Selected statistics for all companies in the industry section of construction', (
+        ('TR', '總收益', 'HK$ million'), ('OE', '經營開支', 'HK$ million'), ('IVA', '行業增加價值', 'HK$ million'),
+        ('COMP_LAB', '僱員薪酬及只供應勞工的分判費用', 'HK$ million'), ('GS', '盈餘總額', 'HK$ million'),
+        ('HC', '公司數目', 'Number'), ('PE_D_ASEA', '直接從業人數', 'Number'))),
+    'M': ('615-73002', 'ind_ASBCRE_711', 'Architectural, Surveying and Engineering Services Industry', 'Selected statistics for all companies in the industry group of architectural, surveying and engineering services', (
+        ('TR', '總收益', 'HK$ million'), ('OE', '經營開支', 'HK$ million'), ('IVA', '行業增加價值', 'HK$ million'),
+        ('COMP', '僱員薪酬', 'HK$ million'), ('GS', '盈餘總額', 'HK$ million'),
+        ('HC', '公司數目', 'Number'), ('PE_ASEA', '從業人數', 'Number'))),
+}
 
 
 def read_module(path):
@@ -62,6 +72,7 @@ def main():
             if data['header'].get('title') != expected_title:
                 raise ValueError(f'{table}: table title changed')
             matching = [r for r in data['dataSet'] if r.get('IND') == group['id'] and r.get('freq') == 'Y'
+                        and (table != '615-73012' or (r.get('GVCW_GRP') == '' and r.get('GVCW_GRPDesc') == 'Total'))
                         and (table != '660-78001' or r.get('ENT') == 'ent_SMW_ALL')]
             years = {r.get('period') for r in matching}
             if not years or any(not isinstance(y, str) or len(y) != 4 or not y.isdigit() for y in years):
@@ -96,6 +107,29 @@ def main():
                 by_table.setdefault(group['metrics'][0]['sourceId'], set()).add(candidate[section][group['id']]['period'])
     if any(len(periods) != 1 for periods in by_table.values()):
         raise ValueError('Some groups in the same table have different latest years')
+    summaries = {}
+    for section, (table, group_id, label, title, specs) in SUMMARY_SPECS.items():
+        data = tables[table]
+        if data['header'].get('title') != title:
+            raise ValueError(f'{table}: summary title changed')
+        rows = [r for r in data['dataSet'] if r.get('IND') == group_id and r.get('freq') == 'Y']
+        years = {r.get('period') for r in rows}
+        if not years or any(not isinstance(y, str) or len(y) != 4 or not y.isdigit() for y in years):
+            raise ValueError(f'{table}: unexpected summary years')
+        year = max(years)
+        if section in old.get('summaries', {}) and year < old['summaries'][section]['period']:
+            raise ValueError(f'{table}: summary older than snapshot')
+        metrics = []
+        for series, name, unit in specs:
+            matches = [r for r in rows if r.get('period') == year and r.get('sv') == series and r.get('svDesc') == unit]
+            if len(matches) != 1 or matches[0].get('INDDesc') != label or matches[0].get('sd_value') != '':
+                raise ValueError(f'{table}/{series}: summary definition or footnote changed')
+            value = matches[0].get('figure')
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
+                raise ValueError(f'{table}/{series}: missing or suppressed summary value')
+            metrics.append({'id': series, 'label': name, 'unit': unit, 'value': value})
+        summaries[section] = {'period': year, 'table': table, 'metrics': metrics}
+    candidate['summaries'] = summaries
     if candidate == old:
         print('C&SD industry tables validated; no observations changed.')
         return
