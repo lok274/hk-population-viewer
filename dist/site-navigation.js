@@ -34,10 +34,10 @@ const regions = [
     ]
   },
   {
-    id: 'us', label: '美國', english: 'United States', summary: '十個主題的全國經濟數據', href: './us-economy.html',
+    id: 'us', label: '美國', english: 'United States', summary: '全國經濟、行業、各州及社會數據', href: './us-economy.html',
     map: {longitude: -98.58, latitude: 39.83, shape: 'USA'},
-    previewTopics: ['GDP', '物價', '就業', '消費', '貿易', '利率', '財政'], previewButton: '進入美國經濟頁 →',
-    previewTargets: {GDP: '經濟產出', 消費: '收入與消費', 財政: '聯邦財政'},
+    previewTopics: ['GDP', '物價', '就業', '消費', '貿易', '利率', '財政', '行業'], previewButton: '進入美國經濟頁 →',
+    previewTargets: {GDP: '經濟產出', 消費: '收入與消費', 財政: '聯邦財政', 行業: '美國行業發展'},
     topics: [
       ['公共衛生', './us-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './us-society.html#transport', '交通 運輸 基建'],
@@ -50,6 +50,7 @@ const regions = [
       ['人口與家庭', './us-society.html#population', '住戶 家庭'],
       ['美國經濟', './us-economy.html', '經濟'],
       ['美國各州經濟', './us-states.html', '州份 州 GDP 失業 價格 住宅 比較'],
+      ['美國行業發展', './us-industry.html', '行業 產業 製造 農業 金融 企業'],
       ['經濟產出', './us-economy.html#output', 'GDP 消費 投資 政府 淨出口'],
       ['物價', './us-economy.html#prices', '通脹 CPI PCE 食品 居住 住房 能源'],
       ['就業與工資', './us-economy.html#labour', '失業 就業 工資 製造業 醫療 教育 專業 商業 政府'],
@@ -72,7 +73,7 @@ const modules = {
     ['社會與環境', './hk-society.html']
   ],
   us: [
-    ['全國經濟', './us-economy.html'], ['各州經濟', './us-states.html'],
+    ['全國經濟', './us-economy.html'], ['各州經濟', './us-states.html'], ['行業發展', './us-industry.html'],
     ['社會與環境', './us-society.html']
   ]
 };
