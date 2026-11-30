@@ -71,6 +71,18 @@ window.US_EDUCATION_TECH = {
         64413653,
         79954302
       ]
+    },
+    {
+      "year": 2024,
+      "period": "2020–2024",
+      "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat",
+      "total": 230807303,
+      "categories": [
+        23992410,
+        60094716,
+        64356961,
+        82363216
+      ]
     }
   ],
   "research": {
