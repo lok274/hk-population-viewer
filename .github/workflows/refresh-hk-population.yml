@@ -67,7 +67,7 @@ jobs:
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title 'Refresh Hong Kong population observations' \
-            --body 'Updates annual mid-year population, sex and age groups from C&SD table 110-01001. Review periods, sources, provisional status and rounding before merging. Usual/mobile resident snapshots remain manually maintained.'; then
+            --body 'Updates annual mid-year population, sex and age groups from C&SD table 110-01001. Review periods, sources, provisional status and rounding before merging. Usual and mobile residents are updated separately from population announcements.'; then
             echo '::error::Could not open the data PR. The validated snapshot is available as an artifact.'
             exit 1
           fi
