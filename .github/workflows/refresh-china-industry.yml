@@ -1,0 +1,86 @@
+name: Refresh mainland China industry data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-china-industry.yml'
+      - 'scripts/update_china_industry.py'
+      - 'scripts/china-industry-yearbook-2025.json'
+      - 'dist/china-industry-snapshot.js'
+  schedule:
+    - cron: '12 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-china-industry
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Read official industry sources
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_china_industry.py --write
+          result=$?
+          set -e
+          if ! git diff --quiet -- dist/china-industry-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: china-industry-snapshot
+          path: dist/china-industry-snapshot.js
+          if-no-files-found: error
+      - name: Propose data update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/china-industry/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A China industry PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/china-industry/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/china-industry-snapshot.js
+          git commit -m 'Refresh mainland China industry data'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對中國內地行業數據更新' \
+            --body '請核對國家統計局來源、行業定義、期間、單位、初步或最終版本及修訂；製造業是工業子項，工資數據不代表所有就業人口。年鑑圖片有變時必須人手重新核對，更新手錄表及雜湊，不可直接當成數字已更新。來源失敗時保留原值，詳見執行記錄。'; then
+            echo '::error::Could not create the PR; candidate remains in the artifact.'
+            exit 1
+          fi
+      - name: Report unavailable sources
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one official source failed; previous data were retained.'
+          exit 1

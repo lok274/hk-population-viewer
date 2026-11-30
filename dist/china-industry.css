@@ -1,0 +1,8 @@
+.china-industry-page .china-industry-controls { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.china-industry-page .china-industry-controls .industry-control { flex: 1 1 13rem; }
+.china-industry-page .industry-chart .industry-bars li { grid-template-columns: minmax(4rem, 6rem) minmax(2rem, 1fr) auto; }
+.china-industry-page .industry-chart .industry-table td:nth-child(2)::before { content: '數值：'; }
+.china-industry-page .industry-case ul { padding-inline-start: 1.3rem; }
+.china-industry-page .industry-bar-track { min-width: 0; }
+.china-industry-page .industry-panel, .china-industry-page .industry-item { overflow-wrap: anywhere; }
+.china-industry-page .industry-table th, .china-industry-page .industry-table td { white-space: normal; overflow-wrap: anywhere; }

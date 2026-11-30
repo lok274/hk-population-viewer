@@ -33,10 +33,11 @@ const regions = [
     ]
   },
   {
-    id: 'cn', label: '中國內地', english: 'Mainland China', summary: '人口、經濟、民生及社會數據', href: './china.html',
+    id: 'cn', label: '中國內地', english: 'Mainland China', summary: '人口、經濟、行業及社會數據', href: './china.html',
     map: {longitude: 101, latitude: 39, shape: 'CHN'},
     topics: [
       ['中國內地概覽', './china.html', '中國 內地 大陸 人口 經濟 社會'],
+      ['中國行業總覽', './china-industry.html', '中國 行業 產業 製造 農業 工資 企業'],
       ['人口', './china.html#population', '人口 總人口 年齡 population'],
       ['經濟', './china.html#economy', 'GDP 國內生產總值 經濟增長'],
       ['民生', './china.html#livelihood', '物價 收入 消費 就業'],
@@ -88,7 +89,7 @@ const modules = {
     ['全國經濟', './us-economy.html'], ['各州經濟', './us-states.html'], ['行業發展', './us-industry.html'],
     ['社會與環境', './us-society.html']
   ],
-  cn: [['中國概覽', './china.html']]
+  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html']]
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
