@@ -11,6 +11,11 @@ on:
       - 'scripts/update_china_economy.py'
       - 'scripts/update_china_society.py'
       - 'scripts/update_china_health.py'
+      - 'scripts/monitor_china_health.py'
+      - 'scripts/monitor_china_health_notices.py'
+      - 'scripts/china-health-watch.json'
+      - 'scripts/china-health-notices.json'
+      - 'dist/china-snapshot.js'
   schedule:
     - cron: '42 0 * * *'
   workflow_dispatch:
@@ -46,11 +51,15 @@ jobs:
           set +e
           python scripts/refresh_china_snapshot.py --write
           result=$?
+          python scripts/monitor_china_health.py --write
+          monitor_result=$?
+          python scripts/monitor_china_health_notices.py --write
+          notices_result=$?
           set -e
-          if ! git diff --quiet -- dist/china-snapshot.js; then
+          if ! git diff --quiet -- dist/china-snapshot.js scripts/china-health-watch.json scripts/china-health-notices.json; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
-          if [[ $result -ne 0 ]]; then
+          if [[ $result -ne 0 || $monitor_result -ne 0 || $notices_result -ne 0 ]]; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Keep validated snapshot
@@ -58,7 +67,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: china-indicator-snapshot
-          path: dist/china-snapshot.js
+          path: |
+            dist/china-snapshot.js
+            scripts/china-health-watch.json
+            scripts/china-health-notices.json
           if-no-files-found: error
       - name: Propose data update
         if: steps.refresh.outputs.changed == 'true'
@@ -75,13 +87,13 @@ jobs:
           branch="automation/china-indicators/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/china-snapshot.js
+          git add -- dist/china-snapshot.js scripts/china-health-watch.json scripts/china-health-notices.json
           git commit -m 'Refresh mainland China indicators'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '更新中國內地人口、經濟及社會指標' \
-            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。如衛生公報候選來自山西省衛健委轉載，須另核對國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
+            --title '核對中國內地數據及衛生公報變動' \
+            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。衛生公報監測檔的網址或雜湊改變只代表文件變動，不代表統計數據一定修訂；請核對原文。如候選來自山西省衛健委轉載，須另核對國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
             echo '::error::Could not open the PR; the candidate snapshot is available as an artifact.'
             exit 1
           fi
