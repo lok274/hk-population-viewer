@@ -3,7 +3,7 @@ export default {
     "ind_ASIP_10_11_12": {
       "period": "2025",
       "values": {
-        "compensation": 9007,
+        "compensation": 9006,
         "grossSurplus": 6038,
         "companies": 1363,
         "operatingExpenses": 33293,
