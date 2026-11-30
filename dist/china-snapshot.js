@@ -1,0 +1,120 @@
+// 固定快照；來源與期間按每個指標分別保存。
+const annual = 'https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html';
+const quarter = 'https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261020_1965658.html';
+const month = 'https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html';
+const income = 'https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965612.html';
+const rd = 'https://www.stats.gov.cn/sj/zxfb/202610/t20261016_1965512.html';
+const insurance = 'https://www.nhsa.gov.cn/art/2026/7/16/art_7_21451.html';
+const health = 'https://www.nhc.gov.cn/guihuaxxs/c100133/202608/1b45959033524f48867d90e822be5394/files/2025%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260828105402342.pdf';
+const education = 'https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html';
+
+export const chinaSnapshot = {
+  checkedAt: '2026-11-30',
+  geographyNote: '此頁統計涵蓋中國大陸31個省、自治區、直轄市；不包括香港、澳門及台灣。人口另包括現役軍人，並不包括居住在大陸的港澳台居民及外籍人員。',
+  populationNote: '人口為各年年末數，以萬人為單位。2011–2019年已按第七次人口普查結果修訂；2020年年末數與2020年11月1日普查時點數不同。',
+  highlights: {
+    gdpGrowth: { value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '第三季按年實質增長，不是首三季累計增長。' },
+    cpi: { value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '居民消費價格按年變動。' }
+  },
+  topics: [
+    {
+      id: 'population', title: '人口結構',
+      description: '年齡、性別及城鄉分項按年末人口統計；不同分類不可互相加總。',
+      series: [
+        { id: 'age-0-15', label: '0–15歲', value: 23015, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'age', description: '年末人口，含不滿16周歲。' },
+        { id: 'age-16-59', label: '16–59歲', value: 85136, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'age', description: '年末人口，含不滿60周歲。' },
+        { id: 'age-60-plus', label: '60歲及以上', value: 32338, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'age', description: '年末人口；其中65歲及以上為22365萬人，不能與60歲以上再相加。' },
+        { id: 'male', label: '男性', value: 71685, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'sex', description: '年末人口。' },
+        { id: 'female', label: '女性', value: 68804, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'sex', description: '年末人口。' },
+        { id: 'urban-population', label: '城鎮常住人口', value: 95380, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'residence', description: '按常住地分組，年末數。' },
+        { id: 'rural-population', label: '鄉村常住人口', value: 45109, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'residence', description: '按常住地分組，年末數。' },
+        { id: 'births', label: '全年出生人口', value: 792, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年出生人數。' },
+        { id: 'deaths', label: '全年死亡人口', value: 1131, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年死亡人數。' }
+      ]
+    },
+    {
+      id: 'economy', title: '經濟與就業',
+      description: '季度國內生產總值（GDP）金額按現價；增長按不變價與上年同期比較。',
+      series: [
+        { id: 'gdp-annual', label: '全年現價GDP', value: 1401879, unit: '億元人民幣', period: '2025', status: '初步核算', sourceUrl: annual, description: '全年的現價總量，不是季度數字。' },
+        { id: 'gdp-annual-growth', label: '全年實質GDP增長', value: 5.0, unit: '%', period: '2025', status: '初步核算', sourceUrl: annual, description: '與上年比較，按不變價格計算，不是季度增長。' },
+        { id: 'gdp-quarter-growth', label: '第三季實質GDP按年增長', value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '與上年同一季度比較，不是季度累計或年率化。' },
+        { id: 'gdp-quarter', label: '第三季現價GDP', value: 375367, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '當季現價，不是前三季累計。' },
+        { id: 'primary-gdp', label: '第一產業增加值', value: 27472, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價，三次產業可能因四捨五入而與總額略有差異。' },
+        { id: 'secondary-gdp', label: '第二產業增加值', value: 133349, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價。' },
+        { id: 'tertiary-gdp', label: '第三產業增加值', value: 214546, unit: '億元人民幣', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, group: 'gdp-industries', description: '當季現價。' },
+        { id: 'urban-unemployment', label: '城鎮調查失業率', value: 5.1, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '只涵蓋城鎮調查範圍，不能視為包括全部農村人口的失業率。' },
+        { id: 'employment', label: '年末全國就業人員', value: 72504, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, description: '年末就業人員數，與月度城鎮失業率不是同一口徑。' },
+        { id: 'exports', label: '貨物出口', value: 27905, unit: '億元人民幣', period: '2026-10', status: '已公布', sourceUrl: month, group: 'trade', description: '當月貨物出口，原始來源為海關總署。' },
+        { id: 'imports', label: '貨物進口', value: 20778, unit: '億元人民幣', period: '2026-10', status: '已公布', sourceUrl: month, group: 'trade', description: '當月貨物進口，原始來源為海關總署。' }
+      ]
+    },
+    {
+      id: 'living', title: '物價與居民收入',
+      description: '物價是與上年同月比較；收入為2026年首三季累計的人均金額，並非每月薪金。',
+      series: [
+        { id: 'cpi', label: '居民消費價格按年變動', value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '全國居民消費價格同比增幅。' },
+        { id: 'cpi-core', label: '核心消費價格按年變動', value: 0.8, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '扣除食品和能源後的同比變動。' },
+        { id: 'income-national', label: '全國居民人均可支配收入', value: 34230, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, description: '前三季累計平均數，並非全年或月薪；不等於中位數。' },
+        { id: 'income-urban', label: '城鎮居民人均可支配收入', value: 44945, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, group: 'income-region', description: '前三季累計，按常住地劃分。' },
+        { id: 'income-rural', label: '農村居民人均可支配收入', value: 18809, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, group: 'income-region', description: '前三季累計，按常住地劃分。' },
+        { id: 'income-median', label: '全國居民人均可支配收入中位數', value: 28388, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, description: '前三季累計中位數；不是平均數，也不是個人月薪。' }
+      ]
+    },
+    {
+      id: 'education', title: '教育',
+      description: '教育人數與不同比率的定義不同；義務教育鞏固率不等同高中毛入學率。',
+      series: [
+        { id: 'compulsory-retention', label: '九年義務教育鞏固率', value: 96.1, unit: '%', period: '2025', status: '已公布', sourceUrl: education, description: '當屆初中畢業班學生數與其入讀小一時人數之比，不等於升學率。' },
+        { id: 'high-school-enrollment', label: '高中階段毛入學率', value: 92.0, unit: '%', period: '2025', status: '已公布', sourceUrl: education, description: '不限年齡的高中階段在校生數與15–17歲人口之比，並非同齡人實際就讀比例。' },
+        { id: 'primary-students', label: '小學在校生', value: 10178.29, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '年內在校生；不同教育階段分別統計。' },
+        { id: 'junior-students', label: '初中在校生', value: 5509.34, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '年內在校生。' },
+        { id: 'senior-students', label: '普通高中在校生', value: 3039.50, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '普通高中，不包括所有中等職業教育。' },
+        { id: 'tertiary-students', label: '普通及職業本專科在校生', value: 3953.96, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '普通及職業本科、專科在校生，不包括研究生。' },
+        { id: 'years-schooling', label: '16–59歲人口平均受教育年限', value: 11.3, unit: '年', period: '2025', status: '初步數字', sourceUrl: annual, description: '指定年齡組的平均值。' }
+      ]
+    },
+    {
+      id: 'health', title: '健康與醫療',
+      description: '醫療人員和床位為年末存量；診療是全年人次，不是獨立病人數。',
+      series: [
+        { id: 'life-expectancy', label: '居民人均預期壽命', value: 79.25, unit: '歲', period: '2025', status: '已公布', sourceUrl: health, description: '國家衛生健康委員會公報所列，反映當年死亡率，不是每個人的實際壽命。' },
+        { id: 'doctors', label: '執業醫師及執業助理醫師', value: 530.6, unit: '萬人', period: '2025', status: '已公布', sourceUrl: health, group: 'health-workers', description: '年末醫療衛生技術人員的部分類別。' },
+        { id: 'nurses', label: '註冊護士', value: 606.2, unit: '萬人', period: '2025', status: '已公布', sourceUrl: health, group: 'health-workers', description: '年末醫療衛生技術人員的部分類別。' },
+        { id: 'beds', label: '醫療衛生機構床位', value: 1004.0, unit: '萬張', period: '2025', status: '已公布', sourceUrl: health, description: '年末全部醫療衛生機構床位；不等於醫院床位。' },
+        { id: 'health-visits', label: '全年總診療', value: 106.5, unit: '億人次', period: '2025', status: '已公布', sourceUrl: health, description: '一年內診療人次，同一人可多次就診。' },
+        { id: 'medical-insurance', label: '參加基本醫療保險', value: 133069.39, unit: '萬人', period: '2025', status: '已公布', sourceUrl: insurance, description: '年末參保人數，採國家醫療保障局後來發布的公報。' }
+      ]
+    },
+    {
+      id: 'environment', title: '環境與能源',
+      description: '空氣質素依監測城市統計；清潔能源的官方定義包括天然氣，不等同可再生能源。',
+      series: [
+        { id: 'pm25', label: '監測城市PM2.5年均濃度', value: 28.0, unit: '微克／立方米', period: '2025', status: '初步數字', sourceUrl: annual, description: '339個地級及以上監測城市的年平均濃度，不是每個城市皆相同。' },
+        { id: 'air-quality', label: '空氣質量達標城市比例', value: 72.6, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, description: '339個受監測地級及以上城市，不是土地面積比例。' },
+        { id: 'water-quality', label: '地表水優良斷面比例', value: 91.4, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, description: '3641個國家考核斷面中，水質達I–III類的比例。' },
+        { id: 'coal-share', label: '煤炭佔能源消費比例', value: 51.4, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, group: 'energy-share', description: '按能源消費總量計算。' },
+        { id: 'clean-energy-share', label: '清潔能源佔能源消費比例', value: 30.4, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, group: 'energy-share', description: '官方分類包括天然氣、水電、核電、風電及太陽能；天然氣是化石能源。兩個顯示項目不是完整能源組合。' },
+        { id: 'energy-total', label: '全年能源消費總量', value: 61.7, unit: '億噸標準煤', period: '2025', status: '初步核算', sourceUrl: annual, description: '不同能源按標準煤折算的總量，不是實際燃燒煤炭的重量。' }
+      ]
+    },
+    {
+      id: 'technology', title: '科技與研究',
+      description: '研發支出為當年金額；有效專利是年末存量。',
+      series: [
+        { id: 'rd-spending', label: '研究與試驗發展經費', value: 39288.2, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, description: '全年研發支出，採較後發布的科技經費統計公報。' },
+        { id: 'rd-gdp-share', label: '研發經費佔GDP比例', value: 2.8, unit: '%', period: '2025', status: '已公布', sourceUrl: rd, description: '研發支出與當年現價GDP的比例。' },
+        { id: 'valid-patents', label: '年末有效發明專利', value: 631.8, unit: '萬件', period: '2025', status: '初步數字', sourceUrl: annual, description: '年末在中國有效的存量，包括境內及境外權利人，不是當年新增授權量；原始資料來自國家知識產權局。' }
+      ]
+    },
+    {
+      id: 'culture', title: '文化與出行',
+      description: '圖書館為年末機構數，旅遊數據是全年出遊人次。',
+      series: [
+        { id: 'public-libraries', label: '公共圖書館', value: 3253, unit: '間', period: '2025', status: '初步數字', sourceUrl: annual, description: '全國公共圖書館數；來源文化和旅遊部。' },
+        { id: 'domestic-trips', label: '國內出遊', value: 65.2, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年出遊人次，同一人可計多次；來源文化和旅遊部。' },
+        { id: 'rail-passengers', label: '鐵路客運量', value: 46.0, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年鐵路旅客運輸量；同一人可計多次。' }
+      ]
+    }
+  ]
+};

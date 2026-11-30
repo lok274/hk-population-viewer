@@ -37,20 +37,47 @@ function usMetrics() {
     metric('聯邦基金目標區間', rate.format(lo.value) + '–' + rate.format(hi.value) + '%', `${lo.period} 生效`, lo.sourceUrl),
   ];
 }
-function selectRegion(id) {
+function chinaMetrics(chinaSnapshot, chinaPopulation) {
+  const labels = {population: '年末人口', gdpGrowth: '實質 GDP 增長', cpi: '居民消費價格變動'};
+  const formatter = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 6});
+  return Object.entries(labels).map(([key, label]) => {
+    const item = key === 'population' ? {...chinaPopulation.population.at(-1), unit: '萬人'} : chinaSnapshot.highlights[key];
+    const value = item.value === null ? '未有數據' : formatter.format(item.value) + ' ' + item.unit;
+    return metric(label, value, `${item.period} · ${item.status}`, item.sourceUrl);
+  });
+}
+let selectionVersion = 0;
+async function selectRegion(id) {
   const region = window.siteRegions.find(item => item.id === id);
   if (!region) return;
+  const selectedVersion = ++selectionVersion;
   preview.dataset.selectedRegion = id;
   document.querySelector('#preview-title').textContent = `${region.label} ${region.english}`;
   document.querySelector('#preview-description').textContent = region.summary;
   document.querySelector('#preview-code').textContent = region.id.toUpperCase();
-  try { metrics.replaceChildren(...(id === 'hk' ? hkMetrics() : id === 'us' ? usMetrics() : [])); }
-  catch { const p = document.createElement('p'); p.textContent = '摘要暫未能載入，可進入資料頁查看。'; metrics.replaceChildren(p); }
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
     link.setAttribute('aria-label', `選取${item.label}，查看摘要`);
   });
+  try {
+    if (id === 'cn') {
+      const loading = document.createElement('p');
+      loading.textContent = '正在載入中國內地摘要…';
+      metrics.replaceChildren(loading);
+      const [snapshot, population] = await Promise.all([
+        import('./china-snapshot.js?v=20261130-china'),
+        import('./china-population-snapshot.js')
+      ]);
+      if (selectedVersion !== selectionVersion) return;
+      metrics.replaceChildren(...chinaMetrics(snapshot.chinaSnapshot, population.chinaPopulation));
+      return;
+    }
+    metrics.replaceChildren(...(id === 'hk' ? hkMetrics() : id === 'us' ? usMetrics() : []));
+  } catch {
+    if (selectedVersion !== selectionVersion) return;
+    const p = document.createElement('p'); p.textContent = '摘要暫未能載入，可進入資料頁查看。'; metrics.replaceChildren(p);
+  }
 }
 selectRegion('hk');
 document.querySelector('[data-world-map]').addEventListener('map-ready', () => selectRegion(preview.dataset.selectedRegion));
