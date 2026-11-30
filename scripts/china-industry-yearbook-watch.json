@@ -1,4 +1,15 @@
 {
   "checkedThroughYear": 2024,
-  "candidates": []
+  "candidates": [
+    {
+      "year": 2025,
+      "indexUrl": "https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm",
+      "indexSha256": "58ddf282fad933b7db093d10eb7c8baf1e6165772cf2553cc4362dfa23f3b377",
+      "tocUrl": "https://www.stats.gov.cn/sj/ndsj/2025/left.htm",
+      "tocSha256": "235dfc3fbea4fd4041ffdc9b648510618d92728491fde078f5a308bcafb97cd0",
+      "valueSource": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-06.jpg",
+      "valueSha256": "e4e58c1bd54623b04aa2c37e761e46ae65121383e4d15da88bfb6666041c5fdf",
+      "status": "新年鑑線索，數字須人工核對"
+    }
+  ]
 }
