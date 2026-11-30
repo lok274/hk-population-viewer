@@ -2,7 +2,7 @@ name: Check Hong Kong industry case reports
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-hk-aec-20261130]
     paths:
       - '.github/workflows/refresh-hk-case-reports.yml'
       - 'scripts/update_hk_case_reports.py'
@@ -11,12 +11,10 @@ on:
       - 'scripts/extract_hk_cases_a_g.py'
       - 'scripts/extract_hk_cases_h_m.py'
       - 'scripts/extract_hk_cases_n_u.py'
-  schedule:
-    - cron: '7 1 * * *'
   workflow_dispatch:
 
 concurrency:
-  group: refresh-hk-case-reports
+  group: verify-hk-aec-20261130
   cancel-in-progress: false
 
 permissions:
@@ -24,7 +22,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-hk-aec-20261130'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -90,15 +88,15 @@ jobs:
         if: steps.changed.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-hk-aec-20261130
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/hk-case-reports/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/verify-hk-aec/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A report review PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/hk-case-reports/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/verify-hk-aec/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- scripts/hk_case_reports_candidates.json scripts/hk_listed_case_reports.json
@@ -108,7 +106,7 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title 'Review new Hong Kong industry case reports' \
+            --title '[隔離驗證，請勿合併] Review Hong Kong case figures' \
             --body 'Official report candidates require human review. These files do not update or publish website case figures. Check the issuer, fiscal period, consolidation, audited values, restatements, source pages and explanations before separately updating a case. If a source failed, consult the workflow log; other sources may still have candidates.'
       - name: Report incomplete source checks
         if: always() && (steps.institutions.outcome == 'failure' || steps.listed.outcome == 'failure' || steps.dependency.outcome == 'failure' || steps.extract.outcome == 'failure' || steps.extract_ag.outcome == 'failure' || steps.extract_hm.outcome == 'failure' || steps.extract_nu.outcome == 'failure')
