@@ -2,7 +2,7 @@ export default {
   "kg": [
     {
       "year": 2020,
-      "schools": 1045,
+      "schools": 1046,
       "ratio": 8.1,
       "ratioStatus": "表列數字"
     },
