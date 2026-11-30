@@ -2,7 +2,7 @@ name: Refresh Hong Kong technology statistics
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-hk-data-update]
     paths:
       - '.github/workflows/refresh-hk-technology.yml'
       - 'scripts/update_hk_technology.py'
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-hk-technology
+  group: verify-hk-data-update-isolated
   cancel-in-progress: false
 
 permissions:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-hk-data-update'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -50,15 +50,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-hk-data-update
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/hk-technology/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/hk-technology-verification/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A data PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/hk-technology/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/hk-technology-verification/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/technology-statistics.js
@@ -66,8 +66,8 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title 'Refresh Hong Kong technology statistics' \
-            --body 'Updates C&SD annual R&D expenditure and personnel statistics. Review periods, values, status and sources before merging.'; then
+            --title '[隔離驗證，請勿合併] Refresh Hong Kong technology statistics' \
+            --body 'Temporary isolated verification PR. Do not merge. The base has a deliberately altered value; this restores official data.'; then
             echo '::error::Could not open the data PR. The validated snapshot is available as an artifact.'
             exit 1
           fi
