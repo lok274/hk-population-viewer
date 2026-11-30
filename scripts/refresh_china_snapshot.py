@@ -29,13 +29,20 @@ def collect(source):
             return name, None, 'Last official bulletin URL is missing'
         cmd.extend(['--previous-url', match.group(1)])
     env = {**os.environ, 'PYTHONUTF8': '1'}
-    try:
-        result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', env=env, timeout=180)
-        if result.returncode:
-            return name, None, result.stderr.strip() or f'exit {result.returncode}'
-        return name, result.stdout, None
-    except (OSError, subprocess.TimeoutExpired, UnicodeError) as error:
-        return name, None, str(error)
+    for attempt in range(2):
+        try:
+            result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', env=env, timeout=180)
+            if not result.returncode:
+                return name, result.stdout, None
+            error = result.stderr.strip() or f'exit {result.returncode}'
+            transient = any(marker in error.lower() for marker in ('urlopen error', 'http error 500', 'http error 502', 'http error 503', 'http error 504', 'http error 429', 'timed out'))
+        except (OSError, subprocess.TimeoutExpired, UnicodeError) as exc:
+            error = str(exc)
+            transient = isinstance(exc, (OSError, subprocess.TimeoutExpired))
+        if attempt == 0 and transient:
+            print(f'Retrying {name} after a connection failure', file=sys.stderr)
+            continue
+        return name, None, error
 
 
 def main():
