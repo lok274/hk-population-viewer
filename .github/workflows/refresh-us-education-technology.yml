@@ -2,7 +2,7 @@ name: Refresh US education and research
 
 on:
   push:
-    branches: [main]
+    branches: [codex/us-education-verification]
     paths:
       - '.github/workflows/refresh-us-education-technology.yml'
       - 'scripts/update_us_education_technology.py'
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-us-education-technology
+  group: refresh-us-education-technology-verification
   cancel-in-progress: false
 
 permissions:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/us-education-verification'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -57,7 +57,7 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/us-education-verification
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
             --jq '.[] | select(.headRefName | startswith("automation/us-education-technology/")) | .url')
