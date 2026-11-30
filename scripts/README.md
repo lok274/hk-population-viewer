@@ -23,3 +23,11 @@ GitHub Actions 的 **Refresh U.S. state data** 每日香港時間上午 7:37 執
 GitHub Actions 每日香港時間早上 7:57 分別檢查香港及美國資料，有變動才建立地區 PR，審核合併後由 Pages 發布。香港涵蓋溫室氣體、天文台氣溫、非山火空氣污染、用電、住戶、出生時預期壽命、警方整體罪案及公共圖書館借出資料；美國涵蓋溫室氣體、本土 48 州全年平均氣溫、電力事業規模發電來源、全國人口、年齡分布、五年期住戶人數、公共交通、預期壽命、暴力罪案及國家公園系統休閒到訪人次。國家公園採 NPS 年度摘要的曆年休閒到訪估算及原有百萬人次精度，涵蓋歷史景點及紀念地，不是獨立訪客人數；檢查摘要標題年份與數值所屬年份一致。交通數字加總運輸部 NTD 同一報告年度的 `Annual Total` 登車人次，各機構使用自身財政年度；核對所有列都有數值，不能把平均日人次一併加總。香港交通及政府開支、美國史密森學會到訪人次仍為手動快照；美國政府財政卡另連至既有經濟數據排程。執行 `python scripts/update_society.py --region hk` 或 `--region us` 下載及核對候選資料；加 `--write` 才寫入該地頁面。來源故障、期間倒退、單位或欄位不符時失敗並保留原頁面。
 
 美國排放、罪案及預期壽命由獨立工作檢查：`python -m pip install pypdf==6.1.0`，然後分別執行 `python scripts/update_us_ghg.py`、`python scripts/update_us_crime.py` 和 `python scripts/update_us_health.py`；加 `--write` 才更新頁面。排放讀取 EPA 最終清單表 ES-2 的總排放，保留最近五個實際年份並重新核對歷史修訂；不含土地使用及林業的排放與吸收。2025 年最終報告截至 2023 年，EPA 年度索引仍指向舊版時保留該報告。程式檢查 EPA 的 `1990-YYYY` 年度索引尋找較新的最終完整報告；罪案從 FBI 相同命名的年度報告擷取全國暴力罪案估計；預期壽命由 CDC FastStats 官方葡萄牙語網域讀取最終死亡統計及來源。若機構改變網址、表格或只在其他位置發布，需要人工更新程式。報告工作與其他資料分開，但共用美國頁面及 PR；已有美國資料 PR 時新候選檔保留為 Actions artifact，待現有 PR 合併後再檢查。
+
+## 更新美國行業資料
+
+**Refresh U.S. industry data** 每日香港時間上午 8:07 檢查，有變動才建立待審 PR，合併後由 Pages 發布。`python scripts/update_us_industry.py --check` 檢查現有快照；`--dry-run` 實際下載及核對候選資料；`--write` 在全部來源成功、候選資料通過驗證且有變動時以原子方式寫入 `dist/us-industry-snapshot.js`。來源失敗、格式不符或最新期間倒退時保留舊檔。已有行業更新 PR 時新候選檔留在執行記錄的 artifact，不覆蓋現有 PR。
+
+BEA SAGDP2 使用 `00000` 的 United States 行而不是各州加總，保留十年現價增加值；比重以同年同表全國總值計算。按 [BEA 原表註解](https://apps.bea.gov/iTable/index.html?Area=XX&Drill=1&Major_Area=3&Rank=1&State=06000&Statistic=81&TableId=505&Unit_Of_Measure=levels&Year=2024&YearBegin=-1&Year_End=-1&appid=70&nRange=5&stepnum=40)，美國行的政府及全行業總額包含海外聯邦軍事及文職活動，與州份加總不同。各行業對照由表列行號和名稱雙重核對。BLS QCEW 使用全國私人僱主、NAICS 兩位數行業的五年年度資料，分別保留年平均受保障職位數和每份職位平均年薪；不含自僱，私營教育及醫療與整個教育或醫療行業不同。政府行業不強行對應 QCEW。
+
+實質行業增長目前只取 BEA 2026 年年度更新報告表 10 的 2021–2025 官方數字，更新器只檢查同一報告有否修正，**不會自動發現下一份年度報告**；須人工找新報告、核對表格和修改 `GROWTH_URL` 及解析規則。不要用 BEA 表列的「對 GDP 增長貢獻（百分點）」冒充行業實質增長率，亦不要以四捨五入的鏈式美元重算。企業或機構案例另以原始來源人工維護，不由此排程更新。

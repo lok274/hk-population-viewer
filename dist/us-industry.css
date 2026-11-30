@@ -1,0 +1,43 @@
+.us-industry-page .industry-control { display: grid; gap: .4rem; margin: 1.2rem 0; max-width: 23rem; font-weight: 700; }
+.us-industry-page .industry-control select { min-height: 48px; width: 100%; padding: .65rem; border: 1px solid #547468; border-radius: .6rem; background: #fff; color: #143e35; font: inherit; font-size: max(1rem, 1em); }
+.us-industry-page .industry-panel, .us-industry-page .industry-item { background: #fff; color: #143e35; color-scheme: light; border: 1px solid #d4e6dc; border-radius: 1rem; padding: clamp(1rem, 2vw, 1.4rem); }
+.us-industry-page .industry-panel h3, .us-industry-page .industry-item h3 { color: #143e35; margin: 0 0 .45rem; }
+.us-industry-page .industry-panel p, .us-industry-page .industry-item p { line-height: 1.65; }
+.us-industry-page .industry-panel a, .us-industry-page .industry-item a { color: #006c51; text-underline-offset: .18em; }
+.us-industry-page .industry-index { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.us-industry-page .industry-index a { display: inline-flex; align-items: center; min-height: 44px; border-radius: .65rem; padding: .45rem .75rem; background: #e5f4eb; color: #143e35; font-weight: 700; text-decoration: none; }
+.us-industry-page .industry-index a:hover { background: #cae9d8; }
+.us-industry-page .industry-list { display: grid; gap: .85rem; }
+.us-industry-page .industry-item { scroll-margin-top: 8rem; }
+.us-industry-page .industry-item > details > summary, .us-industry-page .industry-panel summary, .us-industry-page .industry-chart summary { cursor: pointer; padding: .7rem 0; font-weight: 700; }
+.us-industry-page .industry-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .8rem; margin-top: 1rem; }
+.us-industry-page .industry-chart, .us-industry-page .industry-case { min-width: 0; background: #f5faf7; border: 1px solid #d4e6dc; border-radius: .8rem; padding: 1rem; }
+.us-industry-page .industry-chart h4 { margin: 0 0 .4rem; color: #143e35; font-size: 1rem; }
+.us-industry-page .industry-chart p { margin: .4rem 0; color: #48695f; }
+.us-industry-page .industry-chart .industry-latest { color: #143e35; font-weight: 700; }
+.us-industry-page .industry-bars { list-style: none; padding: 0; display: grid; gap: .55rem; margin: 1rem 0; }
+.us-industry-page .industry-bars li { display: grid; grid-template-columns: minmax(5rem, 12rem) minmax(3rem, 1fr) auto; gap: .6rem; align-items: center; font-size: .9rem; }
+.us-industry-page .industry-bars li > :first-child { overflow-wrap: anywhere; }
+.us-industry-page .industry-bar-track { position: relative; height: .75rem; background: #dfece4; border-radius: .2rem; }
+.us-industry-page .industry-bar-track::before { content: ''; position: absolute; inset-block: -.15rem; left: var(--zero); border-left: 1px solid #385c50; }
+.us-industry-page .industry-bar-track span { position: absolute; height: 100%; left: var(--start); width: var(--width); background: #00775b; }
+.us-industry-page .industry-bar-track span.negative { background: #a13a47; }
+.us-industry-page .industry-bar-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.us-industry-page .industry-table { overflow: auto; max-inline-size: 100%; max-block-size: 28rem; container-type: inline-size; }
+.us-industry-page .industry-table table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-variant-numeric: tabular-nums; }
+.us-industry-page .industry-table caption { text-align: left; padding: .5rem 0; font-weight: 700; }
+.us-industry-page .industry-table th, .us-industry-page .industry-table td { border-bottom: 1px solid #d4e6dc; padding: .55rem; white-space: nowrap; }
+.us-industry-page .industry-table thead { position: sticky; top: 0; z-index: 2; background: #e5f4eb; }
+.us-industry-page .industry-table tbody th { position: sticky; left: 0; background: #f5faf7; }
+.us-industry-page .industry-case { margin-top: 1rem; }
+.us-industry-page .industry-case h4 { margin: 0; color: #143e35; }
+@container (width < 34rem) {
+  .us-industry-page .industry-table table, .us-industry-page .industry-table tbody, .us-industry-page .industry-table tr, .us-industry-page .industry-table th, .us-industry-page .industry-table td { display: block; }
+  .us-industry-page .industry-table caption { display: block; inline-size: 100%; box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; }
+  .us-industry-page .industry-table thead { display: none; }
+  .us-industry-page .industry-table tbody tr { margin-bottom: .6rem; border: 1px solid #d4e6dc; }
+  .us-industry-page .industry-table tbody th { position: sticky; inset-block-start: 0; z-index: 1; }
+  .us-industry-page .industry-table td:nth-child(2)::before { content: '數值：'; font-weight: 700; }
+  .us-industry-page .industry-table td:nth-child(3)::before { content: '狀態：'; font-weight: 700; }
+}
+@media (max-width: 430px) { .us-industry-page .industry-bars li { grid-template-columns: minmax(4rem, 6.5rem) minmax(2rem, 1fr) auto; gap: .35rem; font-size: .8rem; } }

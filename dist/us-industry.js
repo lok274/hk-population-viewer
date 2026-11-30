@@ -1,0 +1,145 @@
+const metricInfo = {
+  valueAdded: {label: '現價行業增加值', unit: '百萬美元', source: 'bea', note: '現價金額；不是營收或利潤。'},
+  share: {label: '增加值佔 GDP 比例', unit: '%', source: 'bea', note: '由同期 BEA 現價行業增加值除以全國 GDP 計算，並非實質增長。'},
+  realGrowth: {label: '實質增加值按年增長', unit: '%', source: 'growth', note: '扣除價格變動；負數表示實質產出下降。此系列暫為手動快照。'},
+  employment: {label: '私營行業年度平均職位', unit: '個職位', source: 'bls', note: 'BLS QCEW 為受失業保險保障的私營職位，不包括自僱人士；一人可佔多個職位，與 BEA 口徑不同。'},
+  annualPay: {label: '私營行業平均年薪', unit: '美元／年', source: 'bls', note: 'BLS QCEW 的私營平均工資，不包括自僱人士；並非中位數或每名員工的實際薪金。'}
+};
+
+const introductions = {
+  agriculture: '種植、畜牧、林業、漁業及相關活動提供食品和原材料。',
+  mining: '採礦和能源開採提供燃料、礦石及其他原材料。',
+  utilities: '公用事業提供電力、天然氣及供水等基本服務。',
+  construction: '建造業興建、維修及改建住宅、商用建築和基建。',
+  manufacturing: '製造業把材料加工成機械、食品、藥品和其他產品。',
+  wholesale: '批發業把商品從生產商分銷給零售商及其他機構。',
+  retail: '零售業直接向消費者銷售商品，涵蓋多種商店和銷售方式。',
+  transport: '運輸及倉儲業負責貨物、乘客運送及物流儲存。',
+  information: '資訊業包括出版、電訊、媒體及相關資訊服務。',
+  finance: '金融和保險業提供借貸、投資、支付及風險保障服務。',
+  realestate: '房地產及租賃業提供物業、設備租用和相關服務。',
+  professional: '專業、科學及技術服務包括顧問、法律、工程和研發。',
+  management: '企業管理行業包括控股公司及管理企業的總部。',
+  administration: '行政支援和廢物管理服務協助機構營運及處理廢物。',
+  education: '教育服務提供學校、培訓及其他教學活動。',
+  health: '醫療及社會援助提供醫療護理及社會支援服務。',
+  arts: '藝術、娛樂及康樂業提供表演、展覽及休閒活動。',
+  hospitality: '住宿及餐飲服務包括旅館、餐館及其他食宿服務。',
+  other: '其他服務包括維修、個人服務及多類會員組織。',
+  government: '政府部門提供公共行政和公共服務；其統計範圍與私營行業有別。'
+};
+
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const number = value => Number.isFinite(value) ? new Intl.NumberFormat('en-US', {maximumFractionDigits: 4}).format(value) : '—';
+const valueText = (value, unit) => Number.isFinite(value) ? `${number(value)} ${unit}` : '—';
+const cellStatus = value => ({calculated: '根據官方數值計算', published: '官方表列', reported: '官方表列', revised: '修訂數字', preliminary: '初步數字'}[value] || (value == null || value === '' ? '—' : String(value)));
+const validSeries = list => Array.isArray(list) ? list.filter(row => Array.isArray(row) && /^\d{4}$/.test(String(row[0])) && (row[1] === null || Number.isFinite(row[1]))) : [];
+const chartData = rows => rows.filter(row => Number.isFinite(row.value));
+
+function bars(rows, unit, linking = false) {
+  const values = chartData(rows).map(row => row.value);
+  if (!values.length) return '<p>這項資料暫時沒有可顯示數字。</p>';
+  const min = Math.min(0, ...values), max = Math.max(0, ...values);
+  const range = max - min || 1, zero = -min / range * 100;
+  const items = rows.map(row => {
+    const label = linking ? `<a href="#${escapeHtml(row.id)}">${escapeHtml(row.label)}</a>` : escapeHtml(row.label);
+    const valid = Number.isFinite(row.value);
+    const position = valid ? (row.value - min) / range * 100 : zero;
+    const fill = valid ? `<span class="${row.value < 0 ? 'negative' : ''}" style="--start:${Math.min(zero, position)}%;--width:${Math.abs(position - zero)}%"></span>` : '';
+    return `<li><span>${label}</span><span class="industry-bar-track" aria-hidden="true" style="--zero:${zero}%">${fill}</span><strong class="industry-bar-value">${escapeHtml(valueText(row.value, unit))}</strong></li>`;
+  }).join('');
+  return `<ul class="industry-bars">${items}</ul>`;
+}
+
+function table(title, rows, unit) {
+  const body = rows.map(row => `<tr><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(valueText(row.value, unit))}</td><td>${escapeHtml(cellStatus(row.status))}</td></tr>`).join('');
+  return `<div class="industry-table" role="region" tabindex="0" aria-label="${escapeHtml(title)}數據表"><table><caption>${escapeHtml(title)}</caption><thead><tr><th scope="col">項目</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function sourceLink(snapshot, metric) {
+  const source = snapshot.sources?.[metric.source];
+  if (!source) return '來源資料待核對。';
+  let url;
+  try { url = new URL(source.url); } catch { return '來源資料待核對。'; }
+  if (url.protocol !== 'https:') return '來源資料待核對。';
+  return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.name)} ↗</a>${source.notes ? ` · ${escapeHtml(source.notes)}` : ''}`;
+}
+
+function renderMetric(snapshot, industry, key) {
+  const metric = metricInfo[key];
+  const data = validSeries(industry.series?.[key]);
+  const rows = data.map(([year, value, status]) => ({label: `${year} 年`, value, status})).reverse();
+  const latest = rows[0];
+  const title = `${industry.nameZh}：${metric.label}`;
+  const summary = latest ? `${latest.label} · ${valueText(latest.value, metric.unit)} · ${cellStatus(latest.status)}` : '暫無已核對數據';
+  return `<section class="industry-chart"><h4>${escapeHtml(metric.label)}</h4><p>${escapeHtml(metric.note)}</p><p class="industry-latest">${escapeHtml(summary)}</p>${bars(rows, metric.unit)}<details><summary>查看${escapeHtml(metric.label)}數據表</summary>${table(title, rows, metric.unit)}<p>${sourceLink(snapshot, metric)}</p></details></section>`;
+}
+
+function renderCase(id) {
+  const example = window.usIndustryCases?.[id];
+  if (!example) return '<section class="industry-case"><h4>機構案例</h4><p>案例資料待核對。</p></section>';
+  let url;
+  try { url = new URL(example.sourceUrl); } catch { return '<section class="industry-case"><h4>機構案例</h4><p>案例來源待核對。</p></section>'; }
+  if (url.protocol !== 'https:') return '<section class="industry-case"><h4>機構案例</h4><p>案例來源待核對。</p></section>';
+  return `<section class="industry-case"><h4>案例：${escapeHtml(example.name)}</h4><p>${escapeHtml(example.description)}</p><p>${escapeHtml(example.scope)} ${escapeHtml(example.period)}</p><p><a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(example.sourceLabel)} ↗</a></p></section>`;
+}
+
+function renderComparison(snapshot, key) {
+  const metric = metricInfo[key];
+  const entries = Object.entries(snapshot.industries);
+  const available = entries.flatMap(([, industry]) => validSeries(industry.series?.[key]));
+  const years = available.map(row => Number(row[0]));
+  const year = years.length ? Math.max(...years) : null;
+  const rows = entries.map(([id, industry]) => {
+    const observation = validSeries(industry.series?.[key]).find(row => Number(row[0]) === year);
+    return {id, label: industry.nameZh, value: observation?.[1] ?? null, status: observation?.[2] ?? '該年缺數'};
+  }).sort((a, b) => (Number.isFinite(b.value) ? b.value : -Infinity) - (Number.isFinite(a.value) ? a.value : -Infinity));
+  document.querySelector('#comparison-title').textContent = `${metric.label} · ${year ? year + ' 年' : '暫無數據'}`;
+  document.querySelector('#comparison-description').textContent = `${metric.note} ${year ? '只比較同一年。' : ''}`;
+  document.querySelector('#comparison-chart').innerHTML = bars(rows, metric.unit, true);
+  document.querySelector('#comparison-table').innerHTML = table(`${metric.label} ${year ?? ''}年`, rows, metric.unit);
+  document.querySelector('#comparison-source').innerHTML = sourceLink(snapshot, metric);
+}
+
+function openHash() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const article = document.getElementById(id);
+  if (article?.classList.contains('industry-item')) {
+    const disclosure = article.querySelector('details');
+    if (disclosure) disclosure.open = true;
+    requestAnimationFrame(() => article.scrollIntoView({block: 'start'}));
+  }
+}
+
+async function main() {
+  try {
+    const {default: snapshot} = await import('./us-industry-snapshot.js');
+    if (!snapshot || !snapshot.industries || !Object.keys(snapshot.industries).length) throw new Error('missing industry data');
+    document.querySelector('#industry-snapshot-date').textContent = `固定快照 · 數據核對日期：${snapshot.checkedAt || '見資料來源'}`;
+    const entries = Object.entries(snapshot.industries);
+    const select = document.querySelector('#industry-metric');
+    for (const [key, metric] of Object.entries(metricInfo)) select.add(new Option(metric.label, key));
+    renderComparison(snapshot, select.value);
+    select.addEventListener('change', () => renderComparison(snapshot, select.value));
+    document.querySelector('#industry-index').innerHTML = entries.map(([id, item]) => `<a href="#${escapeHtml(id)}">${escapeHtml(item.nameZh)}</a>`).join('');
+    const list = document.querySelector('#industry-list');
+    list.innerHTML = entries.map(([id, item]) => `<article class="industry-item" id="${escapeHtml(id)}"><h3>${escapeHtml(item.nameZh)}</h3><p>${escapeHtml(introductions[id] || '查看該行業的官方數據及案例。')}</p><details><summary>查看${escapeHtml(item.nameZh)}發展及案例</summary><div class="industry-detail"></div></details></article>`).join('');
+    list.addEventListener('toggle', event => {
+      if (!(event.target instanceof HTMLDetailsElement) || !event.target.open) return;
+      const detail = event.target.querySelector(':scope > .industry-detail');
+      if (!detail || detail.childElementCount) return;
+      const id = event.target.closest('.industry-item').id;
+      const industry = snapshot.industries[id];
+      detail.innerHTML = `<div class="industry-metrics">${Object.keys(metricInfo).map(key => renderMetric(snapshot, industry, key)).join('')}</div>${renderCase(id)}`;
+    }, true);
+    window.addEventListener('hashchange', openHash);
+    openHash();
+  } catch (error) {
+    document.querySelector('#industry-list').textContent = '行業數據暫時未能載入，請稍後再試。';
+    document.querySelector('#comparison-description').textContent = '行業比較暫時未能載入。';
+    console.error('Industry snapshot unavailable:', error);
+  }
+}
+
+main();

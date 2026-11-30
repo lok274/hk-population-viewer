@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#effaf6">
+  <meta name="description" content="以官方數據和企業案例，了解美國主要行業的產出、就業和工資。">
+  <title>美國行業發展｜官方統計及案例</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-industry.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261130-industry"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script defer src="./us-industry-cases.js"></script>
+  <script type="module" src="./us-industry.js"></script>
+</head>
+<body class="us-economy-page us-industry-page" data-region="us">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header">
+    <div class="global-header-inner">
+      <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+      <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./us-economy.html">美國</a></span></nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+      <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+    </div>
+  </header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+    <div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div>
+    <label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：香港、行業、利率" autocomplete="off">
+    <p data-search-status role="status"></p><ul data-search-results></ul>
+  </dialog>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title">
+      <div class="us-hero-copy"><p class="us-kicker">美國全國 · 官方統計</p><h1 id="page-title">美國行業發展</h1><p>從產出、就業及工資認識各行業。選擇指標比較，再展開行業看走勢和案例。</p><a href="./us-economy.html">← 返回美國全國經濟</a></div>
+      <p class="us-version" id="industry-snapshot-date">固定快照</p>
+    </section>
+    <noscript><p class="us-notice">開啟 JavaScript 才可查看行業圖表及詳細資料。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#compare">比較行業</a><a href="#industries">各行業及案例</a><a href="#methods">如何閱讀</a></nav>
+    <section class="us-topic" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">比較主要行業</h2>
+      <p class="us-lead">選擇一項指標比較相同年份的數字。未發布或沒有同年數字的行業不以其他年份代替。</p>
+      <div class="industry-control"><label for="industry-metric">選擇比較指標</label><select id="industry-metric"></select></div>
+      <div class="industry-panel"><h3 id="comparison-title">行業比較</h3><p id="comparison-description"></p><div id="comparison-chart"></div><details><summary>查看比較數據表及來源</summary><div id="comparison-table"></div></details><p id="comparison-source"></p></div>
+    </section>
+    <section class="us-topic" id="industries" aria-labelledby="industries-title">
+      <h2 id="industries-title">各行業及案例</h2>
+      <p class="us-lead">選擇目錄跳至行業，展開後查看年度變化、數據表和企業或機構案例。案例只說明一家機構，不能代表整個行業。</p>
+      <nav class="industry-index" aria-label="行業目錄" id="industry-index"></nav>
+      <div id="industry-list" class="industry-list"><p>正在讀取資料。</p></div>
+    </section>
+    <section class="us-topic" id="methods" aria-labelledby="methods-title"><h2 id="methods-title">如何閱讀這些數字</h2>
+      <p class="us-lead">增加值是行業產出的價值扣除中間投入，並非企業營收或盈利；實質增長扣除價格變動。BEA 地區統計中的全國數字包含海外聯邦軍事及文職活動，不等於各州相加。</p>
+      <p class="us-lead">BLS 就業及工資為失業保險保障範圍內的私營行業，不包括自僱人士；政府職位暫不在這兩項比較中。教育、醫療資料只涵蓋私營機構，與 BEA 的行業口徑不同。</p>
+      <p class="us-lead">每個系列按自己的最新可用年份顯示；官方數字可能修訂。缺數留空，不作估算。實質增長暫為手動快照。企業案例以機構自己的業務及財年為準，全球數字不能當作美國業務數字。</p>
+      <a href="./index.html">← 返回各地總覽</a>
+    </section>
+  </main>
+</body>
+</html>
