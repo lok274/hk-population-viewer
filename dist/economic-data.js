@@ -142,7 +142,7 @@ export const economy = validateEconomy({
     "year": 2026,
     "quarter": 3,
     "yearOnYear": {
-      "percent": 5.2,
+      "percent": 5.1,
       "unit": "%",
       "status": "修訂數字",
       "source": {
