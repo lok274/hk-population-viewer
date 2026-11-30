@@ -178,6 +178,9 @@ def ccd(existing):
     print('NCES INDEX DEBUG', [line.strip()[:400] for line in index_html.splitlines() if re.search(r'<script|ng-|\.js|data_tables|dt\.link', line, re.I)][:100])
     controller = fetch(urljoin(index_url, 'datatables/Scripts/app/dataTable-controller.js'), limit=1_000_000).decode('utf-8-sig')
     print('NCES CONTROLLER', controller)
+    api = json.loads(fetch('https://nces.ed.gov/ccd/datatables/api/DataTables/0/not%20applicable/0/0', limit=10_000_000))
+    print('NCES API KEYS', list(api))
+    print('NCES API SUMMARY TABLES', [row for row in api.get('dataTableModels', []) if 'summary_2.asp' in str(row.get('link', '')).lower()])
     print('NCES INDEX RELEVANT LINKS', [href for href in index.hrefs if 'table' in href.lower() or '2024' in href.lower()])
     urls = {}
     for href in index.hrefs:
