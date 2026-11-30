@@ -2,8 +2,6 @@
 import argparse
 import csv
 from datetime import datetime, timezone
-from html import unescape
-from html.parser import HTMLParser
 from io import BytesIO, StringIO
 import json
 import math
@@ -13,13 +11,14 @@ import re
 from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
-from update_society import Tables
+from openpyxl import load_workbook
+
 from update_us_economy import download
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'dist/us-industry-snapshot.js'
 BEA_URL = 'https://apps.bea.gov/regional/zip/SAGDP.zip'
-GROWTH_INDEX = 'https://apps.bea.gov/scb/subjects/national.htm'
+GROWTH_URL = 'https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx'
 BLS_URL = 'https://data.bls.gov/cew/data/api/{}/a/area/US000.csv'
 PREFIX = 'export default '
 
@@ -119,84 +118,58 @@ def parse_bea():
     return result
 
 
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = []
-        self.href = None
-        self.content = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag == 'a':
-            self.href = dict(attrs).get('href')
-            self.content = []
-
-    def handle_data(self, data):
-        if self.href is not None:
-            self.content.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == 'a' and self.href is not None:
-            self.links.append((self.href, ' '.join(''.join(self.content).split())))
-            self.href = None
-
-
 def parse_growth():
-    index = Links()
-    index.feed(download(GROWTH_INDEX).decode('utf-8-sig'))
-    reports = []
-    for href, title in index.links:
-        match = re.fullmatch(r'The (\d{4}) Annual Update of the National Economic Accounts \([A-Za-z]+ \d{4}\)', title)
-        if not match:
-            continue
-        report_year = int(match.group(1))
-        if not re.fullmatch(rf'/scb/issues/{report_year}/\d{{2}}-[a-z]+/[a-z0-9-]+\.htm', href):
-            raise ValueError('Unexpected BEA annual report link')
-        if report_year > datetime.now(timezone.utc).year:
-            raise ValueError('BEA annual report is in the future')
-        reports.append((report_year, 'https://apps.bea.gov' + href))
-    if not reports or len(reports) != len(set(reports)):
-        raise ValueError('Missing or duplicate BEA annual reports')
-    newest = max(year for year, _ in reports)
-    urls = {url for year, url in reports if year == newest}
-    if len(urls) != 1:
-        raise ValueError('Ambiguous latest BEA annual report')
-    url = urls.pop()
-    source = download(url).decode('utf-8-sig')
-    found = []
-    for fragment in re.findall(r'<table\b[^>]*>.*?</table\s*>', source, flags=re.S | re.I):
-        caption = re.search(r'<caption\b[^>]*>(.*?)</caption\s*>', fragment, flags=re.S | re.I)
-        if not caption:
-            continue
-        caption_text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', caption.group(1))).split())
-        match = re.fullmatch(r'Table (\d+)\. Real GDP by Industry(?: Group)?: Percent Change From Preceding Period, (\d{4})[–-](\d{4})', caption_text)
-        if match:
-            found.append((fragment, match))
-    if len(found) != 1:
-        raise ValueError(f'BEA {newest} annual report does not have exactly one growth table')
-    fragment, match = found[0]
-    first, last = int(match.group(2)), int(match.group(3))
-    if last - first != 4 or last >= newest:
-        raise ValueError('Unexpected BEA annual growth window')
-    years = [str(year) for year in range(first, last + 1)]
-    parser = Tables()
-    parser.feed(fragment)
-    rows = parser.tables[0]
-    if (rows[0] != ['Line', 'Series', 'Share of current-dollar GDP', 'Change from preceding period', 'Revision in percent change']
-            or rows[1] != ['Percent', 'Percent', 'Percentage points']
-            or rows[2] != [str(last), *years, *years]):
-        raise ValueError('Unexpected BEA annual growth table headings, years or units')
+    workbook = load_workbook(BytesIO(download(GROWTH_URL)), read_only=True, data_only=True)
+    try:
+        if 'TVA101-A' not in workbook.sheetnames:
+            raise ValueError('BEA annual industry growth sheet missing')
+        rows = list(workbook['TVA101-A'].iter_rows(values_only=True))
+    finally:
+        workbook.close()
+    if (len(rows) < 10 or rows[0][0] != 'Percent Changes in Chain-Type Quantity Indexes for Value Added by Industry'
+            or rows[1][0] != '[Percent change]' or rows[3][0] != 'Bureau of Economic Analysis'
+            or rows[7][0] != 'Line'):
+        raise ValueError('Unexpected BEA growth sheet title, units or layout')
+    window = re.fullmatch(r'Annual data from (\d{4}) to (\d{4})', str(rows[2][0]))
+    if not window:
+        raise ValueError('Unexpected BEA growth time range')
+    first, last = map(int, window.groups())
+    columns = rows[7][3:]
+    if (last - first < 9 or last >= datetime.now(timezone.utc).year
+            or list(columns) != [str(year) for year in range(first, last + 1)]):
+        raise ValueError('Unexpected BEA annual growth columns')
+    published = re.fullmatch(r'Data published ([A-Za-z]+ \d{1,2}, \d{4})', str(rows[4][0]))
+    if not published:
+        raise ValueError('Missing BEA growth publication date')
+    date = datetime.strptime(published.group(1), '%B %d, %Y').date()
+    if date > datetime.now(timezone.utc).date():
+        raise ValueError('BEA growth publication date is in the future')
+    years = [str(year) for year in range(last - 9, last + 1)]
     result = {}
     for key, name in zip(INDUSTRIES, GROWTH_NAMES):
-        matching = [row for row in rows if len(row) > 1 and row[1] == name]
-        if len(matching) != 1 or len(matching[0]) != 13:
+        matches = [row for row in rows[8:] if isinstance(row[1], str) and row[1].strip() == name]
+        if len(matches) != 1:
             raise ValueError(f'Unexpected BEA growth row: {name}')
-        values = [float(value.replace('−', '-')) for value in matching[0][3:8]]
-        if any(not math.isfinite(v) or abs(v) > 100 for v in values):
-            raise ValueError(f'Invalid BEA real growth for {key}')
-        result[key] = [[year, value, 'published'] for year, value in zip(years, values)]
-    metadata = {'name': f'BEA · {newest} 年度更新報告表 {match.group(1)}', 'url': url,
-                'notes': f'實質增加值按年增長為官方表列；採 {newest} 年度報告的 {first}–{last} 年數字。按官方文章索引尋找更新；若新報告格式改變，會保留舊快照。'}
+        values = matches[0][-10:]
+        if len(values) != 10:
+            raise ValueError(f'Incomplete BEA growth row: {name}')
+        observations = []
+        for year, value in zip(years, values):
+            if value is None or value in ('...', '(NA)', '(D)', '(L)'):
+                observations.append([year, None, str(value or 'unavailable')])
+            elif (isinstance(value, (int, float)) and not isinstance(value, bool)
+                  and math.isfinite(value) and abs(value) <= 100):
+                observations.append([year, value, 'published'])
+            else:
+                raise ValueError(f'Invalid BEA real growth for {key} {year}')
+        result[key] = observations
+        if not any(row[1] is not None for row in observations):
+            raise ValueError(f'No BEA growth observations for {key}')
+    if all(rows[-1][1] is None for rows in result.values()):
+        raise ValueError('BEA growth is missing for every industry in the latest year')
+    metadata = {'name': 'BEA · 各行業實質增加值按年變動（TVA101-A）', 'url': GROWTH_URL,
+                'releaseDate': date.isoformat(),
+                'notes': f'官方表列百分比；全部十年採用同一版資料。原表發布日期：{date.isoformat()}。'}
     return result, metadata
 
 
@@ -281,6 +254,9 @@ def main():
     today = datetime.now(timezone.utc).date()
     bea = parse_bea()
     growth, growth_source = parse_growth()
+    old_release = old and old['sources']['growth'].get('releaseDate')
+    if old_release and growth_source['releaseDate'] < old_release:
+        raise ValueError('Older BEA growth release would replace newer revisions')
     bls = parse_bls(today)
     industries = {key: {'nameZh': spec[0], 'beaLine': spec[1], 'series': {**bea[key], 'realGrowth': growth[key], **bls[key]}} for key, spec in INDUSTRIES.items()}
     result = {'checkedAt': today.isoformat(), 'sources': {**SOURCES, 'growth': growth_source}, 'industries': industries}
@@ -288,7 +264,7 @@ def main():
     if old and result['industries'] == old['industries'] and result['sources'] == old['sources']:
         print('No observations changed.')
         return
-    print('Validated BEA national industry values, annual-report growth, and BLS private employment and pay.')
+    print('Validated BEA national industry values, published annual growth, and BLS private employment and pay.')
     if args.write:
         with NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n', dir=SNAPSHOT.parent, delete=False) as out:
             temp = Path(out.name)

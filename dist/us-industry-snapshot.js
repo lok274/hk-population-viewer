@@ -12,9 +12,10 @@ export default {
       "notes": "私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。"
     },
     "growth": {
-      "name": "BEA · 2026 年度更新報告表 10",
-      "url": "https://apps.bea.gov/scb/issues/2026/09-september/0926-nea-annual-update.htm",
-      "notes": "實質增加值按年增長為官方表列；採 2026 年度報告的 2021–2025 年數字。按官方文章索引尋找更新；若新報告格式改變，會保留舊快照。"
+      "name": "BEA · 各行業實質增加值按年變動（TVA101-A）",
+      "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+      "releaseDate": "2026-09-30",
+      "notes": "官方表列百分比；全部十年採用同一版資料。原表發布日期：2026-09-30。"
     }
   },
   "industries": {
@@ -128,6 +129,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            5.8,
+            "published"
+          ],
+          [
+            "2017",
+            -2.6,
+            "published"
+          ],
+          [
+            "2018",
+            4.1,
+            "published"
+          ],
+          [
+            "2019",
+            -6.3,
+            "published"
+          ],
+          [
+            "2020",
+            3.1,
+            "published"
+          ],
+          [
             "2021",
             6.2,
             "published"
@@ -149,7 +175,7 @@ export default {
           ],
           [
             "2025",
-            -1.0,
+            -1,
             "published"
           ]
         ],
@@ -318,6 +344,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            -8.5,
+            "published"
+          ],
+          [
+            "2017",
+            2.2,
+            "published"
+          ],
+          [
+            "2018",
+            3.6,
+            "published"
+          ],
+          [
+            "2019",
+            12.8,
+            "published"
+          ],
+          [
+            "2020",
+            -2.1,
+            "published"
+          ],
           [
             "2021",
             -7.3,
@@ -510,13 +561,38 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            5.6,
+            "published"
+          ],
+          [
+            "2017",
+            0,
+            "published"
+          ],
+          [
+            "2018",
+            -1.4,
+            "published"
+          ],
+          [
+            "2019",
+            1.1,
+            "published"
+          ],
+          [
+            "2020",
+            6,
+            "published"
+          ],
+          [
             "2021",
             -2.2,
             "published"
           ],
           [
             "2022",
-            1.0,
+            1,
             "published"
           ],
           [
@@ -701,6 +777,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            5.2,
+            "published"
+          ],
+          [
+            "2017",
+            4.5,
+            "published"
+          ],
+          [
+            "2018",
+            2.8,
+            "published"
+          ],
+          [
+            "2019",
+            2.1,
+            "published"
+          ],
+          [
+            "2020",
+            -2.1,
+            "published"
+          ],
+          [
             "2021",
             2.6,
             "published"
@@ -712,7 +813,7 @@ export default {
           ],
           [
             "2023",
-            -1.0,
+            -1,
             "published"
           ],
           [
@@ -892,6 +993,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            -0.7,
+            "published"
+          ],
+          [
+            "2017",
+            2.9,
+            "published"
+          ],
+          [
+            "2018",
+            4.9,
+            "published"
+          ],
+          [
+            "2019",
+            0.5,
+            "published"
+          ],
+          [
+            "2020",
+            -3.8,
+            "published"
+          ],
+          [
             "2021",
             8.1,
             "published"
@@ -903,7 +1029,7 @@ export default {
           ],
           [
             "2023",
-            0.0,
+            0,
             "published"
           ],
           [
@@ -1082,6 +1208,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            -0.8,
+            "published"
+          ],
+          [
+            "2017",
+            0.6,
+            "published"
+          ],
+          [
+            "2018",
+            0.8,
+            "published"
+          ],
+          [
+            "2019",
+            1,
+            "published"
+          ],
+          [
+            "2020",
+            0.5,
+            "published"
+          ],
           [
             "2021",
             -0.4,
@@ -1274,6 +1425,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            5.9,
+            "published"
+          ],
+          [
+            "2017",
+            5.1,
+            "published"
+          ],
+          [
+            "2018",
+            3.5,
+            "published"
+          ],
+          [
+            "2019",
+            2.8,
+            "published"
+          ],
+          [
+            "2020",
+            -1.8,
+            "published"
+          ],
+          [
             "2021",
             0.9,
             "published"
@@ -1295,7 +1471,7 @@ export default {
           ],
           [
             "2025",
-            -2.0,
+            -2,
             "published"
           ]
         ],
@@ -1464,6 +1640,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            2.2,
+            "published"
+          ],
+          [
+            "2017",
+            5.2,
+            "published"
+          ],
+          [
+            "2018",
+            3.5,
+            "published"
+          ],
+          [
+            "2019",
+            0.2,
+            "published"
+          ],
+          [
+            "2020",
+            -8.3,
+            "published"
+          ],
           [
             "2021",
             14.9,
@@ -1656,6 +1857,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            8.9,
+            "published"
+          ],
+          [
+            "2017",
+            6.5,
+            "published"
+          ],
+          [
+            "2018",
+            5.5,
+            "published"
+          ],
+          [
+            "2019",
+            10.5,
+            "published"
+          ],
+          [
+            "2020",
+            4.1,
+            "published"
+          ],
+          [
             "2021",
             13.9,
             "published"
@@ -1846,6 +2072,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            0.4,
+            "published"
+          ],
+          [
+            "2017",
+            -2.2,
+            "published"
+          ],
+          [
+            "2018",
+            -2.4,
+            "published"
+          ],
+          [
+            "2019",
+            3.5,
+            "published"
+          ],
+          [
+            "2020",
+            2.2,
+            "published"
+          ],
           [
             "2021",
             6.3,
@@ -2038,6 +2289,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            0.8,
+            "published"
+          ],
+          [
+            "2017",
+            1.8,
+            "published"
+          ],
+          [
+            "2018",
+            3.9,
+            "published"
+          ],
+          [
+            "2019",
+            1.5,
+            "published"
+          ],
+          [
+            "2020",
+            1.1,
+            "published"
+          ],
+          [
             "2021",
             6.5,
             "published"
@@ -2059,7 +2335,7 @@ export default {
           ],
           [
             "2025",
-            4.0,
+            4,
             "published"
           ]
         ],
@@ -2229,8 +2505,33 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            3.1,
+            "published"
+          ],
+          [
+            "2017",
+            3.7,
+            "published"
+          ],
+          [
+            "2018",
+            6.7,
+            "published"
+          ],
+          [
+            "2019",
+            5.5,
+            "published"
+          ],
+          [
+            "2020",
+            0.8,
+            "published"
+          ],
+          [
             "2021",
-            14.0,
+            14,
             "published"
           ],
           [
@@ -2419,6 +2720,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            1.5,
+            "published"
+          ],
+          [
+            "2017",
+            7.1,
+            "published"
+          ],
+          [
+            "2018",
+            6.7,
+            "published"
+          ],
+          [
+            "2019",
+            6.8,
+            "published"
+          ],
+          [
+            "2020",
+            2.3,
+            "published"
+          ],
           [
             "2021",
             -1.5,
@@ -2611,6 +2937,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            0.1,
+            "published"
+          ],
+          [
+            "2017",
+            6.4,
+            "published"
+          ],
+          [
+            "2018",
+            4.8,
+            "published"
+          ],
+          [
+            "2019",
+            2.5,
+            "published"
+          ],
+          [
+            "2020",
+            -5,
+            "published"
+          ],
+          [
             "2021",
             12.6,
             "published"
@@ -2802,6 +3153,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            2.3,
+            "published"
+          ],
+          [
+            "2017",
+            -1.7,
+            "published"
+          ],
+          [
+            "2018",
+            2.2,
+            "published"
+          ],
+          [
+            "2019",
+            2.5,
+            "published"
+          ],
+          [
+            "2020",
+            -8.1,
+            "published"
+          ],
+          [
             "2021",
             2.8,
             "published"
@@ -2818,7 +3194,7 @@ export default {
           ],
           [
             "2024",
-            4.0,
+            4,
             "published"
           ],
           [
@@ -2993,13 +3369,38 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            3.1,
+            "published"
+          ],
+          [
+            "2017",
+            2.7,
+            "published"
+          ],
+          [
+            "2018",
+            2.9,
+            "published"
+          ],
+          [
+            "2019",
+            3.2,
+            "published"
+          ],
+          [
+            "2020",
+            -2.3,
+            "published"
+          ],
+          [
             "2021",
-            5.0,
+            5,
             "published"
           ],
           [
             "2022",
-            5.0,
+            5,
             "published"
           ],
           [
@@ -3183,6 +3584,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            3.1,
+            "published"
+          ],
+          [
+            "2017",
+            3.4,
+            "published"
+          ],
+          [
+            "2018",
+            4,
+            "published"
+          ],
+          [
+            "2019",
+            1.7,
+            "published"
+          ],
+          [
+            "2020",
+            -30.6,
+            "published"
+          ],
           [
             "2021",
             25.7,
@@ -3375,6 +3801,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            1.3,
+            "published"
+          ],
+          [
+            "2017",
+            2.3,
+            "published"
+          ],
+          [
+            "2018",
+            1.2,
+            "published"
+          ],
+          [
+            "2019",
+            2.2,
+            "published"
+          ],
+          [
+            "2020",
+            -25.1,
+            "published"
+          ],
+          [
             "2021",
             26.2,
             "published"
@@ -3566,6 +4017,31 @@ export default {
         ],
         "realGrowth": [
           [
+            "2016",
+            0.1,
+            "published"
+          ],
+          [
+            "2017",
+            2.1,
+            "published"
+          ],
+          [
+            "2018",
+            3.2,
+            "published"
+          ],
+          [
+            "2019",
+            0.4,
+            "published"
+          ],
+          [
+            "2020",
+            -9.9,
+            "published"
+          ],
+          [
             "2021",
             3.4,
             "published"
@@ -3756,6 +4232,31 @@ export default {
           ]
         ],
         "realGrowth": [
+          [
+            "2016",
+            0.8,
+            "published"
+          ],
+          [
+            "2017",
+            1,
+            "published"
+          ],
+          [
+            "2018",
+            1.1,
+            "published"
+          ],
+          [
+            "2019",
+            0.7,
+            "published"
+          ],
+          [
+            "2020",
+            -1.3,
+            "published"
+          ],
           [
             "2021",
             0.8,
