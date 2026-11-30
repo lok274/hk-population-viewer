@@ -73,7 +73,10 @@ SOURCES = {
             'notes': '現價百萬美元；GDP 比例由同期行業值除以同表全國總額計算。美國行並非各州加總：政府及總額包含海外聯邦軍事與文職活動。'},
     'bls': {'name': 'BLS · 季度就業及工資普查（年度數據）',
             'url': 'https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm',
-            'notes': '私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。'},
+            'notes': '私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。'},
+    'blsGovernment': {'name': 'BLS · 政府僱主合計（季度就業及工資普查年度數據）',
+                      'url': 'https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm',
+                      'notes': '聯邦、州及地方政府僱主的所有行業合計，包括公立學校、醫院及郵政；不包括現役軍人。職位數及名義平均年薪為官方表列，未季調。按僱主所有權分類，與 BEA 政府及政府企業增加值的行業範圍不同。'},
 }
 
 
@@ -182,11 +185,15 @@ def parse_bls(today):
             if year == today.year - 1 and 'HTTP Error 404' in str(exc):
                 continue
             raise
-        wanted = {entry[3] for entry in INDUSTRIES.values() if entry[3]}
+        wanted = {entry[3] for entry in INDUSTRIES.values() if entry[3]} | {'government'}
         rows = {}
         for row in csv.DictReader(StringIO(text)):
             code = row['industry_code']
-            if row['area_fips'] != 'US000' or row['own_code'] != '5' or row['agglvl_code'] != '14' or code not in wanted:
+            if row['area_fips'] != 'US000':
+                continue
+            if row['own_code'] == '8' and row['agglvl_code'] == '95' and code == '10':
+                code = 'government'
+            elif row['own_code'] != '5' or row['agglvl_code'] != '14' or code not in wanted:
                 continue
             if row['size_code'] != '0' or row['qtr'] != 'A' or row['year'] != str(year) or code in rows:
                 raise ValueError(f'Unexpected BLS annual row {code} {year}')
@@ -201,15 +208,19 @@ def parse_bls(today):
                     raise ValueError(f'Invalid BLS values {code} {year}')
                 rows[code] = (employment, pay, 'published')
         if set(rows) != wanted:
-            raise ValueError(f'BLS is missing a private industry for {year}')
+            raise ValueError(f'BLS is missing a private industry or government total for {year}')
         by_year.append((str(year), rows))
     by_year = by_year[-10:]
     if len(by_year) != 10:
         raise ValueError('BLS did not provide ten annual observations')
     result = {}
     for key, (_, _, _, code) in INDUSTRIES.items():
-        result[key] = {'employment': [[year, rows[code][0], rows[code][2]] for year, rows in by_year] if code else [],
-                       'annualPay': [[year, rows[code][1], rows[code][2]] for year, rows in by_year] if code else []}
+        if key == 'government':
+            code = 'government'
+        elif not code:
+            raise ValueError(f'BLS industry mapping missing: {key}')
+        result[key] = {'employment': [[year, rows[code][0], rows[code][2]] for year, rows in by_year],
+                       'annualPay': [[year, rows[code][1], rows[code][2]] for year, rows in by_year]}
     return result
 
 
@@ -267,7 +278,7 @@ def main():
     if old and result['industries'] == old['industries'] and result['sources'] == old['sources']:
         print('No observations changed.')
         return
-    print('Validated BEA national industry values, published annual growth, and BLS private employment and pay.')
+    print('Validated BEA industry values and growth, and BLS private industry and government employment and pay.')
     if args.write:
         with NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n', dir=SNAPSHOT.parent, delete=False) as out:
             temp = Path(out.name)
