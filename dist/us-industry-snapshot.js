@@ -21,6 +21,11 @@ export default {
       "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
       "releaseDate": "2026-09-30",
       "notes": "官方表列百分比；全部十年採用同一版資料。原表發布日期：2026-09-30。"
+    },
+    "blsHouseholds": {
+      "name": "BLS · 2025 年全國 QCEW 原始資料（NAICS 814110）",
+      "url": "https://data.bls.gov/cew/data/api/2025/a/area/US000.csv",
+      "notes": "私營家庭住戶僱主，年度平均機構及受保障職位、名義平均年薪；不包括部分家庭僱工。"
     }
   },
   "industries": {
@@ -5664,5 +5669,163 @@ export default {
         }
       }
     }
+  },
+  "privateHouseholds": {
+    "establishments": [
+      [
+        "2016",
+        244699,
+        "published"
+      ],
+      [
+        "2017",
+        246972,
+        "published"
+      ],
+      [
+        "2018",
+        252860,
+        "published"
+      ],
+      [
+        "2019",
+        248945,
+        "published"
+      ],
+      [
+        "2020",
+        201472,
+        "published"
+      ],
+      [
+        "2021",
+        202830,
+        "published"
+      ],
+      [
+        "2022",
+        203963,
+        "published"
+      ],
+      [
+        "2023",
+        197781,
+        "published"
+      ],
+      [
+        "2024",
+        190606,
+        "published"
+      ],
+      [
+        "2025",
+        184901,
+        "published"
+      ]
+    ],
+    "employment": [
+      [
+        "2016",
+        285049,
+        "published"
+      ],
+      [
+        "2017",
+        288471,
+        "published"
+      ],
+      [
+        "2018",
+        292491,
+        "published"
+      ],
+      [
+        "2019",
+        285957,
+        "published"
+      ],
+      [
+        "2020",
+        217146,
+        "published"
+      ],
+      [
+        "2021",
+        218908,
+        "published"
+      ],
+      [
+        "2022",
+        211754,
+        "published"
+      ],
+      [
+        "2023",
+        206504,
+        "published"
+      ],
+      [
+        "2024",
+        208560,
+        "published"
+      ],
+      [
+        "2025",
+        205372,
+        "published"
+      ]
+    ],
+    "annualPay": [
+      [
+        "2016",
+        24501,
+        "published"
+      ],
+      [
+        "2017",
+        25288,
+        "published"
+      ],
+      [
+        "2018",
+        26395,
+        "published"
+      ],
+      [
+        "2019",
+        27741,
+        "published"
+      ],
+      [
+        "2020",
+        33281,
+        "published"
+      ],
+      [
+        "2021",
+        35372,
+        "published"
+      ],
+      [
+        "2022",
+        37560,
+        "published"
+      ],
+      [
+        "2023",
+        40204,
+        "published"
+      ],
+      [
+        "2024",
+        42588,
+        "published"
+      ],
+      [
+        "2025",
+        44222,
+        "published"
+      ]
+    ]
   }
 };

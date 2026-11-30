@@ -179,6 +179,8 @@ def parse_growth():
 
 def parse_bls(today):
     by_year = []
+    household_by_year = []
+    household_errors = []
     for year in range(today.year - 11, today.year):
         try:
             text = download(BLS_URL.format(year)).decode('utf-8-sig')
@@ -188,9 +190,24 @@ def parse_bls(today):
             raise
         wanted = {entry[3] for entry in INDUSTRIES.values() if entry[3]} | {'government', *GOVERNMENT_OWNERSHIP.values()}
         rows = {}
+        household = None
         for row in csv.DictReader(StringIO(text)):
             code = row['industry_code']
             if row['area_fips'] != 'US000':
+                continue
+            if row['own_code'] == '5' and row['agglvl_code'] == '18' and code == '814110':
+                try:
+                    if household is not None or row['size_code'] != '0' or row['qtr'] != 'A' or row['year'] != str(year):
+                        raise ValueError('unexpected or duplicate row')
+                    disclosure = row['disclosure_code'].strip()
+                    if disclosure not in ('', 'N'):
+                        raise ValueError('unknown disclosure code')
+                    values = [None, None, None] if disclosure else [int(row[k]) for k in ('annual_avg_estabs', 'annual_avg_emplvl', 'avg_annual_pay')]
+                    if any(value is not None and value < 0 for value in values):
+                        raise ValueError('negative value')
+                    household = (*values, disclosure or 'published')
+                except (KeyError, TypeError, ValueError) as error:
+                    household_errors.append((str(year), str(error)))
                 continue
             if row['own_code'] == '8' and row['agglvl_code'] == '95' and code == '10':
                 code = 'government'
@@ -213,6 +230,9 @@ def parse_bls(today):
         if set(rows) != wanted:
             raise ValueError(f'BLS is missing a private industry or government level for {year}')
         by_year.append((str(year), rows))
+        if household is None:
+            household_errors.append((str(year), 'household row missing'))
+        household_by_year.append((str(year), household))
     by_year = by_year[-10:]
     if len(by_year) != 10:
         raise ValueError('BLS did not provide ten annual observations')
@@ -227,7 +247,14 @@ def parse_bls(today):
     breakdown = {level: {'employment': [[year, rows[level][0], rows[level][2]] for year, rows in by_year],
                          'annualPay': [[year, rows[level][1], rows[level][2]] for year, rows in by_year]}
                  for level in GOVERNMENT_OWNERSHIP.values()}
-    return result, breakdown
+    household_by_year = household_by_year[-10:]
+    included_years = {year for year, _ in household_by_year}
+    household_errors = [f'{year}: {error}' for year, error in household_errors if year in included_years]
+    household_data = None
+    if not household_errors:
+        household_data = {key: [[year, values[index], values[3]] for year, values in household_by_year]
+                          for index, key in enumerate(('establishments', 'employment', 'annualPay'))}
+    return result, breakdown, household_data, household_errors
 
 
 def validate(snapshot, previous=None):
@@ -268,6 +295,19 @@ def validate(snapshot, previous=None):
                             raise ValueError(f'Invalid government observation: {level}/{field}')
                         if old_breakdown and rows[-1][0] < old_breakdown[level][field][-1][0]:
                             raise ValueError(f'Older government observation: {level}/{field}')
+    household = snapshot.get('privateHouseholds')
+    if household is not None:
+        if set(household) != {'establishments', 'employment', 'annualPay'}:
+            raise ValueError('Unexpected private household series')
+        for field, rows in household.items():
+            periods = [row[0] for row in rows]
+            if len(rows) != 10 or periods != sorted(set(periods)) or any(not re.fullmatch(r'\d{4}', period) for period in periods) or any(int(b) != int(a) + 1 for a, b in zip(periods, periods[1:])):
+                raise ValueError(f'Unexpected private household years: {field}')
+            if any((value is None and status != 'N') or (value is not None and (type(value) is not int or value < 0 or status != 'published')) for _, value, status in rows):
+                raise ValueError(f'Invalid private household observation: {field}')
+            old_household = previous and previous.get('privateHouseholds')
+            if old_household and rows[-1][0] < old_household[field][-1][0]:
+                raise ValueError(f'Older private household observation: {field}')
 
 
 def main():
@@ -295,13 +335,25 @@ def main():
     old_release = old and old['sources']['growth'].get('releaseDate')
     if old_release and growth_source['releaseDate'] < old_release:
         raise ValueError('Older BEA growth release would replace newer revisions')
-    bls, breakdown = parse_bls(today)
+    bls, breakdown, household, household_errors = parse_bls(today)
     industries = {key: {'nameZh': spec[0], 'beaLine': spec[1], 'series': {**bea[key], 'realGrowth': growth[key], **bls[key]}} for key, spec in INDUSTRIES.items()}
     industries['government']['breakdown'] = breakdown
     result = {'checkedAt': today.isoformat(), 'sources': {**SOURCES, 'growth': growth_source}, 'industries': industries}
+    if household:
+        result['privateHouseholds'] = household
+    elif old and old.get('privateHouseholds'):
+        result['privateHouseholds'] = old['privateHouseholds']
+    if result.get('privateHouseholds'):
+        latest_household = result['privateHouseholds']['employment'][-1][0]
+        result['sources']['blsHouseholds'] = {
+            'name': f'BLS · {latest_household} 年全國 QCEW 原始資料（NAICS 814110）',
+            'url': BLS_URL.format(latest_household),
+            'notes': '私營家庭住戶僱主，年度平均機構及受保障職位、名義平均年薪；不包括部分家庭僱工。'}
     validate(result, old)
-    if old and result['industries'] == old['industries'] and result['sources'] == old['sources']:
+    if old and result['industries'] == old['industries'] and result['sources'] == old['sources'] and result.get('privateHouseholds') == old.get('privateHouseholds'):
         print('No observations changed.')
+        if household_errors:
+            raise ValueError('Private household source failed: ' + '; '.join(household_errors))
         return
     print('Validated BEA industry values and growth, and BLS private industry and government employment and pay.')
     if args.write:
@@ -313,6 +365,8 @@ def main():
                 temp.unlink(missing_ok=True)
                 raise
         os.replace(temp, SNAPSHOT)
+    if household_errors:
+        raise ValueError('Private household source failed; previous values retained: ' + '; '.join(household_errors))
 
 
 if __name__ == '__main__':

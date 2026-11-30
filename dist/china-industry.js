@@ -59,6 +59,16 @@
     document.querySelector('#wage-table').innerHTML = table(`${year} 年 ${sectorName}平均工資`, rows, '元／年');
     document.querySelector('#wage-source').innerHTML = sourceLine(record, record?.sourceUrl, wageStatus(record));
   }
+  function renderDetailedIndustries() {
+    const year = Number(document.querySelector('#detailed-year').value);
+    const record = snapshot.gdp.find(item => Number(item.year) === year);
+    const rows = (record?.detailedIndustries || []).map(item => ({label:item.label, value:item.value, status:record.status, sourceUrl:record.sourceUrl}));
+    document.querySelector('#detailed-chart-title').textContent = `${year} 年 · 19 個行業增加值`;
+    document.querySelector('#detailed-description').textContent = `${record?.status || '來源待核對'}；億元人民幣，現價。年鑑版本與其他年度的初步或最終核算公告可能不同。`;
+    document.querySelector('#detailed-chart').innerHTML = bars(rows, '億元人民幣');
+    document.querySelector('#detailed-table').innerHTML = table(`${year} 年行業細分現價增加值`, rows, '億元人民幣');
+    document.querySelector('#detailed-source').innerHTML = sourceLine(record);
+  }
   function wageCategories() {
     const sector = document.querySelector('#wage-sector').value;
     const selector = document.querySelector('#wage-industry');
@@ -89,7 +99,7 @@
     const item = cases[id];
     if (!item) return '<section class="industry-case"><h4>企業案例</h4><p>案例資料暫未能載入。</p></section>';
     const financials = Array.isArray(item.financials) ? item.financials : [];
-    return `<section class="industry-case"><h4>企業案例：${escape(item.name)}</h4><p>${escape(item.description)}</p><p>${escape(item.scope)} ${escape(item.period)}</p>${financials.length ? `<ul>${financials.map(row => `<li>${escape(row.label)}：${escape(row.value)} ${escape(row.unit || '')}</li>`).join('')}</ul>` : '<p>財務數字待核對。</p>'}<p>${link(item.sourceUrl, item.sourceLabel || '企業官方年報')}</p></section>`;
+    return `<section class="industry-case"><h4>企業案例：${escape(item.name)}</h4><p>${escape(item.description)}</p><p>${escape(item.scope)} ${escape(item.period)}</p>${financials.length ? `<ul>${financials.map(row => `<li>${escape(row.label)}：${escape(row.value)} ${escape(row.unit || '')}${row.period ? ` · ${escape(row.period)}` : ''}${row.note ? ` · ${escape(row.note)}` : ''}${row.sourceUrl ? ` · ${link(row.sourceUrl, row.sourceLabel || '官方來源')}` : ''}</li>`).join('')}</ul>` : '<p>財務數字待核對。</p>'}<p>${link(item.sourceUrl, item.sourceLabel || '企業官方年報')}</p></section>`;
   }
   function history(id, key) {
     const records = [...snapshot.gdp].sort(byYear);
@@ -147,6 +157,16 @@
       document.querySelector('#industry-list').textContent = '行業資料暫時未能載入。';
       document.querySelector('#comparison-description').textContent = '行業比較暫時未能載入。';
       console.error('China industry GDP data unavailable:', error);
+    }
+    try {
+      const detailed = (snapshot.gdp || []).filter(row => Array.isArray(row.detailedIndustries) && row.detailedIndustries.length === 19);
+      if (!detailed.length) throw new Error('No verified detailed industries');
+      listYears(document.querySelector('#detailed-year'), detailed);
+      document.querySelector('#detailed-year').addEventListener('change', renderDetailedIndustries);
+      renderDetailedIndustries();
+    } catch (error) {
+      document.querySelector('#detailed-description').textContent = '已核對的行業細分數據暫時未能載入。';
+      console.error('China detailed industry data unavailable:', error);
     }
     try {
     if (Array.isArray(snapshot.wages) && snapshot.wages.length) {

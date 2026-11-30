@@ -1,0 +1,154 @@
+{
+  "retail": {
+    "source": "https://stock.walmart.com/sec-filings/annual-reports",
+    "reports": [
+      {
+        "form": "10-K",
+        "filed": "2026-03-13",
+        "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000055/wmt-20260131.htm"
+      },
+      {
+        "form": "10-K",
+        "filed": "2025-03-14",
+        "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-25-000021/wmt-20250131.htm"
+      },
+      {
+        "form": "10-K",
+        "filed": "2024-03-15",
+        "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-24-000056/wmt-20240131.htm"
+      },
+      {
+        "form": "10-K",
+        "filed": "2023-03-17",
+        "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-23-000020/wmt-20230131.htm"
+      },
+      {
+        "form": "10-K",
+        "filed": "2022-03-18",
+        "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-22-000012/wmt-20220131.htm"
+      },
+      {
+        "form": "10-K",
+        "filed": "2021-03-19",
+        "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-21-000033/wmt-20210131.htm"
+      }
+    ]
+  },
+  "realestate": {
+    "source": "https://ir.prologis.com/financials/annual-reports",
+    "reports": [
+      {
+        "form": "10-K",
+        "filed": "2026-02-13",
+        "url": "https://ir.prologis.com/financials/sec-filings/content/0001193125-26-051453/pld-20251231.htm",
+        "sha256": "d47623daedf1246596c61a08cc8ee59a50051635198909b706646da1ef786073"
+      },
+      {
+        "form": "10-K",
+        "filed": "2025-02-14",
+        "url": "https://ir.prologis.com/financials/sec-filings/content/0000950170-25-021272/pld-20241231.htm",
+        "sha256": "808c6bd1d8376978dbd73a4debaa5ca0cd26687e52498bfbcae8146880085511"
+      },
+      {
+        "form": "10-K",
+        "filed": "2024-02-13",
+        "url": "https://ir.prologis.com/financials/sec-filings/content/0000950170-24-014539/pld-20231231.htm",
+        "sha256": "5847912a0add532d6be86404538c24b49e22f9fef107d04ff548fe1c16907b1f"
+      },
+      {
+        "form": "10-K",
+        "filed": "2023-02-14",
+        "url": "https://ir.prologis.com/financials/sec-filings/content/0001564590-23-001902/pld-10k_20221231.htm",
+        "sha256": "dcb7d3881649b4d5012c67e5575939f60bab3ed890d7e561fb4afe8d4a0876bc"
+      },
+      {
+        "form": "10-K",
+        "filed": "2022-02-09",
+        "url": "https://ir.prologis.com/financials/sec-filings/content/0001564590-22-004436/pld-10k_20211231.htm",
+        "sha256": "8bb87f16e04209ef2fa03853a56ebf072512d22270b1debb9b6de0c40d68e9ea"
+      },
+      {
+        "form": "10-K",
+        "filed": "2021-02-11",
+        "url": "https://ir.prologis.com/financials/sec-filings/content/0001564590-21-005312/pld-10k_20201231.htm",
+        "sha256": "7d41c899e875c389aa34d8ef102083e8b50a67e25671234adb14614f8a36ec33"
+      }
+    ]
+  },
+  "arts": {
+    "source": "https://investors.livenationentertainment.com/sec-filings/annual-reports",
+    "reports": [
+      {
+        "form": "10-K",
+        "filed": "2026-02-19",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-26-000009/lyv-20251231.htm",
+        "sha256": "d85ab0f1b62cd63af5849ef5cabe74fe398127f6d109b38fb385ec62de205835"
+      },
+      {
+        "form": "10-K",
+        "filed": "2025-02-21",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-25-000028/lyv-20241231.htm",
+        "sha256": "6d6c7374b15ae638e3c7cc28b48b7671ba5b262468ef50fce5b84ab420711d95"
+      },
+      {
+        "form": "10-K",
+        "filed": "2024-02-22",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-24-000017/lyv-20231231.htm",
+        "sha256": "cf7b5f3df77ef10cbfe4723332f41c45dc6a840bef2d4f8f6051e85a69b44160"
+      },
+      {
+        "form": "10-K",
+        "filed": "2023-02-23",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-23-000014/lyv-20221231.htm",
+        "sha256": "fdbfe478d1129e5a252e7cece2aaf1c3bdac784af2dd7fe9821943a39e41681e"
+      },
+      {
+        "form": "10-K",
+        "filed": "2022-02-23",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-22-000019/lyv-20211231.htm",
+        "sha256": "db74b2efcbed2930e8744b02d4108b347b87b3285da03da719eed09af3dbac01"
+      },
+      {
+        "form": "10-K",
+        "filed": "2021-03-01",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-21-000009/lyv-20201231.htm",
+        "sha256": "6aa3ce26813b02be4ca697a01f3578835292b777cf63bcc727135530505f051c"
+      }
+    ]
+  },
+  "information": {
+    "source": "https://www.microsoft.com/en-us/investor/annual-reports",
+    "reports": [
+      {
+        "form": "annual report",
+        "filed": "2026",
+        "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+        "sha256": "513b5a3161adde8c8b2e7d0edc6723d34e9c652cc47d4ab43e6eeb84a84370d0"
+      },
+      {
+        "form": "annual report",
+        "filed": "2025",
+        "url": "https://www.microsoft.com/investor/reports/ar25/index.html",
+        "sha256": "564154a15ac28c0f7f72f304ae26b74c29cfca9f3eafe8d59595776769d621ca"
+      },
+      {
+        "form": "annual report",
+        "filed": "2024",
+        "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+        "sha256": "2b49e38b25f3bea8634b603ad5db64ba0803f27e27f93cc406884e6990974065"
+      },
+      {
+        "form": "annual report",
+        "filed": "2023",
+        "url": "https://www.microsoft.com/investor/reports/ar23/index.html",
+        "sha256": "5a136f3681efc2136e99ce39add47bc0ae21623b36924ef9e86c9436e8647b2f"
+      },
+      {
+        "form": "annual report",
+        "filed": "2022",
+        "url": "https://www.microsoft.com/investor/reports/ar22/index.html",
+        "sha256": "929b24a9bf4faaa417610223e13b1e72ac28976faec016f7f307425e829491f2"
+      }
+    ]
+  }
+}

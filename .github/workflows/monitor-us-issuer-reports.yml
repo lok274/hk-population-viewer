@@ -1,0 +1,79 @@
+name: Monitor U.S. company reports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/monitor-us-issuer-reports.yml'
+      - 'scripts/update_us_issuer_reports.py'
+  schedule:
+    - cron: '32 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: monitor-us-issuer-reports
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check official company report lists
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_us_issuer_reports.py
+          result=$?
+          set -e
+          if ! git diff --quiet -- scripts/us-issuer-report-monitor.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then echo "source_failed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Keep candidate for review
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: us-issuer-report-candidate
+          path: scripts/us-issuer-report-monitor.json
+          if-no-files-found: error
+      - name: Propose report review
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/us-issuer-reports/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A report review PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/us-issuer-reports/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- scripts/us-issuer-report-monitor.json
+          git commit -m 'Discover U.S. company report changes'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title 'Review U.S. company report changes' \
+            --body 'Company-hosted report lists or report contents changed. Review the official filing and whether financial figures or prior years were revised; this PR does not update website figures. Coverage is Walmart, Prologis, Live Nation and Microsoft only. Walmart monitors filing lists only, not same-URL content changes; Microsoft covers its annual report list and report landing pages, not every report page or filing amendment.'
+      - name: Report source failures
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one issuer source failed; its prior snapshot was retained. Review the log and any candidate artifact.'
+          exit 1

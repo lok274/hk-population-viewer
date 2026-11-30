@@ -14,9 +14,9 @@
 
 `python scripts/update_china_industry.py --dry-run` 檢查官方來源；`--write` 將通過檢查的候選更新 `dist/china-industry-snapshot.js`。每日香港時間 09:12 的 **Refresh mainland China industry data** 有變動時提出待審 PR；來源失敗保留其原值，其他成功候選可提出 PR，工作流最終報錯。已有同類 PR 時保留 artifact。核對人須檢查發布期間、分類、單位、初步／最終版本及來源。
 
-2020–2023 年 GDP 使用人工逐項核對的《中國統計年鑑 2025》圖片，數據按第五次經濟普查修訂；來源和換算說明隨各系列保存。程序監測該版兩張圖片的雜湊，變動只提出待核對提示，不自行重錄圖片。新版年鑑目前不會自動發現或 OCR，歷史修訂仍需人工查找與核對；不同版本跨年比較需留意。最新公告的工資表按實際報表年份重新讀取，不以發布年度猜測統計期間。
+2020–2023 年 GDP 使用人工逐項核對的《中國統計年鑑 2025》圖片，數據按第五次經濟普查修訂；來源和換算說明隨各系列保存。19 類原始現價增加值獨立顯示，與最新公告的較粗分類、城鎮工資分類分開。程序監測該版兩張圖片的雜湊；`monitor_china_industry_yearbooks.py --write` 另從官方索引發現新版年鑑，保存目錄及分行業表來源和雜湊為待審線索。監測不做 OCR 或自動更新數字；核對新版及歷史修訂後才更新手錄表、快照和 `china-industry-yearbook-watch.json` 的 `checkedThroughYear`。最新公告的工資表按實際報表年份重新讀取，不以發布年度猜測統計期間。
 
-每日香港時間 09:23 的 **Check China industry case annual reports** 檢查巨潮資訊及披露易的 12 個企業年報。牧原和愛爾眼科可在公司、年份及表格格式均匹配時提出營業收入候選；其餘 10 家及格式改變的報告須人工擷取。候選記錄存在 `scripts/china_industry_case_reports.json`，不會直接更新網站案例；審核年報、財政期間、合併範圍、幣種及數字後另行更新網站，並同步更新該檔案例已核對年份。安裝 `pypdf==6.1.0` 後可執行 `python scripts/update_china_industry_cases.py` 只檢查，`--write` 保存候選。來源或擷取失敗保留既有候選並報錯，其他成功候選仍可提出 PR。
+每日香港時間 09:23 的 **Check China industry case annual reports** 檢查巨潮資訊及披露易的 12 個企業年報。牧原和愛爾眼科可在公司、年份及表格格式均匹配、沒有重列時提出三年營業收入候選；其餘 10 家及格式改變或有重列的報告須人工擷取。候選記錄存在 `scripts/china_industry_case_reports.json`，不會直接更新網站案例；審核年報、財政期間、合併範圍、幣種及數字後另行更新網站，並同步更新該檔案例已核對年份。安裝 `pypdf==6.1.0` 後可執行 `python scripts/update_china_industry_cases.py` 只檢查，`--write` 保存候選。來源或擷取失敗保留既有候選並報錯，其他成功候選仍可提出 PR。
 
 GitHub Actions 分別每日按香港時間 08:17 檢查人口、08:19 檢查常住及流動居民、08:27 檢查經濟、教育及科技、08:47 檢查行業；亦可從 Actions 手動執行。各工作流只在官方資料驗證成功而快照有變動時建立數據 PR；需審核並合併後，GitHub Pages 才會發布。已有同主題數據 PR 時，新的候選快照保存在該次執行的 artifact，不覆蓋待審 PR。排程時間可能延遲。
 
@@ -60,9 +60,11 @@ GitHub Actions 每日香港時間早上 7:57 分別檢查香港及美國資料�
 
 ## 更新美國行業資料
 
-**Refresh U.S. industry data** 每日香港時間上午 8:07 檢查，有變動才建立待審 PR，合併後由 Pages 發布。手動執行前先安裝 `python -m pip install openpyxl==3.1.5`。`python scripts/update_us_industry.py --check` 檢查現有快照；`--dry-run` 實際下載及核對候選資料；`--write` 在全部來源成功、候選資料通過驗證且有變動時以原子方式寫入 `dist/us-industry-snapshot.js`。來源失敗、格式不符或最新期間倒退時保留舊檔。已有行業更新 PR 時新候選檔留在執行記錄的 artifact，不覆蓋現有 PR。
+**Refresh U.S. industry data** 每日香港時間上午 8:07 檢查，有變動才建立待審 PR，合併後由 Pages 發布。手動執行前先安裝 `python -m pip install openpyxl==3.1.5`。`python scripts/update_us_industry.py --check` 檢查現有快照；`--dry-run` 實際下載及核對候選資料；`--write` 將通過驗證的候選以原子方式寫入 `dist/us-industry-snapshot.js`。家庭住戶分項來源失敗時保留其舊數值，其他通過驗證的候選可先提出 PR，工作流最後仍報錯；主要來源失敗或最新期間倒退時保留舊檔。已有行業更新 PR 時新候選檔留在執行記錄的 artifact，不覆蓋現有 PR。
 
-BEA SAGDP2 使用 `00000` 的 United States 行而不是各州加總，保留十年現價增加值；比重以同年同表全國總值計算。按 [BEA 原表註解](https://apps.bea.gov/iTable/index.html?Area=XX&Drill=1&Major_Area=3&Rank=1&State=06000&Statistic=81&TableId=505&Unit_Of_Measure=levels&Year=2024&YearBegin=-1&Year_End=-1&appid=70&nRange=5&stepnum=40)，美國行的政府及全行業總額包含海外聯邦軍事及文職活動，與州份加總不同。各行業對照由表列行號和名稱雙重核對。BLS QCEW 使用全國私人僱主、NAICS 兩位數行業最近十年年度資料，分別保留年平均受保障職位數和每份職位平均年薪（名義美元）；不含自僱，私營教育及醫療與整個教育或醫療行業不同。政府資料使用 QCEW 政府僱主全行業合計及聯邦、州、地方各級原表，非逐州統計；涵蓋公立學校及醫院，不包括軍人及部分人員。BLS 全國數字不包括波多黎各及美屬維京群島。年薪是各組官方平均值，不能相加；QCEW 全國範圍及擁有權分類與 BEA 政府行業的範圍不同。NAICS 於 2017 及 2022 年更新，行業分類及僱主歸類可能隨時間改變，跨年比較應留意；參考 [BLS 說明](https://www.bls.gov/cew/questions-and-answers.htm)。保密數字保留缺值，不以零代替。
+BEA SAGDP2 使用 `00000` 的 United States 行而不是各州加總，保留十年現價增加值；比重以同年同表全國總值計算。按 [BEA 原表註解](https://apps.bea.gov/iTable/index.html?Area=XX&Drill=1&Major_Area=3&Rank=1&State=06000&Statistic=81&TableId=505&Unit_Of_Measure=levels&Year=2024&YearBegin=-1&Year_End=-1&appid=70&nRange=5&stepnum=40)，美國行的政府及全行業總額包含海外聯邦軍事及文職活動，與州份加總不同。各行業對照由表列行號和名稱雙重核對。BLS QCEW 使用全國私人僱主、NAICS 兩位數行業最近十年年度資料，分別保留年平均受保障職位數和每份職位平均年薪（名義美元）；不含自僱，私營教育及醫療與整個教育或醫療行業不同。家庭住戶僱工另用 NAICS 814110 私營僱主的機構數、受保障職位及平均年薪；它與其他服務重疊，不可相加，也不涵蓋所有家庭僱工。政府資料使用 QCEW 政府僱主全行業合計及聯邦、州、地方各級原表，非逐州統計；涵蓋公立學校及醫院，不包括軍人及部分人員。BLS 全國數字不包括波多黎各及美屬維京群島。年薪是各組官方平均值，不能相加；QCEW 全國範圍及擁有權分類與 BEA 政府行業的範圍不同。NAICS 於 2017 及 2022 年更新，行業分類及僱主歸類可能隨時間改變，跨年比較應留意；參考 [BLS 說明](https://www.bls.gov/cew/questions-and-answers.htm)。保密數字保留缺值，不以零代替。
+
+美國企業案例的財務快照位於 `dist/us-industry-financials.js`，每行保留財政期、合併範圍及原年報。銀行收入和其他企業收入口徑不同，重列要附註；政府機構不當作企業。**Monitor U.S. company reports** 每日香港時間 09:32 檢查 Walmart、Prologis、Live Nation 及 Microsoft 的企業官方年報線索；Walmart 只監測清單上新增的 10-K／10-K/A，不監測同網址內容變動；Microsoft 只監察年報清單及首頁，不保證涵蓋修訂申報和同網址子頁變化；其餘 15 家及未列出的修訂仍需人工跟進。執行 `python scripts/update_us_issuer_reports.py` 會保存官方來源候選到 `scripts/us-issuer-report-monitor.json`，有變動時建立待審 PR；這不會自動改寫財務數字。來源失敗保留該公司舊資料並報錯，其他候選仍可提出；已有同類 PR 時新結果保存在 artifact。
 
 實質行業增長使用 [BEA 官方行業增加值活頁簿](https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx) 的 TVA101-A 年度表，直接讀取各行業鏈式數量指數的按年變動百分比，保留最近十年。每日排程下載最新活頁簿，從同一版本重新讀取整個窗口，涵蓋歷史修訂；更新器核對表標題、單位、年份、行業名稱及窗口不得倒退，來源失敗或格式不符時保留舊快照並報錯。不要用 BEA 表列的「對 GDP 增長貢獻（百分點）」冒充行業實質增長率，亦不要以四捨五入的鏈式美元重算。企業或機構案例另以原始來源人工維護，不由此排程更新。
 

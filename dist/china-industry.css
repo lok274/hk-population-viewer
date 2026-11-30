@@ -6,3 +6,7 @@
 .china-industry-page .industry-bar-track { min-width: 0; }
 .china-industry-page .industry-panel, .china-industry-page .industry-item { overflow-wrap: anywhere; }
 .china-industry-page .industry-table th, .china-industry-page .industry-table td { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #detailed-chart .industry-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .5rem; }
+  #detailed-chart .industry-bars li > span:first-child { grid-column: 1 / -1; }
+}

@@ -39,5 +39,11 @@
   .us-industry-page .industry-table tbody th { position: sticky; inset-block-start: 0; z-index: 1; }
   .us-industry-page .industry-table td:nth-child(2)::before { content: '數值：'; font-weight: 700; }
   .us-industry-page .industry-table td:nth-child(3)::before { content: '狀態：'; font-weight: 700; }
+  .us-industry-page .industry-financial-table td { white-space: normal; overflow-wrap: anywhere; }
+  .us-industry-page .industry-financial-table td:nth-child(2)::before { content: '財政期間：'; }
+  .us-industry-page .industry-financial-table td:nth-child(3)::before { content: '數值：'; }
+  .us-industry-page .industry-financial-table td:nth-child(4)::before { content: '單位：'; font-weight: 700; }
+  .us-industry-page .industry-financial-table td:nth-child(5)::before { content: '口徑：'; font-weight: 700; }
+  .us-industry-page .industry-financial-table td:nth-child(6)::before { content: '來源：'; font-weight: 700; }
 }
 @media (max-width: 430px) { .us-industry-page .industry-bars li { grid-template-columns: minmax(4rem, 6.5rem) minmax(2rem, 1fr) auto; gap: .35rem; font-size: .8rem; } }
