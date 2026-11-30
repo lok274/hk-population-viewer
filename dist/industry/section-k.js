@@ -1342,6 +1342,12 @@ export default {
       "whyThisCase": "銀行以存款等資金來源支持貸款及投資，賺取利息差和服務費，同時承擔信貸風險。滙豐的公開報表可分清收入、壞賬預期損失、成本及存款，避免把存款當成銷售。",
       "sources": [
         {
+          "id": "hsbc2023",
+          "title": "HSBC Holdings plc Annual Report and Accounts 2023",
+          "url": "https://www.hsbc.com/-/files/hsbc/investors/hsbc-results/2023/annual/pdfs/hsbc-holdings-plc/240226-annual-report-and-accounts-2023.pdf?download=1",
+          "publicationDate": "2024-02-21"
+        },
+        {
           "id": "hsbc2024",
           "title": "HSBC Holdings plc Annual Report and Accounts 2024",
           "url": "https://www.about.hsbc.com.hk/-/media/hong-kong/images/annual-results-2024/pdf/250219-annual-report-and-accounts-2024.pdf?hash=65AC576B1C59066A5615D0EB67284D0C&sc_lang=en-GB",
@@ -1843,7 +1849,7 @@ export default {
           "unit": "百萬美元",
           "currency": "USD",
           "scale": 1000000,
-          "basis": "銀行合併經營現金流，包括貸款、客戶存款及其他營運金融資產負債變動，不是可供股東分派的自由現金。",
+          "basis": "銀行合併經營現金流，包括貸款、客戶存款及其他營運金融資產負債變動，不是可供股東分派的自由現金。2023年採用IFRS 17後，部分資產由投資活動重新分類至經營活動；2022年現金流比較數未按這項分類變動重新呈列，不宜直接與本表比較。",
           "observations": [
             {
               "year": "2023",
@@ -2019,7 +2025,7 @@ export default {
           "to": "2024",
           "kind": "management-explanation",
           "scope": "HSBC Holdings plc全球合併，美元呈列。不是香港銀行業或香港地區合計。",
-          "text": "管理層指出，財富及市場業務客戶活動增長支持收入，但業務出售等因素抵銷部分增長。淨利息收入下降涉及出售業務及交易賬資金成本。稅前利潤上升亦受到2023年交通銀行減值不再出現及2024年出售業務損益影響，因此不能把全部變化歸因於香港客戶多借錢。",
+          "text": "管理層指出，財富及市場業務客戶活動增長支持收入，但業務出售等因素抵銷部分增長。淨利息收入下降涉及出售業務及交易賬資金成本。稅前利潤上升亦受到2023年交通銀行減值不再出現及2024年出售業務損益影響，因此不能把全部變化歸因於香港客戶多借錢。補充核對：2023年採用保險會計準則IFRS 17時，2022年的淨利息收入比較數由32,610重列為30,377百萬美元；本表由2023年開始，沒有列出2022年。部分資產的現金流分類亦有變動，2022年現金流比較數未按這項分類變動重新呈列。另一個不在表內的例子是2023年淨穩定資金比率：2024年報改善計算後，由原報133%重列為138%（均為過去四季平均）。",
           "sources": [
             {
               "sourceId": "hsbc2024",
@@ -2032,6 +2038,30 @@ export default {
               "printedPage": "262",
               "pdfPage": 264,
               "table": "Consolidated income statement"
+            },
+            {
+              "sourceId": "hsbc2023",
+              "printedPage": "423",
+              "pdfPage": 425,
+              "table": "Transition to IFRS 17"
+            },
+            {
+              "sourceId": "hsbc2023",
+              "printedPage": "336",
+              "pdfPage": 338,
+              "table": "Consolidated statement of cash flows"
+            },
+            {
+              "sourceId": "hsbc2023",
+              "printedPage": "26",
+              "pdfPage": 28,
+              "table": "Financial overview"
+            },
+            {
+              "sourceId": "hsbc2024",
+              "printedPage": "26",
+              "pdfPage": 28,
+              "table": "Financial overview"
             }
           ]
         },
@@ -2040,7 +2070,7 @@ export default {
           "to": "2025",
           "kind": "management-explanation",
           "scope": "HSBC Holdings plc全球合併，美元呈列。不是香港銀行業或香港地區合計。",
-          "text": "管理層將淨利息收入改善歸因於結構性對沖再投資、存款增長及交易賬資金成本減少；淨手續費受經紀及基金活動支持。不過法律撥備、重組及其他開支上升，香港商業物業信貸損失增加，並有交通銀行及法國相關損失，普通股股東應佔利潤下跌。現金流亦受貸款和存款變動影響，不能直接當作盈利好壞的排行。年報因業務重組重新呈列分部比較數；本表使用全球合併全年數字，並非分部數字。",
+          "text": "管理層將淨利息收入改善歸因於結構性對沖再投資、存款增長及交易賬資金成本減少；淨手續費受經紀及基金活動支持。不過法律撥備、重組及其他開支上升，香港商業物業信貸損失增加，並有交通銀行及法國相關損失，普通股股東應佔利潤下跌。現金流亦受貸款和存款變動影響，不能直接當作盈利好壞的排行。補充核對：年報因業務重組重新呈列分部比較數；本表使用全球合併全年數字，並非分部數字。年報亦因長期獎勵歸屬時股價更新，重列部分董事的2024年薪酬比較：Georges Elhedery的全年董事薪酬由536.4萬重列為557.6萬英鎊，包含其財務總監及行政總裁任期；這不是本表收入或利潤的修訂。",
           "sources": [
             {
               "sourceId": "hsbc2025",
@@ -2077,6 +2107,18 @@ export default {
               "printedPage": "303",
               "pdfPage": 305,
               "table": "Segmental analysis"
+            },
+            {
+              "sourceId": "hsbc2025",
+              "printedPage": "220",
+              "pdfPage": 222,
+              "table": "Directors' remuneration report"
+            },
+            {
+              "sourceId": "hsbc2024",
+              "printedPage": "296",
+              "pdfPage": 298,
+              "table": "Directors' remuneration report"
             }
           ]
         }
