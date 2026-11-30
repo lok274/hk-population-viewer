@@ -32,7 +32,7 @@ export const chinaSnapshot = {
         { id: 'rural-population', label: '鄉村常住人口', value: 45109, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'residence', description: '按常住地分組，年末數。' },
         { id: 'births', label: '全年出生人口', value: 792, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年出生人數。' },
         { id: 'deaths', label: '全年死亡人口', value: 1131, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年死亡人數。' },
-        { id: 'sample-households', label: '家庭戶數', value: 51464, unit: '萬戶', period: '2025', status: '抽樣推算', sourceUrl: populationSample, description: '2025年11月1日零時的1%人口抽樣調查推算，家庭戶以家庭成員關係為主，並非年末數。' },
+        { id: 'sample-households', label: '家庭戶數', value: 51465.0, unit: '萬戶', period: "2025", status: "抽樣推算", sourceUrl: "https://www.stats.gov.cn/sj/zxfb/202605/t20260522_1963788.html", description: "2025年11月1日零時的1%人口抽樣調查推算，並非年末數。家庭戶以家庭成員關係為主。", checkedAt: "2026-11-30" },
         { id: 'sample-household-size', label: '家庭戶平均人數', value: 2.52, unit: '人／戶', period: '2025', status: '抽樣推算', sourceUrl: populationSample, description: '2025年11月1日零時的1%人口抽樣調查推算，並非年末數。' }
       ]
     },
@@ -77,7 +77,7 @@ export const chinaSnapshot = {
         { id: 'tertiary-students', label: '普通及職業本專科在校生', value: 3953.96, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '普通及職業本科、專科在校生，不包括研究生。' },
         { id: 'education-schools', label: '各級各類學校', value: 44.07, unit: '萬所', period: '2025', status: '已公布', sourceUrl: education, description: '包括各級各類學校，範圍按教育部公報。' },
         { id: 'education-teachers', label: '各級各類專任教師', value: 1870.10, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, description: '各級各類學校專任教師，與個別學段不能相加。' },
-        { id: 'primary-schools', label: '普通小學', value: 12.82, unit: '萬所', period: '2025', status: '已公布', sourceUrl: education, group: 'schools', description: '不包括不計校數的小學教學點。' },
+        { id: 'primary-schools', label: '普通小學', value: 12.83, unit: '萬所', period: "2025", status: "已公布", sourceUrl: "https://hudong.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html", group: 'schools', description: '不包括不計校數的小學教學點。', checkedAt: "2026-11-30" },
         { id: 'junior-schools', label: '初中', value: 5.16, unit: '萬所', period: '2025', status: '已公布', sourceUrl: education, group: 'schools', description: '包括職業初中。' },
         { id: 'primary-teachers', label: '小學階段專任教師', value: 645.82, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'teachers', description: '小學階段。' },
         { id: 'junior-teachers', label: '初中階段專任教師', value: 423.95, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'teachers', description: '初中階段。' },
@@ -122,7 +122,7 @@ export const chinaSnapshot = {
       series: [
         { id: 'rd-spending', label: '研究與試驗發展經費', value: 39288.2, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, description: '全年研發支出，採較後發布的科技經費統計公報。' },
         { id: 'rd-gdp-share', label: '研發經費佔GDP比例', value: 2.8, unit: '%', period: '2025', status: '已公布', sourceUrl: rd, description: '研發支出與當年現價GDP的比例。' },
-        { id: 'rd-basic', label: '基礎研究經費', value: 2834.5, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-activity', description: '按研發活動類型分類。' },
+        { id: 'rd-basic', label: '基礎研究經費', value: 2834.6, unit: '億元人民幣', period: "2025", status: "已公布", sourceUrl: "https://www.stats.gov.cn/sj/zxfb/202610/t20261016_1965512.html", group: 'rd-activity', description: '按研發活動類型分類。', checkedAt: "2026-11-30" },
         { id: 'rd-applied', label: '應用研究經費', value: 4441.6, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-activity', description: '按研發活動類型分類。' },
         { id: 'rd-experimental', label: '試驗發展經費', value: 32012.0, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-activity', description: '按研發活動類型分類。' },
         { id: 'rd-business', label: '企業研發經費', value: 30394.4, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-sector', description: '按研發執行主體分類；不與活動類型合計。' },
