@@ -347,9 +347,73 @@ def extract_hkt(pages, url, year):
                                  'comparison': 'no previous snapshot' if old is None else ('matches snapshot' if n == old else 'differs from snapshot; review possible restatement')})
         result.append({'key': key, 'originalLabel': label, 'statement': titles[statement], 'unit': 'HK$ million',
                        'pdfPage': idx + 1, 'printedPage': None, 'observations': observations})
+    # Only use an explicitly named subtotal, never the separately reported EBITDA.
+    operating_page = pages[locations['profit']]
+    operating_rows = list(re.finditer(r'(?mi)^Operating profit[ \t]+(?:\d+[ \t]+)?(\(?[\d,]+\)?)[ \t]+(\(?[\d,]+\)?)[ \t]*$', operating_page))
+    if len(operating_rows) > 1:
+        raise ValueError('Operating profit: multiple named subtotals')
+    omitted = []
+    if operating_rows:
+        observations = []
+        for yr, raw in zip((year - 1, year), operating_rows[0].groups()):
+            value = parse_amount(raw)
+            old = previous.get('operatingProfit', {}).get(str(yr))
+            observations.append({'year': str(yr), 'value': value, 'previousValue': old,
+                                 'comparison': 'no previous snapshot' if old is None else ('matches snapshot' if value == old else 'differs from snapshot; review possible restatement')})
+        result.append({'key': 'operatingProfit', 'originalLabel': 'Operating profit', 'statement': titles['profit'],
+                       'unit': 'HK$ million', 'pdfPage': locations['profit'] + 1, 'printedPage': None, 'observations': observations})
+    else:
+        omitted = ['operatingProfit']
     return {'caseId': 'hkt', 'fiscalYear': str(year), 'periodStart': f'{year}-01-01', 'periodEnd': f'{year}-12-31',
-            'sourceUrl': url, 'status': 'review candidate; not published', 'omittedMetrics': ['operatingProfit'],
-            'reviewNote': '原報表未列獨立法定經營溢利，該項留待人工核對；另須審核財政期間、審計、修訂、來源和頁碼。', 'metrics': result}
+            'sourceUrl': url, 'status': 'review candidate; not published', 'omittedMetrics': omitted,
+            'reviewNote': '只擷取損益表明列的營運溢利，不以 EBITDA 代替；須審核財政期間、審計、修訂、來源和頁碼。', 'metrics': result}
+
+
+def cafe_borrowings(pages, year, previous):
+    """Verify the total in the borrowings note against both balance-sheet portions."""
+    note_pages = [i for i, page in enumerate(pages) if re.search(r'(?mi)^\d+[ \t]+Bank Borrowings[ \t]*$', page)
+                  and re.search(r'(?mi)^Long-term bank borrowings\b', page)]
+    balance_pages = [i for i, page in enumerate(pages) if 'Consolidated Statement of Financial Position' in page
+                     and re.search(r'(?m)^LIABILITIES\b', page) and re.search(r'(?m)^\s*Long-term borrowings\b', page)]
+    if len(note_pages) != 1 or len(balance_pages) != 1:
+        raise ValueError('Bank borrowings: note or liabilities statement is not unique')
+    note = pages[note_pages[0]]
+    balance = pages[balance_pages[0]]
+    for text in (note, balance):
+        if not re.search(rf'31 March {year}[ \t]+31 March {year - 1}\b', text) or len(re.findall(r'HK\$[’\']000', text)) < 2:
+            raise ValueError('Bank borrowings: dates or currency changed')
+    for line in balance.splitlines():
+        if re.search(r'(?i)\b(?:borrowings|bank loans|bank overdrafts)\b', line) and not re.match(r'(?i)^\s*(?:Long-term borrowings|Current portion of long-term borrowings)\b', line):
+            raise ValueError('Bank borrowings: other borrowing categories need review')
+    if re.search(r'(?mi)^\s*(?:short-term|other|current)\s+bank\s+(?:borrowings|loans)\b', note):
+        raise ValueError('Bank borrowings: note contains additional borrowing categories')
+    amount = r'(?:\(?[\d,]+\)?|[–—-])'
+    def row(text, name):
+        matches = list(re.finditer(r'(?mi)^\s*' + name + r'[^\n]*?[ \t]+(' + amount + r')[ \t]+(' + amount + r')[ \t]*$', text))
+        if len(matches) != 1:
+            raise ValueError('Bank borrowings: expected unique row ' + name)
+        return matches[0].groups()
+    total = row(note, 'Long-term bank borrowings')
+    note_current = row(note, 'in current liabilities')
+    note_noncurrent = row(note, 'Non-current portion')
+    position_current = row(balance, 'Current portion of long-term borrowings')
+    position_noncurrent = row(balance, 'Long-term borrowings')
+    def portion(raw):
+        return 0 if raw in ('–', '—', '-') else abs(parse_amount(raw))
+    observations = []
+    for yr, raw_total, raw_current, raw_noncurrent, balance_current, balance_noncurrent in zip(
+            (year, year - 1), total, note_current, note_noncurrent, position_current, position_noncurrent):
+        value = parse_amount(raw_total)
+        current, noncurrent = portion(raw_current), portion(raw_noncurrent)
+        if value < 0 or value != current + noncurrent or current != portion(balance_current) or noncurrent != portion(balance_noncurrent):
+            raise ValueError(f'Bank borrowings: portions do not match note and balance sheet for {yr}')
+        old = previous.get('borrowings', {}).get(str(yr))
+        observations.append({'year': str(yr), 'value': value, 'previousValue': old,
+                             'comparison': 'no previous snapshot' if old is None else ('matches snapshot' if value == old else 'differs from snapshot; review possible restatement')})
+    return {'key': 'borrowings', 'originalLabel': 'Long-term bank borrowings, including current portion',
+            'statement': 'Bank Borrowings note, cross-checked against consolidated statement of financial position',
+            'unit': 'HK$ thousand', 'pdfPage': note_pages[0] + 1, 'balanceSheetPdfPage': balance_pages[0] + 1,
+            'printedPage': None, 'observations': observations}
 
 
 def extract_cafe(pages, url, year):
@@ -377,7 +441,7 @@ def extract_cafe(pages, url, year):
         idx = locations[statement]
         text = pages[idx]
         if key == 'operatingCashFlow':
-            prefix = r'Net cash generated from operating[^0-9\n]*\nactivities'
+            prefix = r'Net cash generated from operating[^0-9\n]*\n[ \t]*activities'
         elif key == 'employeeBenefits':
             prefix = r'Employee benefit expenses \(excluding[^0-9\n]*\n\s*share-based compensation expenses\)'
         else:
@@ -394,9 +458,10 @@ def extract_cafe(pages, url, year):
                                  'comparison': 'no previous snapshot' if old is None else ('matches snapshot' if n == old else 'differs from snapshot; review possible restatement')})
         result.append({'key': key, 'originalLabel': label, 'statement': titles[statement], 'unit': 'HK$ thousand',
                        'pdfPage': idx + 1, 'printedPage': None, 'observations': observations})
+    result.append(cafe_borrowings(pages, year, previous))
     return {'caseId': 'cafedecoral', 'fiscalYear': str(year), 'periodStart': f'{year-1}-04-01', 'periodEnd': f'{year}-03-31',
-            'sourceUrl': url, 'status': 'review candidate; not published', 'omittedMetrics': ['borrowings'],
-            'reviewNote': '銀行借款涉及流動及非流動口徑，須人工核對總額；另須核對財政期間、審計、修訂、來源及頁碼。', 'metrics': result}
+            'sourceUrl': url, 'status': 'review candidate; not published', 'omittedMetrics': [],
+            'reviewNote': '銀行借款總額經附註與財務狀況表的流動及非流動部分交叉核對，不包括租賃；另須核對財政期間、審計、修訂、來源及頁碼。', 'metrics': result}
 
 
 def extract_link(pages, url, year):
