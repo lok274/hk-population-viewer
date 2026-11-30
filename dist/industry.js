@@ -25,7 +25,7 @@ const moneyUnit = metric => {
   return `${scale}${{ HKD: '港元', USD: '美元', RMB: '人民幣', CNY: '人民幣', SDR: '特別提款權' }[unit]}`;
 };
 const valueText = (value, unit) => value === null ? '未有數字' : `${number(value)} ${unit}`;
-const officialUnit = metric => metric.unit !== 'Number' ? readable(metric.unit) : metric.key === 'personsEngaged' ? '人' : metric.key === 'companies' ? '家公司' : '個';
+const officialUnit = metric => metric.unit !== 'Number' ? readable(metric.unit) : ['personsEngaged', 'personsDirectlyEngaged'].includes(metric.key) ? '人' : metric.key === 'companies' ? '家公司' : '個';
 const articleTarget = document.querySelector('#industry-article');
 const directoryTarget = document.querySelector('#industry-list');
 let catalogue;
@@ -55,6 +55,14 @@ function officialBars(group) {
   return `<h4>同一組別的已公布成本項目</h4><p class="industry-muted">各條以最大一項為滿格；項目互不相加成另一個總數。單位：百萬港元，${escapeHtml(group.period)} 年。</p><div class="industry-bars">${parts.map(metric => `<div class="industry-bar"><span>${escapeHtml(metric.label)}</span><span class="industry-bar-track" aria-hidden="true"><i style="width:${maximum ? metric.value / maximum * 100 : 0}%"></i></span><strong>${number(metric.value)} 百萬港元</strong></div>`).join('')}</div>`;
 }
 
+function renderIndustrySummary(section) {
+  const summary = section.summary;
+  if (!summary) return '';
+  const name = section.code === 'F' ? '建造業' : '建築、測量及工程服務';
+  const url = `https://www.censtatd.gov.hk/tc/web_table.html?id=${summary.table}`;
+  return `<section class="industry-note"><h4>${escapeHtml(name)} · ${escapeHtml(summary.period)} 年官方摘要</h4><p>摘要與下方詳細表分別按各自最新發布年度顯示；部分指標屬不同統計項目，不同年度數字不能合併計算。${section.code === 'F' ? '直接從業人數不包括只供應勞工的分判商所提供的勞工。' : ''}</p><div class="industry-table-wrap" role="region" aria-label="${escapeHtml(name)}官方摘要，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(name)} · ${escapeHtml(summary.period)} 年 · 官方摘要</caption><thead><tr><th scope="col">指標</th><th scope="col">原表數字</th><th scope="col">狀態</th></tr></thead><tbody>${summary.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}</th><td>${escapeHtml(valueText(metric.value, metric.unit === 'Number' ? (metric.id === 'HC' ? '家公司' : '人') : readable(metric.unit)))}</td><td>官方已公布</td></tr>`).join('')}</tbody></table></div><p class="industry-source">${link({ url }, `政府統計處摘要表 ${summary.table}`)}</p></section>`;
+}
+
 function renderOfficial(section) {
   if (!section.groups.length) return `<p class="industry-warning">${escapeHtml(section.coverage.reason)}</p>`;
   const byId = new Map(section.groups.map(group => [group.id, group]));
@@ -67,7 +75,7 @@ function renderOfficial(section) {
     K: '銀行收益包含利息收入扣除利息支出後的淨額等項目；保險業採承保及輔助服務的特定口徑。兩者均不編製本表的盈餘總額，非銀行融資業的增加價值亦排除投資及控股公司。',
     L: '地產發展在這張表以發展計劃毛利列示，並非物業銷售總額；服務及租項收入屬另一項。計算盈餘總額還涉及未在所選成本欄獨立列出的發展融資利息。'
   }[section.code];
-  return `<p class="industry-note"><strong>涵蓋範圍：</strong>${escapeHtml(section.coverage.reason)}</p>${special ? `<p class="industry-warning">${escapeHtml(special)}</p>` : ''}<div class="industry-select"><label for="official-group">查看官方組別</label><select id="official-group">${ordered.map(({ group, parent }) => `<option value="${escapeHtml(group.id)}"${group.id === selected.id ? ' selected' : ''}>${parent ? `　↳ ${escapeHtml(parent.label)} › ` : ''}${escapeHtml(group.label)}</option>`).join('')}</select></div><div id="official-group-panel">${renderGroup(selected)}</div><p class="industry-muted">選單包括本主類所有已公布組別。縮排代表分項；父項與分項重疊，不可相加。公司是調查單位，不是店舖或公司註冊總數。行業增加價值不是 GDP。</p>`;
+  return `<p class="industry-note"><strong>涵蓋範圍：</strong>${escapeHtml(section.coverage.reason)}</p>${special ? `<p class="industry-warning">${escapeHtml(special)}</p>` : ''}${renderIndustrySummary(section)}<div class="industry-select"><label for="official-group">查看官方組別</label><select id="official-group">${ordered.map(({ group, parent }) => `<option value="${escapeHtml(group.id)}"${group.id === selected.id ? ' selected' : ''}>${parent ? `　↳ ${escapeHtml(parent.label)} › ` : ''}${escapeHtml(group.label)}</option>`).join('')}</select></div><div id="official-group-panel">${renderGroup(selected)}</div><p class="industry-muted">選單列出本頁收錄的已公布組別。縮排代表分項；父項與分項重疊，不可相加。公司是調查單位，不是店舖或公司註冊總數。行業增加價值不是 GDP。</p>`;
 }
 
 function renderGroup(group) {

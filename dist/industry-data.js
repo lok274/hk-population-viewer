@@ -69,6 +69,12 @@ function change(metric, index) {
 function applyIndustrySnapshot(raw) {
   const updates = autoIndustry[raw.code];
   if (!updates) return raw;
+  const summary = autoIndustry.summaries?.[raw.code];
+  if (summary) {
+    const expectedTable = { F: '615-73001', M: '615-73002' }[raw.code];
+    if (summary.table !== expectedTable || !/^\d{4}$/.test(summary.period) || !Array.isArray(summary.metrics) || summary.metrics.length !== 7 || summary.metrics.some(metric => !metric.label || !['Number', 'HK$ million'].includes(metric.unit) || !Number.isFinite(metric.value))) fail(raw.code, '官方摘要無效');
+    raw.summary = summary;
+  }
   const known = new Set(raw.groups.map(group => group.id));
   if (Object.keys(updates).some(id => !known.has(id))) fail(raw.code, '自動更新的行業組別不明');
   for (const group of raw.groups) {
