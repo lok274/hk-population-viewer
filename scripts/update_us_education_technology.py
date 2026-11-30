@@ -173,7 +173,9 @@ def ccd(existing):
     rows = {r['startYear']: r for r in existing}
     index_url = 'https://nces.ed.gov/ccd/data_tables.asp'
     index = Links()
-    index.feed(fetch(index_url, limit=4_000_000).decode('utf-8-sig'))
+    index_html = fetch(index_url, limit=4_000_000).decode('utf-8-sig')
+    index.feed(index_html)
+    print('NCES INDEX DEBUG', [line.strip()[:400] for line in index_html.splitlines() if re.search(r'<script|ng-|\.js|data_tables|dt\.link', line, re.I)][:100])
     print('NCES INDEX RELEVANT LINKS', [href for href in index.hrefs if 'table' in href.lower() or '2024' in href.lower()])
     urls = {}
     for href in index.hrefs:
