@@ -2,25 +2,23 @@ name: Refresh US population and households
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-us-population-fb3cd0d]
     paths:
       - '.github/workflows/refresh-us-population.yml'
       - 'scripts/update_us_population.py'
       - 'dist/us-population-snapshot.js'
-  schedule:
-    - cron: '32 0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: refresh-us-population
+  group: verify-us-population-fb3cd0d
   cancel-in-progress: false
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/verify-us-population-fb3cd0d'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -57,15 +55,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-us-population-fb3cd0d
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/us-population/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/verify-us-population-fb3cd0d/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A population PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/us-population/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/verify-us-population-fb3cd0d/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/us-population-snapshot.js
@@ -73,7 +71,7 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '核對美國人口及住戶數據更新' \
+            --title '驗證美國人口數據更新（請勿合併）' \
             --body '候選資料來自美國人口普查局。請核對人口估計版本、年度、ACS 五年期、範圍、性別與住戶定義、數值及來源；各來源不同更新時間，來源失敗時保留舊值，詳見工作流記錄。'
       - name: Report unavailable sources
         if: steps.refresh.outputs.source_failed == 'true'

@@ -166,11 +166,11 @@ window.US_POPULATION_SNAPSHOT = {
       },
       {
         "year": 2025,
-        "total": 341784857,
+        "total": 341784856,
         "sex": [
           {
             "label": "男性",
-            "value": 167737525
+            "value": 167737524
           },
           {
             "label": "女性",
@@ -180,7 +180,7 @@ window.US_POPULATION_SNAPSHOT = {
         "age": [
           {
             "label": "0–14 歲",
-            "value": 58899693
+            "value": 58899692
           },
           {
             "label": "15–24 歲",
