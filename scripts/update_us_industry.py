@@ -2,6 +2,8 @@
 import argparse
 import csv
 from datetime import datetime, timezone
+from html import unescape
+from html.parser import HTMLParser
 from io import BytesIO, StringIO
 import json
 import math
@@ -17,7 +19,7 @@ from update_us_economy import download
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'dist/us-industry-snapshot.js'
 BEA_URL = 'https://apps.bea.gov/regional/zip/SAGDP.zip'
-GROWTH_URL = 'https://apps.bea.gov/scb/issues/2026/09-september/0926-nea-annual-update.htm'
+GROWTH_INDEX = 'https://apps.bea.gov/scb/subjects/national.htm'
 BLS_URL = 'https://data.bls.gov/cew/data/api/{}/a/area/US000.csv'
 PREFIX = 'export default '
 
@@ -70,8 +72,6 @@ SOURCES = {
     'bea': {'name': 'BEA · 全國行業增加值（SAGDP2 的 United States 行）',
             'url': BEA_URL,
             'notes': '現價百萬美元；GDP 比例由同期行業值除以同表全國總額計算。美國行並非各州加總：政府及總額包含海外聯邦軍事與文職活動。'},
-    'growth': {'name': 'BEA · 2026 年度更新報告表 10', 'url': GROWTH_URL,
-               'notes': '實質增加值按年增長為官方表列；報告涵蓋 2021–2025 年。現時更新器固定讀取此報告，須人工檢查及接入較新報告。'},
     'bls': {'name': 'BLS · 季度就業及工資普查（年度數據）',
             'url': 'https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm',
             'notes': '私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。'},
@@ -119,27 +119,85 @@ def parse_bea():
     return result
 
 
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.href = None
+        self.content = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.href = dict(attrs).get('href')
+            self.content = []
+
+    def handle_data(self, data):
+        if self.href is not None:
+            self.content.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.href is not None:
+            self.links.append((self.href, ' '.join(''.join(self.content).split())))
+            self.href = None
+
+
 def parse_growth():
-    source = download(GROWTH_URL).decode('utf-8-sig')
-    pattern = r'<table\b[^>]*>\s*<caption>Table 10\. Real GDP by Industry Group: Percent Change From Preceding Period, 2021(?:&ndash;|–)2025.*?</table>'
-    found = re.findall(pattern, source, flags=re.S)
+    index = Links()
+    index.feed(download(GROWTH_INDEX).decode('utf-8-sig'))
+    reports = []
+    for href, title in index.links:
+        match = re.fullmatch(r'The (\d{4}) Annual Update of the National Economic Accounts \([A-Za-z]+ \d{4}\)', title)
+        if not match:
+            continue
+        report_year = int(match.group(1))
+        if not re.fullmatch(rf'/scb/issues/{report_year}/\d{{2}}-[a-z]+/[a-z0-9-]+\.htm', href):
+            raise ValueError('Unexpected BEA annual report link')
+        if report_year > datetime.now(timezone.utc).year:
+            raise ValueError('BEA annual report is in the future')
+        reports.append((report_year, 'https://apps.bea.gov' + href))
+    if not reports or len(reports) != len(set(reports)):
+        raise ValueError('Missing or duplicate BEA annual reports')
+    newest = max(year for year, _ in reports)
+    urls = {url for year, url in reports if year == newest}
+    if len(urls) != 1:
+        raise ValueError('Ambiguous latest BEA annual report')
+    url = urls.pop()
+    source = download(url).decode('utf-8-sig')
+    found = []
+    for fragment in re.findall(r'<table\b[^>]*>.*?</table\s*>', source, flags=re.S | re.I):
+        caption = re.search(r'<caption\b[^>]*>(.*?)</caption\s*>', fragment, flags=re.S | re.I)
+        if not caption:
+            continue
+        caption_text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', caption.group(1))).split())
+        match = re.fullmatch(r'Table (\d+)\. Real GDP by Industry(?: Group)?: Percent Change From Preceding Period, (\d{4})[–-](\d{4})', caption_text)
+        if match:
+            found.append((fragment, match))
     if len(found) != 1:
-        raise ValueError('BEA 2026 annual report table 10 not found')
+        raise ValueError(f'BEA {newest} annual report does not have exactly one growth table')
+    fragment, match = found[0]
+    first, last = int(match.group(2)), int(match.group(3))
+    if last - first != 4 or last >= newest:
+        raise ValueError('Unexpected BEA annual growth window')
+    years = [str(year) for year in range(first, last + 1)]
     parser = Tables()
-    parser.feed(found[0])
+    parser.feed(fragment)
     rows = parser.tables[0]
-    if rows[2][:6] != ['2025', '2021', '2022', '2023', '2024', '2025']:
-        raise ValueError('Unexpected BEA annual growth table years')
+    if (rows[0] != ['Line', 'Series', 'Share of current-dollar GDP', 'Change from preceding period', 'Revision in percent change']
+            or rows[1] != ['Percent', 'Percent', 'Percentage points']
+            or rows[2] != [str(last), *years, *years]):
+        raise ValueError('Unexpected BEA annual growth table headings, years or units')
     result = {}
-    for (key, (_, _, line, _)), name in zip(INDUSTRIES.items(), GROWTH_NAMES):
-        matching = [row for row in rows if row and row[0] == line]
-        if len(matching) != 1 or len(matching[0]) != 13 or matching[0][1] != name:
-            raise ValueError(f'Unexpected BEA growth line {line}')
+    for key, name in zip(INDUSTRIES, GROWTH_NAMES):
+        matching = [row for row in rows if len(row) > 1 and row[1] == name]
+        if len(matching) != 1 or len(matching[0]) != 13:
+            raise ValueError(f'Unexpected BEA growth row: {name}')
         values = [float(value.replace('−', '-')) for value in matching[0][3:8]]
         if any(not math.isfinite(v) or abs(v) > 100 for v in values):
             raise ValueError(f'Invalid BEA real growth for {key}')
-        result[key] = [[str(year), value, 'published'] for year, value in zip(range(2021, 2026), values)]
-    return result
+        result[key] = [[year, value, 'published'] for year, value in zip(years, values)]
+    metadata = {'name': f'BEA · {newest} 年度更新報告表 {match.group(1)}', 'url': url,
+                'notes': f'實質增加值按年增長為官方表列；採 {newest} 年度報告的 {first}–{last} 年數字。按官方文章索引尋找更新；若新報告格式改變，會保留舊快照。'}
+    return result, metadata
 
 
 def parse_bls(today):
@@ -221,9 +279,11 @@ def main():
         print('Validated U.S. industry snapshot.')
         return
     today = datetime.now(timezone.utc).date()
-    bea, growth, bls = parse_bea(), parse_growth(), parse_bls(today)
+    bea = parse_bea()
+    growth, growth_source = parse_growth()
+    bls = parse_bls(today)
     industries = {key: {'nameZh': spec[0], 'beaLine': spec[1], 'series': {**bea[key], 'realGrowth': growth[key], **bls[key]}} for key, spec in INDUSTRIES.items()}
-    result = {'checkedAt': today.isoformat(), 'sources': SOURCES, 'industries': industries}
+    result = {'checkedAt': today.isoformat(), 'sources': {**SOURCES, 'growth': growth_source}, 'industries': industries}
     validate(result, old)
     if old and result['industries'] == old['industries'] and result['sources'] == old['sources']:
         print('No observations changed.')
