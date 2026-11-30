@@ -1,0 +1,172 @@
+{
+  "institutions": {
+    "bis": {
+      "sha256": "764e28b437a7375cd7fa7488c5033443f91c85a04194e2823e9dd27f4797ef50",
+      "url": "https://www.bis.org/publications/annual-report-2026.pdf",
+      "year": 2026
+    },
+    "hksar-government": {
+      "sha256": "9c3baa2a79ef3a2cb0ed5d98af24e1d8a5c2c0b44031f578b23ec089b55703aa",
+      "url": "https://www.try.gov.hk/internet/pde_abac2425_fullset.pdf",
+      "year": 2025
+    },
+    "hospital-authority": {
+      "sha256": "ca6be45ef8b713025f5f2a3aaea1c11fe862fccbc5edb093ecc9ccc22eacae9f",
+      "url": "https://www3.ha.org.hk/CC_Publication/HA_Annual_Report_2024-25.pdf",
+      "year": 2025
+    },
+    "kfbg": {
+      "sha256": "2640269ff9edfd0b4825d4d740606d591ee0ca5b28c63609d3743472d0c60301",
+      "url": "https://www.kfbg.org/images/ar/report/kfbg_annual_report_2025_26.pdf",
+      "year": 2026
+    },
+    "ocean-park": {
+      "sha256": "cdeeeb01aed2b0e7025a948f222213bfe2840192cea7cd808eed079b7182090f",
+      "url": "https://api.oceanpark.com.hk/media/qblnfr4n/ophk_ar24-25_fr.pdf",
+      "year": 2025
+    },
+    "polyu": {
+      "sha256": "bf31c3b57a4bec4e66fed98094df6e47d71196e3666bb7eb43a647e022c4635f",
+      "url": "https://www.polyu.edu.hk/fo/docdrive/Financial_Information/Financial_Reports/FR24-25.pdf?t=0",
+      "year": 2025
+    }
+  },
+  "listed": {
+    "aec": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/gem/2026/0618/2026061802306.pdf": {
+          "sha256": "7ffd26d1424748b2f2fd77e003993461e126ae49a929600d9862f7484c5f5b2c",
+          "year": 2026
+        }
+      },
+      "year": 2026
+    },
+    "aia": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500897.pdf": {
+          "sha256": "18537f928c3bb4879c35566252f2f8420c6a3a237016af4706b081a77d126977",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "baguio": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042301879.pdf": {
+          "sha256": "ae8176f829ae5cc583e36385d1a124b9e1bd3fc22b3e8a93c0132556d97fdf67",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "buildking": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800968.pdf": {
+          "sha256": "18caadd978ded3da3f266e3d398c273e4e0424f82876a30198707983830c457a",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "cafedecoral": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070700864.pdf": {
+          "sha256": "b49d21a22219f414e23935b70e5bd868e8824820d93aaaebbac410dc5689728e",
+          "year": 2026
+        }
+      },
+      "year": 2026
+    },
+    "clp": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0311/2026031100298.pdf": {
+          "sha256": "23502639642536e08428a3662729a87c69490d9ea241ac5373817fe49f2afe55",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "hkt": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0401/2026040101820.pdf": {
+          "sha256": "371a1cbe74e069d69f9987a1dce4c7782f59abb2263986cd3fe02b866028660e",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "hktv": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401494.pdf": {
+          "sha256": "afc4d850fc33958318a6f1a6c70fa7244c3531ec25b3d69a92d1a9686e5ea070",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "hsbc": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700187.pdf": {
+          "sha256": "e44a6a2f1d51ecee0463e31ab0c38982967acaee9b6bbfdb1bfe259094b17417",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "linkreit": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100408.pdf": {
+          "sha256": "8c6e5cc4e77ebad6e051c57b6251762fe6af5473300790fda800fef343d5f576",
+          "year": 2026
+        }
+      },
+      "year": 2026
+    },
+    "manpower": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402731.pdf": {
+          "sha256": "5792695c69789097a25e01396a3c200146deb580aafe33062ecc78de51bd8e24",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "mtr": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601127.pdf": {
+          "sha256": "4568fd5c80c91bd2c305de5937580de07e02fdcfba8a77284cf2ec4422a19601",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    },
+    "sausantong": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/gem/2026/0703/2026070300922.pdf": {
+          "sha256": "17f2d4388331b978ed626b9a99e7cda8bfb5e4760be910943778c03a8e663fa7",
+          "year": 2026
+        }
+      },
+      "year": 2026
+    },
+    "vtech": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800748.pdf": {
+          "sha256": "c43e309b18b73d48d7c15de3da53fa633ac05a1e737a373a458b95f5cf3aff68",
+          "year": 2026
+        }
+      },
+      "year": 2026
+    },
+    "wai-kee-quarrying": {
+      "documents": {
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042801188.pdf": {
+          "sha256": "9da31def5dd8f2f84a2f41445317ca79308e49ddb6a47858fa11c1c1cb49d1dd",
+          "year": 2025
+        }
+      },
+      "year": 2025
+    }
+  },
+  "review": []
+}

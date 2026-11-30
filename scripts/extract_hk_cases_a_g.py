@@ -140,18 +140,20 @@ def extract_report(case_id, url, year):
         raise ValueError('unexpected fiscal year end')
     metrics = []
 
-    def add(key, label, vals, page_no, statement, *, calculation=None):
+    def add(key, label, vals, page_no, statement, *, calculation=None, metric_unit=None, source_note=None):
         observations = []
         for obs_year, value in zip((year, year - 1), vals):
             previous = old.get(key, {}).get(str(obs_year))
             observations.append({'year': str(obs_year), 'value': value, 'previousValue': previous,
                                  'comparison': 'missing in source; review required' if value is None else ('not in snapshot' if previous is None else ('matches snapshot' if value == previous else 'differs; review possible restatement'))})
-        item = {'key': key, 'originalLabel': label, 'statement': statement, 'unit': unit,
+        item = {'key': key, 'originalLabel': label, 'statement': statement, 'unit': metric_unit or unit,
                 'pdfPage': page_no + 1, 'observations': observations}
         lines = layout(page_no).splitlines()
         item['printedPage'] = lines[-1] if lines and re.fullmatch(r'\d{1,4}', lines[-1]) else None
         if calculation:
             item['calculation'] = calculation
+        if source_note:
+            item['sourceNote'] = source_note
         metrics.append(item)
 
     if case_id == 'kfbg':
@@ -208,6 +210,30 @@ def extract_report(case_id, url, year):
             if case_id in ('wai-kee-quarrying', 'baguio') and key.startswith('attributable'):
                 after = '(Loss) profit for the year attributable to:' if case_id == 'wai-kee-quarrying' else 'Profit for the year attributable to:'
             add(key, label, get_row(layout(i), label, after=after), i, names[kind])
+
+        if case_id == 'vtech':
+            # A zero is valid only where the report explicitly states no borrowings.
+            phrase = re.compile(rf'\bThe Group had no borrowings as at 31 March {year}\s+and 31 March {year-1}\.', re.I)
+            found = [i for i, text in enumerate(plain_pages) if 'Liquidity and Financial Resources' in text and phrase.search(text)]
+            if len(found) == 1:
+                add('borrowings', 'The Group had no borrowings', [0, 0], found[0], 'management liquidity and financial resources', source_note='Management discussion explicitly states no borrowings for both dates; not a balance-sheet line.')
+
+        if case_id == 'hktv':
+            i = indices['profit']
+            labels = [label for label in ('Profit for the year', 'Loss for the year') if re.search(r'^' + re.escape(label) + r'[ \t]', layout(i), re.M)]
+            if len(labels) == 1:
+                try:
+                    add('attributableProfit', labels[0], get_row(layout(i), labels[0]), i, names['profit'], source_note='Total group result; review separately whether the result is attributable to shareholders.')
+                except ValueError:
+                    pass
+            # GMV is an operating measure in management discussion, not HKFRS revenue.
+            amount = r'(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
+            gmv = re.compile(rf'\bGMV on completed orders,\s*reaching HK\$({amount}) million\s*\({year-1}:\s*HK\$({amount}) million\)', re.I)
+            found = [(i, gmv.findall(text)) for i, text in enumerate(plain_pages) if 'FINANCIAL REVIEW' in text]
+            found = [(i, rows[0]) for i, rows in found if len(rows) == 1]
+            if len(found) == 1:
+                i, values = found[0]
+                add('gmv', 'GMV on completed orders', [number(v) for v in values], i, 'management financial review', metric_unit='HK$ million', source_note='Management operating statistic, not audited financial statement revenue.')
 
         if case_id == 'wai-kee-quarrying':
             candidates = [i for i, text in enumerate(plain_pages) if 'Segment revenue and results' in text and re.search(rf'Year ended 31st December,? {year}\b', text) and re.search(rf'Year ended 31st December,? {year-1}\b', text) and 'Quarrying' in text]
