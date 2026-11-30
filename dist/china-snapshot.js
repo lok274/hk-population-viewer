@@ -143,7 +143,7 @@ export const chinaSnapshot = {
       id: 'culture', title: '文化與出行',
       description: '圖書館為年末機構數，旅遊數據是全年出遊人次。',
       series: [
-        { id: 'library-loans', label: '公共圖書館書刊文獻外借', value: 8.2, unit: '億冊次', period: '2025', status: '已公布', sourceUrl: 'https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202606/t20260602_966073.html', description: '全年外借冊次，不是借閱人數；範圍按文化和旅遊部公報，與香港統計定義可能不同。' },
+        { id: 'library-loans', label: '公共圖書館書刊文獻外借', value: 8.3, unit: '億冊次', period: "2025", status: "已公布", sourceUrl: "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202606/t20260602_966073.html", description: '全年外借冊次，不是借閱人數；範圍按文化和旅遊部公報，與香港統計定義可能不同。', checkedAt: "2026-11-30" },
         { id: 'public-libraries', label: '公共圖書館', value: 3253, unit: '間', period: '2025', status: '初步數字', sourceUrl: annual, description: '全國公共圖書館數；來源文化和旅遊部。' },
         { id: 'domestic-trips', label: '國內出遊', value: 65.2, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年出遊人次，同一人可計多次；來源文化和旅遊部。' },
         { id: 'rail-passengers', label: '鐵路客運量', value: 46.0, unit: '億人次', period: '2025', status: '初步數字', sourceUrl: annual, group: 'passengers', description: '全年旅客運輸量，不是本地公共交通每日乘客量。' },
