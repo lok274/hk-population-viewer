@@ -10,6 +10,7 @@ on:
       - 'scripts/update_china_population_detail.py'
       - 'scripts/update_china_economy.py'
       - 'scripts/update_china_society.py'
+      - 'scripts/update_china_health.py'
   schedule:
     - cron: '42 0 * * *'
   workflow_dispatch:
@@ -36,6 +37,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - name: Install PDF parser
+        continue-on-error: true
+        run: python -m pip install pypdf==6.1.0
       - name: Check official sources independently
         id: refresh
         run: |
@@ -77,7 +81,7 @@ jobs:
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title '更新中國內地人口、經濟及社會指標' \
-            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
+            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。如衛生公報候選來自山西省衛健委轉載，須另核對國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
             echo '::error::Could not open the PR; the candidate snapshot is available as an artifact.'
             exit 1
           fi

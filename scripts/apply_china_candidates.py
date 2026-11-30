@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'dist' / 'china-snapshot.js'
-ALLOWED_HOSTS = {'www.stats.gov.cn', 'www.moe.gov.cn', 'hudong.moe.gov.cn', 'www.nhc.gov.cn', 'www.nhsa.gov.cn'}
+ALLOWED_HOSTS = {'www.stats.gov.cn', 'www.moe.gov.cn', 'hudong.moe.gov.cn', 'www.nhc.gov.cn', 'www.nhsa.gov.cn', 'wjw.shanxi.gov.cn'}
 GROUPS = (
     {'age-0-15', 'age-16-59', 'age-60-plus'}, {'male', 'female'},
     {'urban-population', 'rural-population'}, {'births', 'deaths'},
@@ -135,7 +135,8 @@ def main():
         description_changed = key in {'age-60-plus', 'pm25', 'air-quality', 'water-quality'} and 'description' in row and string(field(line, 'description')) != row['description']
         research_source_changed = key in {'rd-spending', 'rd-gdp-share'} and status == '已公布' and url != old_source
         quarter_source_changed = key in QUARTERLY and urlsplit(url).path.rsplit('/', 1)[-1] != urlsplit(old_source).path.rsplit('/', 1)[-1]
-        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed:
+        health_source_changed = key in {'life-expectancy', 'beds', 'doctors', 'nurses', 'health-visits'} and parsed.hostname == 'www.nhc.gov.cn' and old_source != url
+        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed:
             continue
         for name, val in fields.items():
             line = replace_field(line, name, val)
