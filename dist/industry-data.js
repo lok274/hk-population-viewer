@@ -33,7 +33,7 @@ const loaders = {
   E: () => import('./industry/section-e.js?v=20261022-industry'), F: () => import('./industry/section-f.js?v=20261022-industry'),
   G: () => import('./industry/section-g.js?v=20261130-reviewed'), H: () => import('./industry/section-h.js?v=20261022-industry'),
   I: () => import('./industry/section-i.js?v=20261022-industry'), J: () => import('./industry/section-j.js?v=20261022-industry'),
-  K: () => import('./industry/section-k.js?v=20261022-industry'), L: () => import('./industry/section-l.js?v=20261022-industry'),
+  K: () => import('./industry/section-k.js?v=20261130-hsbc-review'), L: () => import('./industry/section-l.js?v=20261022-industry'),
   M: () => import('./industry/section-m.js?v=20261022-industry'), N: () => import('./industry/section-n.js?v=20261022-industry'),
   O: () => import('./industry/section-o.js?v=20261022-industry'), P: () => import('./industry/section-p.js?v=20261022-industry'),
   Q: () => import('./industry/section-q.js?v=20261022-industry'), R: () => import('./industry/section-r.js?v=20261022-industry'),
