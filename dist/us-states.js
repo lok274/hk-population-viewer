@@ -73,3 +73,4 @@ stateSelect.addEventListener('change', renderState);
 metricSelect.addEventListener('change', renderComparison);
 renderState();
 renderComparison();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

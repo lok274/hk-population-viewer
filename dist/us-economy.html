@@ -9,10 +9,10 @@
   <meta name="description" content="用圖表查看美國全國的 GDP、物價、就業、消費、貿易、利率及聯邦財政。每項數字附統計期間與官方來源。">
   <title>美國經濟概覽｜十個主題看清變化</title>
   <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-economy.css?v=20261130-navigation">
   <script type="module" src="./us-economy.js?v=20261127-fiscal"></script>
   <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
-  <script defer src="./site-navigation.js?v=20261130-industry"></script>
+  <script defer src="./site-navigation.js?v=20261130-navclean"></script>
   <link rel="stylesheet" href="./dark-mode.css?v=20261127">
   <script defer src="./theme.js?v=20261127"></script>
 </head>
@@ -36,6 +36,7 @@
     <p data-search-status role="status"></p>
     <ul data-search-results></ul>
   </dialog>
+  <nav class="hk-module-nav" aria-label="美國主題"><span>L2 主題</span><a href="./us-economy.html" aria-current="page">全國經濟</a><a href="./us-states.html">各州經濟</a><a href="./us-industry.html">行業發展</a><a href="./us-society.html">社會與環境</a></nav>
   <main id="main" tabindex="-1">
     <section class="us-hero" id="top" aria-labelledby="page-title">
       <div class="us-hero-copy">
@@ -45,14 +46,12 @@
       </div>
       <p class="us-version" id="snapshot-version" role="status">固定快照 · 各項數據有獨立統計期間</p>
       <div class="us-headlines" aria-label="四項重點指標">
-        <a href="#output" class="us-headline"><span>實質 GDP</span><strong id="headline-gdp">—</strong><small id="period-gdp">季度按季增長 · 年率化</small></a>
-        <a href="#prices" class="us-headline"><span>整體 CPI-U</span><strong id="headline-cpi">—</strong><small id="period-cpi">物價按年變動</small></a>
-        <a href="#labour" class="us-headline"><span>失業率 U-3</span><strong id="headline-jobs">—</strong><small id="period-jobs">住戶調查 · 月度季調</small></a>
-        <a href="#rates" class="us-headline"><span>聯邦基金目標區間</span><strong id="headline-policy">—</strong><small id="period-policy">按生效日</small></a>
+        <div class="us-headline"><span>實質 GDP</span><strong id="headline-gdp">—</strong><small id="period-gdp">季度按季增長 · 年率化</small></div>
+        <div class="us-headline"><span>整體 CPI-U</span><strong id="headline-cpi">—</strong><small id="period-cpi">物價按年變動</small></div>
+        <div class="us-headline"><span>失業率 U-3</span><strong id="headline-jobs">—</strong><small id="period-jobs">住戶調查 · 月度季調</small></div>
+        <div class="us-headline"><span>聯邦基金目標區間</span><strong id="headline-policy">—</strong><small id="period-policy">按生效日</small></div>
       </div>
     </section>
-    <p class="us-lead"><a href="./us-society.html">查看美國環境、能源與人口家庭 →</a></p>
-    <p class="us-lead"><a href="./us-states.html">查看美國各州及華盛頓特區數據 →</a></p>
     <nav class="us-topics" aria-label="美國經濟主題">
       <a href="#output"><span aria-hidden="true">01</span> 經濟產出</a>
       <a href="#prices"><span aria-hidden="true">02</span> 物價</a>
@@ -167,7 +166,7 @@
       <h2 id="method-title">如何讀這份快照</h2>
       <p>各表列明單位、比較基準和官方來源。按年變動、收益率差距及赤字佔支出由官方原始數值計算；折線空白代表該期或比較期缺數。部分按年圖只保留原始數據窗口，最早一年沒有上年同期可供比較。部分圖表會用較大的金額單位方便閱讀，表格保留原始單位。官方日後或會修訂數字。</p>
     </section>
-    <div class="us-end"><a href="./index.html">← 返回人口與經濟首頁</a><a href="#top">回到頁首 ↑</a></div>
+    <div class="us-end"><a href="#top">回到頁首 ↑</a></div>
   </main>
 </body>
 </html>

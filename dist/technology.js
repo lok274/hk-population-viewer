@@ -44,7 +44,7 @@ function renderCase(item, themes) {
 function renderTechnology(technology) {
   const cases = technology.themes.flatMap(theme => theme.cases);
   const dates = [...cases.map(item => item.checkedOn), ...technology.themes.flatMap(theme => theme.sources.map(source => source.checkedOn))].sort();
-  const html = `<nav class="technology-index" aria-labelledby="technology-index-title"><h2 id="technology-index-title">由你感興趣的主題開始</h2><p>每題先讀摘要；想知道原理、成本與來源，再展開詳情。</p><ol>${technology.themes.map((theme, index) => `<li><a href="#theme-${escapeHtml(theme.id)}"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(theme.title)}</a></li>`).join('')}</ol></nav>${technology.themes.map((theme, index) => {
+  const html = `<nav class="technology-index" aria-labelledby="technology-index-title"><h2 id="technology-index-title">L3 主題 · 由你感興趣的主題開始</h2><p>每題先讀摘要；想知道原理、成本與來源，再展開詳情。</p><ol>${technology.themes.map((theme, index) => `<li><a href="#theme-${escapeHtml(theme.id)}"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(theme.title)}</a></li>`).join('')}</ol></nav>${technology.themes.map((theme, index) => {
     const related = cases.filter(item => item.tags.includes(theme.id) && !theme.cases.includes(item));
     return `<section class="technology-theme" id="theme-${escapeHtml(theme.id)}" aria-labelledby="theme-title-${escapeHtml(theme.id)}"><header><p class="section-kicker">${String(index + 1).padStart(2, '0')} / 科技主題</p><h2 id="theme-title-${escapeHtml(theme.id)}" tabindex="-1">${escapeHtml(theme.title)}</h2><p>${escapeHtml(theme.introduction)}</p></header>${theme.cases.map(item => renderCase(item, technology.themes)).join('')}${related.length ? `<div class="technology-related"><span>亦可參閱：</span>${related.map(item => `<a href="#case-${escapeHtml(item.id)}">${escapeHtml(item.title)}</a>`).join('')}</div>` : ''}${theme.background.length ? `<aside class="technology-background"><h3>政策與設施背景</h3><ul>${theme.background.map(event => `<li>${dated(event)} · ${escapeHtml(event.text)}${event.refs.map(ref => `<p><a href="${escapeHtml(ref.source.url)}" target="_blank" rel="noreferrer">${escapeHtml(ref.source.publisher)}：${escapeHtml(ref.source.title)} ↗</a><br>${sourceDates(ref.source)}<br>原文位置：${escapeHtml(ref.locator)}</p>`).join('')}</li>`).join('')}</ul></aside>` : ''}</section>`;
   }).join('')}`;
@@ -76,7 +76,7 @@ function showLoadError(error) {
   document.getElementById('technology-version').textContent = '資料未能載入';
   const target = document.getElementById('technology-error');
   target.hidden = false;
-  target.innerHTML = '<h2>科技資料暫時未能載入</h2><p>請檢查網絡後<a href="./technology.html">重新載入科技發展</a>，或先閱讀<a href="./industry.html">香港行業概覽</a>及<a href="./index.html">人口與經濟首頁</a>。</p>';
+  target.innerHTML = '<h2>科技資料暫時未能載入</h2><p>請檢查網絡後<a href="./technology.html">重新載入科技發展</a>。</p>';
 }
 
 import('./technology-data.js?v=20261022-technology')

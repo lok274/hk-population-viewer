@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
   <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
   <link rel="stylesheet" href="./landing.css?v=20261127-layers">
-  <script defer src="./site-navigation.js?v=20261130-industry"></script>
-  <script type="module" src="./landing.js?v=20261127-links"></script>
+  <script defer src="./site-navigation.js?v=20261130-navclean"></script>
+  <script type="module" src="./landing.js?v=20261130-l1"></script>
   <link rel="stylesheet" href="./dark-mode.css?v=20261127">
   <script defer src="./theme.js?v=20261127"></script>
 </head>
@@ -48,7 +48,7 @@
       <div class="landing-layout">
         <section class="map-stage" aria-labelledby="map-title">
           <div class="map-toolbar"><h2 id="map-title">◎ 世界經濟地圖</h2><span>點選地區查看摘要</span></div>
-          <p class="map-status" data-map-status>正在載入地圖；你亦可使用下方地區卡片。</p>
+          <p class="map-status" data-map-status>正在載入地圖；你亦可使用頂部 L1 地區導覽。</p>
           <div class="map-controls" data-map-controls hidden aria-label="地圖縮放及移動">
             <button type="button" data-map-zoom="in" aria-label="放大地圖">＋</button>
             <button type="button" data-map-zoom="out" aria-label="縮小地圖">−</button>
@@ -66,17 +66,10 @@
           <div class="preview-top"><div><p class="preview-badge">● 已收錄地區</p><h2 id="preview-title" aria-live="polite">香港 Hong Kong</h2><p id="preview-description">人口、經濟、教育、行業及科技</p></div><span id="preview-code">HK</span></div>
           <p class="preview-caption">官方數據速覽 <small>各項指標按所屬期間顯示</small></p>
           <div class="preview-metrics" id="preview-metrics"><p>正在載入數據…</p></div>
-          <p class="preview-caption">可查看的主題</p><div class="preview-topics" id="preview-topics"></div>
-          <a class="preview-enter" id="preview-enter" href="./hk-population.html#total">進入香港人口頁 →</a>
-          <a class="preview-secondary" id="preview-secondary" href="./hk-economy.html">查看香港經濟 →</a>
+          <p class="preview-caption">使用頂部 L1 地區導覽進入資料頁，再選擇主題及指標。</p>
         </aside>
       </div>
-      <div class="quick-header"><h2>已收錄地區</h2><p>亦可直接進入資料頁</p></div>
-      <div class="economy-links" data-region-cards>
-        <a href="./hk-population.html#total"><strong>香港 Hong Kong</strong><span>人口、經濟、教育、行業及科技</span><span>查看香港 →</span></a>
-        <a href="./us-economy.html"><strong>美國 United States</strong><span>十個主題的全國經濟數據</span><span>查看美國 →</span></a>
-      </div>
-      <noscript><p>地圖摘要需要 JavaScript；可使用上面的地區卡片進入資料頁。</p></noscript>
+      <noscript><p>地圖摘要需要 JavaScript；可使用頁頂的香港或美國連結進入資料頁。</p></noscript>
     </section>
   </main>
   <footer class="landing-footer">各地人口與經濟 · 按官方來源的實際期間顯示</footer>
