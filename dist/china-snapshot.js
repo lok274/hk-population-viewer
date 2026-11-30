@@ -7,6 +7,8 @@ const rd = 'https://www.stats.gov.cn/sj/zxfb/202610/t20261016_1965512.html';
 const insurance = 'https://www.nhsa.gov.cn/art/2026/7/16/art_7_21451.html';
 const health = 'https://www.nhc.gov.cn/guihuaxxs/c100133/202608/1b45959033524f48867d90e822be5394/files/2025%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260828105402342.pdf';
 const education = 'https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html';
+const educationFinance = 'https://hudong.moe.gov.cn/srcsite/A05/s3040/202512/t20251231_1426092.html';
+const populationSample = 'https://www.stats.gov.cn/sj/zxfb/202605/t20260522_1963788.html';
 
 export const chinaSnapshot = {
   checkedAt: '2026-11-30',
@@ -29,7 +31,9 @@ export const chinaSnapshot = {
         { id: 'urban-population', label: '城鎮常住人口', value: 95380, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'residence', description: '按常住地分組，年末數。' },
         { id: 'rural-population', label: '鄉村常住人口', value: 45109, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'residence', description: '按常住地分組，年末數。' },
         { id: 'births', label: '全年出生人口', value: 792, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年出生人數。' },
-        { id: 'deaths', label: '全年死亡人口', value: 1131, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年死亡人數。' }
+        { id: 'deaths', label: '全年死亡人口', value: 1131, unit: '萬人', period: '2025', status: '初步數字', sourceUrl: annual, group: 'birth-death', description: '自然年死亡人數。' },
+        { id: 'sample-households', label: '家庭戶數', value: 51465, unit: '萬戶', period: '2025', status: '抽樣推算', sourceUrl: populationSample, description: '2025年11月1日零時的1%人口抽樣調查推算，家庭戶以家庭成員關係為主，並非年末數。' },
+        { id: 'sample-household-size', label: '家庭戶平均人數', value: 2.52, unit: '人／戶', period: '2025', status: '抽樣推算', sourceUrl: populationSample, description: '2025年11月1日零時的1%人口抽樣調查推算，並非年末數。' }
       ]
     },
     {
@@ -71,6 +75,20 @@ export const chinaSnapshot = {
         { id: 'junior-students', label: '初中在校生', value: 5509.34, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '年內在校生。' },
         { id: 'senior-students', label: '普通高中在校生', value: 3039.50, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '普通高中，不包括所有中等職業教育。' },
         { id: 'tertiary-students', label: '普通及職業本專科在校生', value: 3953.96, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'students', description: '普通及職業本科、專科在校生，不包括研究生。' },
+        { id: 'education-schools', label: '各級各類學校', value: 44.07, unit: '萬所', period: '2025', status: '已公布', sourceUrl: education, description: '包括各級各類學校，範圍按教育部公報。' },
+        { id: 'education-teachers', label: '各級各類專任教師', value: 1870.10, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, description: '各級各類學校專任教師，與個別學段不能相加。' },
+        { id: 'primary-schools', label: '普通小學', value: 12.83, unit: '萬所', period: '2025', status: '已公布', sourceUrl: education, group: 'schools', description: '不包括不計校數的小學教學點。' },
+        { id: 'junior-schools', label: '初中', value: 5.16, unit: '萬所', period: '2025', status: '已公布', sourceUrl: education, group: 'schools', description: '包括職業初中。' },
+        { id: 'primary-teachers', label: '小學階段專任教師', value: 645.82, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'teachers', description: '小學階段。' },
+        { id: 'junior-teachers', label: '初中階段專任教師', value: 423.95, unit: '萬人', period: '2025', status: '已公布', sourceUrl: education, group: 'teachers', description: '初中階段。' },
+        { id: 'primary-pupil-teacher', label: '小學階段生師比', value: 15.76, unit: '學生／教師', period: '2025', status: '已公布', sourceUrl: education, group: 'pupil-teacher', description: '每名專任教師對應學生數，按教育部公布的生師比。' },
+        { id: 'junior-pupil-teacher', label: '初中階段生師比', value: 13.00, unit: '學生／教師', period: '2025', status: '已公布', sourceUrl: education, group: 'pupil-teacher', description: '每名專任教師對應學生數，按教育部公布的生師比。' },
+        { id: 'education-expenditure', label: '一般公共預算教育經費', value: 41495.09, unit: '億元人民幣', period: '2024', status: '已公布', sourceUrl: educationFinance, description: '包括教育事業費、基建經費及教育費附加；與國家財政性教育經費定義不同。' },
+        { id: 'education-finance-total', label: '國家財政性教育經費', value: 54161.05, unit: '億元人民幣', period: '2024', status: '已公布', sourceUrl: educationFinance, description: '包括一般公共預算及政府性基金，亦包括部分其他辦學經費；不可與一般公共預算經費相加。' },
+        { id: 'sample-university', label: '具大專及以上文化程度人口', value: 27233, unit: '萬人', period: '2025', status: '抽樣推算', sourceUrl: populationSample, group: 'sample-education', description: '2025年11月1日零時的1%人口抽樣調查推算，按人口文化程度分類。' },
+        { id: 'sample-high-school', label: '具高中（含中專）文化程度人口', value: 24272, unit: '萬人', period: '2025', status: '抽樣推算', sourceUrl: populationSample, group: 'sample-education', description: '2025年11月1日零時的1%人口抽樣調查推算，按人口文化程度分類。' },
+        { id: 'sample-junior-school', label: '具初中文化程度人口', value: 45283, unit: '萬人', period: '2025', status: '抽樣推算', sourceUrl: populationSample, group: 'sample-education', description: '2025年11月1日零時的1%人口抽樣調查推算，按人口文化程度分類。' },
+        { id: 'sample-primary-school', label: '具小學文化程度人口', value: 33122, unit: '萬人', period: '2025', status: '抽樣推算', sourceUrl: populationSample, group: 'sample-education', description: '2025年11月1日零時的1%人口抽樣調查推算，按人口文化程度分類。' },
         { id: 'years-schooling', label: '16–59歲人口平均受教育年限', value: 11.3, unit: '年', period: '2025', status: '初步數字', sourceUrl: annual, description: '指定年齡組的平均值。' }
       ]
     },
@@ -104,6 +122,12 @@ export const chinaSnapshot = {
       series: [
         { id: 'rd-spending', label: '研究與試驗發展經費', value: 39288.2, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, description: '全年研發支出，採較後發布的科技經費統計公報。' },
         { id: 'rd-gdp-share', label: '研發經費佔GDP比例', value: 2.8, unit: '%', period: '2025', status: '已公布', sourceUrl: rd, description: '研發支出與當年現價GDP的比例。' },
+        { id: 'rd-basic', label: '基礎研究經費', value: 2834.6, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-activity', description: '按研發活動類型分類。' },
+        { id: 'rd-applied', label: '應用研究經費', value: 4441.6, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-activity', description: '按研發活動類型分類。' },
+        { id: 'rd-experimental', label: '試驗發展經費', value: 32012.0, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-activity', description: '按研發活動類型分類。' },
+        { id: 'rd-business', label: '企業研發經費', value: 30394.4, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-sector', description: '按研發執行主體分類；不與活動類型合計。' },
+        { id: 'rd-government', label: '政府屬研究機構研發經費', value: 4572.3, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-sector', description: '按研發執行主體分類。' },
+        { id: 'rd-universities', label: '高等學校研發經費', value: 3407.3, unit: '億元人民幣', period: '2025', status: '已公布', sourceUrl: rd, group: 'rd-sector', description: '按研發執行主體分類；另有其他主體。' },
         { id: 'valid-patents', label: '年末有效發明專利', value: 631.8, unit: '萬件', period: '2025', status: '初步數字', sourceUrl: annual, description: '年末在中國有效的存量，包括境內及境外權利人，不是當年新增授權量；原始資料來自國家知識產權局。' }
       ]
     },

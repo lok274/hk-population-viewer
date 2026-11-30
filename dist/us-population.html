@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="美國官方人口估計及住戶數據。">
+  <title>美國人口與住戶｜官方統計</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./society.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261130-population"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script defer src="./us-population-snapshot.js"></script>
+  <script defer src="./us-population.js"></script>
+</head>
+<body class="us-economy-page society-page" data-region="us">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="美國主題"><span>L2 主題</span><a href="./us-economy.html">全國經濟</a><a href="./us-population.html" aria-current="page">人口與住戶</a><a href="./us-states.html">各州經濟</a><a href="./us-industry.html">行業發展</a><a href="./us-society.html">社會與環境</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero"><div class="us-hero-copy"><p class="us-kicker">美國 · 官方統計</p><h1>人口與住戶</h1><p>透過人口普查局的估計，查看全國年齡、性別及住戶人數。</p></div><p class="us-version" id="snapshot-date">讀取數據中</p></section>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#population">人口結構</a><a href="#households">住戶人數</a><a href="#methods">資料說明</a></nav>
+    <noscript><p class="us-notice">開啟 JavaScript 可查看圖表，或直接查閱<a href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html">美國人口普查局</a>。</p></noscript>
+    <section class="society-section" id="population"><h2>人口結構</h2><p>美國全國每年 7 月 1 日的居住人口估計；同一版本會修訂先前年份。性別沿用來源的男女分類。</p><label for="population-year">人口估計年份</label> <select id="population-year"></select><p id="population-summary"></p><div class="society-grid"><article class="society-card"><h3>年齡分布</h3><div id="age-chart"></div></article><article class="society-card"><h3>性別分布</h3><div id="sex-chart"></div></article></div><p id="population-source"></p></section>
+    <section class="society-section" id="households"><h2>住戶人數</h2><p>美國社區調查（ACS）五年期估計，包括自置和租住的住戶，並不包括集體居住場所。數字以兩類住戶相加；相鄰五年期有重疊，不能當成獨立單年數字。</p><label for="household-year">調查期間</label> <select id="household-year"></select><p id="household-summary"></p><div class="society-grid"><article class="society-card"><h3>按住戶人數分布</h3><div id="household-chart"></div></article></div><p id="household-source"></p></section>
+    <section class="society-section" id="methods"><h2>資料說明</h2><p>人口估計與 ACS 住戶估計有不同期間及統計對象；每項圖表都保留自己的官方來源。人口估計會定期修訂；住戶數字是抽樣估計，並非逐戶普查。ACS 資料並非單一年份，亦有抽樣誤差。</p><p>網站的數據會定期檢查，變動經人工審核後發布。缺數不當作零。</p></section>
+  </main>
+</body>
+</html>

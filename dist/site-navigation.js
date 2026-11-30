@@ -60,7 +60,9 @@ const regions = [
       ['環境、能源與人口家庭', './us-society.html', '環境 氣候 能源 人口 住戶 家庭'],
       ['環境與氣候', './us-society.html#environment', '污染 氣溫 排放'],
       ['能源', './us-society.html#energy', '發電 電力'],
-      ['人口與家庭', './us-society.html#population', '住戶 家庭'],
+      ['人口與家庭', './us-population.html', '人口 年齡 性別 住戶 家庭'],
+      ['美國教育', './us-education-technology.html#education', '學校 學生 教師 教育程度'],
+      ['美國科技', './us-education-technology.html#technology', '研發 科學 技術 AI'],
       ['美國經濟', './us-economy.html', '經濟'],
       ['美國各州經濟', './us-states.html', '州份 州 GDP 失業 價格 住宅 比較'],
       ['美國行業發展', './us-industry.html', '行業 產業 製造 農業 金融 企業'],
@@ -86,7 +88,8 @@ const modules = {
     ['社會與環境', './hk-society.html']
   ],
   us: [
-    ['全國經濟', './us-economy.html'], ['各州經濟', './us-states.html'], ['行業發展', './us-industry.html'],
+    ['人口與家庭', './us-population.html'], ['全國經濟', './us-economy.html'], ['各州經濟', './us-states.html'], ['行業發展', './us-industry.html'],
+    ['教育與科技', './us-education-technology.html'],
     ['社會與環境', './us-society.html']
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html']]

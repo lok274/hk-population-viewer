@@ -19,12 +19,19 @@ GROUPS = (
     {'gdp-quarter-growth', 'gdp-quarter', 'primary-gdp', 'secondary-gdp', 'tertiary-gdp'}, {'exports', 'imports'},
     {'income-urban', 'income-rural'},
     {'primary-students', 'junior-students', 'senior-students', 'tertiary-students'},
+    {'primary-schools', 'junior-schools'}, {'primary-teachers', 'junior-teachers'},
+    {'primary-pupil-teacher', 'junior-pupil-teacher'},
+    {'sample-households', 'sample-household-size'},
+    {'sample-university', 'sample-high-school', 'sample-junior-school', 'sample-primary-school'},
+    {'rd-basic', 'rd-applied', 'rd-experimental'}, {'rd-business', 'rd-government', 'rd-universities'},
     {'doctors', 'nurses'}, {'coal-share', 'clean-energy-share'},
 )
 MONTHLY = {'urban-unemployment', 'exports', 'imports', 'cpi', 'cpi-core'}
 QUARTERLY = {'gdp-quarter-growth', 'gdp-quarter', 'primary-gdp', 'secondary-gdp', 'tertiary-gdp'}
 INCOME = {'income-national', 'income-urban', 'income-rural', 'income-median'}
 SIGNED = {'gdp-annual-growth', 'gdp-quarter-growth', 'cpi', 'cpi-core'}
+POPULATION_SAMPLE = {'sample-households', 'sample-household-size', 'sample-university',
+                     'sample-high-school', 'sample-junior-school', 'sample-primary-school'}
 FIELD = r"(?:'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|[-A-Za-z0-9_.]+)"
 
 
@@ -136,7 +143,8 @@ def main():
         research_source_changed = key in {'rd-spending', 'rd-gdp-share'} and status == '已公布' and url != old_source
         quarter_source_changed = key in QUARTERLY and urlsplit(url).path.rsplit('/', 1)[-1] != urlsplit(old_source).path.rsplit('/', 1)[-1]
         health_source_changed = key in {'life-expectancy', 'beds', 'doctors', 'nurses', 'health-visits'} and parsed.hostname == 'www.nhc.gov.cn' and old_source != url
-        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed:
+        sample_source_changed = key in POPULATION_SAMPLE and url != old_source
+        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed and not sample_source_changed:
             continue
         for name, val in fields.items():
             line = replace_field(line, name, val)
@@ -154,6 +162,24 @@ def main():
         if len(indices) != 1:
             raise ValueError('Missing previous research source')
         lines[indices[0]] = f"const rd = '{url}';\n"
+    sample_changes = POPULATION_SAMPLE.intersection(changed)
+    if sample_changes:
+        urls = {changed[key]['sourceUrl'] for key in sample_changes}
+        if len(urls) != 1:
+            raise ValueError('Population sample candidates have different sources')
+        url = urls.pop()
+        if "'" in url:
+            raise ValueError('Invalid population sample source URL')
+        indices = [i for i, line in enumerate(lines) if re.match(r"^const populationSample = '[^']+';", line)]
+        if len(indices) != 1:
+            raise ValueError('Missing previous population sample source')
+        # An independently accepted subgroup must not rewrite other observations' provenance.
+        if url != constants['populationSample']:
+            for key in POPULATION_SAMPLE - sample_changes:
+                index = locations[key]
+                if field(lines[index], 'sourceUrl') == 'populationSample':
+                    lines[index] = replace_field(lines[index], 'sourceUrl', constants['populationSample'])
+        lines[indices[0]] = f"const populationSample = '{url}';\n"
     if 'gdp-quarter-growth' in changed:
         url = changed['gdp-quarter-growth']['sourceUrl']
         if "'" in url:

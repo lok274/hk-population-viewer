@@ -1,8 +1,8 @@
-import {chinaSnapshot} from './china-snapshot.js?v=20261130-china';
+import {chinaSnapshot} from './china-snapshot.js?v=20261130-china-education-research';
 import {chinaPopulation} from './china-population-snapshot.js';
 
 const format = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 3});
-const groupNames = {age: '人口年齡組別', sex: '人口性別', residence: '城鄉人口', 'birth-death': '出生與死亡', 'gdp-industries': '三次產業增加值', trade: '貨物貿易', 'income-region': '城鄉居民人均可支配收入', students: '各教育階段在校生', 'health-workers': '部分衛生技術人員', 'energy-share': '部分能源消費比例'};
+const groupNames = {age: '人口年齡組別', sex: '人口性別', residence: '城鄉人口', 'birth-death': '出生與死亡', 'gdp-industries': '三次產業增加值', trade: '貨物貿易', 'income-region': '城鄉居民人均可支配收入', students: '各教育階段在校生', schools: '小學及初中數目', teachers: '小學及初中專任教師', 'pupil-teacher': '小學及初中生師比', 'sample-education': '抽樣推算的部分人口文化程度', 'rd-activity': '按活動類型劃分的研發經費', 'rd-sector': '按執行主體劃分的研發經費', 'health-workers': '部分衛生技術人員', 'energy-share': '部分能源消費比例'};
 function periodText(period) {
   if (/^\d{4}$/.test(period)) return `${period} 年`;
   if (/^\d{4}-Q[1-4]$/.test(period)) return `${period.slice(0, 4)} 年第 ${period.slice(-1)} 季`;
