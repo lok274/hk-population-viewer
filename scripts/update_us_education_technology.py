@@ -156,39 +156,40 @@ class Tables(HTMLParser):
             self.inrow = False
 
 
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.hrefs = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag == 'a':
-            href = dict(attrs).get('href')
-            if href:
-                self.hrefs.append(href)
-
-
 def ccd(existing):
     current = datetime.now(timezone.utc).year
     rows = {r['startYear']: r for r in existing}
-    index_url = 'https://nces.ed.gov/ccd/data_tables.asp'
-    index = Links()
-    index.feed(fetch(index_url, limit=4_000_000).decode('utf-8-sig'))
+    # The NCES data_tables.asp Angular page loads this public catalogue API.
+    catalog_url = 'https://nces.ed.gov/ccd/datatables/api/DataTables/0/not%20applicable/0/0'
+    catalog = json.loads(fetch(catalog_url, limit=10_000_000))
+    records = catalog.get('dataTableModels')
+    if not isinstance(records, list):
+        raise ValueError('NCES catalogue response invalid')
     urls = {}
-    for href in index.hrefs:
-        url = urljoin(index_url, href)
-        parsed = urlsplit(url)
-        match = re.fullmatch(r'/ccd/tables/(20\d\d)(\d\d)_summary_2\.asp', parsed.path, re.I)
-        if parsed.scheme != 'https' or parsed.hostname != 'nces.ed.gov' or not match:
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError('NCES catalogue record invalid')
+        title = unescape(re.sub(r'<[^>]+>', ' ', str(record.get('title', ''))))
+        if not all(part in title.lower() for part in ('schools and districts', 'student membership', 'teachers', 'pupil/teacher ratio')):
             continue
+        match = re.search(r'School\s+year\s+(20\d\d)\s*[–-]\s*(\d\d)', title, re.I)
+        if not match:
+            raise ValueError('NCES catalogue school year missing')
+        href = record.get('link')
+        if not isinstance(href, str) or not href:
+            raise ValueError('NCES catalogue table link missing')
+        url = urljoin('https://nces.ed.gov/ccd/tables/', href)
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or parsed.hostname != 'nces.ed.gov' or not parsed.path.lower().startswith('/ccd/tables/') or parsed.query or parsed.fragment:
+            raise ValueError('Unexpected NCES catalogue link')
         year = int(match[1])
         if int(match[2]) != (year + 1) % 100 or year >= current:
-            raise ValueError('NCES index school year invalid')
+            raise ValueError('NCES catalogue school year invalid')
         if year in urls and urls[year] != url:
-            raise ValueError('NCES index has ambiguous table links')
+            raise ValueError('NCES catalogue has ambiguous table links')
         urls[year] = url
     if not urls or max(urls) < max(rows):
-        raise ValueError('NCES index missing current school tables')
+        raise ValueError('NCES catalogue missing current school tables')
     # Re-read each known year, even if the index no longer links it. An error
     # must retain the entire school group rather than masquerade as no update.
     for year, row in rows.items():
