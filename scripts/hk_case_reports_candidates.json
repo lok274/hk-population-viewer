@@ -34,5 +34,23 @@
     "report_label": "2025 / 2026",
     "report_url": "https://www.kfbg.org/images/ar/report/kfbg_annual_report_2025_26.pdf",
     "section": "A"
+  },
+  "ocean-park": {
+    "end_year": 2025,
+    "index_url": "https://corporate.oceanpark.com.hk/en/media-partnerships/annual-reports",
+    "name": "海洋公園公司",
+    "note": "Financial Report only; the separately published Business Review does not replace the financial statements.",
+    "report_label": "Annual Report 2024-2025 Financial Report",
+    "report_url": "https://api.oceanpark.com.hk/media/qblnfr4n/ophk_ar24-25_fr.pdf",
+    "section": "R"
+  },
+  "polyu": {
+    "end_year": 2025,
+    "index_url": "https://www.polyu.edu.hk/fo/financial-information/financial-reports/?sc_lang=en",
+    "name": "香港理工大學",
+    "note": "University financial years end on 30 June; confirm the statement and reporting scope before changing the case.",
+    "report_label": "2024/25",
+    "report_url": "https://www.polyu.edu.hk/fo/docdrive/Financial_Information/Financial_Reports/FR24-25.pdf?t=0",
+    "section": "P"
   }
 }

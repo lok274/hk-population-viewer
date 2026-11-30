@@ -20,6 +20,15 @@
       "note": "Only accrual-based consolidated financial statements match the existing case; the cash-based accounts are different."
     },
     {
+      "id": "polyu",
+      "section": "P",
+      "name": "香港理工大學",
+      "index": "https://www.polyu.edu.hk/fo/financial-information/financial-reports/?sc_lang=en",
+      "kind": "polyu",
+      "displayed_end_year": 2025,
+      "note": "University financial years end on 30 June; confirm the statement and reporting scope before changing the case."
+    },
+    {
       "id": "hospital-authority",
       "section": "Q",
       "name": "醫院管理局",
@@ -27,6 +36,15 @@
       "kind": "hospital_authority",
       "displayed_end_year": 2025,
       "note": "The index points to each annual-report landing page; confirm the report and audited statements before changing the case."
+    },
+    {
+      "id": "ocean-park",
+      "section": "R",
+      "name": "海洋公園公司",
+      "index": "https://corporate.oceanpark.com.hk/en/media-partnerships/annual-reports",
+      "kind": "ocean_park",
+      "displayed_end_year": 2025,
+      "note": "Financial Report only; the separately published Business Review does not replace the financial statements."
     },
     {
       "id": "bis",
