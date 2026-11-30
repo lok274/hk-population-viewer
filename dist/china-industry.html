@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="透過官方統計及企業案例，認識中國內地各行業的產出、增長及工資。">
+  <title>中國行業總覽｜官方統計及案例</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-industry.css">
+  <link rel="stylesheet" href="./china-industry.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261130-china-industry"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script defer src="./china-industry-snapshot.js"></script>
+  <script defer src="./china-industry-cases.js"></script>
+  <script defer src="./china-industry.js"></script>
+</head>
+<body class="us-economy-page us-industry-page china-industry-page" data-region="cn">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+    <div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div>
+    <label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：中國、行業、工資" autocomplete="off">
+    <p data-search-status role="status"></p><ul data-search-results></ul>
+  </dialog>
+  <nav class="hk-module-nav" aria-label="中國內地主題"><span>L2 主題</span><a href="./china.html">中國概覽</a><a href="./china-industry.html" aria-current="page">行業總覽</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">中國內地 · 官方統計</p><h1 id="page-title">中國行業總覽</h1><p>從增加值、增長及工資認識行業，並以企業案例了解不同業務。</p></div><p class="us-version" id="industry-snapshot-date">正在讀取數據快照…</p></section>
+    <p class="us-notice">國家統計局的全國 GDP 數據不包括香港、澳門及台灣地區。工資按城鎮單位統計，與 GDP 行業分類並不完全相同。</p>
+    <noscript><p class="us-notice">開啟 JavaScript 才可查看行業圖表及詳細資料。可參閱<a href="https://www.stats.gov.cn/sj/zxfbhjd/202601/t20260120_1962349.html">國家統計局 GDP 公告</a>。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#compare">行業產出比較</a><a href="#wages">行業工資</a><a href="#industries">行業及企業案例</a><a href="#methods">如何閱讀</a></nav>
+    <section class="us-topic" id="compare" aria-labelledby="compare-title"><h2 id="compare-title">比較行業產出</h2><p class="us-lead">選擇指標及年度，查看同一年度官方核算結果。製造業是工業的子項，不能和工業總額相加。</p>
+      <div class="china-industry-controls"><div class="industry-control"><label for="industry-metric">比較指標</label><select id="industry-metric"><option value="value">增加值（現價）</option><option value="share">GDP 佔比</option><option value="growth">實質增長</option></select></div><div class="industry-control"><label for="industry-year">統計年份</label><select id="industry-year"></select></div></div>
+      <div class="industry-panel"><h3 id="comparison-title">行業產出比較</h3><p id="comparison-description"></p><div id="comparison-chart"></div><details><summary>查看比較數據表及來源</summary><div id="comparison-table"></div><p id="comparison-source"></p></details></div>
+    </section>
+    <section class="us-topic" id="wages" aria-labelledby="wages-title"><h2 id="wages-title">城鎮單位行業工資</h2><p class="us-lead">按官方行業門類分別展示私營和非私營單位的名義年平均工資；不代表所有就業人口，亦不是工資中位數。</p><p class="us-lead">2024 年統計因經濟普查新增了較多小微單位，與先前年度的覆蓋範圍不同；年與年之間的差額不等於同一批人的工資變動。詳見<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">國家統計局說明</a>。</p>
+      <div class="china-industry-controls"><div class="industry-control"><label for="wage-sector">單位類型</label><select id="wage-sector"><option value="nonPrivate">城鎮非私營單位</option><option value="private">城鎮私營單位</option></select></div><div class="industry-control"><label for="wage-year">統計年份</label><select id="wage-year"></select></div></div>
+      <div class="industry-panel"><h3 id="wage-chart-title">行業平均工資</h3><p id="wage-description"></p><div id="wage-chart"></div><details><summary>查看工資數據表及來源</summary><div id="wage-table"></div><p id="wage-source"></p></details><section class="industry-chart"><h3>工資歷年走勢</h3><p>按所選單位類型查看官方已核實年份；缺數留空。</p><div class="industry-control"><label for="wage-industry">選擇行業</label><select id="wage-industry"></select></div><div id="wage-history-chart"></div><details><summary>查看歷年工資數據及來源</summary><div id="wage-history-table"></div></details></section></div>
+    </section>
+    <section class="us-topic" id="industries" aria-labelledby="industries-title"><h2 id="industries-title">各行業及企業案例</h2><p class="us-lead">展開行業查看已核實的歷年數據和企業案例。企業只是一個例子，不能代表整個行業。</p><nav class="industry-index" aria-label="行業目錄" id="industry-index"></nav><div class="industry-list" id="industry-list"><p>正在讀取資料。</p></div></section>
+    <section class="us-topic" id="methods" aria-labelledby="methods-title"><h2 id="methods-title">如何閱讀這些數字</h2><p class="us-lead">增加值是產出扣除中間投入，並非企業營收或盈利；現價金額未扣除價格變化，實質增長採官方不變價數據。GDP 比重以同年行業增加值除以 GDP 計算、或增長以官方指數減 100 計算時會明確標示。</p><p class="us-lead">官方數據可能修訂，初步核算及最終核實分別標明；歷年年鑑資料與其後的初步及最終核算公告屬不同發布版本，跨年比較應留意。不同系列可能有不同最新年份。缺數保留空白，不以其他年份代替。全國分行業就業人數在非人口普查年份無法推算，詳見<a href="https://www.stats.gov.cn/hd/lyzx/zxgk/202502/t20250211_1958681.html">國家統計局說明</a>。</p><p class="us-lead">案例採企業官方披露，可能包括跨行業或境外業務；不宜直接與中國內地行業總量比較。</p></section>
+  </main>
+</body>
+</html>

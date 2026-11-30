@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {"id":"agriculture","name":"牧原股份","provider":"cninfo","code":"002714","column":"szse","year":2025},
+    {"id":"industry","name":"中国石油","provider":"cninfo","code":"601857","column":"sse","year":2025},
+    {"id":"manufacturing","name":"贵州茅台","provider":"cninfo","code":"600519","column":"sse","year":2025},
+    {"id":"construction","name":"中国中铁","provider":"cninfo","code":"601390","column":"sse","year":2025},
+    {"id":"wholesale","name":"永辉超市","provider":"cninfo","code":"601933","column":"sse","year":2025},
+    {"id":"transport","name":"中远海控","provider":"cninfo","code":"601919","column":"sse","year":2025},
+    {"id":"accommodation","name":"HAIDILAO","provider":"hkex","code":"06862","year":2025},
+    {"id":"finance","name":"中国银行","provider":"cninfo","code":"601988","column":"sse","year":2025},
+    {"id":"real-estate","name":"保利发展","provider":"cninfo","code":"600048","column":"sse","year":2025},
+    {"id":"information","name":"中国移动","provider":"cninfo","code":"600941","column":"sse","year":2025},
+    {"id":"business","name":"RENRUI HR","provider":"hkex","code":"06919","year":2025},
+    {"id":"other","name":"爱尔眼科","provider":"cninfo","code":"300015","column":"szse","year":2025}
+  ],
+  "candidates": []
+}

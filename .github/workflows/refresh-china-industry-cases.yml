@@ -1,0 +1,84 @@
+name: Check China industry case annual reports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-china-industry-cases.yml'
+      - 'scripts/update_china_industry_cases.py'
+      - 'scripts/update_hk_listed_case_reports.py'
+      - 'scripts/china_industry_case_reports.json'
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-china-industry-cases
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install PDF reader
+        id: dependency
+        continue-on-error: true
+        run: python -m pip install pypdf==6.1.0
+      - name: Discover annual report candidates
+        id: reports
+        continue-on-error: true
+        run: python scripts/update_china_industry_cases.py --write
+      - name: Check for candidate changes
+        id: changes
+        run: |
+          if ! git diff --quiet -- scripts/china_industry_case_reports.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep review candidates
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: china-industry-case-report-candidates
+          path: scripts/china_industry_case_reports.json
+          if-no-files-found: error
+      - name: Propose annual reports for review
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/china-industry-cases/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A case report PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/china-industry-cases/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- scripts/china_industry_case_reports.json
+          git commit -m 'Find China industry annual reports for review'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對中國行業企業新年報' \
+            --body '此 PR 保存巨潮資訊或披露易的年報線索；牧原與愛爾眼科可在格式匹配時提出營業收入候選，其他須人工擷取。候選不會更新網站個案或財務數字。請逐項核對公司、財政年度、合併範圍、審計、幣種、數值及修訂，另行更新案例和已核對年度。來源失敗時請查看工作流記錄。'
+      - name: Report unavailable sources
+        if: steps.reports.outcome == 'failure' || steps.dependency.outcome == 'failure'
+        run: |
+          echo '::error::At least one case report source failed. Earlier candidates were retained; see the log.'
+          exit 1
