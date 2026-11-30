@@ -13,7 +13,7 @@ export default {
       }
     },
     "2026": {
-      "usual": 7252.8,
+      "usual": 7252.7,
       "mobile": 265.5,
       "baseTotal": 7518.3,
       "status": "暫定估算",
