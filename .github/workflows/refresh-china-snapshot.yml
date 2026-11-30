@@ -2,7 +2,7 @@ name: Refresh mainland China indicators
 
 on:
   push:
-    branches: [main]
+    branches: [codex/check-china-health-attachment]
     paths:
       - '.github/workflows/refresh-china-snapshot.yml'
       - 'scripts/refresh_china_snapshot.py'
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: refresh-china-snapshot
+  group: check-china-health-attachment
   cancel-in-progress: false
 
 permissions:
@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'codex/check-china-health-attachment'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -77,15 +77,15 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/check-china-health-attachment
         run: |
           existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/china-indicators/")) | .url')
+            --jq '.[] | select(.headRefName | startswith("automation/china-health-check/")) | .url')
           if [[ -n "$existing" ]]; then
             printf 'A China indicator PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/china-indicators/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/china-health-check/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/china-snapshot.js scripts/china-health-watch.json scripts/china-health-notices.json
