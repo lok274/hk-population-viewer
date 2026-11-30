@@ -245,7 +245,7 @@ def refresh_hk(html):
     return refresh_hk_social(html)
 
 
-def refresh_us(html):
+def refresh_us_park(html):
     park_url = 'https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm'
     park_source = unescape(fetch(park_url).decode('utf-8-sig'))
     heading = re.findall(r'<h2>\s*(\d{4})\s+Visitation At-A-Glance\s*</h2>', park_source, flags=re.I)
@@ -257,7 +257,10 @@ def refresh_us(html):
         raise ValueError('Invalid NPS recreation visits')
     card = stat_card('國家公園系統休閒到訪人次', f'{value} 百萬人次', f'{year} 曆年 · 國家公園系統的休閒到訪估算，包括歷史景點及紀念地；同一人多次到訪會重複計算。數字按官方摘要的百萬人次精度顯示。', year, park_url, '美國國家公園管理局 · 到訪統計')
     html = replace_card(html, '國家公園系統休閒到訪人次', card, year, '2025')
+    return html
 
+
+def refresh_us_transit(html):
     transit_url = 'https://data.transportation.gov/resource/wwdp-t4re.json'
     query = urlencode({'$select': 'report_year,count(*) as rows,count(unlinked_passenger_trips_upt) as reported,sum(unlinked_passenger_trips_upt) as trips', '$where': "time_period='Annual Total'", '$group': 'report_year', '$order': 'report_year DESC'})
     observations = json.loads(fetch(f'{transit_url}?{query}'))
@@ -270,7 +273,10 @@ def refresh_us(html):
         raise ValueError('Invalid transit annual total')
     card = stat_card('公共交通乘客人次', f"{int(row['trips']):,} 人次", f'{year} 報告年度 · 各機構按自身財政年度報告；每次登車計一次，轉乘可計作多次。由交通部年度數據的 Annual Total 記錄加總。', year, 'https://data.transportation.gov/d/wwdp-t4re', '美國運輸部 · 全國交通數據庫')
     html = replace_card(html, '公共交通乘客人次', card, year, '2025')
+    return html
 
+
+def refresh_us_climate(html):
     text = fetch(NOAA.format(datetime.now(timezone.utc).year)).decode('utf-8-sig')
     if 'Contiguous U.S. January-December Average Temperature' not in text or 'Degrees Fahrenheit' not in text:
         raise ValueError('Unexpected NOAA geography or units')
@@ -286,7 +292,10 @@ def refresh_us(html):
     year = date[:4]
     card = stat_card('美國本土 48 州全年平均氣溫', f'{observations[date]:.1f} °F', f'{year} 年 · 本土 48 州，不包括阿拉斯加及夏威夷。', year, NOAA.format(datetime.now(timezone.utc).year), 'NOAA · 本土氣溫數據')
     html = replace_card(html, '美國本土 48 州全年平均氣溫', card, year, '2025')
+    return html
 
+
+def refresh_us_generation(html):
     url = 'https://www.eia.gov/kids/energy-sources/electricity/electricity-in-the-us.php'
     source = unescape(fetch(url).decode('utf-8'))
     pattern = (r'A diagram showing the sources of total U\.S\. electricity generation in (\d{4}): '
@@ -301,7 +310,10 @@ def refresh_us(html):
         raise ValueError('Invalid EIA generation shares')
     card = bar_card('發電來源比例', f'{year} 年 · 電力事業規模發電設施；不包括小型屋頂太陽能發電。各數字按官方圖表四捨五入。', '%', list(zip(['天然氣', '煤', '核能', '可再生能源', '石油及其他'], values)), year, url, '美國能源資訊署 · 電力來源')
     html = replace_card(html, '發電來源比例', card, year, '2025')
+    return html
 
+
+def refresh_us_population(html):
     for vintage in range(datetime.now(timezone.utc).year - 1, 2024, -1):
         census = f'https://www2.census.gov/programs-surveys/popest/datasets/2020-{vintage}/national/asrh/nc-est{vintage}-agesex-res.csv'
         try:
@@ -328,7 +340,10 @@ def refresh_us(html):
     older = sum(by_age[i] for i in range(65, 101)) / total * 100
     card = bar_card('人口年齡組別', f'{year} 年 7 月 1 日人口估計 · 按官方年齡人數計算比例；只展示兩個年齡組，並非完整年齡分布。', '%', [('18 歲以下', young), ('65 歲或以上', older)], year, census, '美國人口普查局 · 全國人口估計')
     html = replace_card(html, '人口年齡組別', card, year, '2025')
+    return html
 
+
+def refresh_us_households(html):
     for acs_year in range(datetime.now(timezone.utc).year - 1, 2023, -1):
         acs = f'https://www2.census.gov/programs-surveys/acs/summary_file/{acs_year}/table-based-SF/data/5YRData/acsdt5y{acs_year}-b25010.dat'
         try:
@@ -354,14 +369,33 @@ def refresh_us(html):
     return replace_card(html, '平均住戶人數', card, period, '2024')
 
 
+US_SOURCES = {
+    'park': refresh_us_park,
+    'transit': refresh_us_transit,
+    'climate': refresh_us_climate,
+    'generation': refresh_us_generation,
+    'population': refresh_us_population,
+    'households': refresh_us_households,
+}
+
+
+def refresh_us(html):
+    for refresh in US_SOURCES.values():
+        html = refresh(html)
+    return html
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--region', choices=['hk', 'us'], required=True)
+    parser.add_argument('--source', choices=list(US_SOURCES), help='Refresh a single US source')
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     path = ROOT / 'dist' / f'{args.region}-society.html'
     old = path.read_text(encoding='utf-8')
-    new = (refresh_hk if args.region == 'hk' else refresh_us)(old)
+    if args.source and args.region != 'us':
+        parser.error('--source is supported only for the US')
+    refresh = US_SOURCES[args.source] if args.source else (refresh_hk if args.region == 'hk' else refresh_us)
+    new = refresh(old)
     if args.write and new != old:
         path.write_text(new, encoding='utf-8', newline='\n')
     print(f'{args.region}: candidate validated; changed={new != old}; written={args.write and new != old}')

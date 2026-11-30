@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/refresh-us-economy.yml'
+      - 'scripts/update_us_economy.py'
+      - 'dist/us-economy-data.js'
   schedule:
     - cron: '17 23 * * *'
   workflow_dispatch:

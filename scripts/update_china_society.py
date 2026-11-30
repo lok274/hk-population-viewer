@@ -180,6 +180,14 @@ def official_group(group, previous_url=None):
             ('education-expenditure', rf'{year}年全国一般公共预算教育经费（包括教育事业费，基建经费和教育费附加）为' + NUMBER + r'亿元', 100000),
             ('education-finance-total', r'国家财政性教育经费（主要包括[^）]+）为' + NUMBER + r'亿元', 100000),
         ]
+    elif group == 'culture-final':
+        host = 'zwgk.mct.gov.cn'
+        index = 'https://zwgk.mct.gov.cn/zfxxgkml/447/465/index_3081.html'
+        year, url = latest_link(index, r'中华人民共和国文化和旅游部(\d{4})年文化和旅游发展统计公报', host)
+        text = text_of(official_html(url, host))
+        if f'{year}年文化和旅游发展统计公报' not in text or '公共图书馆方面' not in text:
+            raise ValueError('Culture bulletin year or scope mismatch')
+        fields = [('library-loans', r'书刊文献外借' + NUMBER + r'亿册次', 1000)]
     elif group == 'insurance-final':
         index = 'https://www.nhsa.gov.cn/col/col7/index.html'
         host = 'www.nhsa.gov.cn'
@@ -256,6 +264,13 @@ def extract(group, year, url, html):
             ('rd-gdp-share', r'研究与试验发展（R&D）经费支出\d+(?:\.\d+)?亿元[^。]*?与国内生产总值之比为' + NUMBER + r'%', 20),
             ('valid-patents', r'截至年末，有效发明专利' + NUMBER + r'万件', 50000),
         ],
+        'fiscal': [
+            ('fiscal-revenue', r'全国一般公共预算收入' + NUMBER + r'亿元', 10000000),
+            ('fiscal-expenditure', r'全国一般公共预算支出' + NUMBER + r'亿元', 10000000),
+            ('gdp-per-capita', r'全年人均国内生产总值' + NUMBER + r'元', 1000000),
+        ],
+        'annual-price': [],
+        'transport': [],
         'culture': [
             ('public-libraries', r'全国共有公共图书馆' + NUMBER + r'个', 100000),
             ('domestic-trips', r'全年国内出游' + NUMBER + r'亿人次', 1000),
@@ -280,20 +295,28 @@ def extract(group, year, url, html):
         by_id['pm25']['description'] = f'{int(cities)}個地級及以上監測城市的年平均濃度，不是每個城市皆相同。'
         by_id['air-quality']['description'] = f'{int(compliance_cities)}個受監測地級及以上城市，不是土地面積比例。'
         by_id['water-quality']['description'] = f'{int(sections)}個國家考核斷面中，水質達I–III類的比例。'
-    if group == 'culture':
+    if group == 'annual-price':
+        if not re.search(rf'表\d+{year}年居民消费价格比上年涨跌幅度', text):
+            raise ValueError('Annual CPI table title/year missing')
+        values = {row[1] for row in parser.rows if len(row) == 4 and row[0] == '居民消费价格' and re.fullmatch(r'-?\d+(?:\.\d+)?', row[1])}
+        if len(values) != 1 or not -100 < float(next(iter(values))) < 100:
+            raise ValueError('Annual CPI table value missing or conflicting')
+        result.append({'id': 'cpi-annual', 'value': float(values.pop()), 'period': str(year), 'status': '初步數字', 'sourceUrl': url})
+    if group == 'transport':
         if not re.search(rf'表\d+{year}年各种运输方式完成旅客运输量及其增长速度', text):
-            raise ValueError('Rail transport table title/year missing')
-        candidates = [row for row in parser.rows if len(row) >= 3 and row[0] == '铁路' and row[1] == '亿人次' and re.fullmatch(r'\d+(?:\.\d+)?', row[2])]
-        if len(candidates) != 1 or not 0 < float(candidates[0][2]) < 1000:
-            raise ValueError('Rail passenger table row or unit missing/ambiguous')
-        result.append({'id': 'rail-passengers', 'value': float(candidates[0][2]), 'period': str(year), 'status': '初步數字', 'sourceUrl': url})
+            raise ValueError('Passenger transport table title/year missing')
+        for key, label in (('rail-passengers', '铁路'), ('road-passengers', '公路'), ('water-passengers', '水路'), ('air-passengers', '民航')):
+            values = {row[2] for row in parser.rows if len(row) >= 3 and row[0] == label and row[1] == '亿人次' and re.fullmatch(r'\d+(?:\.\d+)?', row[2])}
+            if len(values) != 1 or not 0 < float(next(iter(values))) < 10000:
+                raise ValueError(f'{key}: passenger row missing or conflicting')
+            result.append({'id': key, 'value': float(values.pop()), 'period': str(year), 'status': '初步數字', 'sourceUrl': url})
     return result
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--json', action='store_true', required=True)
-    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final'])
+    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final'])
     parser.add_argument('--previous-url', help='Last reviewed official research bulletin URL, for index fallback')
     args = parser.parse_args()
     if args.group.endswith('-final'):

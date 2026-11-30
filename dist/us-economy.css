@@ -220,6 +220,7 @@
 
 .us-economy-page .us-series-0 { --us-series: var(--us-primary); }
 .us-economy-page .us-series-1 { --us-series: var(--us-secondary); }
+.us-economy-page .us-series-2 { --us-series: #833d98; }
 
 .us-economy-page .us-plot path,
 .us-economy-page .us-plot polyline {
@@ -238,6 +239,7 @@
 .us-economy-page .us-plot .us-series-1 path {
   stroke-dasharray: 5 3;
 }
+.us-economy-page .us-plot .us-series-2 path { stroke-dasharray: 2 3; }
 
 .us-economy-page .us-band {
   fill: #bce6d5;
@@ -277,6 +279,7 @@
 .us-economy-page .us-legend .us-key.us-series-1 {
   border-top-style: dashed;
 }
+.us-economy-page .us-legend .us-key.us-series-2 { border-top-style: dotted; }
 
 .us-economy-page .us-bars {
   overflow: auto;

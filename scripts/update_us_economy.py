@@ -23,6 +23,7 @@ CONTRACT = ROOT / "scripts/us-economy-contract.mjs"
 PREFIX = "export default "
 KNOWN_GAPS = {"cpi", "coreCpi", "cpiFood", "cpiShelter", "cpiEnergy", "unemployment", "participation", "cpiFoodHome", "cpiFoodAway", "cpiTransport", "cpiMedical", "unemploymentMen", "unemploymentWomen", "unemploymentYouth"}
 GAP_MONTH = "2025-10"
+WEEKLY_GAPS = {"medianWeekly", "medianWeeklyMen", "medianWeeklyWomen"}
 MONTHS = "January February March April May June July August September October November December".split()
 XLSX = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 TREASURY = "https://api.fiscaldata.treasury.gov"
@@ -89,6 +90,7 @@ def bls(specs, cutoff, baseline):
     for start in range(first, cutoff.year + 1, 10):
         data = json.loads(download(BLS_API, {
             "seriesid": list(ids), "startyear": str(start), "endyear": str(min(start + 9, cutoff.year)),
+            "annualaverage": any(spec["frequency"] == "annual" for spec in specs.values()),
         }))
         if data["status"] != "REQUEST_SUCCEEDED" or data.get("message"):
             raise ValueError(f"BLS API: {data['status']} {data.get('message')}")
@@ -99,11 +101,21 @@ def bls(specs, cutoff, baseline):
             key = ids[item["seriesID"]]
             for row in item["data"]:
                 token = row["period"]
-                if token in ("M13", "Q05"):
+                frequency = specs[key]["frequency"]
+                if frequency == "annual":
+                    if token != "M13" or int(row["year"]) >= cutoff.year:
+                        continue
+                    period = row["year"]
+                elif token in ("M13", "Q05"):
                     continue
-                if not re.fullmatch(r"M(0[1-9]|1[0-2])" if specs[key]["frequency"] == "monthly" else r"Q0[1-4]", token):
-                    raise ValueError(f"BLS unexpected period {token} in {key}")
-                period = row["year"] + "-" + (token[1:] if token[0] == "M" else f"Q{token[-1]}")
+                else:
+                    if not re.fullmatch(r"M(0[1-9]|1[0-2])" if frequency == "monthly" else r"Q0[1-4]", token):
+                        raise ValueError(f"BLS unexpected period {token} in {key}")
+                    period = row["year"] + "-" + (token[1:] if token[0] == "M" else f"Q{token[-1]}")
+                if period == "2025-Q4" and key in WEEKLY_GAPS:
+                    if row["value"] not in ("-", ""):
+                        raise ValueError(f"BLS published a previously missing value for {key} {period}; review the gap rule")
+                    continue
                 if period == GAP_MONTH and key in KNOWN_GAPS:
                     if row["value"] not in ("-", ""):
                         raise ValueError(f"BLS published a previously missing value for {key} {period}; review the gap rule")
@@ -113,6 +125,8 @@ def bls(specs, cutoff, baseline):
                 add(result[key], period, observation(row["value"], status))
     for key in specs.keys() & KNOWN_GAPS:
         result[key][GAP_MONTH] = observation(None, "shutdown")
+    for key in specs.keys() & WEEKLY_GAPS:
+        result[key]["2025-Q4"] = observation(None, "shutdown")
     return result
 
 
@@ -397,6 +411,8 @@ def fetch_all(specs, cutoff, baseline):
         "gdpQuarter": lambda: nipa(groups["gdpQuarter"], cutoff),
         "income": lambda: nipa(groups["income"], cutoff),
         "BLS": lambda: bls(groups["cpi"] | groups["employment"] | groups["productivity"], cutoff, baseline),
+        "BLS annual CPI": lambda: bls(groups["cpiAnnual"], cutoff, baseline),
+        "BLS weekly earnings": lambda: bls(groups["weeklyEarnings"], cutoff, baseline),
         "retail": lambda: retail(groups["retail"]),
         "housing": lambda: housing(groups["housing"]),
         "trade": lambda: trade(groups["trade"]),

@@ -1,8 +1,8 @@
-import {chinaSnapshot} from './china-snapshot.js?v=20261130-china-education-research';
+import {chinaSnapshot} from './china-snapshot.js?v=20261130-china-society';
 import {chinaPopulation} from './china-population-snapshot.js';
 
-const format = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 3});
-const groupNames = {age: '人口年齡組別', sex: '人口性別', residence: '城鄉人口', 'birth-death': '出生與死亡', 'gdp-industries': '三次產業增加值', trade: '貨物貿易', 'income-region': '城鄉居民人均可支配收入', students: '各教育階段在校生', schools: '小學及初中數目', teachers: '小學及初中專任教師', 'pupil-teacher': '小學及初中生師比', 'sample-education': '抽樣推算的部分人口文化程度', 'rd-activity': '按活動類型劃分的研發經費', 'rd-sector': '按執行主體劃分的研發經費', 'health-workers': '部分衛生技術人員', 'energy-share': '部分能源消費比例'};
+const format = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4});
+const groupNames = {fiscal: '全國一般公共預算', passengers: '全年各運輸方式客運量', age: '人口年齡組別', sex: '人口性別', residence: '城鄉人口', 'birth-death': '出生與死亡', 'gdp-industries': '三次產業增加值', trade: '貨物貿易', 'income-region': '城鄉居民人均可支配收入', students: '各教育階段在校生', schools: '小學及初中數目', teachers: '小學及初中專任教師', 'pupil-teacher': '小學及初中生師比', 'sample-education': '抽樣推算的部分人口文化程度', 'rd-activity': '按活動類型劃分的研發經費', 'rd-sector': '按執行主體劃分的研發經費', 'health-workers': '部分衛生技術人員', 'energy-share': '部分能源消費比例'};
 function periodText(period) {
   if (/^\d{4}$/.test(period)) return `${period} 年`;
   if (/^\d{4}-Q[1-4]$/.test(period)) return `${period.slice(0, 4)} 年第 ${period.slice(-1)} 季`;
@@ -62,11 +62,25 @@ function bars(rows, label) {
   }
   return list;
 }
+function historyDetail(item) {
+  const previous = chinaSnapshot.history?.[item.id];
+  if (!Array.isArray(previous) || !previous.length) return null;
+  const rows = [...previous, item].map(row => ({...row, label: row.period, unit: item.unit}));
+  const title = `${item.label}歷年數據`;
+  const details = node('details');
+  details.append(node('summary', `查看${title}`));
+  details.append(node('p', item.id === 'library-loans'
+    ? '按各年官方公報原列數字展示；原表精度不同，不以四捨五入數字重算增長。歷史修訂須人工核對。'
+    : '每年數字按該年官方公報原列；歷史修訂須人工核對。'));
+  details.append(bars(rows, title), table(title, rows));
+  return details;
+}
 function dataCard(item) {
   const card = node('article', undefined, 'society-card');
   card.append(node('h3', item.label), node('p', valueText(item), 'society-stat'), node('p', `${periodText(item.period)} · ${item.status} · 核對 ${item.checkedAt || chinaSnapshot.checkedAt}`, 'china-metadata'));
   if (item.description) card.append(node('p', item.description));
   const source = node('p'); source.append(sourceLink(item.sourceUrl)); card.append(source);
+  const history = historyDetail(item); if (history) card.append(history);
   return card;
 }
 function groupCard(name, items) {
@@ -76,6 +90,8 @@ function groupCard(name, items) {
   card.append(bars(items, name));
   for (const item of items) if (item.description) card.append(node('p', `${item.label}：${item.description}`, 'china-metadata'));
   const details = node('details'); details.append(node('summary', '查看數據表及來源'), table(name, items)); card.append(details);
+  const rail = items.find(item => item.id === 'rail-passengers');
+  if (rail) { const history = historyDetail(rail); if (history) card.append(history); }
   return card;
 }
 try {
