@@ -30,7 +30,7 @@ def official_html(url, host):
         return data.decode(response.headers.get_content_charset() or 'utf-8')
 
 
-def latest_link(index_url, title_pattern, host):
+def latest_link(index_url, title_pattern, host, min_year=2025):
     html = official_html(index_url, host)
     cdata = re.findall(r'<!\[CDATA\[(.*?)\]\]>', html, re.S)
     if cdata:
@@ -53,7 +53,7 @@ def latest_link(index_url, title_pattern, host):
     if not found:
         raise ValueError('No announcement in official index')
     year = max(found)
-    if not 2025 <= year < dt.datetime.now(dt.timezone.utc).year:
+    if not min_year <= year < dt.datetime.now(dt.timezone.utc).year:
         raise ValueError('Unexpected announcement year')
     return year, found[year]
 
@@ -101,6 +101,12 @@ def official_group(group, previous_url=None):
         fields = [
             ('rd-spending', r'全国共投入研究与试验发展（R&D）经费' + NUMBER + r'亿元', 500000),
             ('rd-gdp-share', r'研究与试验发展（R&D）经费投入强度（与国内生产总值之比）为' + NUMBER + r'%', 20),
+            ('rd-basic', r'全国基础研究经费' + NUMBER + r'亿元', 500000),
+            ('rd-applied', r'应用研究经费' + NUMBER + r'亿元', 500000),
+            ('rd-experimental', r'试验发展经费' + NUMBER + r'亿元', 500000),
+            ('rd-business', r'各类企业研究与试验发展（R&D）经费' + NUMBER + r'亿元', 500000),
+            ('rd-government', r'政府属研究机构经费' + NUMBER + r'亿元', 500000),
+            ('rd-universities', r'高等学校经费' + NUMBER + r'亿元', 500000),
         ]
     elif group == 'education-final':
         index = 'https://hudong.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/'
@@ -116,6 +122,63 @@ def official_group(group, previous_url=None):
             ('junior-students', r'全国初中阶段教育招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
             ('senior-students', r'全国普通高中教育招生\d+(?:\.\d+)?万人，在校生' + NUMBER + r'万人', 50000),
             ('tertiary-students', r'全国普通、职业本专科共有在校生' + NUMBER + r'万人', 50000),
+            ('education-schools', r'全国共有各级各类学校' + NUMBER + r'万所', 1000),
+            ('education-teachers', r'各级各类学历教育在校生\d+(?:\.\d+)?万人，专任教师' + NUMBER + r'万人', 10000),
+            ('primary-schools', r'全国共有普通小学' + NUMBER + r'万所', 1000),
+            ('junior-schools', r'全国共有初中' + NUMBER + r'万所', 1000),
+            ('primary-teachers', r'全国共有小学阶段教育专任教师' + NUMBER + r'万人', 10000),
+            ('junior-teachers', r'全国共有初中阶段教育专任教师' + NUMBER + r'万人', 10000),
+            ('primary-pupil-teacher', r'全国共有小学阶段教育专任教师\d+(?:\.\d+)?万人，生师比' + NUMBER + r'[:：]1', 100),
+            ('junior-pupil-teacher', r'全国共有初中阶段教育专任教师\d+(?:\.\d+)?万人，生师比' + NUMBER + r'[:：]1', 100),
+        ]
+    elif group == 'population-sample-final':
+        host = 'www.stats.gov.cn'
+        base = 'https://www.stats.gov.cn/sj/zxfb/'
+        found = []
+        for page in range(7):
+            index = base if not page else f'{base}index_{page}.html'
+            p = Index()
+            p.feed(official_html(index, host))
+            for title, href in p.links:
+                match = re.fullmatch(r'(\d{4})年全国1%人口抽样调查主要数据公报', re.sub(r'\s+', '', title))
+                if match:
+                    candidate_url = urljoin(index, href)
+                    if urlparse(candidate_url).scheme != 'https' or urlparse(candidate_url).hostname != host:
+                        raise ValueError('Unexpected sample bulletin URL')
+                    found.append((int(match.group(1)), candidate_url))
+        if not found:
+            fallback = previous_url or 'https://www.stats.gov.cn/sj/zxfb/202605/t20260522_1963788.html'
+            fallback_text = text_of(official_html(fallback, host))
+            matches = {int(value) for value in re.findall(r'(\d{4})年全国1%人口抽样调查主要数据公报', fallback_text)}
+            if len(matches) != 1:
+                raise ValueError('Previous population sample bulletin unavailable or ambiguous')
+            found = [(matches.pop(), fallback)]
+        year = max(item[0] for item in found)
+        urls = {candidate_url for y, candidate_url in found if y == year}
+        if len(urls) != 1 or not 2025 <= year < dt.datetime.now(dt.timezone.utc).year:
+            raise ValueError('Population sample year or URL ambiguous')
+        url = urls.pop()
+        text = text_of(official_html(url, host))
+        if f'{year}年全国1%人口抽样调查主要数据公报' not in text or f'{year}年11月1日零时' not in text:
+            raise ValueError('Population sample title or reference date mismatch')
+        fields = [
+            ('sample-households', r'全国共有家庭户' + NUMBER + r'万户', 100000),
+            ('sample-household-size', r'平均每个家庭户人口为' + NUMBER + r'人', 20),
+            ('sample-university', r'具有大学（指大专及以上）文化程度的人口为' + NUMBER + r'万人', 200000),
+            ('sample-high-school', r'具有高中（含中专）文化程度的人口为' + NUMBER + r'万人', 200000),
+            ('sample-junior-school', r'具有初中文化程度的人口为' + NUMBER + r'万人', 200000),
+            ('sample-primary-school', r'具有小学文化程度的人口为' + NUMBER + r'万人', 200000),
+        ]
+    elif group == 'education-finance-final':
+        host = 'hudong.moe.gov.cn'
+        index = 'https://hudong.moe.gov.cn/jyb_sjzl/sjzl_jfzxgg/'
+        year, url = latest_link(index, r'(\d{4})年全国教育经费执行情况统计公告', host, min_year=2024)
+        text = text_of(official_html(url, host))
+        if f'{year}年全国教育经费执行情况统计公告' not in text or '不包括香港特别行政区、澳门特别行政区、台湾地区' not in text:
+            raise ValueError('Education finance year or geography mismatch')
+        fields = [
+            ('education-expenditure', rf'{year}年全国一般公共预算教育经费（包括教育事业费，基建经费和教育费附加）为' + NUMBER + r'亿元', 100000),
+            ('education-finance-total', r'国家财政性教育经费（主要包括[^）]+）为' + NUMBER + r'亿元', 100000),
         ]
     elif group == 'insurance-final':
         index = 'https://www.nhsa.gov.cn/col/col7/index.html'
@@ -130,6 +193,11 @@ def official_group(group, previous_url=None):
     result = []
     for field, expression, upper in fields:
         row = {'id': field, 'value': number(text, expression, field, upper), 'period': str(year), 'status': '已公布', 'sourceUrl': url}
+        if group == 'population-sample-final':
+            row['status'] = '抽樣推算'
+            row['description'] = f'{year}年11月1日零時的1%人口抽樣調查推算，並非年末數。'
+            if field == 'sample-households':
+                row['description'] += '家庭戶以家庭成員關係為主。'
         if field == 'medical-insurance':
             row['description'] = '年末參保人數，採國家醫療保障局發布的公報。'
         if field == 'rd-spending':
@@ -225,7 +293,7 @@ def extract(group, year, url, html):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--json', action='store_true', required=True)
-    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'education-final', 'insurance-final', 'research-final'])
+    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final'])
     parser.add_argument('--previous-url', help='Last reviewed official research bulletin URL, for index fallback')
     args = parser.parse_args()
     if args.group.endswith('-final'):

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
     ('population', 'update_china_population_detail.py', None),
     *[(f'economy-{group}', 'update_china_economy.py', group) for group in ('annual', 'quarter', 'monthly', 'price', 'income')],
-    *[(f'society-{group}', 'update_china_society.py', group) for group in ('education', 'health', 'environment', 'technology', 'culture', 'education-final', 'insurance-final', 'research-final')],
+    *[(f'society-{group}', 'update_china_society.py', group) for group in ('education', 'health', 'environment', 'technology', 'culture', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final')],
     ('society-health-final', 'update_china_health.py', None),
 ]
 
@@ -28,8 +28,8 @@ def collect(source):
         if not match:
             return name, None, 'Last national health bulletin URL is missing'
         cmd.extend(['--official-url', match.group(1)])
-    if group in {'research-final', 'quarter'}:
-        anchor = 'rd' if group == 'research-final' else 'quarter'
+    if group in {'research-final', 'quarter', 'population-sample-final'}:
+        anchor = {'research-final': 'rd', 'quarter': 'quarter', 'population-sample-final': 'populationSample'}[group]
         match = re.search(r"^const " + anchor + r" = '([^']+)';$", (ROOT / 'dist' / 'china-snapshot.js').read_text(encoding='utf-8'), re.M)
         if not match:
             return name, None, 'Last official bulletin URL is missing'

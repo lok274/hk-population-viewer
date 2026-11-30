@@ -1,0 +1,8 @@
+.education-chart { margin: 1.2rem 0 2rem; }
+.education-table { overflow: auto; max-inline-size: 100%; }
+.education-table table { border-collapse: collapse; width: 100%; min-width: 32rem; }
+.education-table th, .education-table td { text-align: left; padding: .65rem; border-bottom: 1px solid currentColor; }
+.education-case { padding: 1rem; border: 1px solid var(--line, #ccdcd2); border-radius: .8rem; }
+.education-case + .education-case { margin-top: .75rem; }
+.education-case h3 { margin: 0 0 .5rem; }
+.education-note { font-size: .95rem; }
