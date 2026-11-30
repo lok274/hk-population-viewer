@@ -21,6 +21,7 @@ BEA_URL = 'https://apps.bea.gov/regional/zip/SAGDP.zip'
 GROWTH_URL = 'https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx'
 BLS_URL = 'https://data.bls.gov/cew/data/api/{}/a/area/US000.csv'
 PREFIX = 'export default '
+GOVERNMENT_OWNERSHIP = {'1': 'federal', '2': 'state', '3': 'local'}
 
 # BEA SAGDP2 line, BEA published annual-update table line, QCEW private NAICS sector.
 INDUSTRIES = {
@@ -74,9 +75,9 @@ SOURCES = {
     'bls': {'name': 'BLS · 季度就業及工資普查（年度數據）',
             'url': 'https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm',
             'notes': '私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。'},
-    'blsGovernment': {'name': 'BLS · 政府僱主合計（季度就業及工資普查年度數據）',
+    'blsGovernment': {'name': 'BLS · 政府僱主總計及各級分項（季度就業及工資普查年度數據）',
                       'url': 'https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm',
-                      'notes': '聯邦、州及地方政府僱主的所有行業合計，包括公立學校、醫院及郵政；不包括現役軍人。職位數及名義平均年薪為官方表列，未季調。按僱主所有權分類，與 BEA 政府及政府企業增加值的行業範圍不同。'},
+                      'notes': '政府僱主所有行業的總計及聯邦、州、地方各級分項，包括公立學校、醫院及郵政；不包括現役軍人。職位數及名義平均年薪為官方表列，未季調。按僱主所有權分類，與 BEA 政府及政府企業增加值的行業範圍不同。'},
 }
 
 
@@ -185,7 +186,7 @@ def parse_bls(today):
             if year == today.year - 1 and 'HTTP Error 404' in str(exc):
                 continue
             raise
-        wanted = {entry[3] for entry in INDUSTRIES.values() if entry[3]} | {'government'}
+        wanted = {entry[3] for entry in INDUSTRIES.values() if entry[3]} | {'government', *GOVERNMENT_OWNERSHIP.values()}
         rows = {}
         for row in csv.DictReader(StringIO(text)):
             code = row['industry_code']
@@ -193,6 +194,8 @@ def parse_bls(today):
                 continue
             if row['own_code'] == '8' and row['agglvl_code'] == '95' and code == '10':
                 code = 'government'
+            elif row['own_code'] in GOVERNMENT_OWNERSHIP and row['agglvl_code'] == '11' and code == '10':
+                code = GOVERNMENT_OWNERSHIP[row['own_code']]
             elif row['own_code'] != '5' or row['agglvl_code'] != '14' or code not in wanted:
                 continue
             if row['size_code'] != '0' or row['qtr'] != 'A' or row['year'] != str(year) or code in rows:
@@ -208,7 +211,7 @@ def parse_bls(today):
                     raise ValueError(f'Invalid BLS values {code} {year}')
                 rows[code] = (employment, pay, 'published')
         if set(rows) != wanted:
-            raise ValueError(f'BLS is missing a private industry or government total for {year}')
+            raise ValueError(f'BLS is missing a private industry or government level for {year}')
         by_year.append((str(year), rows))
     by_year = by_year[-10:]
     if len(by_year) != 10:
@@ -221,7 +224,10 @@ def parse_bls(today):
             raise ValueError(f'BLS industry mapping missing: {key}')
         result[key] = {'employment': [[year, rows[code][0], rows[code][2]] for year, rows in by_year],
                        'annualPay': [[year, rows[code][1], rows[code][2]] for year, rows in by_year]}
-    return result
+    breakdown = {level: {'employment': [[year, rows[level][0], rows[level][2]] for year, rows in by_year],
+                         'annualPay': [[year, rows[level][1], rows[level][2]] for year, rows in by_year]}
+                 for level in GOVERNMENT_OWNERSHIP.values()}
+    return result, breakdown
 
 
 def validate(snapshot, previous=None):
@@ -244,6 +250,24 @@ def validate(snapshot, previous=None):
                 old = previous['industries'][key]['series'][field]
                 if old and (not rows or rows[-1][0] < old[-1][0]):
                     raise ValueError(f'Older observation: {key}/{field}')
+        if key == 'government':
+            breakdown = data.get('breakdown')
+            old_breakdown = previous['industries'][key].get('breakdown') if previous else None
+            if old_breakdown and not breakdown:
+                raise ValueError('Government breakdown is missing')
+            if breakdown is not None:
+                if set(breakdown) != set(GOVERNMENT_OWNERSHIP.values()):
+                    raise ValueError('Unexpected government levels')
+                for level, series in breakdown.items():
+                    if set(series) != {'employment', 'annualPay'}:
+                        raise ValueError(f'Unexpected government series: {level}')
+                    for field, rows in series.items():
+                        if [row[0] for row in rows] != [row[0] for row in data['series'][field]] or len(rows) != 10:
+                            raise ValueError(f'Unexpected government years: {level}/{field}')
+                        if any((value is None and status != 'N') or (value is not None and (not isinstance(value, int) or isinstance(value, bool) or value < 0 or status != 'published')) for _, value, status in rows):
+                            raise ValueError(f'Invalid government observation: {level}/{field}')
+                        if old_breakdown and rows[-1][0] < old_breakdown[level][field][-1][0]:
+                            raise ValueError(f'Older government observation: {level}/{field}')
 
 
 def main():
@@ -271,8 +295,9 @@ def main():
     old_release = old and old['sources']['growth'].get('releaseDate')
     if old_release and growth_source['releaseDate'] < old_release:
         raise ValueError('Older BEA growth release would replace newer revisions')
-    bls = parse_bls(today)
+    bls, breakdown = parse_bls(today)
     industries = {key: {'nameZh': spec[0], 'beaLine': spec[1], 'series': {**bea[key], 'realGrowth': growth[key], **bls[key]}} for key, spec in INDUSTRIES.items()}
+    industries['government']['breakdown'] = breakdown
     result = {'checkedAt': today.isoformat(), 'sources': {**SOURCES, 'growth': growth_source}, 'industries': industries}
     validate(result, old)
     if old and result['industries'] == old['industries'] and result['sources'] == old['sources']:
