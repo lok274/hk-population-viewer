@@ -3,9 +3,9 @@ window.usIndustryCases = {
     name: 'Cal-Maine Foods｜雞蛋生產',
     description: '公司飼養蛋雞，生產、包裝及分銷雞蛋，客戶包括食品零售商和餐飲供應商。此案例展示農業生產與食品分銷的連結；公司亦有加工食品業務。',
     scope: '美國業務；個案不代表整個農林漁業。',
-    period: '2025 財政年度',
-    sourceUrl: 'https://investors.calmainefoods.com/static-files/4835e773-4203-416f-a838-a06a20019880',
-    sourceLabel: 'Cal-Maine Foods · 2025 年報'
+    period: '2026 財政年度',
+    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/16160/000156276226000080/R4.htm',
+    sourceLabel: 'Cal-Maine Foods · 2026 年報（SEC）'
   },
   mining: {
     name: 'Freeport-McMoRan｜銅礦',
@@ -25,11 +25,11 @@ window.usIndustryCases = {
   },
   construction: {
     name: 'D.R. Horton｜住宅建造',
-    description: '公司發展土地、興建和出售住宅。2025 財年住宅交付量較上一財年下跌，反映單一建屋商的情況，不能推斷所有建造工程的走勢。',
+    description: '公司發展土地、興建和出售住宅。單一建屋商的情況不能推斷所有建造工程的走勢。',
     scope: '美國住宅建造業務；不涵蓋全部建造業。',
-    period: '2025 財政年度',
-    sourceUrl: 'https://investor.drhorton.com/news-and-events/press-releases/2025/10-28-2025-103117295',
-    sourceLabel: 'D.R. Horton · 2025 財年業績'
+    period: '2026 財政年度',
+    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/882184/000088218426000157/dhi-20260930.htm',
+    sourceLabel: 'D.R. Horton · 2026 年報（SEC）'
   },
   manufacturing: {
     name: 'General Motors｜汽車製造',
@@ -43,17 +43,17 @@ window.usIndustryCases = {
     name: 'Sysco｜餐飲食品批發',
     description: 'Sysco 向餐飲業客戶配送食品及用品；批發商連接供應商與餐廳等商業客戶。其年報亦指出倉儲與配送成本是業務的重要部分。',
     scope: '涵蓋美國及國際餐飲配送；不代表全部批發業。',
-    period: '2025 財政年度',
-    sourceUrl: 'https://investors.sysco.com/~/media/Files/S/Sysco-IR/documents/annual-reports/Sysco_2025-Annual-Report_Web.pdf',
-    sourceLabel: 'Sysco · 2025 年報'
+    period: '2026 財政年度',
+    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/96021/000009602126000039/a2026syyars.pdf',
+    sourceLabel: 'Sysco · 2026 年報（SEC）'
   },
   retail: {
     name: 'Walmart｜零售',
     description: 'Walmart 透過商店和網上渠道向消費者銷售商品。零售是面向最終消費者的銷售活動，與上游批發及生產有所不同。',
     scope: '集團包括美國和海外業務；其營收不等於美國零售業增加值。',
-    period: '截至 2025 年 1 月的財政年度',
-    sourceUrl: 'https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-25-000021/wmt-20250131.htm',
-    sourceLabel: 'Walmart · 2025 年報'
+    period: '截至 2026 年 1 月的財政年度',
+    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/104169/000010416926000091/wmtfy26annualreport-final.pdf',
+    sourceLabel: 'Walmart · 2026 年報（SEC）'
   },
   transport: {
     name: 'UPS｜包裹運輸',
@@ -65,11 +65,11 @@ window.usIndustryCases = {
   },
   information: {
     name: 'Microsoft｜軟件及雲端服務',
-    description: 'Microsoft 提供軟件授權、雲端服務及其他產品。其 2025 財年伺服器產品與雲端服務收入增加，年報指出與 Azure 等雲端服務需求有關。',
+    description: 'Microsoft 提供軟件授權、雲端服務及其他產品。其 2026 財年伺服器產品與雲端服務收入增加，年報指出與 Azure 等雲端服務需求有關。',
     scope: '全球集團；資訊業亦包括出版、媒體及電訊等其他活動。',
-    period: '截至 2025 年 6 月的財政年度',
-    sourceUrl: 'https://www.microsoft.com/investor/reports/ar25/',
-    sourceLabel: 'Microsoft · 2025 年報'
+    period: '截至 2026 年 6 月的財政年度',
+    sourceUrl: 'https://www.microsoft.com/investor/reports/ar26/',
+    sourceLabel: 'Microsoft · 2026 年報'
   },
   finance: {
     name: 'JPMorganChase｜銀行及金融服務',
@@ -89,11 +89,11 @@ window.usIndustryCases = {
   },
   professional: {
     name: 'Accenture｜專業及技術服務',
-    description: 'Accenture 為機構提供顧問、技術和營運服務。公司在 2025 年把多項服務整合，說明顧問與技術工作可以一同提供給客戶。',
+    description: 'Accenture 為機構提供顧問、技術和營運服務，說明顧問與技術工作可以一同提供給客戶。',
     scope: '跨國集團；註冊地不在美國，亦在美國提供服務。',
-    period: '2025 財政年度年報',
-    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/1467373/000146737325000217/acn-20250831.htm',
-    sourceLabel: 'Accenture · 2025 年報（SEC）'
+    period: '2026 財政年度年報',
+    sourceUrl: 'https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/home/accenture-annual-report-2026.pdf',
+    sourceLabel: 'Accenture · 2026 年報'
   },
   management: {
     name: 'Citigroup｜控股公司',
