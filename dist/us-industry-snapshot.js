@@ -9,7 +9,7 @@ export default {
     "bls": {
       "name": "BLS · 季度就業及工資普查（年度數據）",
       "url": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-      "notes": "私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。"
+      "notes": "私營僱主全年平均受保障職位數及每份職位平均年薪，未季調；不包括自僱人士。分類及覆蓋與 BEA 不完全一致；政府類別未作配對。年度比較可能受行業分類變更影響；QCEW 並非專為時間序列設計。"
     },
     "growth": {
       "name": "BEA · 各行業實質增加值按年變動（TVA101-A）",
@@ -181,6 +181,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            1259490,
+            "published"
+          ],
+          [
+            "2017",
+            1261312,
+            "published"
+          ],
+          [
+            "2018",
+            1263676,
+            "published"
+          ],
+          [
+            "2019",
+            1263160,
+            "published"
+          ],
+          [
+            "2020",
+            1241147,
+            "published"
+          ],
+          [
             "2021",
             1247970,
             "published"
@@ -207,6 +232,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            33287,
+            "published"
+          ],
+          [
+            "2017",
+            34464,
+            "published"
+          ],
+          [
+            "2018",
+            35841,
+            "published"
+          ],
+          [
+            "2019",
+            37212,
+            "published"
+          ],
+          [
+            "2020",
+            39777,
+            "published"
+          ],
           [
             "2021",
             41740,
@@ -397,6 +447,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            613389,
+            "published"
+          ],
+          [
+            "2017",
+            623934,
+            "published"
+          ],
+          [
+            "2018",
+            673543,
+            "published"
+          ],
+          [
+            "2019",
+            675094,
+            "published"
+          ],
+          [
+            "2020",
+            540312,
+            "published"
+          ],
+          [
             "2021",
             512935,
             "published"
@@ -423,6 +498,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            102988,
+            "published"
+          ],
+          [
+            "2017",
+            102130,
+            "published"
+          ],
+          [
+            "2018",
+            104257,
+            "published"
+          ],
+          [
+            "2019",
+            107986,
+            "published"
+          ],
+          [
+            "2020",
+            110284,
+            "published"
+          ],
           [
             "2021",
             109498,
@@ -613,6 +713,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            553007,
+            "published"
+          ],
+          [
+            "2017",
+            551935,
+            "published"
+          ],
+          [
+            "2018",
+            551920,
+            "published"
+          ],
+          [
+            "2019",
+            548712,
+            "published"
+          ],
+          [
+            "2020",
+            543628,
+            "published"
+          ],
+          [
             "2021",
             543418,
             "published"
@@ -639,6 +764,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            102868,
+            "published"
+          ],
+          [
+            "2017",
+            107194,
+            "published"
+          ],
+          [
+            "2018",
+            109957,
+            "published"
+          ],
+          [
+            "2019",
+            113354,
+            "published"
+          ],
+          [
+            "2020",
+            117180,
+            "published"
+          ],
           [
             "2021",
             119705,
@@ -829,6 +979,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            6686142,
+            "published"
+          ],
+          [
+            "2017",
+            6919107,
+            "published"
+          ],
+          [
+            "2018",
+            7225870,
+            "published"
+          ],
+          [
+            "2019",
+            7451476,
+            "published"
+          ],
+          [
+            "2020",
+            7203279,
+            "published"
+          ],
+          [
             "2021",
             7419907,
             "published"
@@ -855,6 +1030,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            58647,
+            "published"
+          ],
+          [
+            "2017",
+            60735,
+            "published"
+          ],
+          [
+            "2018",
+            62727,
+            "published"
+          ],
+          [
+            "2019",
+            64826,
+            "published"
+          ],
+          [
+            "2020",
+            67357,
+            "published"
+          ],
           [
             "2021",
             69855,
@@ -1045,6 +1245,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            12296697,
+            "published"
+          ],
+          [
+            "2017",
+            12406757,
+            "published"
+          ],
+          [
+            "2018",
+            12647900,
+            "published"
+          ],
+          [
+            "2019",
+            12776157,
+            "published"
+          ],
+          [
+            "2020",
+            12083479,
+            "published"
+          ],
+          [
             "2021",
             12302657,
             "published"
@@ -1071,6 +1296,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            64870,
+            "published"
+          ],
+          [
+            "2017",
+            66840,
+            "published"
+          ],
+          [
+            "2018",
+            68525,
+            "published"
+          ],
+          [
+            "2019",
+            69920,
+            "published"
+          ],
+          [
+            "2020",
+            73397,
+            "published"
+          ],
           [
             "2021",
             76580,
@@ -1261,6 +1511,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            5859605,
+            "published"
+          ],
+          [
+            "2017",
+            5898637,
+            "published"
+          ],
+          [
+            "2018",
+            5855477,
+            "published"
+          ],
+          [
+            "2019",
+            5883948,
+            "published"
+          ],
+          [
+            "2020",
+            5620470,
+            "published"
+          ],
+          [
             "2021",
             5696799,
             "published"
@@ -1287,6 +1562,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            73710,
+            "published"
+          ],
+          [
+            "2017",
+            75904,
+            "published"
+          ],
+          [
+            "2018",
+            77870,
+            "published"
+          ],
+          [
+            "2019",
+            80193,
+            "published"
+          ],
+          [
+            "2020",
+            84221,
+            "published"
+          ],
           [
             "2021",
             90348,
@@ -1477,6 +1777,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            15824396,
+            "published"
+          ],
+          [
+            "2017",
+            15854454,
+            "published"
+          ],
+          [
+            "2018",
+            15791102,
+            "published"
+          ],
+          [
+            "2019",
+            15602881,
+            "published"
+          ],
+          [
+            "2020",
+            14758276,
+            "published"
+          ],
+          [
             "2021",
             15342135,
             "published"
@@ -1503,6 +1828,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            30299,
+            "published"
+          ],
+          [
+            "2017",
+            31217,
+            "published"
+          ],
+          [
+            "2018",
+            32362,
+            "published"
+          ],
+          [
+            "2019",
+            33611,
+            "published"
+          ],
+          [
+            "2020",
+            36759,
+            "published"
+          ],
           [
             "2021",
             39741,
@@ -1693,6 +2043,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            4765869,
+            "published"
+          ],
+          [
+            "2017",
+            4947369,
+            "published"
+          ],
+          [
+            "2018",
+            5208134,
+            "published"
+          ],
+          [
+            "2019",
+            5491748,
+            "published"
+          ],
+          [
+            "2020",
+            5547576,
+            "published"
+          ],
+          [
             "2021",
             5963403,
             "published"
@@ -1719,6 +2094,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            50459,
+            "published"
+          ],
+          [
+            "2017",
+            51726,
+            "published"
+          ],
+          [
+            "2018",
+            53197,
+            "published"
+          ],
+          [
+            "2019",
+            54365,
+            "published"
+          ],
+          [
+            "2020",
+            55337,
+            "published"
+          ],
           [
             "2021",
             57956,
@@ -1909,6 +2309,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            2796947,
+            "published"
+          ],
+          [
+            "2017",
+            2793429,
+            "published"
+          ],
+          [
+            "2018",
+            2815363,
+            "published"
+          ],
+          [
+            "2019",
+            2849185,
+            "published"
+          ],
+          [
+            "2020",
+            2709771,
+            "published"
+          ],
+          [
             "2021",
             2838427,
             "published"
@@ -1935,6 +2360,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            98458,
+            "published"
+          ],
+          [
+            "2017",
+            105722,
+            "published"
+          ],
+          [
+            "2018",
+            113781,
+            "published"
+          ],
+          [
+            "2019",
+            119605,
+            "published"
+          ],
+          [
+            "2020",
+            136324,
+            "published"
+          ],
           [
             "2021",
             152651,
@@ -2125,6 +2575,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            5826386,
+            "published"
+          ],
+          [
+            "2017",
+            5908709,
+            "published"
+          ],
+          [
+            "2018",
+            5953548,
+            "published"
+          ],
+          [
+            "2019",
+            6027485,
+            "published"
+          ],
+          [
+            "2020",
+            6045347,
+            "published"
+          ],
+          [
             "2021",
             6147933,
             "published"
@@ -2151,6 +2626,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            101210,
+            "published"
+          ],
+          [
+            "2017",
+            106185,
+            "published"
+          ],
+          [
+            "2018",
+            109231,
+            "published"
+          ],
+          [
+            "2019",
+            112656,
+            "published"
+          ],
+          [
+            "2020",
+            121538,
+            "published"
+          ],
           [
             "2021",
             131621,
@@ -2341,6 +2841,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            2127375,
+            "published"
+          ],
+          [
+            "2017",
+            2179696,
+            "published"
+          ],
+          [
+            "2018",
+            2233761,
+            "published"
+          ],
+          [
+            "2019",
+            2292359,
+            "published"
+          ],
+          [
+            "2020",
+            2160951,
+            "published"
+          ],
+          [
             "2021",
             2221252,
             "published"
@@ -2367,6 +2892,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            54965,
+            "published"
+          ],
+          [
+            "2017",
+            56970,
+            "published"
+          ],
+          [
+            "2018",
+            59129,
+            "published"
+          ],
+          [
+            "2019",
+            61336,
+            "published"
+          ],
+          [
+            "2020",
+            65183,
+            "published"
+          ],
           [
             "2021",
             69893,
@@ -2557,6 +3107,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            8840443,
+            "published"
+          ],
+          [
+            "2017",
+            8996430,
+            "published"
+          ],
+          [
+            "2018",
+            9288519,
+            "published"
+          ],
+          [
+            "2019",
+            9542312,
+            "published"
+          ],
+          [
+            "2020",
+            9458657,
+            "published"
+          ],
+          [
             "2021",
             9900227,
             "published"
@@ -2583,6 +3158,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            90972,
+            "published"
+          ],
+          [
+            "2017",
+            93687,
+            "published"
+          ],
+          [
+            "2018",
+            97113,
+            "published"
+          ],
+          [
+            "2019",
+            100699,
+            "published"
+          ],
+          [
+            "2020",
+            107153,
+            "published"
+          ],
           [
             "2021",
             114364,
@@ -2773,6 +3373,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            2230131,
+            "published"
+          ],
+          [
+            "2017",
+            2278042,
+            "published"
+          ],
+          [
+            "2018",
+            2347219,
+            "published"
+          ],
+          [
+            "2019",
+            2407183,
+            "published"
+          ],
+          [
+            "2020",
+            2318008,
+            "published"
+          ],
+          [
             "2021",
             2343063,
             "published"
@@ -2799,6 +3424,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            115325,
+            "published"
+          ],
+          [
+            "2017",
+            119885,
+            "published"
+          ],
+          [
+            "2018",
+            122843,
+            "published"
+          ],
+          [
+            "2019",
+            126310,
+            "published"
+          ],
+          [
+            "2020",
+            132370,
+            "published"
+          ],
           [
             "2021",
             141628,
@@ -2989,6 +3639,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            8954343,
+            "published"
+          ],
+          [
+            "2017",
+            9064811,
+            "published"
+          ],
+          [
+            "2018",
+            9236298,
+            "published"
+          ],
+          [
+            "2019",
+            9284487,
+            "published"
+          ],
+          [
+            "2020",
+            8547956,
+            "published"
+          ],
+          [
             "2021",
             9057681,
             "published"
@@ -3015,6 +3690,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            37989,
+            "published"
+          ],
+          [
+            "2017",
+            39621,
+            "published"
+          ],
+          [
+            "2018",
+            40985,
+            "published"
+          ],
+          [
+            "2019",
+            43026,
+            "published"
+          ],
+          [
+            "2020",
+            46481,
+            "published"
+          ],
           [
             "2021",
             50166,
@@ -3205,6 +3905,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            2766964,
+            "published"
+          ],
+          [
+            "2017",
+            2824421,
+            "published"
+          ],
+          [
+            "2018",
+            2891397,
+            "published"
+          ],
+          [
+            "2019",
+            2937234,
+            "published"
+          ],
+          [
+            "2020",
+            2727068,
+            "published"
+          ],
+          [
             "2021",
             2827933,
             "published"
@@ -3231,6 +3956,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            48757,
+            "published"
+          ],
+          [
+            "2017",
+            50053,
+            "published"
+          ],
+          [
+            "2018",
+            51250,
+            "published"
+          ],
+          [
+            "2019",
+            52658,
+            "published"
+          ],
+          [
+            "2020",
+            57189,
+            "published"
+          ],
           [
             "2021",
             58442,
@@ -3421,6 +4171,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            18887301,
+            "published"
+          ],
+          [
+            "2017",
+            19322491,
+            "published"
+          ],
+          [
+            "2018",
+            19741426,
+            "published"
+          ],
+          [
+            "2019",
+            20184056,
+            "published"
+          ],
+          [
+            "2020",
+            19550905,
+            "published"
+          ],
+          [
             "2021",
             19871884,
             "published"
@@ -3447,6 +4222,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            47956,
+            "published"
+          ],
+          [
+            "2017",
+            49076,
+            "published"
+          ],
+          [
+            "2018",
+            50326,
+            "published"
+          ],
+          [
+            "2019",
+            51792,
+            "published"
+          ],
+          [
+            "2020",
+            55077,
+            "published"
+          ],
           [
             "2021",
             58073,
@@ -3637,6 +4437,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            2237922,
+            "published"
+          ],
+          [
+            "2017",
+            2293872,
+            "published"
+          ],
+          [
+            "2018",
+            2362663,
+            "published"
+          ],
+          [
+            "2019",
+            2426459,
+            "published"
+          ],
+          [
+            "2020",
+            1727920,
+            "published"
+          ],
+          [
             "2021",
             1978745,
             "published"
@@ -3663,6 +4488,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            36806,
+            "published"
+          ],
+          [
+            "2017",
+            37759,
+            "published"
+          ],
+          [
+            "2018",
+            38887,
+            "published"
+          ],
+          [
+            "2019",
+            40056,
+            "published"
+          ],
+          [
+            "2020",
+            45676,
+            "published"
+          ],
           [
             "2021",
             46244,
@@ -3853,6 +4703,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            13318703,
+            "published"
+          ],
+          [
+            "2017",
+            13606761,
+            "published"
+          ],
+          [
+            "2018",
+            13834194,
+            "published"
+          ],
+          [
+            "2019",
+            14030794,
+            "published"
+          ],
+          [
+            "2020",
+            11072658,
+            "published"
+          ],
+          [
             "2021",
             12156766,
             "published"
@@ -3879,6 +4754,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            20032,
+            "published"
+          ],
+          [
+            "2017",
+            20731,
+            "published"
+          ],
+          [
+            "2018",
+            21559,
+            "published"
+          ],
+          [
+            "2019",
+            22491,
+            "published"
+          ],
+          [
+            "2020",
+            22784,
+            "published"
+          ],
           [
             "2021",
             25659,
@@ -4069,6 +4969,31 @@ export default {
         ],
         "employment": [
           [
+            "2016",
+            4387613,
+            "published"
+          ],
+          [
+            "2017",
+            4434678,
+            "published"
+          ],
+          [
+            "2018",
+            4501913,
+            "published"
+          ],
+          [
+            "2019",
+            4553161,
+            "published"
+          ],
+          [
+            "2020",
+            3944955,
+            "published"
+          ],
+          [
             "2021",
             4149858,
             "published"
@@ -4095,6 +5020,31 @@ export default {
           ]
         ],
         "annualPay": [
+          [
+            "2016",
+            35921,
+            "published"
+          ],
+          [
+            "2017",
+            37320,
+            "published"
+          ],
+          [
+            "2018",
+            38464,
+            "published"
+          ],
+          [
+            "2019",
+            39922,
+            "published"
+          ],
+          [
+            "2020",
+            44084,
+            "published"
+          ],
           [
             "2021",
             46122,
