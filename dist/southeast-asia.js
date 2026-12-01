@@ -1,12 +1,16 @@
 const countries = {BN:'汶萊',KH:'柬埔寨',ID:'印尼',LA:'老撾',MY:'馬來西亞',MM:'緬甸',PH:'菲律賓',SG:'新加坡',TH:'泰國',TL:'東帝汶',VN:'越南'};
 const iso3 = {BN:'BRN',KH:'KHM',ID:'IDN',LA:'LAO',MY:'MYS',MM:'MMR',PH:'PHL',SG:'SGP',TH:'THA',TL:'TLS',VN:'VNM'};
-const topics = [['population','人口'],['economy','經濟'],['prices','物價'],['labour','就業'],['living','民生'],['education','教育'],['health','健康'],['fiscal','公共財政'],['industry','行業'],['technology','科技'],['society','社會'],['environment','環境'],['energy','能源']];
+const topics = [['population','人口'],['economy','經濟'],['prices','物價'],['labour','就業'],['living','民生'],['education','教育'],['health','健康'],['fiscal','公共財政'],['industry','行業'],['finance','金融可及性'],['technology','科技'],['society','社會'],['environment','環境'],['energy','能源']];
 const country = document.body.dataset.country;
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const format = value => value == null ? '缺數' : new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:10}).format(value);
+const compactNumber = new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:2});
+const formatEstimate = value => value == null ? '缺數' : compactNumber.format(value);
 const providerName = item => item.provider === 'UNSD' ? '聯合國 SDG' : 'WDI';
 const statusText = (row, item) => {
   if (row[1] == null) return '缺數';
+  if (item.provider === 'FINDEX') return row[2] || '調查估算';
+  if (item.provider === 'ADB') return row[2] === 'B' ? '統計口徑或來源中斷' : row[2] || '來源未標示狀態';
   if (item.provider === 'UNSD' && row[2]) {
     const labels = {C:'國家數據', CA:'經調整國家數據', E:'估算', G:'全球監測數據', M:'模型估算', N:'不適用', NA:'來源未提供性質'};
     return `${labels[row[2]] || '官方性質'}（${row[2]}）`;
@@ -26,6 +30,16 @@ function rowsFor(item, code) {
 }
 
 function sourceDetails(item) {
+  if (item.provider === 'FINDEX') {
+    const url = officialUrl(item.source,['worldbank.org']);
+    return `${url ? `<a href="${escapeHtml(url)}">世界銀行 Global Findex ↗</a>` : ''}
+      <p>${escapeHtml(item.sourceOrganization || '世界銀行 Global Findex')}</p>
+      <p class="sea-source-note">${escapeHtml(item.sourceNote || '')}</p>`;
+  }
+  if (item.provider === 'ADB') {
+    const url = officialUrl(item.source,['adb.org']);
+    return url ? `<a href="${escapeHtml(url)}">亞洲開發銀行中小微企資料 ↗</a>` : '亞洲開發銀行來源連結未能驗證';
+  }
   if (item.provider === 'UNSD') {
     let link = '聯合國來源連結無法驗證';
     try {
@@ -40,6 +54,16 @@ function sourceDetails(item) {
     if (url.protocol === 'https:' && (url.hostname === 'worldbank.org' || url.hostname.endsWith('.worldbank.org'))) link = `<a href="${escapeHtml(url.href)}">世界銀行指標資料 ↗</a>`;
   } catch { /* Keep the data available if a source link is malformed. */ }
   return `${link}<p>WDI 所列上游資料機構：${escapeHtml(item.sourceOrganization || '未提供')}。</p><p>WDI 資料庫版本日期：${escapeHtml(item.databaseUpdatedAt || '未提供')}，並非單筆數據的發布日期。</p><details><summary>查看 WDI 原文定義</summary><p class="sea-source-note" lang="en">${escapeHtml(item.sourceNote || '未提供')}</p></details>`;
+}
+
+function officialUrl(source, domains) {
+  try {
+    const url = new URL(source);
+    if (url.protocol === 'https:' && domains.some(domain => url.hostname === domain || url.hostname.endsWith(`.${domain}`))) {
+      return url.href;
+    }
+  } catch { /* The published number remains available when a source link is invalid. */ }
+  return '';
 }
 
 function chart(item, rows) {
@@ -62,9 +86,16 @@ function chart(item, rows) {
 
 function countryCard(item, code) {
   const rows = rowsFor(item,code), latest = rows.filter(row => row[1] != null).at(-1);
-  const table = [...rows].reverse().map(row => `<tr><th scope="row">${escapeHtml(row[0])}</th><td>${format(row[1])}</td><td>${escapeHtml(statusText(row,item))}</td><td class="sea-footnote">${row[3] ? escapeHtml(row[3]) : '—'}</td></tr>`).join('');
+  const showValue = item.provider === 'FINDEX' ? formatEstimate : format;
+  const table = [...rows].reverse().map(row => {
+    const url = item.provider === 'ADB' && item.observationSources?.[row[0]] !== item.source
+      ? officialUrl(item.observationSources?.[row[0]],['adb.org']) : '';
+    const note = row[3] ? escapeHtml(row[3]) : '—';
+    return `<tr><th scope="row">${escapeHtml(row[0])}</th><td>${showValue(row[1])}</td><td>${escapeHtml(statusText(row,item))}</td>
+      <td class="sea-footnote">${note}${url ? `<br><a href="${escapeHtml(url)}">該年官方來源 ↗</a>` : ''}</td></tr>`;
+  }).join('');
   const latestFootnote = latest?.[3] ? `<p class="sea-footnote">最新數值的來源註記：${escapeHtml(latest[3])}</p>` : '';
-  return `<article class="state-card"><h3>${escapeHtml(item.label)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${escapeHtml(item.unit)}</small></p><p>${latest ? `所列期間最新：${escapeHtml(latest[0])} · ${escapeHtml(statusText(latest,item))}` : '所列期間沒有數據'}。${escapeHtml(item.description)}</p>${latestFootnote}${chart(item,rows)}<details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記原文</th></tr></thead><tbody>${table || '<tr><td colspan="4">沒有可用期間</td></tr>'}</tbody></table></div>${sourceDetails(item)}</details></article>`;
+  return `<article class="state-card"><h3>${escapeHtml(item.label)}</h3><p class="state-value">${showValue(latest?.[1])} <small>${escapeHtml(item.unit)}</small></p><p>${latest ? `所列期間最新：${escapeHtml(latest[0])} · ${escapeHtml(statusText(latest,item))}` : '所列期間沒有數據'}。${escapeHtml(item.description)}</p>${latestFootnote}${chart(item,rows)}<details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記</th></tr></thead><tbody>${table || '<tr><td colspan="4">沒有可用期間</td></tr>'}</tbody></table></div>${sourceDetails(item)}</details></article>`;
 }
 
 function setupCountry(code) {
@@ -84,6 +115,11 @@ function showCountry(snapshot, code) {
     if (!items.length) continue;
     const section = document.createElement('section'); section.className = 'us-topic'; section.id = id;
     const title = document.createElement('h2'); title.textContent = label; section.append(title);
+    if (id === 'finance') {
+      const note = document.createElement('p');
+      note.textContent = '世界銀行 Global Findex 問卷調查以 15 歲或以上人士為對象。收入組別按各國住戶收入分組，圖表只顯示有估計值的調查年份。';
+      section.append(note);
+    }
     const grid = document.createElement('div'); grid.className = 'state-grid';
     for (const item of items) {
       try { grid.insertAdjacentHTML('beforeend',countryCard(item,code)); }
@@ -97,7 +133,16 @@ function showCountry(snapshot, code) {
 function showComparison(snapshot) {
   const metric = document.querySelector('#metric-select'), period = document.querySelector('#period-select');
   const items = Object.values(snapshot.series);
-  for (const item of items) metric.add(new Option(item.label,item.id));
+  for (const [id,label] of [...topics,['other','其他']]) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const item of items) {
+      if (item.topic === id || (id === 'other' && !topics.some(([topic]) => topic === item.topic))) {
+        group.append(new Option(item.label,item.id));
+      }
+    }
+    if (group.children.length) metric.append(group);
+  }
   function updatePeriods() {
     const item = snapshot.series[metric.value];
     const years = [...new Set(Object.keys(countries).flatMap(code => rowsFor(item,code).map(row => row[0])))].sort().reverse();
@@ -113,8 +158,9 @@ function showComparison(snapshot) {
     const rows = Object.entries(countries).map(([code,name]) => ({code,name,row:rowsFor(item,code).find(row => row[0] === year)}));
     const count = rows.filter(entry => entry.row?.[1] != null).length;
     document.querySelector('#comparison-title').textContent = `${item.label} · ${year || '未有年份'}`;
-    document.querySelector('#comparison-description').textContent = `${item.description} 單位：${item.unit}。${year || '所選年份'}有 ${count} 個國家提供數值；各國使用同一年。`;
-    document.querySelector('#comparison-table').innerHTML = `<table><caption>${escapeHtml(item.label)}（${escapeHtml(year)}，${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">國家</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記原文</th></tr></thead><tbody>${rows.map(({code,name,row}) => `<tr><th scope="row"><a href="./southeast-asia-${code.toLowerCase()}.html">${escapeHtml(name)}</a></th><td>${format(row?.[1])}</td><td>${row ? escapeHtml(statusText(row,item)) : '缺數'}</td><td class="sea-footnote">${row?.[3] ? escapeHtml(row[3]) : '—'}</td></tr>`).join('')}</tbody></table>`;
+    document.querySelector('#comparison-description').textContent = `${item.description} 單位：${item.unit}。${year ? `${year} 年` : '所選年份'}有 ${count} 個國家提供數值；各國使用同一年。`;
+    const showValue = item.provider === 'FINDEX' ? formatEstimate : format;
+    document.querySelector('#comparison-table').innerHTML = `<table><caption>${escapeHtml(item.label)}（${escapeHtml(year)}，${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">國家</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記</th></tr></thead><tbody>${rows.map(({code,name,row}) => `<tr><th scope="row"><a href="./southeast-asia-${code.toLowerCase()}.html">${escapeHtml(name)}</a></th><td>${showValue(row?.[1])}</td><td>${row ? escapeHtml(statusText(row,item)) : '缺數'}</td><td class="sea-footnote">${row?.[3] ? escapeHtml(row[3]) : '—'}</td></tr>`).join('')}</tbody></table>`;
     document.querySelector('#comparison-source').innerHTML = sourceDetails(item);
   }
   metric.addEventListener('change',updatePeriods);
@@ -130,6 +176,95 @@ function shareBars(entries) {
   return `<ol class="sea-trade-bars" role="list">${entries.map(({label,value}) =>
     `<li><span>${escapeHtml(label)}</span><span class="sea-trade-bar" aria-hidden="true"><span style="width:${value}%"></span></span><strong>${formatPercent(value)}</strong></li>`
   ).join('')}</ol>`;
+}
+
+function businessSection(snapshot, code, container, nav, id, label, explanation, anchor) {
+  const items = snapshot.data?.[code];
+  if (!Array.isArray(items) || !/^\d{4}-\d{2}-\d{2}$/.test(snapshot.checkedAt)) {
+    throw new Error(`Invalid ${id} snapshot`);
+  }
+  const section = document.createElement('section');
+  section.className = 'us-topic';
+  section.id = id;
+  section.innerHTML = `<h2>${label}</h2><p>${explanation} 資料核對日期 ${escapeHtml(snapshot.checkedAt)}。</p>`;
+  const link = document.createElement('a');
+  link.href = `#${id}`;
+  link.textContent = label;
+  const relatedLink = nav.querySelector(`a[href="#${anchor}"]`);
+  const related = container.querySelector(`#${anchor}`);
+  if (relatedLink) relatedLink.after(link); else nav.append(link);
+  if (related) related.after(section); else container.append(section);
+  return {items,section};
+}
+
+function showSme(snapshot, code, container, nav) {
+  const {items,section} = businessSection(snapshot,code,container,nav,'sme','中小微企發展',
+    `亞洲開發銀行 ${escapeHtml(snapshot.publicationYear)} 年版報告。各國按本地僱員人數、營業額或其他門檻界定中小微企，數字用於了解本國情況。`,'industry');
+  if (!items.length) {
+    const source = officialUrl(snapshot.publication,['adb.org']);
+    section.insertAdjacentHTML('beforeend',`<p>這個國家在所用的亞洲開發銀行附表沒有可用數值。</p>
+      ${source ? `<p><a href="${escapeHtml(source)}">亞洲開發銀行中小微企報告 ↗</a></p>` : ''}`);
+    return;
+  }
+  const grid = document.createElement('div');
+  grid.className = 'state-grid';
+  for (const item of items) {
+    const rows = item.observations.map(row => [row.year,row.value,row.status || '',row.note || '']);
+    const observationSources = Object.fromEntries(item.observations.map(row => [row.year,row.source]));
+    grid.insertAdjacentHTML('beforeend',countryCard({...item,provider:'ADB',observationSources,data:{[code]:rows}},code));
+  }
+  section.append(grid);
+}
+
+function showFdi(snapshot, code, container, nav) {
+  const {items,section} = businessSection(snapshot,code,container,nav,'fdi-industry','外資按行業分布',
+    '東盟統計的外來直接投資為期內淨流入，單位是現價百萬美元。負數表示減少投資的交易多於增加投資的交易。','economy');
+  const sourceNote = document.createElement('p');
+  sourceNote.className = 'sea-source-note';
+  sourceNote.textContent = `來源更新日期 ${snapshot.sourceUpdatedAt}。${snapshot.sourceNote || ''} 原表 n.a. 可能指無、保密或金額很小，頁面保留缺數。行業數值不能直接加總為全國總額。`;
+  section.append(sourceNote);
+  if (snapshot.countryNotes?.[code]) {
+    const note = document.createElement('p');
+    note.className = 'sea-source-note';
+    note.textContent = snapshot.countryNotes[code];
+    section.append(note);
+  }
+  const years = [...new Set(items.flatMap(item => item.observations.filter(row => row.value != null).map(row => row.year)))].sort().reverse();
+  if (!years.length) {
+    section.insertAdjacentHTML('beforeend','<p>這個國家在來源表所列年份沒有可用數值。</p><p><a href="https://data.aseanstats.org/indicator/FDI.HOS.X.SECT">查看東盟統計外資資料 ↗</a></p>');
+    return;
+  }
+  section.insertAdjacentHTML('beforeend',`<div class="sea-controls"><label for="fdi-year">外資年份<select id="fdi-year"></select></label></div>
+    <p role="status" data-fdi-summary></p><div data-fdi-result></div>`);
+  const year = section.querySelector('#fdi-year');
+  const result = section.querySelector('[data-fdi-result]');
+  const summary = section.querySelector('[data-fdi-summary]');
+  year.replaceChildren(...years.map(period => new Option(period,period)));
+  function render() {
+    const rows = items.map(item => ({item,point:item.observations.find(row => row.year === year.value)}));
+    const values = rows.filter(({item,point}) => item.kind === 'sector' && Number.isFinite(point?.value));
+    const unallocated = rows.find(({item}) => item.kind === 'unallocated');
+    values.sort((a,b) => Math.abs(b.point.value) - Math.abs(a.point.value));
+    const top = values.slice(0,8);
+    const max = Math.max(...top.map(({point}) => Math.abs(point.value)),1);
+    const bars = top.map(({item,point}) => {
+      const side = point.value < 0 ? 'negative' : 'positive';
+      return `<li><span>${escapeHtml(item.label)}</span><span class="sea-fdi-bar" aria-hidden="true">
+        <span class="${side}" style="width:${Math.abs(point.value)/max*50}%"></span></span><strong>${formatEstimate(point.value)}</strong></li>`;
+    }).join('');
+    const table = rows.map(({item,point}) => `<tr><th scope="row">${escapeHtml(item.label)}</th><td>${format(point?.value)}</td>
+      <td>${escapeHtml(point?.status || (point?.value == null ? '缺數' : '來源未標示狀態'))}${point?.note ? `<br><small>${escapeHtml(point.note)}</small>` : ''}</td></tr>`).join('');
+    const links = [...new Set(rows.map(({item,point}) => officialUrl(point?.source || item.source,['asean.org','aseanstats.org','adb.org'])).filter(Boolean))];
+    summary.textContent = `${year.value} 年有 ${values.length} 個行業數值。${unallocated?.point?.value != null ? `未分類淨流入 ${formatEstimate(unallocated.point.value)} 百萬美元。` : ''}`;
+    result.innerHTML = `${top.length ? `<p>按淨額大小顯示最多八個行業，左方為負數、右方為正數。</p>
+      <ol class="sea-trade-bars" role="list">${bars}</ol>` : ''}
+      <details><summary>查看所有行業及官方來源</summary><div class="sea-table" role="region" aria-label="行業外資流量數據表" tabindex="0">
+      <table><caption>${escapeHtml(year.value)} 年外來直接投資（現價百萬美元）</caption>
+      <thead><tr><th scope="col">行業</th><th scope="col">淨流入</th><th scope="col">來源狀態</th></tr></thead><tbody>${table}</tbody></table></div>
+      ${links.map(url => `<p><a href="${escapeHtml(url)}">查看官方外資資料 ↗</a></p>`).join('')}</details>`;
+  }
+  year.addEventListener('change',render);
+  render();
 }
 
 function showRegionalTrade(snapshot) {
@@ -393,19 +528,22 @@ function showCompanyHistory(history, code, container, nav) {
 if (country && countries[country]) setupCountry(country);
 try {
   if (country && !countries[country]) throw new Error('Unknown country');
-  const loaded = await Promise.allSettled([
-    import('./southeast-asia-snapshot.js?v=20261201-deep-data'),
-    import('./southeast-asia-health-snapshot.js')
-  ]);
+  const modules = [
+    {name:'WDI', key:'southeastAsiaSnapshot', load:import('./southeast-asia-snapshot.js?v=20261201-business-finance')},
+    {name:'聯合國 SDG', key:'southeastAsiaHealthSnapshot', load:import('./southeast-asia-health-snapshot.js')},
+    {name:'Global Findex', key:'southeastAsiaFindexSnapshot', load:import('./southeast-asia-findex-snapshot.js')}
+  ];
+  const loaded = await Promise.allSettled(modules.map(module => module.load));
   const snapshot = {series:{}}, dates = [];
   for (const [index, result] of loaded.entries()) {
     try {
       if (result.status !== 'fulfilled') throw result.reason;
-      const part = index === 0 ? result.value.southeastAsiaSnapshot : result.value.southeastAsiaHealthSnapshot;
+      const {key,name} = modules[index];
+      const part = result.value[key];
       if (!part || !part.series || !Object.keys(part.series).length || !/^\d{4}-\d{2}-\d{2}$/.test(part.checkedAt)) throw new Error('Invalid data snapshot');
       if (Object.keys(part.series).some(id => id in snapshot.series)) throw new Error('Duplicate indicator identifier');
       Object.assign(snapshot.series, part.series);
-      dates.push(`${index === 0 ? 'WDI' : '聯合國 SDG'}：${part.checkedAt}`);
+      dates.push(`${name}：${part.checkedAt}`);
     } catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   }
   if (!Object.keys(snapshot.series).length) throw new Error('No statistical snapshots available');
@@ -425,6 +563,14 @@ if (country && countries[country]) {
       showLivingDetail(southeastAsiaLiving,country,container,nav);
     } catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   }
+  try {
+    const {southeastAsiaSme} = await import('./southeast-asia-sme-snapshot.js');
+    showSme(southeastAsiaSme,country,container,nav);
+  } catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
+  try {
+    const {southeastAsiaFdi} = await import('./southeast-asia-fdi-snapshot.js');
+    showFdi(southeastAsiaFdi,country,container,nav);
+  } catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   try { const {southeastAsiaLabour} = await import('./southeast-asia-labour-snapshot.js'); showLabour(southeastAsiaLabour,country,container,nav); }
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   try { const {southeastAsiaTrade} = await import('./southeast-asia-trade-snapshot.js'); showTrade(southeastAsiaTrade,country,container,nav); }

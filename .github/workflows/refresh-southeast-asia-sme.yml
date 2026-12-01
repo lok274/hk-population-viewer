@@ -1,0 +1,79 @@
+name: Refresh Southeast Asia MSME data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-southeast-asia-sme.yml'
+      - 'scripts/update_southeast_asia_sme.py'
+      - 'dist/southeast-asia-sme-snapshot.js'
+  schedule:
+    - cron: '57 3 * * 3'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-southeast-asia-sme
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pypdf==7.2.0
+      - name: Check the official ADB publication and annexes
+        id: refresh
+        run: |
+          python scripts/update_southeast_asia_sme.py --write
+          if ! git diff --quiet -- dist/southeast-asia-sme-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: southeast-asia-sme-snapshot
+          path: dist/southeast-asia-sme-snapshot.js
+          if-no-files-found: error
+      - name: Propose MSME data update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.ref | startswith("automation/southeast-asia-sme/")) | .html_url'); then
+            echo '::error::Unable to check existing PRs; candidate retained as artifact.'
+            exit 1
+          fi
+          if [[ -n "$existing" ]]; then
+            printf 'A Southeast Asia MSME data PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/southeast-asia-sme/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/southeast-asia-sme-snapshot.js
+          git commit -m 'Refresh Southeast Asia MSME observations'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對東南亞中小微企數據更新' \
+            --body '來源為亞洲開發銀行 Asia SME Monitor 附表 A-1 及 A-5。合併前請核對附表年份、表頭分母、國別定義、數據缺口及修訂。來源異常時保留舊資料；已有待審 PR 時新候選保存為 artifact。'; then
+            echo '::error::無法建立待審 PR，候選保留於 artifact。'
+            exit 1
+          fi
