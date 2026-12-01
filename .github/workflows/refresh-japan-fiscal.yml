@@ -1,0 +1,79 @@
+name: Refresh Japan fiscal and monetary data
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/update_japan_fiscal.py', 'scripts/update_japan.py', '.github/workflows/refresh-japan-fiscal.yml', 'dist/japan-fiscal-snapshot.js']
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-japan-fiscal
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Read official sources independently
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_japan_fiscal.py --write
+          result=$?
+          set -e
+          if ! git diff --quiet -- dist/japan-fiscal-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: japan-fiscal-candidate
+          path: dist/japan-fiscal-snapshot.js
+          if-no-files-found: error
+      - name: Propose update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url --jq '.[] | select(.headRefName | startswith("automation/japan-fiscal/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A Japan fiscal and monetary data data PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/japan-fiscal/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/japan-fiscal-snapshot.js
+          git commit -m 'Refresh Japan fiscal and monetary data'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" --title '核對日本財政及金融數據' --body '債務由日本財務省季度公告、收入支出及市場利率由日本統計 Dashboard 擷取。請核對原始來源、期間及預算與決算口徑後才合併。日銀政策指引變化需人工核對並更新，不自動替換。來源失敗時保留舊值。'; then
+            echo '::error::Could not open a PR; the candidate snapshot is available as an artifact.'
+            exit 1
+          fi
+      - name: Report unavailable sources
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one official source failed; that series retains its previous values. See the source check log.'
+          exit 1

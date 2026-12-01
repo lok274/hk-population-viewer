@@ -102,6 +102,7 @@
 
 - 更新日本全國、都道府縣或行業資料前，分別讀取 [全國資料](scripts/README-japan.md)、[都道府縣資料](scripts/README-japan-prefectures.md) 或 [行業與企業](scripts/README-japan-industry.md)，核對來源、統計口徑、缺值和修訂限制。日本統計 Dashboard 可能落後原機構；頁面須保留實際期間和其要求的來源聲明。
 - 維護日本物價、工資、零售及 GDP 細分前讀取 [經濟細分更新說明](scripts/README-japan-economy-detail.md)；維護教育、研發、醫護及生活保護前讀取 [社會細分更新說明](scripts/README-japan-social-detail.md)。
+- 維護日本住戶收入、支出、住房及分配前讀取 [生活資料說明](scripts/README-japan-living.md)；維護人口、出生及家庭前讀取 [人口細分說明](scripts/README-japan-population-detail.md)；維護財政、債務及利率前讀取 [財政資料說明](scripts/README-japan-fiscal.md)。
 - 更新工作流只保存已驗證的候選並建立待審 PR；失敗來源保留舊值。企業報告為各公司全球合併數據，目前人工維護，不能當作日本國內行業產出。
 
 ## GitHub Pages 發佈
