@@ -1,3 +1,9 @@
+const euCountryNames = {
+  AT: '奧地利', BE: '比利時', BG: '保加利亞', HR: '克羅地亞', CY: '塞浦路斯', CZ: '捷克', DK: '丹麥',
+  EE: '愛沙尼亞', FI: '芬蘭', FR: '法國', DE: '德國', EL: '希臘', HU: '匈牙利', IE: '愛爾蘭', IT: '意大利',
+  LV: '拉脫維亞', LT: '立陶宛', LU: '盧森堡', MT: '馬耳他', NL: '荷蘭', PL: '波蘭', PT: '葡萄牙',
+  RO: '羅馬尼亞', SK: '斯洛伐克', SI: '斯洛文尼亞', ES: '西班牙', SE: '瑞典'
+};
 const regions = [
   {
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業及科技', href: './hk-population.html#total',
@@ -155,7 +161,8 @@ const regions = [
     id: 'eu', label: '歐盟', english: 'European Union', summary: '歐盟 27 國人口及經濟數據', href: './eu.html',
     map: {longitude: 12, latitude: 52},
     topics: [['歐盟概覽', './eu.html', '歐洲 聯盟 Europe EU'], ['歐盟人口', './eu.html#population', '人口 年齡 性別'], ['歐盟經濟', './eu.html#output', 'GDP 增長'], ['歐盟物價', './eu.html#prices', '通脹 HICP'], ['歐盟就業', './eu.html#labour', '就業 失業 工資'], ['歐盟民生', './eu.html#living', '消費 住房'], ['歐盟貿易', './eu.html#trade', '出口 進口'], ['歐盟財政', './eu.html#fiscal', '財政 政府 債務'], ['歐元區政策利率', './eu.html#rates', 'ECB 歐洲央行'],
-      ['歐盟生活負擔', './eu-society.html#living', '收入 貧窮 住房'], ['歐盟教育', './eu-society.html#education', '教育 大學 學生'], ['歐盟健康', './eu-society.html#health', '醫療 壽命'], ['歐盟社會保障', './eu-society.html#security', '福利'], ['歐盟環境', './eu-society.html#environment', '排放 氣候'], ['歐盟能源', './eu-society.html#energy', '電力 再生能源'], ['歐盟科技', './eu-society.html#technology', '研發 數碼'], ['歐盟交通', './eu-society.html#transport', '航空'], ['歐盟安全', './eu-society.html#safety', '道路'], ['歐盟文化', './eu-society.html#culture', '文化就業'], ['歐盟行業', './eu-industry.html#industries', '增加值 就業 工資'], ['歐盟企業', './eu-industry.html#companies', 'ASML SAP Airbus'], ['歐盟成員國走勢', './eu-members.html#member-trends', '國家 趨勢'], ['歐盟成員國比較', './eu-members.html#member-comparison', '27國 國家 比較']]
+      ['歐盟生活負擔', './eu-society.html#living', '收入 貧窮 住房'], ['歐盟教育', './eu-society.html#education', '教育 大學 學生'], ['歐盟健康', './eu-society.html#health', '醫療 壽命'], ['歐盟社會保障', './eu-society.html#security', '福利'], ['歐盟環境', './eu-society.html#environment', '排放 氣候'], ['歐盟能源', './eu-society.html#energy', '電力 再生能源'], ['歐盟科技', './eu-society.html#technology', '研發 數碼'], ['歐盟交通', './eu-society.html#transport', '航空'], ['歐盟安全', './eu-society.html#safety', '道路'], ['歐盟文化', './eu-society.html#culture', '文化就業'], ['歐盟行業', './eu-industry.html#industries', '增加值 就業 工資'], ['歐盟企業', './eu-industry.html#companies', 'ASML SAP Airbus'], ['歐盟成員國走勢', './eu-members.html#member-trends', '國家 趨勢'], ['歐盟成員國比較', './eu-members.html#member-comparison', '27國 國家 比較'], ['歐元區概覽', './euro-area.html', '歐元 Euro area EA21'],
+      ...Object.entries(euCountryNames).map(([code, name]) => [`${name}數據`, `./eu-country-${code.toLowerCase()}.html`, `${name} 歐盟 成員國 ${code}`])]
   }
 ];
 
@@ -172,7 +179,7 @@ const modules = {
     ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
-  eu: [['歐盟概覽', './eu.html'], ['社會與環境', './eu-society.html'], ['行業及企業', './eu-industry.html'], ['成員國比較', './eu-members.html']],
+  eu: [['歐盟概覽', './eu.html'], ['歐元區', './euro-area.html'], ['社會與環境', './eu-society.html'], ['行業及企業', './eu-industry.html'], ['成員國比較', './eu-members.html']],
   jp: [['日本概覽', './japan.html'], ['人口與家庭', './japan-population-detail.html'], ['經濟細分', './japan-economy-detail.html'], ['財政與利率', './japan-fiscal.html'], ['生活負擔', './japan-living.html'], ['教育與社會', './japan-social-detail.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
 };
 const pageRegion = document.body.dataset.region;
@@ -187,12 +194,14 @@ if (regionBar) {
 }
 if (pageModules) {
   const page = location.pathname.split('/').pop();
-  const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page);
+  const countryCode = pageRegion === 'eu' ? /^eu-country-([a-z]{2})\.html$/.exec(page)?.[1]?.toUpperCase() : null;
+  const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page) || (countryCode && euCountryNames[countryCode] ? pageModules.find(([, href]) => href === './eu-members.html') : null);
   const currentRegion = regions.find(region => region.id === pageRegion);
   const breadcrumb = document.createElement('p');
   breadcrumb.className = 'level-breadcrumb';
   const crumbs = ['各地總覽', currentRegion.label];
   if (activeModule) crumbs.push(activeModule[0]);
+  if (countryCode && euCountryNames[countryCode]) crumbs.push(euCountryNames[countryCode]);
   breadcrumb.textContent = `所在位置：${crumbs.join(' / ')}`;
   const nav = document.createElement('nav');
   nav.className = 'hk-module-nav';
