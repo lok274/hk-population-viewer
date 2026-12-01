@@ -121,6 +121,7 @@
 - 維護東南亞工資、工時及非正式就業或醫療覆蓋前，分別讀取 [勞工資料](scripts/README-southeast-asia-labour.md)及[醫療資料](scripts/README-southeast-asia-health.md)；各來源或幣別分開，更新只提出待審 PR。
 - 更新企業多年走勢前先讀 [企業歷史資料](scripts/README-southeast-asia-company-history.md)，保留財年、口徑中斷及人工核對方式。
 - 維護商品及貿易夥伴資料前先讀 [WITS 貿易資料](scripts/README-southeast-asia-trade.md)，保留分類、來源、缺值及待審 PR 流程。
+- 維護馬來西亞或新加坡的購買力與住戶開支前先讀 [民生數據更新說明](scripts/README-southeast-asia-living.md)，保留各自調查對象、發布狀態及調查年份。
 
 ## GitHub Pages 發佈
 

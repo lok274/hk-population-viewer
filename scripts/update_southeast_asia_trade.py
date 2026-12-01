@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'dist/southeast-asia-trade-snapshot.js'
 PREFIX = 'export const southeastAsiaTrade = '
 COUNTRIES = {'BN':'BRN','KH':'KHM','ID':'IDN','LA':'LAO','MY':'MYS','MM':'MMR','PH':'PHL','SG':'SGP','TH':'THA','TL':'TMP','VN':'VNM'}
+UNIDENTIFIED_PARTNERS = {'BUN', 'OAS', 'UNS'}  # Bunkers, Other Asia (nes), Unspecified.
 PRODUCTS = {
     '01-05_Animal':'動物及動物產品', '06-15_Vegetable':'植物產品', '16-24_FoodProd':'加工食品、飲品及煙草',
     '25-26_Minerals':'礦物', '27-27_Fuels':'燃料', '28-38_Chemicals':'化學品',
@@ -67,6 +68,38 @@ def metadata():
     return countries
 
 
+def share(numerator, total):
+    if total is None or total <= 0:
+        return None
+    if numerator > total and not math.isclose(numerator, total, rel_tol=1e-9, abs_tol=1e-6):
+        return None
+    return min(100, numerator / total * 100)
+
+
+def regional_exports(reporter, items, world_totals):
+    regional_partners = set(COUNTRIES.values()) - {reporter}
+    excluded_partners = UNIDENTIFIED_PARTNERS | {reporter}
+    observations = []
+    for index, world in enumerate(world_totals):
+        reported = [(item['code'], item['values'][index]['value']) for item in items if item['code'] not in excluded_partners]
+        reported = [(code, value) for code, value in reported if value is not None]
+        regional_values = [value for code, value in reported if code in regional_partners]
+        top_three = sorted(reported, key=lambda item: item[1], reverse=True)[:3]
+        total = world['value']
+        regional_share = share(math.fsum(regional_values), total) if regional_values else None
+        top_three_share = share(math.fsum(value for _, value in top_three), total) if len(top_three) == 3 else None
+        observations.append({
+            'period': world['period'],
+            'worldTotal': total,
+            'regionalShare': regional_share if len(regional_values) == len(regional_partners) else None,
+            'reportedRegionalShare': regional_share,
+            'regionalPartnerCount': len(regional_values),
+            'top3Share': top_three_share,
+            'top3PartnerCodes': [code for code, _ in top_three] if top_three_share is not None else [],
+        })
+    return observations
+
+
 def fetch(country, reporter, flow, category, country_names):
     indicator = 'XPRT-TRD-VL' if flow == 'exports' else 'MPRT-TRD-VL'
     selection = 'partner/wld/product/all' if category == 'products' else 'partner/all/product/Total'
@@ -92,9 +125,12 @@ def fetch(country, reporter, flow, category, country_names):
             if a.get('PRODUCTCODE', '').lower() != 'total':
                 raise ValueError('Unexpected WITS partner product')
             code = a.get('PARTNER')
-            if code not in country_names:
+            if flow == 'exports' and code == 'WLD':
+                label = 'World'
+            elif code in country_names:
+                label = country_names[code]
+            else:
                 continue
-            label = country_names[code]
         group = points.setdefault(code, {'code':code, 'label':label, 'values':{}})
         for obs in series:
             if local(obs.tag) != 'Obs':
@@ -112,18 +148,31 @@ def fetch(country, reporter, flow, category, country_names):
                 raise ValueError('Unexpected WITS data source')
             notes = {k:v for k,v in obs.attrib.items() if k not in {'TIME_PERIOD','OBS_VALUE','DATASOURCE','OBS_STATUS'}}
             group['values'][period] = {'period':period, 'value':value, 'status':obs.get('OBS_STATUS',''), 'notes':notes}
+    world = points.pop('WLD', None)
     years = [int(year) for group in points.values() for year, row in group['values'].items() if row['value'] is not None]
     if not years:
         raise ValueError('No verifiable WITS observations for this request')
     latest = max(years)
+    periods = [str(year) for year in range(latest-9, latest+1)]
+
+    def window(values):
+        return [values.get(period, {'period':period,'value':None,'status':'','notes':{}}) for period in periods]
+
     result = []
     for code, group in sorted(points.items()):
-        values = [group['values'].get(str(year), {'period':str(year),'value':None,'status':'','notes':{}}) for year in range(latest-9, latest+1)]
+        values = window(group['values'])
         if any(row['value'] is not None for row in values):
             result.append({'code':code, 'label':group['label'], 'values':values})
     if not result:
         raise ValueError('No WITS observations in the retained window')
-    return {'status':'available', 'sourceUrl':url, 'items':result}
+    snapshot = {'status':'available', 'sourceUrl':url, 'items':result}
+    if category == 'partners' and flow == 'exports':
+        world_totals = window(world['values'] if world else {})
+        if not any(row['value'] is not None for row in world_totals):
+            raise ValueError('No WITS world export totals in the retained window')
+        snapshot['worldTotals'] = world_totals
+        snapshot['regional'] = regional_exports(reporter, result, world_totals)
+    return snapshot
 
 
 def read_snapshot():
@@ -145,17 +194,24 @@ def safe_replace(old, new):
     if not current:
         return False
     first_period = min(row['period'] for item in new['items'] for row in item['values'])
+    old_world = old.get('worldTotals', [])
+    if old_world and not values_survive(old_world, new.get('worldTotals', [])):
+        return False
     for item in old['items']:
         newer = current.get(item['code'])
         last_value = max((row['period'] for row in item['values'] if row['value'] is not None), default='')
         if not newer and last_value and last_value < first_period:
             continue
-        if not newer or not newer['values'] or newer['values'][-1]['period'] < item['values'][-1]['period']:
-            return False
-        values = {row['period']: row for row in newer['values']}
-        if any(row['value'] is not None and row['period'] in values and values[row['period']]['value'] is None for row in item['values']):
+        if not newer or not values_survive(item['values'], newer['values']):
             return False
     return True
+
+
+def values_survive(old, new):
+    if not new or new[-1]['period'] < old[-1]['period']:
+        return False
+    values = {row['period']: row['value'] for row in new}
+    return all(row['value'] is None or row['period'] not in values or values[row['period']] is not None for row in old)
 
 
 def main():
