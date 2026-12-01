@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -19,6 +20,7 @@ from update_us_economy import download
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = 'https://www.censtatd.gov.hk/api/get.php?id={}&lang=en&full_series=1'
 NOAA = 'https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/12/12/2019-{}.csv'
+NOAA_MONTHLY = 'https://www.ncei.noaa.gov/data/nclimdiv-monthly/access/'
 
 
 def fetch(url):
@@ -286,8 +288,8 @@ def refresh_us_transit(html):
     return html
 
 
-def refresh_us_climate(html):
-    text = fetch(NOAA.format(datetime.now(timezone.utc).year)).decode('utf-8-sig')
+def climate_annual_csv(raw):
+    text = raw.decode('utf-8-sig')
     if 'Contiguous U.S. January-December Average Temperature' not in text or 'Degrees Fahrenheit' not in text:
         raise ValueError('Unexpected NOAA geography or units')
     data = list(csv.DictReader(StringIO('\n'.join(line for line in text.splitlines() if not line.startswith('#')))))
@@ -298,9 +300,72 @@ def refresh_us_climate(html):
             raise ValueError('Unexpected NOAA annual observation')
         if int(date[:4]) < datetime.now(timezone.utc).year:
             observations[date] = value
+    if not observations:
+        raise ValueError('NOAA annual CSV contains no complete observations')
     date = max(observations)
-    year = date[:4]
-    card = stat_card('美國本土 48 州全年平均氣溫', f'{observations[date]:.1f} °F', f'{year} 年 · 本土 48 州，不包括阿拉斯加及夏威夷。', year, NOAA.format(datetime.now(timezone.utc).year), 'NOAA · 本土氣溫數據')
+    return date[:4], observations[date]
+
+
+def climate_monthly_fallback():
+    listing = fetch(NOAA_MONTHLY).decode('utf-8')
+    files = re.findall(r'href="(climdiv-tmpcst-v\d+\.\d+\.\d+-(\d{8}))"', listing)
+    if not files:
+        raise ValueError('NOAA monthly temperature file not found')
+    latest = max(date for _, date in files)
+    names = {name for name, date in files if date == latest}
+    if len(names) != 1:
+        raise ValueError('Ambiguous NOAA monthly temperature file')
+    try:
+        release = datetime.strptime(latest, '%Y%m%d').date()
+    except ValueError as error:
+        raise ValueError('Invalid NOAA release date') from error
+    if release > datetime.now(timezone.utc).date():
+        raise ValueError('NOAA release date is in the future')
+    url = NOAA_MONTHLY + names.pop()
+    text = fetch(url).decode('ascii')
+    observations = {}
+    seen_years = set()
+    for line in text.splitlines():
+        if not line.startswith('110002'):
+            continue
+        if len(line) < 94 or not re.fullmatch(r'\d{4}', line[6:10]):
+            raise ValueError('Invalid NOAA national temperature record')
+        year = int(line[6:10])
+        if year in seen_years:
+            raise ValueError('Duplicate NOAA national temperature year')
+        seen_years.add(year)
+        if year < 2019 or year >= datetime.now(timezone.utc).year:
+            continue
+        try:
+            months = [float(line[10 + i * 7:17 + i * 7]) for i in range(12)]
+        except ValueError as error:
+            raise ValueError('Invalid NOAA monthly temperature') from error
+        if any(value == -99.90 for value in months):
+            continue
+        if any(not math.isfinite(value) or not -50 <= value <= 140 for value in months):
+            raise ValueError('Unexpected NOAA monthly temperature')
+        observations[year] = sum(months) / 12
+    if not observations:
+        raise ValueError('NOAA monthly data contain no complete years')
+    year = max(observations)
+    print(f'NOAA monthly: year={year}; 12-month average={observations[year]:.4f} °F; release={latest}')
+    return str(year), observations[year], url
+
+
+def refresh_us_climate(html):
+    source = NOAA.format(datetime.now(timezone.utc).year)
+    try:
+        raw = fetch(source)
+    except ValueError as error:
+        print(f'NOAA annual CSV unavailable; checking monthly source: {error}', file=sys.stderr)
+        year, value, source = climate_monthly_fallback()
+        description = f'{year} 年 · 本土 48 州，不包括阿拉斯加及夏威夷。按 NOAA 全國月度數據的 12 個月平均計算；近年月份會修訂。'
+        source_name = 'NOAA · nClimDiv 月度氣溫數據'
+    else:
+        year, value = climate_annual_csv(raw)
+        description = f'{year} 年 · 本土 48 州，不包括阿拉斯加及夏威夷。'
+        source_name = 'NOAA · 本土氣溫數據'
+    card = stat_card('美國本土 48 州全年平均氣溫', f'{value:.1f} °F', description, year, source, source_name)
     html = replace_card(html, '美國本土 48 州全年平均氣溫', card, year, '2025')
     return html
 
