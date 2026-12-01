@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="比較歐盟 27 個成員國的人口、經濟與社會官方數據。">
+  <title>歐盟成員國｜官方數據比較</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-states.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script type="module" src="./eu-members.js"></script>
+  <script defer src="./site-navigation.js?v=20261201-eu-members"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+</head>
+<body class="us-economy-page" data-region="eu">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：歐盟、人口" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="歐盟主題"><span>L2 主題</span><a href="./eu.html">歐盟概覽</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html">行業及企業</a><a href="./eu-members.html" aria-current="page">成員國比較</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟 · 27 個成員國</p><h1 id="page-title">歐盟成員國發展</h1><p>選擇成員國查看人口、經濟與社會走勢，或比較同一指標、同一期間的各國數值。</p></div><p class="us-version" id="snapshot-date">固定快照</p></section>
+    <noscript><p class="us-notice">開啟 JavaScript 才可選擇國家及查看數據表；亦可直接閱讀 <a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a>。</p></noscript>
+    <nav class="page-chapters" aria-label="本頁主題"><span>L3 指標</span><a href="#member-trends">成員國走勢</a><a href="#member-comparison">成員國比較</a></nav>
+    <section class="us-topic" id="member-trends" aria-labelledby="member-title"><div class="state-controls"><label for="member-select">選擇成員國<select id="member-select"></select></label></div><h2 id="member-title">成員國走勢</h2><p class="us-lead">各指標及國家的發布期間不同；展開資料表可查看所有數值、狀態及官方來源。</p><div id="member-charts" class="state-grid"></div></section>
+    <section class="us-topic" id="member-comparison" aria-labelledby="compare-heading"><h2 id="compare-heading">成員國比較</h2><div class="state-controls"><label for="metric-select">選擇比較指標<select id="metric-select"></select></label><label for="period-select">選擇比較期間<select id="period-select"></select></label></div><div class="state-comparison"><h3 id="comparison-title">成員國比較</h3><p id="comparison-description"></p><p><a id="comparison-source" href="https://ec.europa.eu/eurostat/data/database">官方來源及定義 ↗</a></p><div class="state-table" tabindex="0" role="region" aria-labelledby="comparison-title"><table><caption>27 個成員國同一期間的數值</caption><thead><tr><th scope="col">國家</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody id="comparison-body"></tbody></table></div></div></section>
+    <section class="us-topic"><h2>資料來源與限制</h2><p>資料來自 <a href="https://ec.europa.eu/eurostat/data/database">Eurostat</a>。歐盟成員國不全屬歐元區；各國調查、收入和物價的定義可能不同。所得的購買力標準是調整物價後的數字，並非實際歐元收入。</p><p>缺數不當作零，不用另一個期間的數字替代；「序列中斷」表示官方提醒前後數值不宜直接連接。<a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tutorial:Symbols_and_abbreviations">官方狀態標記說明</a>。來源更新候選須審核後才發布。</p></section>
+  </main>
+</body>
+</html>
