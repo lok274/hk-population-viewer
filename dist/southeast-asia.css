@@ -24,4 +24,7 @@
 .sea-trade-bars strong { overflow-wrap: anywhere; text-align: right; }
 .sea-trade-bar { display: block; height: .6rem; overflow: hidden; border-radius: .3rem; background: var(--us-line); }
 .sea-trade-bar > span { display: block; height: 100%; background: var(--us-primary); }
+.sea-regional-table thead { z-index: 1; }
+.sea-regional-table tbody th { position: sticky; inset-inline-start: 0; background: var(--us-paper); }
+.sea-regional-table td { white-space: nowrap; }
 @media (max-width: 480px) { .sea-trade-bars li { grid-template-columns: minmax(4rem, 7rem) minmax(2rem, 1fr) auto; gap: .4rem; } }

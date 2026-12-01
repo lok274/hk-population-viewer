@@ -122,6 +122,160 @@ function showComparison(snapshot) {
   if (items.length) updatePeriods();
 }
 
+const formatPercent = value => value == null ? '缺數' :
+  `${new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:2}).format(value)}%`;
+
+function shareBars(entries) {
+  if (!entries.length) return '<p>所選期間沒有可繪製的數據。</p>';
+  return `<ol class="sea-trade-bars" role="list">${entries.map(({label,value}) =>
+    `<li><span>${escapeHtml(label)}</span><span class="sea-trade-bar" aria-hidden="true"><span style="width:${value}%"></span></span><strong>${formatPercent(value)}</strong></li>`
+  ).join('')}</ol>`;
+}
+
+function showRegionalTrade(snapshot) {
+  const section = document.querySelector('#regional-trade');
+  const filter = section.querySelector('#regional-trade-metric');
+  const year = section.querySelector('#regional-trade-year');
+  const result = section.querySelector('[data-regional-result]');
+  const summary = section.querySelector('[data-regional-summary]');
+  const percentFields = ['regionalShare','reportedRegionalShare','top3Share'];
+  const series = Object.entries(countries).map(([code,name]) => {
+    const group = snapshot.data?.[code]?.exports?.partners;
+    const rows = group?.regional;
+    if (!Array.isArray(rows)) throw new Error(`Missing regional trade data: ${code}`);
+    for (const row of rows) {
+      if (!/^\d{4}$/.test(row.period) || percentFields.some(key => row[key] != null &&
+          (!Number.isFinite(row[key]) || row[key] < 0 || row[key] > 100)) ||
+          !Number.isInteger(row.regionalPartnerCount) || row.regionalPartnerCount < 0 || row.regionalPartnerCount > 10 ||
+          (row.worldTotal != null && (!Number.isFinite(row.worldTotal) || row.worldTotal < 0))) {
+        throw new Error(`Invalid regional trade observation: ${code}`);
+      }
+    }
+    const partnerNames = new Map(group.items.map(item => [item.code,item.label]));
+    return {code,name,rows,partnerNames};
+  });
+  const years = [...new Set(series.flatMap(item => item.rows.filter(row =>
+    row.regionalShare != null || row.reportedRegionalShare != null || row.top3Share != null).map(row => row.period)))].sort().reverse();
+  if (!years.length) throw new Error('No years available for regional trade');
+  year.replaceChildren(...years.map(period => new Option(period,period)));
+  function update() {
+    const chosen = filter.value;
+    const observations = series.map(item => ({...item,row:item.rows.find(row => row.period === year.value)}));
+    const entries = observations.filter(item => item.row?.[chosen] != null)
+      .map(({name,row}) => ({label:name,value:row[chosen]})).sort((a,b) => b.value - a.value);
+    const label = filter.selectedOptions[0].textContent;
+    const detail = chosen === 'regionalShare' ? '區內出口圖表只列出有齊區內夥伴資料的國家。' : '前三大以已公布、可識別的個別夥伴計算。';
+    summary.textContent = `${year.value} 年 · ${label} · ${entries.length}／${series.length} 國。${detail}`;
+    const table = observations.map(({code,name,row,partnerNames}) => {
+      const regional = row?.regionalShare != null ? formatPercent(row.regionalShare)
+        : row?.reportedRegionalShare != null ? `至少 ${formatPercent(Math.floor(row.reportedRegionalShare * 100) / 100)}` : '缺數';
+      const partners = row?.top3PartnerCodes?.map(partner => partnerNames.get(partner) || partner).join('、');
+      return `<tr><th scope="row"><a href="./southeast-asia-${code.toLowerCase()}.html#trade-detail">${name}</a></th>
+        <td>${regional}</td><td>${row ? `${row.regionalPartnerCount}／10` : '缺數'}</td>
+        <td>${formatPercent(row?.top3Share)}${partners ? `<br><small>${escapeHtml(partners)}</small>` : ''}</td><td>${format(row?.worldTotal)}</td></tr>`;
+    }).join('');
+    result.innerHTML = `${shareBars(entries)}<details><summary>查看各國數值及資料覆蓋</summary>
+      <div class="sea-table sea-regional-table" role="region" aria-label="區內商品出口比較數據表" tabindex="0">
+      <table><caption>${escapeHtml(year.value)} 年東南亞商品出口比較</caption><thead><tr><th scope="col">出口國</th>
+      <th scope="col">區內出口佔比</th><th scope="col">已公布區內夥伴</th><th scope="col">前三大出口市場佔比</th>
+      <th scope="col">全球出口（現價千美元）</th></tr></thead><tbody>${table}</tbody></table></div></details>`;
+  }
+  filter.disabled = false;
+  year.disabled = false;
+  filter.addEventListener('change',update);
+  year.addEventListener('change',update);
+  update();
+}
+
+function showLivingDetail(snapshot, code, container, nav) {
+  const data = snapshot.data?.[code];
+  if (!Array.isArray(data?.wages) || !data.wages.length || !Array.isArray(data.spending) || !data.spending.length ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(snapshot.checkedAt)) throw new Error('Invalid living snapshot');
+
+  const domains = code === 'MY' ? ['dosm.gov.my'] : ['mom.gov.sg','singstat.gov.sg','data.gov.sg'];
+  function validateSource(source) {
+    const url = new URL(source);
+    if (url.protocol !== 'https:' || !domains.some(domain => url.hostname === domain || url.hostname.endsWith(`.${domain}`))) {
+      throw new Error('Invalid living data source');
+    }
+  }
+  function validate(item, share = false) {
+    if (!item.label || !item.unit || !item.description || !Array.isArray(item.observations) || !item.observations.length) {
+      throw new Error('Invalid living series');
+    }
+    validateSource(item.source);
+    let previous = '';
+    for (const {year,value,status,source} of item.observations) {
+      if (!/^\d{4}$/.test(year) || year <= previous || typeof status !== 'string' ||
+          (value !== null && (!Number.isFinite(value) || (share && (value < 0 || value > 100))))) {
+        throw new Error('Invalid living observation');
+      }
+      if (source) validateSource(source);
+      previous = year;
+    }
+  }
+  data.wages.forEach(item => validate(item));
+  data.spending.forEach(item => validate(item,true));
+  const spendingMethod = data.spending[0].description;
+
+  const section = document.createElement('section');
+  section.className = 'us-topic';
+  section.id = 'living-detail';
+  section.innerHTML = `<h2>購買力與住戶開支</h2>
+    <p>扣除物價變動後的收入反映購買力變化。收入和支出來自各自的官方調查，統計對象及分類以本頁標示為準。快照核對日期 ${escapeHtml(snapshot.checkedAt)}。</p>
+    <div class="state-grid" data-wages></div>
+    <h3>住戶開支分布</h3>
+    <p>${escapeHtml(spendingMethod)}</p>
+    <div class="sea-controls"><label for="spending-year">住戶開支調查年份<select id="spending-year"></select></label></div>
+    <p role="status" data-spending-summary></p><div data-spending-result></div>`;
+  const wages = section.querySelector('[data-wages]');
+  for (const item of data.wages) {
+    const rows = item.observations.map(({year,value,status}) => [year,value,status,'']);
+    const latest = rows.filter(row => row[1] != null).at(-1);
+    const table = [...rows].reverse().map(row =>
+      `<tr><th scope="row">${escapeHtml(row[0])}</th><td>${format(row[1])}</td><td>${escapeHtml(row[2])}</td></tr>`
+    ).join('');
+    wages.insertAdjacentHTML('beforeend',`<article class="state-card">
+      <h3>${escapeHtml(item.label)}</h3>
+      <p class="state-value">${format(latest?.[1])} <small>${escapeHtml(item.unit)}</small></p>
+      <p>${latest ? `${escapeHtml(latest[0])} 年 · ${escapeHtml(latest[2])}。` : '所列期間沒有數據。'}${escapeHtml(item.description)}</p>
+      ${rows.filter(row => row[1] != null).length > 1 ? chart(item,rows) : ''}
+      <details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0">
+      <table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${table}</tbody></table></div>
+      <p><a href="${escapeHtml(item.source)}">官方收入統計 ↗</a></p></details></article>`);
+  }
+  const year = section.querySelector('#spending-year');
+  const summary = section.querySelector('[data-spending-summary]');
+  const result = section.querySelector('[data-spending-result]');
+  const years = [...new Set(data.spending.flatMap(item => item.observations.map(row => row.year)))].sort().reverse();
+  year.replaceChildren(...years.map(period => new Option(period,period)));
+  function showSpendingYear() {
+    const rows = data.spending.map(item => ({item,observation:item.observations.find(row => row.year === year.value)}));
+    const visible = rows.filter(row => row.observation?.value != null);
+    const bars = visible.map(({item,observation}) => ({label:item.label,value:observation.value}));
+    const table = rows.map(({item,observation}) => {
+      const note = item.description.startsWith(spendingMethod) ? item.description.slice(spendingMethod.length) : item.description;
+      return `<tr><th scope="row">${escapeHtml(item.label)}</th><td>${formatPercent(observation?.value)}</td>
+        <td>${escapeHtml(observation?.status || '缺數')}${note ? `<br><small>${escapeHtml(note)}</small>` : ''}</td></tr>`;
+    }).join('');
+    const sources = [...new Set(visible.map(({item,observation}) => observation.source || item.source))];
+    const links = sources.map(url => `<p><a href="${escapeHtml(url)}">查看 ${escapeHtml(year.value)} 年官方調查 ↗</a></p>`).join('');
+    summary.textContent = `${year.value} 年有 ${visible.length} 類開支數據。`;
+    result.innerHTML = `${shareBars(bars)}<details><summary>查看調查數據表及來源</summary>
+      <div class="sea-table" role="region" aria-label="住戶開支分布數據表" tabindex="0">
+      <table><caption>${escapeHtml(year.value)} 年住戶開支分布</caption><thead><tr><th scope="col">開支類別</th><th scope="col">佔總開支</th><th scope="col">狀態</th></tr></thead><tbody>${table}</tbody></table></div>${links}</details>`;
+  }
+  year.addEventListener('change',showSpendingYear);
+  showSpendingYear();
+  const link = document.createElement('a');
+  link.href = '#living-detail';
+  link.textContent = '購買力與住戶開支';
+  const livingLink = nav.querySelector('a[href="#living"]');
+  if (livingLink) livingLink.after(link); else nav.append(link);
+  const living = container.querySelector('#living');
+  if (living) living.after(section); else container.append(section);
+}
+
 function showCompanies(companies, code, container, nav) {
   const link = document.createElement('a'); link.href = '#companies'; link.textContent = '企業案例'; nav.append(link);
   const section = document.createElement('section'); section.className = 'us-topic'; section.id = 'companies';
@@ -265,6 +419,12 @@ try {
 
 if (country && countries[country]) {
   const container = document.querySelector('#country-topics'), nav = document.querySelector('#country-chapters');
+  if (country === 'MY' || country === 'SG') {
+    try {
+      const {southeastAsiaLiving} = await import('./southeast-asia-living-snapshot.js');
+      showLivingDetail(southeastAsiaLiving,country,container,nav);
+    } catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
+  }
   try { const {southeastAsiaLabour} = await import('./southeast-asia-labour-snapshot.js'); showLabour(southeastAsiaLabour,country,container,nav); }
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   try { const {southeastAsiaTrade} = await import('./southeast-asia-trade-snapshot.js'); showTrade(southeastAsiaTrade,country,container,nav); }
@@ -275,4 +435,15 @@ if (country && countries[country]) {
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   nav.querySelectorAll('a[href^="#"]').forEach(link => { if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current','location'); });
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+if (!country && document.querySelector('#regional-trade')) {
+  try {
+    const {southeastAsiaTrade} = await import('./southeast-asia-trade-snapshot.js?v=20261201-regional');
+    showRegionalTrade(southeastAsiaTrade);
+    if (location.hash === '#regional-trade') document.querySelector('#regional-trade').scrollIntoView();
+  } catch (error) {
+    document.querySelector('[data-regional-summary]').textContent = '區內貿易資料暫時未能載入。';
+    console.error(error);
+  }
 }
