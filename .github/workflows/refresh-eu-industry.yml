@@ -1,0 +1,82 @@
+name: Refresh EU industry data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-eu-industry.yml'
+      - 'scripts/update_eu_industry.py'
+      - 'dist/eu-industry-snapshot.js'
+  schedule:
+    - cron: '19 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-eu-industry
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check sources independently
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_eu_industry.py --write
+          result=$?
+          set -e
+          if ! git diff --quiet -- dist/eu-industry-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: eu-industry-snapshot
+          path: dist/eu-industry-snapshot.js
+          if-no-files-found: error
+      - name: Propose update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$BASE_BRANCH&per_page=100" --jq '.[] | select(.head.ref | startswith("automation/eu-industry/")) | .html_url')
+          if [[ -n "$existing" ]]; then
+            printf 'An update is already under review: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/eu-industry/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/eu-industry-snapshot.js
+          git commit -m 'Refresh EU industry data'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" --title '核對歐盟行業數據更新' --body '請核對Eurostat 原始來源、行業分類、期間、數據旗標及修訂後才合併。失敗來源保留舊值；已有同類 PR 時候選保存為 artifact。'; then
+            echo '::error::PR creation failed; candidate retained as artifact.'
+            exit 1
+          fi
+      - name: Report source errors
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::One or more official sources failed; prior values were retained for those series.'
+          exit 1

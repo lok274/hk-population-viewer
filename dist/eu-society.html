@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="歐盟官方生活、社會、環境及能源資料。">
+  <title>歐盟社會與環境｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./society.css">
+  <link rel="stylesheet" href="./china.css?v=20261130-china">
+  <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261201-jp-prefectures">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <link rel="stylesheet" href="./eu-society.css">
+  <script defer src="./site-navigation.js?v=20261201-eu-society"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script type="module" src="./eu-society.js"></script>
+</head>
+<body class="us-economy-page society-page china-page" data-region="eu">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：歐盟、教育" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="歐盟主題"><span>L2 主題</span><a href="./eu.html">歐盟概覽</a><a href="./eu-society.html" aria-current="page">社會與環境</a><a href="./eu-industry.html">行業及企業</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟 · 官方統計</p><h1 id="page-title">社會、生活與環境</h1><p>從收入、教育、健康、環境與社會生活了解歐盟的發展。</p><p class="us-version" id="snapshot-meta">正在載入資料…</p></div></section>
+    <p class="china-scope">各項數據使用固定 27 國的歐盟統計範圍；來源、調查對象與年份可能不同，不能只看名稱便直接比較。</p>
+    <noscript><p class="us-notice">圖表及數據表需要 JavaScript；可直接查閱<a href="https://ec.europa.eu/eurostat/data/database">Eurostat 資料庫</a>。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#living">生活負擔</a><a href="#education">教育</a><a href="#health">健康</a><a href="#security">社會保障</a><a href="#environment">環境</a><a href="#energy">能源</a><a href="#technology">科技</a><a href="#transport">交通</a><a href="#safety">安全</a><a href="#culture">文化</a></nav>
+    <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入，請查看官方來源。</p>
+    <section class="society-section" id="living"><p class="us-kicker">LIVING</p><h2>生活負擔</h2><p>收入按住戶人數調整；貧窮與社會排斥風險、居住擠迫及住屋成本過重有不同定義。</p><div class="society-grid" data-topic="living"></div></section>
+    <section class="society-section" id="education"><p class="us-kicker">EDUCATION</p><h2>教育</h2><p>在學人數依國際標準教育分類，教育程度比例與在學率不同。</p><div class="society-grid" data-topic="education"></div></section>
+    <section class="society-section" id="health"><p class="us-kicker">HEALTH</p><h2>醫療與健康</h2><p>預期壽命是根據當年死亡率的估計；醫療需要按受訪者自報。</p><div class="society-grid" data-topic="health"></div></section>
+    <section class="society-section" id="security"><p class="us-kicker">SOCIAL SECURITY</p><h2>社會保障</h2><p>福利支出按功能及 GDP 比例列示；子項不要與總額重複相加。</p><div class="society-grid" data-topic="security"></div></section>
+    <section class="society-section" id="environment"><p class="us-kicker">ENVIRONMENT</p><h2>環境及氣候</h2><p>溫室氣體數字不包括土地使用與林業的排放及吸收。</p><div class="society-grid" data-topic="environment"></div></section>
+    <section class="society-section" id="energy"><p class="us-kicker">ENERGY</p><h2>能源</h2><p>電力只佔能源使用的一部分；兩個可再生能源比例分母不同。</p><div class="society-grid" data-topic="energy"></div></section>
+    <section class="society-section" id="technology"><p class="us-kicker">TECHNOLOGY</p><h2>科研與數碼</h2><p>研發支出與家中互聯網連接反映不同層面的科技發展。</p><div class="society-grid" data-topic="technology"></div></section>
+    <section class="society-section" id="transport"><p class="us-kicker">TRANSPORT</p><h2>交通</h2><p>航空乘客人次不等於獨立旅客數；Eurostat 對歐盟內及國內航線盡量排除重複計算。</p><div class="society-grid" data-topic="transport"></div></section>
+    <section class="society-section" id="safety"><p class="us-kicker">SAFETY</p><h2>公共安全</h2><p>道路死亡率只反映道路事故的死亡情況。</p><div class="society-grid" data-topic="safety"></div></section>
+    <section class="society-section" id="culture"><p class="us-kicker">CULTURE</p><h2>文化</h2><p>文化就業包括文化行業及文化職業，不能代表文化參與人數。</p><div class="society-grid" data-topic="culture"></div></section>
+    <section class="society-section"><h2>資料來源及更新</h2><p>資料由 <a href="https://ec.europa.eu/eurostat">Eurostat</a> 公布。各系列保留實際最新可用期間與狀態；每日自動檢查，有變動先提出待審更新。資料缺數不填零。</p><p>Eurostat 可能標示估計、暫定、定義差異或時間序列中斷；表中保留原始標記。</p></section>
+  </main>
+  <footer class="us-footer"><a href="./eu.html">返回歐盟概覽</a></footer>
+</body>
+</html>
