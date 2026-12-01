@@ -498,6 +498,16 @@ function showTrade(trade, code, container, nav) {
   container.append(section);
 }
 
+function companyReportUrl(source) {
+  if (!source) return '';
+  try {
+    const url = new URL(source);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
 function showCompanyHistory(history, code, container, nav) {
   const company = history?.[iso3[code]];
   if (!company) return;
@@ -509,16 +519,20 @@ function showCompanyHistory(history, code, container, nav) {
     if (!Array.isArray(item.observations)) throw new Error('Invalid company history series');
     let last = '';
     const rows = item.observations.map(observation => {
-      const {period,value} = observation;
+      const {period,value,source} = observation;
       if (!/^\d{4}$/.test(period) || period <= last || (value !== null && !Number.isFinite(value))) throw new Error('Invalid company observation');
       last = period;
-      return [period,value,item.breakYears?.includes(period) ? 'B' : '',''];
+      return [period,value,item.breakYears?.includes(period) ? 'B' : '',companyReportUrl(source)];
     });
     const article = document.createElement('article'); article.className = 'state-card';
-    const table = [...rows].reverse().map(row => `<tr><th scope="row">${escapeHtml(row[0])}</th><td>${format(row[1])}</td></tr>`).join('');
+    const hasYearSources = rows.some(row => row[3]);
+    const table = [...rows].reverse().map(([year,value,,report]) => {
+      const source = report ? `<a href="${escapeHtml(report)}" aria-label="${escapeHtml(year)} 財政年度數據的來源報告">報告 ↗</a>` : '—';
+      return `<tr><th scope="row">${escapeHtml(year)}</th><td>${format(value)}</td>${hasYearSources ? `<td>${source}</td>` : ''}</tr>`;
+    }).join('');
     const latest = rows.filter(row => row[1] != null).at(-1);
-    article.innerHTML = `<h3>${escapeHtml(item.label)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${escapeHtml(item.unit)}</small></p><p>${latest ? `最新可用：${escapeHtml(latest[0])} 財政年度。` : '所列期間沒有數據。'} ${escapeHtml(item.note || '')}</p>${chart(item,rows)}<details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">財政年度</th><th scope="col">${escapeHtml(item.unit)}</th></tr></thead><tbody>${table}</tbody></table></div></details>`;
-    try { const url = new URL(item.source); if (url.protocol === 'https:') { const link = document.createElement('a'); link.href = url.href; link.textContent = '公司或交易所官方資料 ↗'; article.querySelector('details').append(link); } } catch { /* Retain the data if a source URL is invalid. */ }
+    const report = companyReportUrl(item.source);
+    article.innerHTML = `<h3>${escapeHtml(item.label)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${escapeHtml(item.unit)}</small></p><p>${latest ? `最新可用：${escapeHtml(latest[0])} 財政年度。` : '所列期間沒有數據。'} ${escapeHtml(item.note || '')}</p>${chart(item,rows)}<details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">財政年度</th><th scope="col">${escapeHtml(item.unit)}</th>${hasYearSources ? '<th scope="col">來源</th>' : ''}</tr></thead><tbody>${table}</tbody></table></div>${report ? `<a href="${escapeHtml(report)}">公司或交易所官方資料 ↗</a>` : ''}</details>`;
     section.append(article);
   }
   const link = document.createElement('a'); link.href = '#company-history'; link.textContent = '企業多年走勢'; nav.append(link);
@@ -529,7 +543,7 @@ if (country && countries[country]) setupCountry(country);
 try {
   if (country && !countries[country]) throw new Error('Unknown country');
   const modules = [
-    {name:'WDI', key:'southeastAsiaSnapshot', load:import('./southeast-asia-snapshot.js?v=20261201-business-finance')},
+    {name:'WDI', key:'southeastAsiaSnapshot', load:import('./southeast-asia-snapshot.js?v=20261201-development-batch3')},
     {name:'聯合國 SDG', key:'southeastAsiaHealthSnapshot', load:import('./southeast-asia-health-snapshot.js')},
     {name:'Global Findex', key:'southeastAsiaFindexSnapshot', load:import('./southeast-asia-findex-snapshot.js')}
   ];
@@ -575,9 +589,9 @@ if (country && countries[country]) {
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   try { const {southeastAsiaTrade} = await import('./southeast-asia-trade-snapshot.js'); showTrade(southeastAsiaTrade,country,container,nav); }
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
-  try { const {southeastAsiaCompanies} = await import('./southeast-asia-companies.js'); showCompanies(southeastAsiaCompanies,country,container,nav); }
+  try { const {southeastAsiaCompanies} = await import('./southeast-asia-companies.js?v=20261201-development-batch3'); showCompanies(southeastAsiaCompanies,country,container,nav); }
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
-  try { const {southeastAsiaCompanyHistory} = await import('./southeast-asia-company-history.js'); showCompanyHistory(southeastAsiaCompanyHistory,country,container,nav); }
+  try { const {southeastAsiaCompanyHistory} = await import('./southeast-asia-company-history.js?v=20261201-development-batch3'); showCompanyHistory(southeastAsiaCompanyHistory,country,container,nav); }
   catch (error) { document.querySelector('#data-error').hidden = false; console.error(error); }
   nav.querySelectorAll('a[href^="#"]').forEach(link => { if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current','location'); });
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -9,6 +9,6 @@ export const southeastAsiaCompanies = {
   PHL: {name:'SM Prime',sector:'地產',year:'2025',fiscalEnd:'2025-12-31',metric:'歸屬母公司股東淨利潤',value:48847730,unit:'千菲律賓披索',scope:'集團合併後歸屬母公司股東的年度淨利潤；非總收入。',source:'https://edge.pse.com.ph/downloadHtml.do?file_id=1896960'},
   SGP: {name:'DBS Group',sector:'銀行',year:'2025',fiscalEnd:'2025-12-31',metric:'總收入',value:22.9,unit:'十億新加坡元',scope:'集團合併總收入，涵蓋新加坡及海外業務；年報以十億新加坡元約數列示。',source:'https://www.dbs.com/annualreports/2025/cfo-statement.html'},
   THA: {name:'PTT',sector:'能源',year:'2025',fiscalEnd:'2025-12-31',metric:'銷售及服務收入',value:2662144872754,unit:'泰銖',scope:'集團合併銷售及服務收入，涵蓋國內及海外業務。',source:'https://www.pttplc.com/api/blobfile/uploadfiles%2Freport%2Fen%2F7109%2Ffile_120320262150799197.pdf#page=12'},
-  TLS: {name:'TIMOR GAP',sector:'能源',year:'2024',fiscalEnd:'2024-12-31',metric:'營業虧損',value:-33474302,unit:'美元',scope:'集團合併營業虧損；2024 年報指出政府補助是主要收入來源。負數表示虧損。',source:'https://www.timorgap.com/wp-content/uploads/2025/07/TIMOR-GAP-Annual-Report-Accounts-2024_Final_ENG.pdf#page=92'},
+  TLS: {name:'TIMOR GAP',sector:'能源',year:'2025',fiscalEnd:'2025-12-31',metric:'全年淨虧損',value:-36705881,unit:'美元',scope:'集團合併稅後虧損，計及財務成本和非控股股東應佔損益。負數表示虧損。',source:'https://www.timorgap.com/wp-content/uploads/2026/07/FINAL_ENG_ANNUAL-REPORT-ACCOUNTS_2025_U.pdf#page=68'},
   VNM: {name:'Vingroup',sector:'綜合企業',year:'2025',fiscalEnd:'2025-12-31',metric:'淨收入',value:331838,unit:'十億越南盾',scope:'集團合併淨收入；年報以十億越南盾約數列示。',source:'https://ircdn.vingroup.net/storage/Uploads/0_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25.pdf#page=67'}
 };

@@ -1,10 +1,16 @@
 // 手工核對的公司年報快照；不可與各國經濟統計混同。
-const series = (label, unit, source, note, years, values) => ({
+const series = (label, unit, source, note, years, values, observationSources = []) => ({
   label, unit, source, note,
-  observations: years.map((period, i) => ({ period: String(period), value: values[i] })),
+  observations: years.map((period, i) => {
+    const observation = { period: String(period), value: values[i] };
+    if (observationSources[i]) observation.source = observationSources[i];
+    return observation;
+  }),
 });
 const years = [2021, 2022, 2023, 2024, 2025];
 const bibd = 'https://www.bibd.com.bn/support/resource-center/financial-statements';
+const acleda = 'https://www.acledabank.com.kh/kh/eng/bp_performance';
+const bcel = 'https://www.bcel.com.la/bcel/bcelweb-datas/financial-info/annual-rpt/en/bcel_web_file_41_c6bc8ffc9660865511b263b8fa4f3acd.pdf';
 const bca = 'https://www.bca.co.id/-/media/Feature/Report/File/S8/Laporan-Tahunan/2026/20260212-BCA-AR-2025-EN.pdf#page=15';
 const maybank = 'https://www.jpx.co.jp/equities/products/tpbm/announcement/detail/nlsgeu000002bk1b-att/t13vrt0000016tkj.pdf#page=5';
 const sm = 'https://www.smprime.com/wp-content/uploads/2026/04/SM-PRIME-Integrated-Report-2025-compressed.pdf#page=23';
@@ -12,6 +18,17 @@ const dbs = 'https://www.dbs.com/annualreports/2025/i/pdf/dbs-ar-2025.pdf#page=8
 const ptt = 'https://investor.pttplc.com/en/performance-results/financial-highlights/financial-highlights';
 const vin = 'https://ircdn.vingroup.net/storage/Uploads/0_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25_Chap%201-6_260507.pdf#page=16';
 const maybankSeries = (...args) => ({ ...series(...args), breakYears: ['2022'] });
+
+const timorGapReports = {
+  2021: 'https://www.timorgap.com/wp-content/uploads/2022/10/AR21_English_Final..pdf',
+  2023: 'https://www.timorgap.com/wp-content/uploads/2024/11/AR23_English_Final_Webpost.pdf',
+  2025: 'https://www.timorgap.com/wp-content/uploads/2026/07/FINAL_ENG_ANNUAL-REPORT-ACCOUNTS_2025_U.pdf',
+};
+const timorGapSeries = (label, note, reportPages, values) => {
+  const sources = [2021, 2023, 2023, 2025, 2025].map(reportYear =>
+    `${timorGapReports[reportYear]}#page=${reportPages[reportYear]}`);
+  return series(label, '美元', sources.at(-1), note, years, values, sources);
+};
 
 export const southeastAsiaCompanyHistory = {
   BRN: {
@@ -25,7 +42,10 @@ export const southeastAsiaCompanyHistory = {
   KHM: {
     name: 'ACLEDA Bank', scope: '官方業績頁列示數據；該頁未註明合併範圍', fiscalEnd: '每年 12 月 31 日',
     series: [
-      series('年末總資產', '百萬美元', 'https://www.acledabank.com.kh/kh/eng/bp_performance', '公司業績頁公布美元數字並取整；非本站匯率換算。', years, [7855,9031,9744,10834,12017]),
+      series('年末總資產', '百萬美元', acleda, '公司業績頁公布美元數字並取整；非本站匯率換算。', years, [7855,9031,9744,10834,12017]),
+      series('年末未償還貸款', '百萬美元', acleda, '公司業績頁所列貸款餘額，按百萬美元取整。', years, [5394,6379,6602,7023,7526]),
+      series('年末存款', '百萬美元', acleda, '公司業績頁所列存款餘額，按百萬美元取整。', years, [5716,6389,7228,8359,9369]),
+      series('數碼交易宗數', '百萬宗', acleda, '公司業績頁的數碼渠道全年交易次數，按百萬宗取整。每名客戶可進行多筆交易。', years, [102,156,300,554,973]),
     ],
   },
   IDN: {
@@ -40,7 +60,10 @@ export const southeastAsiaCompanyHistory = {
   LAO: {
     name: 'Banque pour le Commerce Extérieur Lao', scope: 'BCEL 年報列示範圍', fiscalEnd: '每年 12 月 31 日',
     series: [
-      series('年末總資產', '百萬老撾基普', 'https://www.bcel.com.la/bcel/bcelweb-datas/financial-info/annual-rpt/en/bcel_web_file_41_c6bc8ffc9660865511b263b8fa4f3acd.pdf#page=25', '採用 2025 年報五年財務摘要；資產按當地貨幣列示，匯率變動可影響其比較。', years, [68236991,94493015,126433759,142191250,160756835]),
+      series('年末總資產', '百萬老撾基普', bcel + '#page=25', '採用 2025 年報五年財務摘要；資產按當地貨幣列示，匯率變動可影響其比較。', years, [68236991,94493015,126433759,142191250,160756835]),
+      series('全年淨利潤', '百萬老撾基普', bcel + '#page=3', '採用 2025 年報五年損益摘要的稅後淨利潤。', years, [11410,228190,231408,449563,932544]),
+      series('年末客戶貸款賬面值', '百萬老撾基普', bcel + '#page=4', '採用 2025 年報五年財務狀況摘要的客戶貸款賬面值。', years, [32372070,47235372,53892356,59941800,64938608]),
+      series('年末總存款', '百萬老撾基普', bcel + '#page=26', '採用 2025 年報表 5 的存款總額，包括客戶存款、銀行及其他機構存款和保證金存款。', years, [61802739,86782335,117626838,133135787,150847574]),
     ],
   },
   MYS: {
@@ -91,7 +114,10 @@ export const southeastAsiaCompanyHistory = {
   TLS: {
     name: 'TIMOR GAP', scope: '集團合併', fiscalEnd: '每年 12 月 31 日',
     series: [
-      series('年末總資產', '美元', 'https://www.timorgap.com/newsroom/annual-reports/', '2021–2024 年取自各年報的集團財務狀況表；2025 年報已列於索引，尚待逐項核對，暫留空。2023 年報分部附註的 2022 資產總額與財務狀況表不一致，這裏採用後者。', years, [58097254,102726100,132561914,123423559,null]),
+      timorGapSeries('年末總資產', '採用集團財務狀況表。2023 年報分部附註的 2022 年資產總額與財務狀況表不同，使用後者的數字。', { 2021: 124, 2023: 109, 2025: 69 }, [58097254,102726100,132561914,123423559,112201227]),
+      timorGapSeries('總收入（含其他收入）', '採用集團損益表的 Revenue 合計，包含客戶合約收入及其他收入，例如政府補助。', { 2021: 123, 2023: 108, 2025: 68 }, [38076367,45977459,48024576,28165281,36934309]),
+      timorGapSeries('客戶合約收入', '只計集團損益表所列與客戶訂立合約的收入，屬總收入的一部分。', { 2021: 123, 2023: 108, 2025: 68 }, [20665059,29055843,21565926,1075428,6358109]),
+      timorGapSeries('全年淨利潤／虧損', '採用集團稅後全年損益，包含財務成本，以及歸屬非控股股東的損益。2025 年核數師指出持續經營存在重大不明朗因素，並維持其無保留意見。', { 2021: 123, 2023: 108, 2025: 68 }, [-26409963,-34427127,-37313975,-33476944,-36705881]),
     ],
   },
   VNM: {
