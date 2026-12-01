@@ -98,6 +98,11 @@
 - 香港細分指標的來源、更新方式和人工維護項目見 [香港發展資料說明](scripts/README-hk-development.md)；中國新增指標及財政決算限制見 [中國發展資料說明](scripts/README-china-development.md)。
 - 維護美國住屋負擔、社會保障或醫療可及性細分前，先讀 [美國生活資料細分](scripts/README-us-living-detail.md)，核對分母、調查期間及來源修訂。
 
+## 日本資料維護
+
+- 更新日本全國、都道府縣或行業資料前，分別讀取 [全國資料](scripts/README-japan.md)、[都道府縣資料](scripts/README-japan-prefectures.md) 或 [行業與企業](scripts/README-japan-industry.md)，核對來源、統計口徑、缺值和修訂限制。日本統計 Dashboard 可能落後原機構；頁面須保留實際期間和其要求的來源聲明。
+- 更新工作流只保存已驗證的候選並建立待審 PR；失敗來源保留舊值。企業報告為各公司全球合併數據，目前人工維護，不能當作日本國內行業產出。
+
 ## GitHub Pages 發佈
 
 - 公開來源庫係 `lok274/hk-population-viewer`，網站係 `https://lok274.github.io/hk-population-viewer/`。來源改動合併到 `main` 後，由 GitHub 上現有的 Pages 工作流程發佈。
