@@ -1,0 +1,80 @@
+name: Refresh EU society indicators
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/update_eu_society.py', '.github/workflows/refresh-eu-society.yml', 'dist/eu-society-snapshot.js']
+  schedule:
+    - cron: '29 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-eu-society
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Read official sources independently
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_eu_society.py --write
+          result=$?
+          set -e
+          if ! git diff --quiet -- dist/eu-society-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: eu-society-candidate
+          path: dist/eu-society-snapshot.js
+          if-no-files-found: error
+      - name: Propose update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -o pipefail
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$BASE_BRANCH&per_page=100" | jq -r '.[] | select(.head.ref | startswith("automation/eu-society/")) | .html_url')
+          if [[ -n "$existing" ]]; then
+            printf 'A EU society data PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/eu-society/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/eu-society-snapshot.js
+          git commit -m 'Refresh EU society indicators'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" --title '核對歐盟社會及環境數據' --body '資料由 Eurostat 官方 API 讀取。請逐項核對原始統計、單位、期間、統計範圍、發布及修訂狀態，並檢查註記後才合併。來源失敗時該系列保留舊值，詳見執行記錄。'; then
+            echo '::error::Could not open a PR; the candidate snapshot is available as an artifact.'
+            exit 1
+          fi
+      - name: Report unavailable sources
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one official source failed; that series retains its previous values. See the source check log.'
+          exit 1

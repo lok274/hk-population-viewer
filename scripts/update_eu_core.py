@@ -130,9 +130,15 @@ def fetch_ecb(spec, input_dir):
     if input_dir:
         raw=(input_dir / f'{code}.csv').read_text(encoding='utf-8-sig')
     else:
-        with urlopen(Request(url, headers={'User-Agent':'EU-statistics-viewer/1.0'}),timeout=90) as response:
-            if not response.geturl().startswith('https://data-api.ecb.europa.eu/'): raise ValueError('ECB redirected outside official domain')
-            raw=response.read(500_001).decode('utf-8-sig')
+        for attempt in range(3):
+            try:
+                with urlopen(Request(url, headers={'User-Agent':'EU-statistics-viewer/1.0'}),timeout=90) as response:
+                    if not response.geturl().startswith('https://data-api.ecb.europa.eu/'): raise ValueError('ECB redirected outside official domain')
+                    raw=response.read(500_001).decode('utf-8-sig')
+                break
+            except OSError:
+                if attempt == 2: raise
+                time.sleep(2 ** attempt)
     if len(raw)>500_000: raise ValueError('ECB response too large')
     records=list(csv.DictReader(StringIO(raw))); rows=[]
     for record in records:
@@ -175,7 +181,7 @@ def main():
                 error='Source changed or latest value regressed'
             if error: errors.append(spec['id']); print(spec['id'],error,file=sys.stderr)
             else: items[spec['id']]=item; print(spec['id'],item['period'],item['value'])
-    if not previous and errors: raise ValueError('Initial snapshot requires all sources')
+    if any(spec['id'] not in items for spec in SPECS): raise ValueError('Snapshot requires every configured series')
     topics=[{'id':key,'label':label,'items':[items[s['id']] for s in SPECS if s['topic']==key and s['id'] in items]} for key,label in TOPICS]
     changed=topics!=old['topics']
     if changed and args.write: TARGET.write_text(PREFIX+json.dumps({'checkedAt':date.today().isoformat(),'topics':topics},ensure_ascii=False,indent=2)+';\n',encoding='utf-8')

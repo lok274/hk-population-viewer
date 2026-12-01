@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="description" content="歐盟行業增加值、增長、就業及精選企業資料。"><title>歐盟行業與企業｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav"><link rel="stylesheet" href="./us-economy.css"><link rel="stylesheet" href="./us-industry.css"><link rel="stylesheet" href="./japan-industry.css"><link rel="stylesheet" href="./site-navigation.css?v=20261127-layers"><link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261201-eu-society"></script><script defer src="./theme.js?v=20261127"></script><script type="module" src="./eu-industry.js"></script>
+</head>
+<body class="us-economy-page us-industry-page" data-region="eu">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a><nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a></span></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button></div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="歐盟主題"><span>L2 主題</span><a href="./eu.html">歐盟概覽</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html" aria-current="page">行業及企業</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero"><div class="us-hero-copy"><p class="us-kicker">歐盟 · 27 國</p><h1>歐盟行業及企業</h1><p>了解行業增加值、實質增長及就業，再查看精選企業的全球業績。</p></div><p class="us-version" id="snapshot-date">正在讀取資料…</p></section>
+    <noscript><p class="us-notice">圖表需要 JavaScript；可查閱<a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table?lang=en">Eurostat 行業表</a>及下方企業年報。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#industries">行業概覽</a><a href="#companies">企業案例</a><a href="#methods">如何閱讀</a></nav>
+    <section class="us-topic" id="industries"><h2>行業概覽</h2><p class="us-lead">歐盟 27 國的年度國民帳戶。製造業是工業其中一部分，不能與工業合計相加。工資為各行業僱員工資及薪金總額，並非每名員工的平均或中位工資。</p><div class="industry-panel"><div class="japan-controls"><label>指標 <select id="industry-metric"></select></label><label>年度 <select id="industry-year"></select></label></div><h3 id="industry-title">行業數據</h3><div id="industry-chart"><p>正在載入資料。</p></div><details><summary>查看數據表及官方來源</summary><div id="industry-table"></div><p id="industry-source"></p></details></div></section>
+    <section class="us-topic" id="companies"><h2>企業案例</h2><p class="us-lead">以下是公司全球合併業績，並非歐盟區內產出；財務數字目前人工核對及維護。</p>
+      <div class="industry-panel"><h3>ASML · 半導體設備</h3><p>荷蘭公司截至 2025 年 12 月的年度，全球合併淨銷售額為 32,667.3 百萬歐元；2024 年為 28,262.9 百萬歐元。採 EU-IFRS 報告。</p><p><a href="https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf">ASML 2025 官方年報</a></p></div>
+      <div class="industry-panel"><h3>SAP · 企業軟件</h3><p>德國公司截至 2025 年 12 月的年度，全球合併收入為 36,800 百萬歐元；2024 年為 34,176 百萬歐元。採 IFRS 報告。</p><p><a href="https://www.sap.com/integrated-reports/2025/en/datahub/financial-data.html">SAP 2025 官方報告</a></p></div>
+      <div class="industry-panel"><h3>Airbus · 航空航天</h3><p>荷蘭註冊公司截至 2025 年 12 月的年度，全球合併收入為 73,420 百萬歐元；2024 年為 69,230 百萬歐元。</p><p><a href="https://www.airbus.com/sites/default/files/2026-02/airbus_se_report_of_the_board_of_directors_fy_2025_1.pdf">Airbus 2025 官方年報</a></p></div>
+    </section>
+    <section class="us-topic" id="methods"><h2>如何閱讀</h2><p>行業數據使用 Eurostat EU27_2020 固定 27 國、NACE Rev. 2 行業及年度國民帳戶；就業人數是國內概念，包含僱員及自僱人士。實質變化採官方鏈式數量按年變動。增加值不是營業額或盈利。官方旗標保留於表格；若分類或統計基準改變，須重新核對。</p><p>行業數據定期檢查，變動先建立待審 PR；企業資料須人工核對年報。</p></section>
+  </main>
+</body></html>
