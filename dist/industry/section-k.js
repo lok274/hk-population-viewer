@@ -1931,6 +1931,94 @@ export default {
           ]
         },
         {
+          "key": "totalAssets",
+          "label": "總資產",
+          "originalLabel": "Total assets at 31 Dec",
+          "unit": "百萬美元",
+          "currency": "USD",
+          "scale": 1000000,
+          "basis": "年末全球銀行集團合併資產，包括客戶貸款、金融投資及其他資產；並非香港地區數字。",
+          "observations": [
+            {
+              "year": "2023",
+              "value": 3038677,
+              "status": "經審核年報所列數字",
+              "restatement": "來源未標示本項比較數字重列",
+              "scope": "HSBC Holdings plc 全球合併，美元呈列。不是香港銀行業或香港地區合計。",
+              "sourceId": "hsbc2025",
+              "printedPage": "72",
+              "pdfPage": 74,
+              "table": "Five-year summary consolidated balance sheet"
+            },
+            {
+              "year": "2024",
+              "value": 3017048,
+              "status": "經審核年報所列數字",
+              "restatement": "來源未標示本項比較數字重列",
+              "scope": "HSBC Holdings plc 全球合併，美元呈列。不是香港銀行業或香港地區合計。",
+              "sourceId": "hsbc2025",
+              "printedPage": "72",
+              "pdfPage": 74,
+              "table": "Five-year summary consolidated balance sheet"
+            },
+            {
+              "year": "2025",
+              "value": 3233034,
+              "status": "經審核年報所列數字",
+              "restatement": "來源未標示本項比較數字重列",
+              "scope": "HSBC Holdings plc 全球合併，美元呈列。不是香港銀行業或香港地區合計。",
+              "sourceId": "hsbc2025",
+              "printedPage": "72",
+              "pdfPage": 74,
+              "table": "Five-year summary consolidated balance sheet"
+            }
+          ]
+        },
+        {
+          "key": "totalLiabilities",
+          "label": "總負債",
+          "originalLabel": "Total liabilities at 31 Dec",
+          "unit": "百萬美元",
+          "currency": "USD",
+          "scale": 1000000,
+          "basis": "年末全球銀行集團合併負債包括客戶存款及其他金融負債，不等同一般企業借款。",
+          "observations": [
+            {
+              "year": "2023",
+              "value": 2846067,
+              "status": "經審核年報所列數字",
+              "restatement": "來源未標示本項比較數字重列",
+              "scope": "HSBC Holdings plc 全球合併，美元呈列。不是香港銀行業或香港地區合計。",
+              "sourceId": "hsbc2025",
+              "printedPage": "72",
+              "pdfPage": 74,
+              "table": "Five-year summary consolidated balance sheet"
+            },
+            {
+              "year": "2024",
+              "value": 2824775,
+              "status": "經審核年報所列數字",
+              "restatement": "來源未標示本項比較數字重列",
+              "scope": "HSBC Holdings plc 全球合併，美元呈列。不是香港銀行業或香港地區合計。",
+              "sourceId": "hsbc2025",
+              "printedPage": "72",
+              "pdfPage": 74,
+              "table": "Five-year summary consolidated balance sheet"
+            },
+            {
+              "year": "2025",
+              "value": 3027368,
+              "status": "經審核年報所列數字",
+              "restatement": "來源未標示本項比較數字重列",
+              "scope": "HSBC Holdings plc 全球合併，美元呈列。不是香港銀行業或香港地區合計。",
+              "sourceId": "hsbc2025",
+              "printedPage": "72",
+              "pdfPage": 74,
+              "table": "Five-year summary consolidated balance sheet"
+            }
+          ]
+        },
+        {
           "key": "debtSecurities",
           "label": "資產負債表列示已發行債務證券",
           "originalLabel": "Debt securities in issue",

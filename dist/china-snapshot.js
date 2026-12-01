@@ -105,6 +105,7 @@ export const chinaSnapshot = {
       description: '醫療人員和床位為年末存量；診療是全年人次，不是獨立病人數。',
       series: [
         { id: 'life-expectancy', label: '居民人均預期壽命', value: 79.25, unit: '歲', period: '2025', status: '已公布', sourceUrl: health, description: '國家衛生健康委員會公報所列，反映當年死亡率，不是每個人的實際壽命。' },
+        { id: 'infant-mortality', label: '嬰兒死亡率', value: 3.8, unit: '‰', period: '2025', status: '已公布', sourceUrl: 'https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261030_1965711.html', description: '官方社會民生報告所列；按婦幼健康監測資料。與其他地區的登記資料可能有方法差異，不宜直接比較。此項目前人工核對。' },
         { id: 'doctors', label: '執業醫師及執業助理醫師', value: 530.6, unit: '萬人', period: '2025', status: '已公布', sourceUrl: health, group: 'health-workers', description: '年末醫療衛生技術人員的部分類別。' },
         { id: 'nurses', label: '註冊護士', value: 606.2, unit: '萬人', period: '2025', status: '已公布', sourceUrl: health, group: 'health-workers', description: '年末醫療衛生技術人員的部分類別。' },
         { id: 'beds', label: '醫療衛生機構床位', value: 1004.0, unit: '萬張', period: '2025', status: '已公布', sourceUrl: health, description: '年末全部醫療衛生機構床位；不等於醫院床位。' },

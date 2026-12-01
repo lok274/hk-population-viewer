@@ -1,0 +1,14 @@
+.living-page main { max-width: 1200px; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); }
+.living-page .living-intro { max-width: 72ch; }
+.living-page .living-section { margin-block: 2rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border, #d5e3dc); border-radius: 1rem; }
+.living-bars { list-style: none; padding: 0; display: grid; gap: .9rem; }
+.living-bars li { display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(4rem, 1fr) minmax(5rem, auto); align-items: center; gap: .75rem; }
+.living-track { background: #d8e7dd; border-radius: 1rem; height: .8rem; overflow: hidden; }
+.living-bar { display: block; height: 100%; background: #287451; border-radius: inherit; }
+.living-page details { margin-top: 1.5rem; }
+.living-table-scroll { overflow: auto; max-width: 100%; margin-block: 1rem; }
+.living-page table { border-collapse: collapse; width: 100%; min-width: 22rem; text-align: left; }
+.living-page caption { text-align: left; padding: .7rem 0; }
+.living-page th, .living-page td { padding: .6rem; border-bottom: 1px solid #9baea4; }
+.living-page :focus-visible { outline: 3px solid #d39d3e; outline-offset: 3px; }
+@media (max-width: 520px) { .living-bars li { grid-template-columns: minmax(0, 1fr) auto; } .living-track { grid-column: 1 / -1; grid-row: 2; } }

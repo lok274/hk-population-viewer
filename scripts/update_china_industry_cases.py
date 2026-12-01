@@ -160,14 +160,30 @@ def extract_financial(case, report):
         amount = r'(\d{1,3}(?:,\d{3})+\.\d{2})'
         match = re.search(sequence + r'营业收入[（(]元[）)]' + amount + amount + r'-?\d+(?:\.\d+)?%' + amount, text)
         if match:
-            values.append((index + 1, match.groups()))
+            values.append((index + 1, match.groups(), text))
     if len(values) != 1:
         raise ValueError('三年營業收入或重列狀態未能唯一核實，須人手檢查')
-    page, amounts = values[0]
+    page, amounts, table = values[0]
     observations = [{'period': str(report['year'] - index), 'value': amount} for index, amount in enumerate(amounts)]
+    # The two supported issuers share this signed three-year summary layout.
+    # If a row or percentage is ambiguous, keep the revenue candidate but ask
+    # a reviewer to inspect the affected metric rather than guessing a value.
+    amount = r'(-?\d{1,3}(?:,\d{3})+\.\d{2})'
+    metric_candidates = []
+    for label, pattern in (
+        ('股東應佔淨利潤', r'归属于上市公司股东的净利润[（(]元[）)]'),
+        ('經營活動現金淨額', r'经营活动产生的现金流量净额[（(]元[）)]'),
+    ):
+        rows = list(re.finditer(pattern + amount + amount + r'-?\d+(?:\.\d+)?%' + amount, table))
+        if len(rows) != 1:
+            metric_candidates.append({'metric': label, 'status': '擷取失敗，須人工核對'})
+            continue
+        metric_candidates.append({'metric': label, 'status': '待審候選', 'unit': '人民幣元',
+                                  'observations': [{'period': str(report['year'] - i), 'value': value}
+                                                   for i, value in enumerate(rows[0].groups())]})
     return {'status': '待審候選', 'metric': '營業收入', 'value': amounts[0], 'unit': '人民幣元',
             'observations': observations, 'scope': '集團合併報表，仍須人工核對',
-            'pdfPage': page, 'sha256': hashlib.sha256(data).hexdigest()}
+            'pdfPage': page, 'sha256': hashlib.sha256(data).hexdigest(), 'additionalMetrics': metric_candidates}
 
 
 def main():

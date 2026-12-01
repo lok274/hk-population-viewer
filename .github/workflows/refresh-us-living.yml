@@ -1,0 +1,82 @@
+name: Refresh US living costs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-us-living.yml'
+      - 'scripts/update_us_living.py'
+      - 'dist/us-living-snapshot.js'
+  schedule:
+    - cron: '16 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-us-living
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Read official Census data
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_us_living.py --write
+          result=$?
+          set -e
+          if ! git diff --quiet -- dist/us-living-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: us-living-candidate
+          path: dist/us-living-snapshot.js
+          if-no-files-found: error
+      - name: Propose update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/us-living/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A living-cost PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/us-living/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/us-living-snapshot.js
+          git commit -m 'Refresh US living costs'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對美國生活負擔數據更新' \
+            --body '候選資料來自美國人口普查局 ACS 五年期詳細表。請核對調查期間、收入幣值、住戶及貧窮統計範圍、租金分母、數據修訂及原始來源；來源失敗時保留上次可用數值，詳見工作流記錄。'
+      - name: Report unavailable sources
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one Census source could not be read; earlier values were retained.'
+          exit 1
