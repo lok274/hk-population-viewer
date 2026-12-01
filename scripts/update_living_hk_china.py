@@ -76,7 +76,43 @@ def china():
     found = set(re.findall(r'人均居住消费支出(\d+)元', expense_text))
     if len(found) != 1 or not 0 < int(next(iter(found))) < 100_000:
         raise ValueError('Housing consumption missing or ambiguous')
-    return {'income': {'period': str(year), 'unit': '人民幣元／人／年', 'source': url, 'rows': [{'label': name, 'value': value, 'status': '已公布'} for name, value in zip(['低收入組', '中間偏下收入組', '中間收入組', '中間偏上收入組', '高收入組'], values)]}, 'housing': {'period': expense_year, 'unit': '人民幣元／人／年', 'source': expense_url, 'rows': [{'label': '人均居住消費支出', 'value': int(next(iter(found))), 'status': '已公布'}]}}
+    def annual_amount(pattern, name):
+        candidates = {int(value) for value in re.findall(pattern, expense_text)}
+        if len(candidates) != 1 or not 0 <= next(iter(candidates)) < 1_000_000:
+            raise ValueError(f'{name}: missing or ambiguous official value')
+        return candidates.pop()
+
+    def series(items):
+        return {'period': expense_year, 'unit': '人民幣元／人／年', 'source': expense_url,
+                'rows': [{'label': label, 'value': annual_amount(pattern, label), 'status': '已公布'}
+                         for label, pattern in items]}
+
+    incomes = [
+        ('工資性收入', r'全国居民人均工资性收入(\d+)元'),
+        ('經營淨收入', r'人均经营净收入(\d+)元'),
+        ('財產淨收入', r'人均财产净收入(\d+)元'),
+        ('轉移淨收入', r'人均转移净收入(\d+)元'),
+    ]
+    consumption = [(label, rf'人均{original}消费支出(\d+)元') for label, original in (
+        ('食品煙酒', '食品烟酒'), ('衣着', '衣着'), ('居住', '居住'), ('生活用品及服務', '生活用品及服务'),
+        ('交通通信', '交通通信'), ('教育文化娛樂', '教育文化娱乐'), ('醫療保健', '医疗保健'), ('其他用品及服務', '其他用品及服务'))]
+    regional_income = [
+        ('全國平均', r'全国居民人均可支配收入(\d+)元'),
+        ('城鎮平均', r'城镇居民人均可支配收入(\d+)元'),
+        ('農村平均', r'农村居民人均可支配收入(\d+)元'),
+        ('全國中位數', r'全国居民人均可支配收入中位数(\d+)元'),
+        ('城鎮中位數', r'城镇居民人均可支配收入中位数(\d+)元'),
+        ('農村中位數', r'农村居民人均可支配收入中位数(\d+)元'),
+    ]
+    regional_spending = [
+        ('全國平均', r'全国居民人均消费支出(\d+)元'),
+        ('城鎮平均', r'城镇居民人均消费支出(\d+)元'),
+        ('農村平均', r'农村居民人均消费支出(\d+)元'),
+    ]
+    result = {'income': {'period': str(year), 'unit': '人民幣元／人／年', 'source': url, 'rows': [{'label': name, 'value': value, 'status': '已公布'} for name, value in zip(['低收入組', '中間偏下收入組', '中間收入組', '中間偏上收入組', '高收入組'], values)]}, 'housing': {'period': expense_year, 'unit': '人民幣元／人／年', 'source': expense_url, 'rows': [{'label': '人均居住消費支出', 'value': int(next(iter(found))), 'status': '已公布'}]},
+              'income-sources': series(incomes), 'consumption': series(consumption),
+              'regional-income': series(regional_income), 'regional-spending': series(regional_spending)}
+    return result
 
 
 def main():
@@ -88,9 +124,9 @@ def main():
     path = ROOT / 'dist' / f'{args.region}-living-snapshot.js'
     prefix = 'window.LIVING_SNAPSHOT = '
     previous = json.loads(path.read_text(encoding='utf-8')[len(prefix):-2]) if path.exists() else None
-    if previous and any(data[k]['period'] < previous[k]['period'] for k in ('income', 'housing')):
+    if previous and any(data[k]['period'] < previous[k]['period'] for k in data if k in previous):
         raise ValueError('Source period went backwards')
-    if previous and {k: previous[k] for k in ('income', 'housing')} == data:
+    if previous and {k: v for k, v in previous.items() if k != 'checkedAt'} == data:
         print('No changes')
         return
     data['checkedAt'] = dt.date.today().isoformat()

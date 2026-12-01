@@ -180,3 +180,77 @@ window.chinaIndustryCases = {
     }
   }
 })();
+
+// 年報中的財務狀況及現金流；年度間業務範圍的變化須保留。
+(() => {
+  const reports = [
+    {
+      id: 'accommodation', url: 'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf',
+      name: '海底撈 2025 年報',
+      rows: [
+        ['股東應佔淨利潤', ['4,049,824', '4,708,084', '4,499,080'], 15, false],
+        ['總資產', ['22,090,202', '22,781,257', '24,676,998'], 16, true],
+        ['經營活動現金淨額', ['5,664,189', '7,634,465'], 158, false],
+        ['購買物業及設備現金流出', ['-1,672,555', '-1,299,048'], 159, false]
+      ],
+      note: '集團合併數據，包括海外業務；現金流出以負數表示。'
+    },
+    {
+      id: 'business', url: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043001088.pdf',
+      name: '人瑞人才 2025 年報',
+      rows: [
+        ['股東應佔淨利潤（持續經營）', ['87,958', '50,725'], 188, false],
+        ['總資產', ['2,294,077', '2,651,049'], 191, true],
+        ['總負債', ['1,006,332', '1,232,165'], 192, true],
+        ['現金及現金等價物', ['635,637', '397,698'], 191, true],
+        ['銀行借款', ['292,282', '455,616'], 192, true],
+        ['經營活動現金淨額', ['-44,898', '-105,999'], 194, false],
+        ['購買物業及設備現金流出', ['-1,548', '-8,616'], 194, false]
+      ],
+      note: '集團合併；2025 年出售部分業務，損益為持續經營，現金流亦包括終止經營業務，年度間範圍不同。2024 年持續經營比較數已重列。'
+    }
+  ];
+  for (const report of reports) {
+    const company = window.chinaIndustryCases[report.id];
+    if (!company) continue;
+    for (const [label, values, page, atYearEnd] of report.rows) {
+      values.forEach((value, index) => {
+        const period = `${2025 - index} 年${atYearEnd ? '末' : '度'}`;
+        if (company.financials.some(row => row.label === label && row.period === period)) return;
+        company.financials.push({label, period, value, unit: '千人民幣元', sourceUrl: `${report.url}#page=${page + 1}`,
+          sourceLabel: `${report.name}第 ${page} 頁`, note: report.note});
+      });
+    }
+  }
+})();
+
+// 中國移動 2025 年報補充的兩年合併數據，年報變動仍須人工核對。
+(() => {
+  const company = window.chinaIndustryCases.information;
+  const sourceUrl = 'https://static.cninfo.com.cn/finalpage/2026-03-27/1225036280.PDF';
+  const rows = [
+    ['主營業務收入', ['895,530', '889,468'], '2025 年報第 17 頁', '包括通信、算力及智能服務；與其他業務收入同屬營業收入分項。'],
+    ['其他業務收入', ['154,657', '151,291'], '2025 年報第 17 頁', '主要為終端產品銷售；與主營業務收入為營業收入分項。'],
+    ['研發費用', ['29,253', '28,163'], '2025 年報第 18 頁', '集團合併研發費用；不等同所有科技投資。'],
+    ['職工薪酬費用', ['158,327', '156,131'], '2025 年報第 168 頁', '按性質列示的營業成本、銷售、管理及研發費用內職工薪酬，含工會及教育經費；不是平均薪金。'],
+    ['購建長期資產現金流出', ['-156,951', '-155,979'], '2025 年報第 89 頁', '固定資產、無形資產及其他長期資產的現金付款；負數代表流出。'],
+    ['總負債', ['695,331', '711,588'], '2025 年報第 20 頁', '集團合併年末總負債，不等於銀行借款。', true]
+  ];
+  for (const [label, values, page, note, atYearEnd] of rows) {
+    values.forEach((value, index) => {
+      const period = `${2025 - index} 年${atYearEnd ? '末' : '度'}`;
+      if (company.financials.some(row => row.label === label && row.period === period)) return;
+      company.financials.push({label, period, value, unit: '百萬人民幣元', sourceUrl, sourceLabel: `中國移動 ${page}`, note});
+    });
+  }
+  const addIfMissing = row => {
+    if (!company.financials.some(item => item.label === row.label && item.period === row.period)) company.financials.push(row);
+  };
+  addIfMissing({label: '年末員工人數（約）', period: '2025 年末', value: '46', unit: '萬人', sourceUrl, sourceLabel: '中國移動 2025 年報第 3 頁', note: '集團員工總數；公司四捨五入公布。'});
+  const esg = 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602036_c.pdf#page=50';
+  ['35.21', '34.36', '35.49'].forEach((value, index) => addIfMissing({
+    label: '範圍一及二溫室氣體排放（非財務）', period: `${2025 - index} 年度`, value,
+    unit: '百萬噸二氧化碳當量', sourceUrl: esg, sourceLabel: '中國移動 2025 年可持續發展報告',
+    note: '公司披露綠電未抵扣數字，核算的氣體只有二氧化碳，不包括範圍三；與其他企業的排放邊界不同。'
+  }));
+})();

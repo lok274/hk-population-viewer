@@ -68,6 +68,10 @@
         ['生產力與商務流程分部收入', [139996, 120810, 106820]],
         ['智能雲端分部收入', [137791, 106265, 87464]],
         ['個人電腦分部收入', [54052, 54649, 50838]],
+        ['美國客戶地區收入', [170794, 144546, 124704]],
+        ['其他國家客戶地區收入', [161045, 137178, 120418]],
+        ['一年內到期長期債務', [9227, 2999], true],
+        ['長期債務', [31067, 40152], true],
         ['總資產', [758376, 619003], true],
         ['總負債', [315989, 275524], true],
         ['現金及現金等價物', [20935, 30242], true],
@@ -90,11 +94,19 @@
       values.forEach((value, index) => company.financials.push({
         label, period: pointInTime ? `${item.years[index]} 財政期末` : `截至 ${item.years[index]} 的財政年度`,
         value: value.toLocaleString('en-US'), unit: unit || '百萬美元', sourceUrl: item.url, sourceLabel: '官方合併年報',
-        note: label.includes('流出') ? '負數表示現金流出；集團合併，可能包含海外業務。' : label.includes('分部') ? '2026 年報採用的分部；之後公司可能調整分類。全球集團。' : '集團合併，可能包含海外業務。'
+        note: label.includes('流出') ? '負數表示現金流出；集團合併，可能包含海外業務。' : label.includes('客戶地區') ? '按客戶地區分類；美國包括部分無法判定地區的設備製造商及跨國客戶，不等於美國境內全部實際銷售。' : label.includes('分部') ? '2026 年報採用的分部；之後公司可能調整分類。全球集團。' : '集團合併，可能包含海外業務。'
       }));
     }
   }
 })();
+
+// 環境數據取自公司永續報告，並非財務報表數字。
+window.usIndustryCases?.information?.financials?.push({
+  label: '集團溫室氣體排放按年變動（非財務）', period: '截至 2025-06-30 的財政年度',
+  value: '+25', unit: '%', sourceUrl: 'https://blogs.microsoft.com/on-the-issues/2026/07/09/responsibly-building-the-ai-future/',
+  sourceLabel: '微軟 2026 年環境可持續發展報告說明',
+  note: '涵蓋範圍一、二及三，範圍二及三採市場基礎；與上一財年比較，並非排放總量。公司指出部分上升與數據中心擴張及停用部分可再生能源證書有關。'
+});
 
 ;(() => {
   const data = {

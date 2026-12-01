@@ -74,7 +74,7 @@ jobs:
           git push origin "HEAD:refs/heads/$branch"
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title '核對美國生活負擔數據更新' \
-            --body '候選資料來自美國人口普查局 ACS 五年期詳細表。請核對調查期間、收入幣值、住戶及貧窮統計範圍、租金分母、數據修訂及原始來源；來源失敗時保留上次可用數值，詳見工作流記錄。'
+            --body '候選資料來自美國人口普查局 ACS 五年期詳細表。請核對調查期間、收入幣值及基尼系數、貧窮人口和住屋分母、醫療保險、網絡、通勤、教育及工作範圍、數據修訂及原始來源；來源失敗時保留上次可用數值，詳見工作流記錄。'
       - name: Report unavailable sources
         if: steps.refresh.outputs.source_failed == 'true'
         run: |

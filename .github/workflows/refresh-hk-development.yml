@@ -1,0 +1,76 @@
+name: Refresh Hong Kong development indicators
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-hk-development.yml'
+      - 'scripts/update_hk_development.py'
+  schedule:
+    - cron: '43 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [income, work, population, health, access, finance, spending, internet, water, education]
+    concurrency:
+      group: hk-development-${{ matrix.topic }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Read and validate official data
+        id: refresh
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          python scripts/update_hk_development.py --topic "$TOPIC" --write
+          if ! git diff --quiet -- "dist/hk-detail-$TOPIC.js"; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: hk-development-${{ matrix.topic }}
+          path: dist/hk-detail-${{ matrix.topic }}.js
+          if-no-files-found: error
+      - name: Create review PR
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq ".[] | select(.headRefName | startswith(\"automation/hk-development-$TOPIC/\")) | .url")
+          if [[ -n "$existing" ]]; then
+            printf 'A review PR already exists: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/hk-development-$TOPIC/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "dist/hk-detail-$TOPIC.js"
+          git commit -m "Refresh Hong Kong $TOPIC data"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title "Review Hong Kong $TOPIC observations" \
+            --body 'Review the official source, period, scope, unit and revisions before merging. If a source fails the existing snapshot remains unchanged.'

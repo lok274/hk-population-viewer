@@ -275,6 +275,28 @@ def extract(group, year, url, html):
             ('public-libraries', r'全国共有公共图书馆' + NUMBER + r'个', 100000),
             ('domestic-trips', r'全年国内出游' + NUMBER + r'亿人次', 1000),
         ],
+        'development-detail': [
+            ('pension-workers', r'参加城镇职工基本养老保险人数' + NUMBER + r'万人', 200000),
+            ('pension-residents', r'参加城乡居民基本养老保险人数' + NUMBER + r'万人', 200000),
+            ('unemployment-insurance', r'参加失业保险人数' + NUMBER + r'万人', 200000),
+            ('migrant-income', r'全国农民工人均月收入' + NUMBER + r'元', 1000000),
+            ('dibao-urban', r'全国共有' + NUMBER + r'万人享受城市最低生活保障', 200000),
+            ('dibao-rural', r'万人享受城市最低生活保障，' + NUMBER + r'万人享受农村最低生活保障', 200000),
+            ('hospital-public', r'在医院中有公立医院' + NUMBER + r'万个', 1000),
+            ('hospital-private', r'公立医院\d+(?:\.\d+)?万个，民营医院' + NUMBER + r'万个', 1000),
+            ('village-health-stations', r'村卫生室' + NUMBER + r'万个', 1000),
+            ('fixed-broadband', r'固定互联网宽带接入用户' + NUMBER + r'万户', 1000000),
+            ('base-stations-5g', r'5G基站' + NUMBER + r'万个', 100000),
+            ('internet-national', r'互联网普及率为' + NUMBER + r'%[，,]其中农村地区互联网普及率', 100),
+            ('internet-rural', r'其中农村地区互联网普及率为' + NUMBER + r'%', 100),
+            ('fiscal-tax-revenue', r'其中税收收入' + NUMBER + r'亿元', 10000000),
+            ('capacity-thermal', r'火电装机容量' + NUMBER + r'万千瓦', 10000000),
+            ('capacity-hydro', r'水电装机容量' + NUMBER + r'万千瓦', 10000000),
+            ('capacity-nuclear', r'核电装机容量' + NUMBER + r'万千瓦', 10000000),
+            ('capacity-wind', r'风电装机容量' + NUMBER + r'万千瓦', 10000000),
+            ('capacity-solar', r'太阳能发电装机容量' + NUMBER + r'万千瓦', 10000000),
+        ],
+        'development-prices': [],
     }
     result = []
     for field, expression, upper in fields[group]:
@@ -302,6 +324,21 @@ def extract(group, year, url, html):
         if len(values) != 1 or not -100 < float(next(iter(values))) < 100:
             raise ValueError('Annual CPI table value missing or conflicting')
         result.append({'id': 'cpi-annual', 'value': float(values.pop()), 'period': str(year), 'status': '初步數字', 'sourceUrl': url})
+    if group == 'development-prices':
+        if not re.search(rf'表\d+{year}年居民消费价格比上年涨跌幅度', text):
+            raise ValueError('Annual CPI category table missing')
+        for key, label in [('cpi-food-annual', '食品烟酒'), ('cpi-clothing-annual', '衣着'),
+                           ('cpi-housing-annual', '居住'), ('cpi-household-annual', '生活用品及服务'),
+                           ('cpi-transport-annual', '交通通信'), ('cpi-education-annual', '教育文化娱乐'),
+                           ('cpi-health-annual', '医疗保健'), ('cpi-other-annual', '其他用品及服务')]:
+            def normalized(cell):
+                return re.sub(r'\[\d+\]', '', re.sub(r'^其中：', '', cell))
+            values = {row[1] for row in parser.rows if len(row) == 4 and normalized(row[0]) == label
+                      and re.fullmatch(r'-?\d+(?:\.\d+)?', row[1])}
+            if len(values) != 1 or not -100 < float(next(iter(values))) < 100:
+                raise ValueError(f'Annual CPI category missing or conflicting: {label}')
+            result.append({'id': key, 'value': float(values.pop()), 'period': str(year),
+                           'status': '初步數字', 'sourceUrl': url})
     if group == 'transport':
         if not re.search(rf'表\d+{year}年各种运输方式完成旅客运输量及其增长速度', text):
             raise ValueError('Passenger transport table title/year missing')
@@ -316,7 +353,7 @@ def extract(group, year, url, html):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--json', action='store_true', required=True)
-    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final'])
+    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'development-detail', 'development-prices', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final'])
     parser.add_argument('--previous-url', help='Last reviewed official research bulletin URL, for index fallback')
     args = parser.parse_args()
     if args.group.endswith('-final'):
