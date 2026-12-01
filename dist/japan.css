@@ -20,3 +20,8 @@
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-stat { color: #9be7bd; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .china-metadata { color: #c1d7c9; }
 }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .society-card details { color: #e7f4eb; color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-card details { color: #e7f4eb; color-scheme: dark; }
+}
