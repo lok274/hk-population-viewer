@@ -1,0 +1,89 @@
+name: Refresh Southeast Asia labour surveys
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-southeast-asia-labour.yml'
+      - 'scripts/update_southeast_asia_labour.py'
+      - 'dist/southeast-asia-labour-snapshot.js'
+  schedule:
+    - cron: '22 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-southeast-asia-labour
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check ILOSTAT survey data
+        id: refresh
+        run: |
+          set +e
+          python scripts/update_southeast_asia_labour.py --write
+          result=$?
+          set -e
+          if ! git diff --quiet -- dist/southeast-asia-labour-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ $result -ne 0 ]]; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: southeast-asia-labour-snapshot
+          path: dist/southeast-asia-labour-snapshot.js
+          if-no-files-found: error
+      - name: Propose data update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.ref | startswith("automation/southeast-asia-labour/")) | .html_url'); then
+            echo '::error::Unable to check existing PRs; candidate retained as artifact.'
+            exit 1
+          fi
+          if [[ -n "$existing" ]]; then
+            printf 'A Southeast Asia labour PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/southeast-asia-labour/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/southeast-asia-labour-snapshot.js
+          git commit -m 'Refresh Southeast Asia labour survey data'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對東南亞工資與工時資料更新' \
+            --body '資料來自 ILOSTAT 公開檔案，請核對原始調查來源、期間、幣種、統計對象、註記、狀態與修訂後再合併。不同調查分開呈列；來源失敗或已發布值消失時保留舊系列並報錯。'; then
+            echo '::error::無法建立待審 PR；候選保留於 artifact。'
+            exit 1
+          fi
+      - name: Report source errors
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::ILOSTAT 來源失敗或已發布值消失；受影響資料保留舊值。'
+          exit 1
