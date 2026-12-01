@@ -95,6 +95,7 @@
 ## 生活負擔與健康資料
 
 - 維護香港、美國或中國的收入、住屋及新增健康指標時，先讀 [生活資料更新說明](scripts/README-living.md)，依各來源的統計對象、期間及修訂規則核對；自動更新只提出待審 PR。
+- 香港細分指標的來源、更新方式和人工維護項目見 [香港發展資料說明](scripts/README-hk-development.md)；中國新增指標及財政決算限制見 [中國發展資料說明](scripts/README-china-development.md)。
 
 ## GitHub Pages 發佈
 

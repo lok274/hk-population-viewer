@@ -5,6 +5,10 @@ const regions = [
     topics: [
       ['生活負擔', './hk-living.html', '收入 住屋 居住 開支 負擔'],
       ['住戶收入', './hk-living.html#income', '收入 中位數 房屋'],
+      ['收入分布', './hk-living.html#distribution', '收入分布 家庭住戶'],
+      ['歷史租金與收入', './hk-living.html#rent-burden', '住房 住屋 租金 收入 比率 負擔'],
+      ['歷史貧窮線', './hk-living.html#poverty', '貧窮 收入 歷史'],
+      ['工作時數與教育', './hk-living.html#work', '工作 工時 教育 勞動'],
       ['住屋開支', './hk-living.html#housing', '住屋 居住 開支'],
       ['公共衛生', './hk-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './hk-society.html#transport', '交通 運輸 基建'],
@@ -41,6 +45,8 @@ const regions = [
     topics: [
       ['生活負擔', './china-living.html', '收入 住屋 居住 消費 負擔'],
       ['住戶收入', './china-living.html#income', '收入 五等份'],
+      ['收入來源與城鄉收入', './china-living.html#income-sources', '收入 工資 經營 城鄉'],
+      ['居民消費構成', './china-living.html#consumption', '消費 開支 城鄉'],
       ['居住消費', './china-living.html#housing', '居住 消費 開支'],
       ['中國內地概覽', './china.html', '中國 內地 大陸 人口 經濟 社會'],
       ['中國行業總覽', './china-industry.html', '中國 行業 產業 製造 農業 工資 企業'],
@@ -61,8 +67,12 @@ const regions = [
     topics: [
       ['生活負擔', './us-living.html', '收入 貧窮 住屋 租金 負擔'],
       ['住戶收入', './us-living.html#income', '收入 中位數'],
+      ['收入差距', './us-living.html#inequality', '基尼 收入 不平等'],
       ['貧窮', './us-living.html#poverty', '貧窮 貧困'],
       ['住屋負擔', './us-living.html#housing', '住屋 租金 收入 開支'],
+      ['醫療保險保障', './us-living.html#health', '健康 醫療 保險'],
+      ['教育與工作', './us-living.html#work', '教育 失業 全職'],
+      ['網絡與通勤', './us-living.html#infrastructure', '網絡 寬頻 通勤 交通'],
       ['公共衛生', './us-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './us-society.html#transport', '交通 運輸 基建'],
       ['公共安全', './us-society.html#safety', '罪案 安全'],

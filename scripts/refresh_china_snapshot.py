@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
     ('population', 'update_china_population_detail.py', None),
     *[(f'economy-{group}', 'update_china_economy.py', group) for group in ('annual', 'quarter', 'monthly', 'price', 'income')],
-    *[(f'society-{group}', 'update_china_society.py', group) for group in ('education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final')],
+    *[(f'society-{group}', 'update_china_society.py', group) for group in ('education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'development-detail', 'development-prices', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final')],
     ('society-health-final', 'update_china_health.py', None),
 ]
 

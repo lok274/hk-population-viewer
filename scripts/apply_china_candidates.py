@@ -26,12 +26,17 @@ GROUPS = (
     {'rd-basic', 'rd-applied', 'rd-experimental'}, {'rd-business', 'rd-government', 'rd-universities'},
     {'doctors', 'nurses'}, {'coal-share', 'clean-energy-share'},
     {'fiscal-revenue', 'fiscal-expenditure'},
+    {'pension-workers', 'pension-residents'}, {'dibao-urban', 'dibao-rural'},
+    {'hospital-public', 'hospital-private'}, {'internet-national', 'internet-rural'},
+    {'capacity-thermal', 'capacity-hydro', 'capacity-nuclear', 'capacity-wind', 'capacity-solar'},
     {'rail-passengers', 'road-passengers', 'water-passengers', 'air-passengers'},
 )
 MONTHLY = {'urban-unemployment', 'exports', 'imports', 'cpi', 'cpi-core'}
 QUARTERLY = {'gdp-quarter-growth', 'gdp-quarter', 'primary-gdp', 'secondary-gdp', 'tertiary-gdp'}
 INCOME = {'income-national', 'income-urban', 'income-rural', 'income-median'}
-SIGNED = {'gdp-annual-growth', 'gdp-quarter-growth', 'cpi', 'cpi-core', 'cpi-annual'}
+SIGNED = {'gdp-annual-growth', 'gdp-quarter-growth', 'cpi', 'cpi-core', 'cpi-annual',
+          'cpi-food-annual', 'cpi-clothing-annual', 'cpi-housing-annual', 'cpi-household-annual',
+          'cpi-transport-annual', 'cpi-education-annual', 'cpi-health-annual', 'cpi-other-annual'}
 POPULATION_SAMPLE = {'sample-households', 'sample-household-size', 'sample-university',
                      'sample-high-school', 'sample-junior-school', 'sample-primary-school'}
 FIELD = r"(?:'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|[-A-Za-z0-9_.]+)"

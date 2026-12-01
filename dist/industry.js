@@ -89,11 +89,11 @@ function renderBusiness(item) {
 }
 
 function renderCaseTable(item) {
-  return `<div class="industry-table-wrap" role="region" aria-label="${escapeHtml(item.entity)}三年財務資料，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(item.entity)} · 原報告三個完整財政年度</caption><thead><tr><th scope="col">指標</th>${item.fiscalYears.map(year => `<th scope="col">${escapeHtml(year.label)}<small>${escapeHtml(year.start)} 至 ${escapeHtml(year.end)}</small></th>`).join('')}</tr></thead><tbody>${item.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}<small>${escapeHtml(moneyUnit(metric))}</small></th>${metric.observations.map(observation => `<td>${observation.value === null ? '未披露' : escapeHtml(number(observation.value))}<small>${escapeHtml(readable(observation.status))}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="industry-table-wrap" role="region" aria-label="${escapeHtml(item.entity)}三年財務及營運資料，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(item.entity)} · 原報告三個完整財政年度</caption><thead><tr><th scope="col">指標</th>${item.fiscalYears.map(year => `<th scope="col">${escapeHtml(year.label)}<small>${escapeHtml(year.start)} 至 ${escapeHtml(year.end)}</small></th>`).join('')}</tr></thead><tbody>${item.metrics.map(metric => `<tr><th scope="row">${escapeHtml(metric.label)}<small>${escapeHtml(moneyUnit(metric))}</small></th>${metric.observations.map(observation => `<td>${observation.value === null ? '未披露' : escapeHtml(number(observation.value))}<small>${escapeHtml(readable(observation.status))}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function caseDetails(item) {
-  return `<details class="industry-details"><summary>核對各年原值、計算方式、頁碼與來源</summary><div class="industry-table-wrap" role="region" aria-label="${escapeHtml(item.entity)}詳細來源，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(item.entity)} · 財務數據來源</caption><thead><tr><th scope="col">原報告項目</th><th scope="col">年度與原值</th><th scope="col">範圍與狀態</th><th scope="col">精確來源</th></tr></thead><tbody>${item.metrics.flatMap(metric => metric.observations.map(observation => `<tr><th scope="row">${escapeHtml(metric.label)}<small>${escapeHtml(metric.originalLabel)} · ${escapeHtml(metric.basis)}</small></th><td>${escapeHtml(observation.year)} · ${observation.value === null ? '缺失' : escapeHtml(valueText(observation.value, moneyUnit(metric)))}${observation.formula ? `<small>計算：${escapeHtml(observation.formula)}</small>` : ''}</td><td>${escapeHtml(observation.scope)}<small>${escapeHtml(readable(observation.status))} · ${escapeHtml(observation.restatement ?? '')}</small>${observation.reason ? `<small>${escapeHtml(observation.reason)}</small>` : ''}${observation.auditCaveat ? `<small>${escapeHtml(observation.auditCaveat)}</small>` : ''}</td><td>${refs([observation.citation])}</td></tr>`)).join('')}</tbody></table></div></details>`;
+  return `<details class="industry-details"><summary>核對各年原值、計算方式、頁碼與來源</summary><div class="industry-table-wrap" role="region" aria-label="${escapeHtml(item.entity)}詳細來源，可橫向捲動" tabindex="0"><table><caption>${escapeHtml(item.entity)} · 財務及營運數據來源</caption><thead><tr><th scope="col">原報告項目</th><th scope="col">年度與原值</th><th scope="col">範圍與狀態</th><th scope="col">精確來源</th></tr></thead><tbody>${item.metrics.flatMap(metric => metric.observations.map(observation => `<tr><th scope="row">${escapeHtml(metric.label)}<small>${escapeHtml(metric.originalLabel)} · ${escapeHtml(metric.basis)}</small></th><td>${escapeHtml(observation.year)} · ${observation.value === null ? '缺失' : escapeHtml(valueText(observation.value, moneyUnit(metric)))}${observation.formula ? `<small>計算：${escapeHtml(observation.formula)}</small>` : ''}</td><td>${escapeHtml(observation.scope)}<small>${escapeHtml(readable(observation.status))} · ${escapeHtml(observation.restatement ?? '')}</small>${observation.reason ? `<small>${escapeHtml(observation.reason)}</small>` : ''}${observation.auditCaveat ? `<small>${escapeHtml(observation.auditCaveat)}</small>` : ''}</td><td>${refs([observation.citation])}</td></tr>`)).join('')}</tbody></table></div></details>`;
 }
 
 function caseBars(item) {
@@ -163,7 +163,7 @@ async function selectFromHash() {
   focusAfterSelection = false;
 }
 
-import('./industry-data.js?v=20261201-financials').then(module => {
+import('./industry-data.js?v=20261201-development').then(module => {
   ({ catalogue, loadIndustry } = module);
   document.querySelector('.skip-link').addEventListener('click', event => {
     event.preventDefault();

@@ -1358,6 +1358,12 @@ export default {
           "title": "HSBC Holdings plc Annual Report and Accounts 2025",
           "url": "https://www.hsbc.com/-/files/hsbc/investors/hsbc-results/2025/annual/pdfs/hsbc-holdings-plc/260225-annual-report-and-accounts-2025.pdf?download=1",
           "publicationDate": "2026-02-25"
+        },
+        {
+          "id": "hsbc2025esg",
+          "title": "HSBC ESG Data Pack 2025",
+          "url": "https://www.hsbc.com/-/files/hsbc/investors/hsbc-results/2025/annual/pdfs/hsbc-holdings-plc/260225-esg-datapack-2025.pdf",
+          "publicationDate": "2026-02-25"
         }
       ],
       "business": {
@@ -1927,6 +1933,136 @@ export default {
               "printedPage": "268",
               "pdfPage": 270,
               "table": "Consolidated statement of cash flows"
+            }
+          ]
+        },
+        {
+          "key": "hongKongSegmentRevenue",
+          "label": "香港業務分部收入（固定匯率）",
+          "originalLabel": "Hong Kong business segment revenue, constant currency",
+          "unit": "百萬美元",
+          "currency": "USD",
+          "scale": 1000000,
+          "basis": "2025 年報固定匯率分部比較；不同於集團合併結果及法定列報匯率。",
+          "observations": [
+            {
+              "year": "2023",
+              "value": 14532,
+              "status": "管理層分部數據，固定匯率基準",
+              "restatement": "按 2025 年報所列固定匯率比較口徑",
+              "scope": "香港業務分部包括滙豐香港及恒生的零售銀行、財富及商業銀行；並非全部全球業務。",
+              "sourceId": "hsbc2025",
+              "printedPage": "16",
+              "pdfPage": 18,
+              "table": "Hong Kong business segment results — constant currency"
+            },
+            {
+              "year": "2024",
+              "value": 15047,
+              "status": "管理層分部數據，固定匯率基準",
+              "restatement": "按 2025 年報所列固定匯率比較口徑",
+              "scope": "香港業務分部包括滙豐香港及恒生的零售銀行、財富及商業銀行；並非全部全球業務。",
+              "sourceId": "hsbc2025",
+              "printedPage": "16",
+              "pdfPage": 18,
+              "table": "Hong Kong business segment results — constant currency"
+            },
+            {
+              "year": "2025",
+              "value": 15878,
+              "status": "管理層分部數據，固定匯率基準",
+              "restatement": "按 2025 年報所列固定匯率比較口徑",
+              "scope": "香港業務分部包括滙豐香港及恒生的零售銀行、財富及商業銀行；並非全部全球業務。",
+              "sourceId": "hsbc2025",
+              "printedPage": "16",
+              "pdfPage": 18,
+              "table": "Hong Kong business segment results — constant currency"
+            }
+          ]
+        },
+        {
+          "key": "hongKongSegmentProfit",
+          "label": "香港業務分部稅前利潤（固定匯率）",
+          "originalLabel": "Hong Kong business segment profit before tax, constant currency",
+          "unit": "百萬美元",
+          "currency": "USD",
+          "scale": 1000000,
+          "basis": "2025 年報固定匯率分部比較；不同於集團合併結果及法定列報匯率。",
+          "observations": [
+            {
+              "year": "2023",
+              "value": 8524,
+              "status": "管理層分部數據，固定匯率基準",
+              "restatement": "按 2025 年報所列固定匯率比較口徑",
+              "scope": "香港業務分部包括滙豐香港及恒生的零售銀行、財富及商業銀行；並非全部全球業務。",
+              "sourceId": "hsbc2025",
+              "printedPage": "16",
+              "pdfPage": 18,
+              "table": "Hong Kong business segment results — constant currency"
+            },
+            {
+              "year": "2024",
+              "value": 9129,
+              "status": "管理層分部數據，固定匯率基準",
+              "restatement": "按 2025 年報所列固定匯率比較口徑",
+              "scope": "香港業務分部包括滙豐香港及恒生的零售銀行、財富及商業銀行；並非全部全球業務。",
+              "sourceId": "hsbc2025",
+              "printedPage": "16",
+              "pdfPage": 18,
+              "table": "Hong Kong business segment results — constant currency"
+            },
+            {
+              "year": "2025",
+              "value": 9576,
+              "status": "管理層分部數據，固定匯率基準",
+              "restatement": "按 2025 年報所列固定匯率比較口徑",
+              "scope": "香港業務分部包括滙豐香港及恒生的零售銀行、財富及商業銀行；並非全部全球業務。",
+              "sourceId": "hsbc2025",
+              "printedPage": "16",
+              "pdfPage": 18,
+              "table": "Hong Kong business segment results — constant currency"
+            }
+          ]
+        },
+        {
+          "key": "selectedOperatingEmissions",
+          "label": "營運及選定供應鏈溫室氣體排放（非財務）",
+          "originalLabel": "Operational and selected supply chain greenhouse gas emissions",
+          "unit": "噸二氧化碳當量",
+          "basis": "範圍二採市場基礎；範圍三只包括採購、資本貨品和商務旅程，不是完整企業碳足跡。",
+          "observations": [
+            {
+              "year": "2023",
+              "value": 1297590,
+              "status": "公司永續報告披露",
+              "restatement": "以 2025 ESG 資料集所列比較數為準",
+              "scope": "全球集團營運及供應鏈；涵蓋範圍一、範圍二（市場基礎）及範圍三第 1、2、6 類，不含融資排放及其他範圍三類別。",
+              "sourceId": "hsbc2025esg",
+              "printedPage": "10",
+              "pdfPage": 12,
+              "table": "Operational and supply chain greenhouse gas emissions"
+            },
+            {
+              "year": "2024",
+              "value": 1226693,
+              "status": "公司永續報告披露",
+              "restatement": "以 2025 ESG 資料集所列比較數為準",
+              "scope": "全球集團營運及供應鏈；涵蓋範圍一、範圍二（市場基礎）及範圍三第 1、2、6 類，不含融資排放及其他範圍三類別。",
+              "sourceId": "hsbc2025esg",
+              "printedPage": "10",
+              "pdfPage": 12,
+              "table": "Operational and supply chain greenhouse gas emissions"
+            },
+            {
+              "year": "2025",
+              "value": 1076917,
+              "status": "公司永續報告披露",
+              "restatement": "以 2025 ESG 資料集所列比較數為準",
+              "scope": "全球集團營運及供應鏈；涵蓋範圍一、範圍二（市場基礎）及範圍三第 1、2、6 類，不含融資排放及其他範圍三類別。",
+              "sourceId": "hsbc2025esg",
+              "printedPage": "10",
+              "pdfPage": 12,
+              "table": "Operational and supply chain greenhouse gas emissions"
             }
           ]
         },

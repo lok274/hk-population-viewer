@@ -11,8 +11,9 @@
     return;
   }
   document.getElementById('checked').textContent = `數據核對日期：${data.checkedAt}。各指標以各自統計期間為準。`;
-  for (const id of ['income', 'housing']) {
+  for (const id of ['income', 'housing', 'income-sources', 'consumption', 'regional-income', 'regional-spending']) {
     const item = data[id];
+    if (!item || !document.getElementById(id)) continue;
     if (!Array.isArray(item.rows) || !item.rows.length || item.rows.some(row => !Number.isFinite(row.value) || row.value < 0)) {
       document.getElementById('living-error').hidden = false;
       continue;

@@ -5,6 +5,7 @@ import csv
 from datetime import datetime, timezone
 from io import StringIO
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -16,7 +17,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'dist' / 'us-living-snapshot.js'
 PREFIX = 'window.US_LIVING_SNAPSHOT = '
-TABLES = ('B19001', 'B19013', 'B17001', 'B25070')
+TABLES = ('B19001', 'B19013', 'B17001', 'B25070', 'B19083', 'B25091', 'B27010', 'B28002', 'B08006', 'B23027', 'B23006')
 
 
 def fetch(url, limit, partial=False):
@@ -42,8 +43,8 @@ def read_table(year, table):
     row = rows[0]
     def estimate(index):
         key = f'{table}_E{index:03d}' if f'{table}_E001' in row else f'{table}_{index:03d}E'
-        value = int(row[key])
-        if value < 0:
+        value = float(row[key]) if table == 'B19083' else int(row[key])
+        if not math.isfinite(value) or value < 0:
             raise ValueError(f'{table} estimate {index} unavailable')
         return value
     return url, estimate
@@ -51,7 +52,7 @@ def read_table(year, table):
 
 def observation(year):
     tables = {table: read_table(year, table) for table in TABLES}
-    income, median, poverty, rent = (tables[t][1] for t in TABLES)
+    income, median, poverty, rent, gini, owner, health, internet, commute, work, education = (tables[t][1] for t in TABLES)
     bands = [income(i) for i in range(2, 18)]
     rent_bands = [rent(i) for i in range(2, 12)]
     if income(1) <= 0 or sum(bands) != income(1):
@@ -60,6 +61,40 @@ def observation(year):
         raise ValueError('Invalid poverty universe')
     if rent(1) <= 0 or sum(rent_bands) != rent(1) or rent(1) <= rent(11):
         raise ValueError('Invalid rental groups')
+    if not 0 <= gini(1) <= 1:
+        raise ValueError('Invalid Gini index')
+    def poverty_group(below, above):
+        count = sum(poverty(i) for i in below)
+        universe = count + sum(poverty(i) for i in above)
+        if universe <= 0 or count > universe:
+            raise ValueError('Invalid poverty age group')
+        return {'below': count, 'universe': universe}
+    poverty_ages = [poverty_group(list(range(4, 10)) + list(range(18, 24)), list(range(33, 39)) + list(range(47, 53))),
+                    poverty_group([15,16,29,30], [44,45,58,59])]
+    owners = []
+    for total, excluded, first in [(2, 12, 8), (13, 23, 19)]:
+        eligible = owner(total) - owner(excluded)
+        burdened = sum(owner(i) for i in range(first, first + 4))
+        if not 0 <= burdened <= eligible or eligible <= 0:
+            raise ValueError('Invalid homeowner costs')
+        owners.append({'total': owner(total), 'notComputed': owner(excluded), 'burdened': burdened})
+    if owner(2) + owner(13) != owner(1):
+        raise ValueError('Owner groups do not sum')
+    ages = [(2,17),(18,33),(34,50),(51,66)]
+    health_groups = [{'total': health(total), 'uninsured': health(uninsured)} for total, uninsured in ages]
+    if sum(group['total'] for group in health_groups) != health(1) or any(not 0 <= group['uninsured'] <= group['total'] for group in health_groups):
+        raise ValueError('Invalid health coverage groups')
+    if not 0 <= internet(4) <= internet(2) <= internet(1) or internet(2) + internet(12) + internet(13) != internet(1):
+        raise ValueError('Invalid household Internet groups')
+    transport = [commute(i) for i in [3,4,8,14,15,16,17]]
+    if sum(transport) != commute(1):
+        raise ValueError('Invalid commuting groups')
+    work_groups = [{'total': work(total), 'fullYearFullTime': work(full)} for total, full in [(3,4),(8,9),(13,14),(18,19),(23,24),(28,29),(33,34)]]
+    education_groups = [{'labourForce': education(total), 'unemployed': education(unemployed)} for total, unemployed in [(5,7),(12,14),(19,21),(26,28)]]
+    if any(not 0 <= item['fullYearFullTime'] <= item['total'] or item['total'] <= 0 for item in work_groups):
+        raise ValueError('Invalid work experience groups')
+    if any(not 0 <= item['unemployed'] <= item['labourForce'] or item['labourForce'] <= 0 for item in education_groups):
+        raise ValueError('Invalid education employment groups')
     return {
         'year': year, 'period': f'{year - 4}–{year}',
         'sources': {table: tables[table][0] for table in TABLES},
@@ -68,6 +103,11 @@ def observation(year):
         'renterTotal': rent(1), 'renterNotComputed': rent(11),
         'renterBurdened': sum(rent(i) for i in range(7, 11)),
         'renterSeverelyBurdened': rent(10),
+        'gini': gini(1), 'povertyAges': poverty_ages, 'owners': owners,
+        'healthTotal': health(1), 'healthGroups': health_groups,
+        'internet': {'total': internet(1), 'broadband': internet(4), 'noAccess': internet(13)},
+        'commute': {'total': commute(1), 'groups': transport},
+        'workGroups': work_groups, 'educationGroups': education_groups,
     }
 
 
