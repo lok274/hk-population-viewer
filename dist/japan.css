@@ -1,0 +1,10 @@
+.japan-chart { display: grid; gap: .35rem; margin: 1rem 0; }
+.japan-row { display: grid; grid-template-columns: 5.8rem minmax(4rem, 1fr) auto; gap: .5rem; align-items: center; font-size: .85rem; }
+.japan-track { height: .65rem; position: relative; background: color-mix(in srgb, currentColor 10%, transparent); border-radius: .4rem; overflow: hidden; }
+.japan-track.signed::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: currentColor; }
+.japan-fill { position: absolute; top: 0; bottom: 0; background: #248570; border-radius: .4rem; }
+.japan-table-wrap { overflow: auto; max-width: 100%; }
+.japan-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
+.japan-table caption { text-align: left; font-weight: bold; margin-block: .6rem; }
+.japan-table th, .japan-table td { padding: .45rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); vertical-align: top; }
+.japan-table-wrap:focus-visible { outline: 3px solid #258c75; outline-offset: 3px; }

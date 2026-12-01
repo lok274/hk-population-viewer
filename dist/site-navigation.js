@@ -104,6 +104,22 @@ const regions = [
       ['工業與生產力', './us-economy.html#production', '工業 生產 製造 採礦 公用事業'],
       ['聯邦財政', './us-economy.html#fiscal', '債務 赤字 所得稅 收入 社會保險']
     ]
+  },
+  {
+    id: 'jp', label: '日本', english: 'Japan', summary: '人口、經濟及社會數據', href: './japan.html',
+    map: {longitude: 138, latitude: 36, shape: 'JPN'},
+    topics: [
+      ['日本概覽', './japan.html', '日本 全國 人口 經濟 社會 Japan'],
+      ['日本人口', './japan.html#population', '人口 年齡 性別'],
+      ['日本經濟', './japan.html#economy', 'GDP 物價 就業 失業'],
+      ['日本民生', './japan.html#living', '收入 消費 住屋'],
+      ['日本教育', './japan.html#education', '學校 學生'],
+      ['日本健康', './japan.html#health', '醫療 衛生'],
+      ['日本環境', './japan.html#environment', '氣候 能源'],
+      ['日本科技', './japan.html#technology', '研發 技術'],
+      ['日本文化', './japan.html#culture', '文化 出行'],
+      ['日本安全', './japan.html#safety', '公共安全']
+    ]
   }
 ];
 
@@ -119,7 +135,8 @@ const modules = {
     ['教育與科技', './us-education-technology.html'],
     ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
-  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']]
+  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
+  jp: [['日本概覽', './japan.html']]
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
