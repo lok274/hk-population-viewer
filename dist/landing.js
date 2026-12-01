@@ -68,6 +68,18 @@ async function selectRegion(id) {
     link.setAttribute('aria-label', `選取${item.label}，查看摘要`);
   });
   try {
+    if (id === 'eu') {
+      const loading = document.createElement('p');
+      loading.textContent = '正在載入歐盟摘要…';
+      metrics.replaceChildren(loading);
+      const {euCore} = await import('./eu-core-snapshot.js');
+      if (selectedVersion !== selectionVersion) return;
+      const items = euCore.topics.flatMap(topic => topic.items);
+      const cards = ['population', 'gdp', 'unemployment'].map(key => items.find(item => item.id === key)).filter(item => item && item.value !== null).map(item => metric(item.label, `${number.format(item.value)} ${item.unit}`, `${item.period} · ${item.status}`, item.sourceUrl));
+      if (!cards.length) throw new Error('EU summary unavailable');
+      metrics.replaceChildren(...cards);
+      return;
+    }
     if (id === 'jp') {
       const loading = document.createElement('p');
       loading.textContent = '正在載入日本摘要…';

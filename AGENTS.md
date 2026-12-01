@@ -105,6 +105,11 @@
 - 維護日本住戶收入、支出、住房及分配前讀取 [生活資料說明](scripts/README-japan-living.md)；維護人口、出生及家庭前讀取 [人口細分說明](scripts/README-japan-population-detail.md)；維護財政、債務及利率前讀取 [財政資料說明](scripts/README-japan-fiscal.md)。
 - 更新工作流只保存已驗證的候選並建立待審 PR；失敗來源保留舊值。企業報告為各公司全球合併數據，目前人工維護，不能當作日本國內行業產出。
 
+## 歐盟資料維護
+
+- 更新歐盟人口、經濟及歐元區利率前，先讀 [歐盟概覽資料說明](scripts/README-eu-core.md)。EU27_2020 固定 27 國與成員隨時間改變的歐元區是不同範圍；保留每個系列的期間、單位、官方旗標和缺值。
+- 重新下載受修訂的完整窗口，核對資料維度；來源異常時保留現有快照。更新工作流只建立待審 PR，由人審核後合併。
+
 ## GitHub Pages 發佈
 
 - 公開來源庫係 `lok274/hk-population-viewer`，網站係 `https://lok274.github.io/hk-population-viewer/`。來源改動合併到 `main` 後，由 GitHub 上現有的 Pages 工作流程發佈。

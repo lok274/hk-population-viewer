@@ -1,0 +1,11 @@
+/* Use the same dark contrast as the Japan data cards. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="eu"] .society-card { --surface: #1a3028; background: #1a3028; color: #e7f4eb; border-color: #38574a; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="eu"] .society-card a, :root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="eu"] .society-stat { color: #9be7bd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="eu"] .society-card details { color: #e7f4eb; color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="eu"] .china-metadata { color: #c1d7c9; }
+@media (prefers-color-scheme: dark) {
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="eu"] .society-card { --surface: #1a3028; background: #1a3028; color: #e7f4eb; border-color: #38574a; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="eu"] .society-card a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="eu"] .society-stat { color: #9be7bd; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="eu"] .society-card details { color: #e7f4eb; color-scheme: dark; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="eu"] .china-metadata { color: #c1d7c9; }
+}
