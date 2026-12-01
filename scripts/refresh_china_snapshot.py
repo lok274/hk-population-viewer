@@ -44,7 +44,9 @@ def collect(source):
     env = {**os.environ, 'PYTHONUTF8': '1'}
     for attempt in range(2):
         try:
-            result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', env=env, timeout=180)
+            # The provincial health bulletin is sometimes served slowly; both copies must be checked.
+            result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', env=env,
+                                    timeout=600 if name == 'society-health-final' else 180)
             if not result.returncode:
                 return name, result.stdout, None
             error = result.stderr.strip() or f'exit {result.returncode}'
