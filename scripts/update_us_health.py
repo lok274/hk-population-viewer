@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urljoin, urlsplit
 
 from update_society import bar_card, fetch, replace_card, stat_card
 
@@ -51,6 +52,23 @@ def infant_mortality():
     return '嬰兒死亡率', card, year
 
 
+def unmet_care():
+    page = fetch('https://portugues.cdc.gov/nchs/fastats/access-to-health-care.htm').decode('utf-8')
+    matches = re.findall(r'Percent of adults age 18 and older who failed to obtain needed medical care due to cost:\s*([\d.]+)%</li>\s*</ul>\s*<p>Source:\s*<a[^>]*href="([^"]+)"[^>]*>Early Release of Selected Estimates Based on Data From the (\d{4}) National Health Interview Survey', page, flags=re.I)
+    if len(matches) != 1:
+        raise ValueError('Unexpected CDC unmet medical care value or report')
+    raw, path, year = matches[0]
+    url = urljoin('https://www.cdc.gov', path)
+    parsed = urlsplit(url)
+    value = float(raw)
+    if parsed.scheme != 'https' or parsed.hostname != 'www.cdc.gov' or not parsed.path.startswith('/nchs/data/nhis/earlyrelease/') or not parsed.path.lower().endswith('.pdf') or not 0 <= value <= 100:
+        raise ValueError('Unexpected CDC report or percentage')
+    desc = f'{year} 年國家健康訪問調查初步估計 · 18 歲或以上非機構平民人口，回憶過去 12 個月因費用未取得所需醫療；有抽樣誤差，初步數字可能修訂。不包括所有非金錢原因造成的障礙。'
+    card = stat_card('因費用未取得所需醫療', f'{value:.1f}%', desc, year, url, 'CDC · 國家健康訪問調查初步報告')
+    print(f'CDC unmet medical care: year={year}; percent={value}')
+    return '因費用未取得所需醫療', card, year
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
@@ -59,7 +77,7 @@ def main():
     old = path.read_text(encoding='utf-8')
     new = old
     errors = []
-    for get_card in (life_expectancy, infant_mortality):
+    for get_card in (life_expectancy, infant_mortality, unmet_care):
         try:
             title, card, year = get_card()
             new = replace_card(new, title, card, year, '2024')

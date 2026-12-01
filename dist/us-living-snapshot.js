@@ -15,7 +15,11 @@ window.US_LIVING_SNAPSHOT = {
         "B28002": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b28002.dat",
         "B08006": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b08006.dat",
         "B23027": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b23027.dat",
-        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b23006.dat"
+        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b23006.dat",
+        "B19055": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b19055.dat",
+        "B19056": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b19056.dat",
+        "B19057": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b19057.dat",
+        "B22003": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b22003.dat"
       },
       "households": 124010992,
       "incomeBands": [
@@ -58,12 +62,14 @@ window.US_LIVING_SNAPSHOT = {
         {
           "total": 49759315,
           "notComputed": 234410,
-          "burdened": 13476120
+          "burdened": 13476120,
+          "severelyBurdened": 5311800
         },
         {
           "total": 30392846,
           "notComputed": 412289,
-          "burdened": 3979591
+          "burdened": 3979591,
+          "severelyBurdened": 1815818
         }
       ],
       "healthTotal": 324818565,
@@ -149,6 +155,24 @@ window.US_LIVING_SNAPSHOT = {
           "labourForce": 52263529,
           "unemployed": 1508468
         }
+      ],
+      "benefitGroups": [
+        {
+          "total": 124010992,
+          "received": 38585633
+        },
+        {
+          "total": 124010992,
+          "received": 6426771
+        },
+        {
+          "total": 124010992,
+          "received": 3248323
+        },
+        {
+          "total": 124010992,
+          "received": 14105231
+        }
       ]
     },
     {
@@ -165,7 +189,11 @@ window.US_LIVING_SNAPSHOT = {
         "B28002": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b28002.dat",
         "B08006": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b08006.dat",
         "B23027": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b23027.dat",
-        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b23006.dat"
+        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b23006.dat",
+        "B19055": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b19055.dat",
+        "B19056": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b19056.dat",
+        "B19057": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b19057.dat",
+        "B22003": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b22003.dat"
       },
       "households": 125736353,
       "incomeBands": [
@@ -208,12 +236,14 @@ window.US_LIVING_SNAPSHOT = {
         {
           "total": 50148459,
           "notComputed": 236321,
-          "burdened": 13624400
+          "burdened": 13624400,
+          "severelyBurdened": 5419588
         },
         {
           "total": 31349301,
           "notComputed": 433021,
-          "burdened": 4191593
+          "burdened": 4191593,
+          "severelyBurdened": 1957923
         }
       ],
       "healthTotal": 326147510,
@@ -299,6 +329,24 @@ window.US_LIVING_SNAPSHOT = {
           "labourForce": 53345478,
           "unemployed": 1485966
         }
+      ],
+      "benefitGroups": [
+        {
+          "total": 125736353,
+          "received": 39273890
+        },
+        {
+          "total": 125736353,
+          "received": 6457476
+        },
+        {
+          "total": 125736353,
+          "received": 3339152
+        },
+        {
+          "total": 125736353,
+          "received": 14486880
+        }
       ]
     },
     {
@@ -315,7 +363,11 @@ window.US_LIVING_SNAPSHOT = {
         "B28002": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b28002.dat",
         "B08006": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b08006.dat",
         "B23027": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b23027.dat",
-        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b23006.dat"
+        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b23006.dat",
+        "B19055": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b19055.dat",
+        "B19056": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b19056.dat",
+        "B19057": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b19057.dat",
+        "B22003": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b22003.dat"
       },
       "households": 127482865,
       "incomeBands": [
@@ -358,12 +410,14 @@ window.US_LIVING_SNAPSHOT = {
         {
           "total": 50718449,
           "notComputed": 243313,
-          "burdened": 13886916
+          "burdened": 13886916,
+          "severelyBurdened": 5576596
         },
         {
           "total": 32173588,
           "notComputed": 450615,
-          "burdened": 4391728
+          "burdened": 4391728,
+          "severelyBurdened": 2107768
         }
       ],
       "healthTotal": 327425278,
@@ -449,6 +503,24 @@ window.US_LIVING_SNAPSHOT = {
           "labourForce": 54772482,
           "unemployed": 1509173
         }
+      ],
+      "benefitGroups": [
+        {
+          "total": 127482865,
+          "received": 39740709
+        },
+        {
+          "total": 127482865,
+          "received": 6475002
+        },
+        {
+          "total": 127482865,
+          "received": 3403586
+        },
+        {
+          "total": 127482865,
+          "received": 15004950
+        }
       ]
     },
     {
@@ -465,7 +537,11 @@ window.US_LIVING_SNAPSHOT = {
         "B28002": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b28002.dat",
         "B08006": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08006.dat",
         "B23027": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23027.dat",
-        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23006.dat"
+        "B23006": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23006.dat",
+        "B19055": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19055.dat",
+        "B19056": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19056.dat",
+        "B19057": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19057.dat",
+        "B22003": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b22003.dat"
       },
       "households": 129227496,
       "incomeBands": [
@@ -508,12 +584,14 @@ window.US_LIVING_SNAPSHOT = {
         {
           "total": 51067639,
           "notComputed": 257507,
-          "burdened": 14279705
+          "burdened": 14279705,
+          "severelyBurdened": 5826838
         },
         {
           "total": 33142503,
           "notComputed": 481891,
-          "burdened": 4682190
+          "burdened": 4682190,
+          "severelyBurdened": 2298074
         }
       ],
       "healthTotal": 329980753,
@@ -598,6 +676,24 @@ window.US_LIVING_SNAPSHOT = {
         {
           "labourForce": 56258210,
           "unemployed": 1569123
+        }
+      ],
+      "benefitGroups": [
+        {
+          "total": 129227496,
+          "received": 40438090
+        },
+        {
+          "total": 129227496,
+          "received": 6541562
+        },
+        {
+          "total": 129227496,
+          "received": 3525449
+        },
+        {
+          "total": 129227496,
+          "received": 15572114
         }
       ]
     }

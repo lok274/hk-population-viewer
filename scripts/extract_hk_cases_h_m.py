@@ -78,6 +78,8 @@ SPECS = {
         ('borrowings', 'Total Loans and Other Obligations', 'summary_position'),
         ('operatingExpenses', 'Operating expenses before depreciation, amortisation and variable annual payment', 'profit'),
         ('hkTransportRevenue', 'Revenue from Hong Kong transport operations', 'profit'),
+        ('hkStationRevenue', 'Revenue from Hong Kong station commercial businesses', 'profit'),
+        ('hkPropertyRentalRevenue', 'Revenue from Hong Kong property rental and management businesses', 'profit'),
         ('hkPropertyDevelopmentProfit', 'Hong Kong property development profit from share of surplus, income and interest in unsold properties', 'profit'),
         ('capitalExpenditure', 'Capital Expenditure', 'summary_cashflow'),
     ),

@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'dist' / 'us-living-snapshot.js'
 PREFIX = 'window.US_LIVING_SNAPSHOT = '
-TABLES = ('B19001', 'B19013', 'B17001', 'B25070', 'B19083', 'B25091', 'B27010', 'B28002', 'B08006', 'B23027', 'B23006')
+TABLES = ('B19001', 'B19013', 'B17001', 'B25070', 'B19083', 'B25091', 'B27010', 'B28002', 'B08006', 'B23027', 'B23006', 'B19055', 'B19056', 'B19057', 'B22003')
 
 
 def fetch(url, limit, partial=False):
@@ -52,7 +52,7 @@ def read_table(year, table):
 
 def observation(year):
     tables = {table: read_table(year, table) for table in TABLES}
-    income, median, poverty, rent, gini, owner, health, internet, commute, work, education = (tables[t][1] for t in TABLES)
+    income, median, poverty, rent, gini, owner, health, internet, commute, work, education, social, ssi, assistance, snap = (tables[t][1] for t in TABLES)
     bands = [income(i) for i in range(2, 18)]
     rent_bands = [rent(i) for i in range(2, 12)]
     if income(1) <= 0 or sum(bands) != income(1):
@@ -77,7 +77,7 @@ def observation(year):
         burdened = sum(owner(i) for i in range(first, first + 4))
         if not 0 <= burdened <= eligible or eligible <= 0:
             raise ValueError('Invalid homeowner costs')
-        owners.append({'total': owner(total), 'notComputed': owner(excluded), 'burdened': burdened})
+        owners.append({'total': owner(total), 'notComputed': owner(excluded), 'burdened': burdened, 'severelyBurdened': owner(first + 3)})
     if owner(2) + owner(13) != owner(1):
         raise ValueError('Owner groups do not sum')
     ages = [(2,17),(18,33),(34,50),(51,66)]
@@ -95,6 +95,11 @@ def observation(year):
         raise ValueError('Invalid work experience groups')
     if any(not 0 <= item['unemployed'] <= item['labourForce'] or item['labourForce'] <= 0 for item in education_groups):
         raise ValueError('Invalid education employment groups')
+    benefit_groups = []
+    for table in (social, ssi, assistance, snap):
+        if table(1) != income(1) or not 0 <= table(2) <= table(1):
+            raise ValueError('Invalid benefit household estimates')
+        benefit_groups.append({'total': table(1), 'received': table(2)})
     return {
         'year': year, 'period': f'{year - 4}–{year}',
         'sources': {table: tables[table][0] for table in TABLES},
@@ -107,7 +112,7 @@ def observation(year):
         'healthTotal': health(1), 'healthGroups': health_groups,
         'internet': {'total': internet(1), 'broadband': internet(4), 'noAccess': internet(13)},
         'commute': {'total': commute(1), 'groups': transport},
-        'workGroups': work_groups, 'educationGroups': education_groups,
+        'workGroups': work_groups, 'educationGroups': education_groups, 'benefitGroups': benefit_groups,
     }
 
 

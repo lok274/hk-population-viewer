@@ -1930,6 +1930,34 @@ export default {
       },
       "metrics": [
         {
+          "key": "hkStationRevenue",
+          "originalLabel": "Revenue from Hong Kong station commercial businesses",
+          "label": "香港車站商務收入",
+          "unit": "百萬港元",
+          "scale": 1000000,
+          "currency": "HKD",
+          "basis": "車站商務包括商舖、廣告及電訊等，不包括香港物業發展利潤。",
+          "observations": [
+            {"year":"2023","value":5117,"status":"年報所列數字","scope":"港鐵香港車站商務。","sourceId":"mtr2024","printedPage":"199","pdfPage":201,"table":"Revenue from Hong Kong station commercial businesses"},
+            {"year":"2024","value":5343,"status":"年報所列數字","scope":"港鐵香港車站商務。","sourceId":"mtr2025","printedPage":"172","pdfPage":174,"table":"Consolidated statement of profit or loss"},
+            {"year":"2025","value":5345,"status":"年報所列數字","scope":"港鐵香港車站商務。","sourceId":"mtr2025","printedPage":"172","pdfPage":174,"table":"Consolidated statement of profit or loss"}
+          ]
+        },
+        {
+          "key": "hkPropertyRentalRevenue",
+          "originalLabel": "Revenue from Hong Kong property rental and management businesses",
+          "label": "香港物業租賃及管理收入",
+          "unit": "百萬港元",
+          "scale": 1000000,
+          "currency": "HKD",
+          "basis": "香港物業租賃及管理收入，不包括物業發展利潤或車站商務收入。",
+          "observations": [
+            {"year":"2023","value":5079,"status":"年報所列數字","scope":"港鐵香港物業租賃及管理業務。","sourceId":"mtr2024","printedPage":"199","pdfPage":201,"table":"Revenue from Hong Kong property rental and management businesses"},
+            {"year":"2024","value":5379,"status":"年報所列數字","scope":"港鐵香港物業租賃及管理業務。","sourceId":"mtr2025","printedPage":"172","pdfPage":174,"table":"Consolidated statement of profit or loss"},
+            {"year":"2025","value":5067,"status":"年報所列數字","scope":"港鐵香港物業租賃及管理業務。","sourceId":"mtr2025","printedPage":"172","pdfPage":174,"table":"Consolidated statement of profit or loss"}
+          ]
+        },
+        {
           "key": "revenue",
           "originalLabel": "Total revenue",
           "label": "合併收入",

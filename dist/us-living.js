@@ -126,6 +126,7 @@
     setSource('#poverty-source', row, 'B17001');
     setText('#rent-rate', pct(row.renterBurdened, eligible));
     setText('#rent-detail', `${row.period} 年：可計算的租住單位 ${number.format(eligible)} 個，其中 ${number.format(row.renterBurdened)} 個租金佔收入至少 30%；另有 ${number.format(row.renterNotComputed)} 個單位未能計算比例。`);
+    setText('#rent-severe', `其中租金佔收入至少 50%：${pct(row.renterSeverelyBurdened, eligible)}。這是上面 30% 或以上的子集，不應相加。`);
     setSource('#rent-source', row, 'B25070');
     setText('#gini', Number.isFinite(row.gini) ? row.gini.toFixed(4) : '該期間資料暫缺');
     setSource('#gini-source', row, 'B19083');
@@ -133,11 +134,18 @@
     breakdown('#poverty-age-chart', row.period, row.povertyAges?.map((item, i) => ({label: povertyLabels[i], count: item.below, total: item.universe})));
     setSource('#poverty-age-source', row, 'B17001');
     const ownerLabels = ['有按揭，住屋開支佔收入至少 30%', '無按揭，住屋開支佔收入至少 30%'];
-    breakdown('#owner-chart', row.period, row.owners?.map((item, i) => ({label: ownerLabels[i], count: item.burdened, total: item.total - item.notComputed})));
+    const ownerRows = row.owners?.map((item, i) => ({label: ownerLabels[i], count: item.burdened, total: item.total - item.notComputed}));
+    const hasSevere = row.owners?.every(item => Number.isFinite(item.severelyBurdened));
+    if (hasSevere) row.owners.forEach((item, i) => ownerRows.push({label: `${i ? '無按揭' : '有按揭'}，住屋開支佔收入至少 50%`, count: item.severelyBurdened, total: item.total - item.notComputed}));
+    breakdown('#owner-chart', row.period, ownerRows);
+    setText('#owner-severe-note', hasSevere ? '' : '此期間住屋開支佔收入至少 50% 的資料暫缺。');
     setSource('#owner-source', row, 'B25091');
     const healthLabels = ['19 歲以下', '19–34 歲', '35–64 歲', '65 歲或以上'];
     breakdown('#health-chart', row.period, row.healthGroups?.map((item, i) => ({label: healthLabels[i], count: item.uninsured, total: item.total})));
     setSource('#health-source', row, 'B27010');
+    const benefitLabels = ['社會安全金', '補充保障收入（SSI）', '現金公共援助', '食物補助（SNAP）'];
+    breakdown('#benefits-chart', row.period, row.benefitGroups?.map((item, i) => ({label: benefitLabels[i], count: item.received, total: item.total})));
+    ['B19055', 'B19056', 'B19057', 'B22003'].forEach((table, i) => setSource(`#benefits-source-${i}`, row, table));
     breakdown('#internet-chart', row.period, row.internet && [
       {label: '有任何寬頻訂閱', count: row.internet.broadband, total: row.internet.total},
       {label: '沒有網絡接入', count: row.internet.noAccess, total: row.internet.total}

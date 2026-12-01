@@ -181,6 +181,33 @@ window.chinaIndustryCases = {
   }
 })();
 
+// 公司年報的研發和用工披露，與行業統計及平均薪酬不同。
+(() => {
+  const report = 'https://static.cninfo.com.cn/finalpage/2026-03-28/1225042507.PDF';
+  const company = window.chinaIndustryCases.agriculture;
+  const rows = [
+    ['研發投入', ['1,648,195,006.00', '1,747,217,657.28'], '人民幣元', '年度', 33, '公司披露的研發投入，兩年資本化金額均為零。'],
+    ['研發人員人數', ['6,539', '6,486'], '人', '末', 33, '公司披露的研發人員；不等同全部技術人員。'],
+    ['在職員工人數', ['127,550'], '人', '末', 61, '母公司及主要子公司年末在職員工，不代表整個養殖行業。']
+  ];
+  for (const [label, values, unit, ending, page, note] of rows) {
+    values.forEach((value, index) => {
+      const period = `${2025 - index} 年${ending}`;
+      if (!company.financials.some(row => row.label === label && row.period === period))
+        company.financials.push({label, period, value, unit, sourceUrl: `${report}#page=${page}`,
+          sourceLabel: `牧原股份 2025 年報第 ${page} 頁`, note});
+    });
+  }
+  const petro = window.chinaIndustryCases.industry;
+  const sourceUrl = 'https://www.petrochina.com.cn/petrochina/gsgg/202603/8d9e87c32cf748b9b30b52447f1f185c/files/2d6ab660e02e4b9c85a97c1733ddead9.pdf#page=25';
+  ['1,850.96', '1,792.57'].forEach((value, index) => {
+    const period = `${2025 - index} 年度`, label = '員工費用';
+    if (!petro.financials.some(row => row.label === label && row.period === period))
+      petro.financials.push({label, period, value, unit: '億人民幣元', sourceUrl,
+        sourceLabel: '中國石油 2025 年業績公告', note: '集團員工及市場化臨時、季節用工費用，包括薪酬、社保、公積金及培訓等；不是平均薪金。'});
+  });
+})();
+
 // 年報中的財務狀況及現金流；年度間業務範圍的變化須保留。
 (() => {
   const reports = [

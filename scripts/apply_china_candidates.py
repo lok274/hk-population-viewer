@@ -29,6 +29,11 @@ GROUPS = (
     {'pension-workers', 'pension-residents'}, {'dibao-urban', 'dibao-rural'},
     {'hospital-public', 'hospital-private'}, {'internet-national', 'internet-rural'},
     {'capacity-thermal', 'capacity-hydro', 'capacity-nuclear', 'capacity-wind', 'capacity-solar'},
+    {'insurance-workers', 'insurance-residents'},
+    {'insurance-workers-hospital-pay', 'insurance-residents-hospital-pay'},
+    {'insurance-workers-hospital-cost', 'insurance-residents-hospital-cost'},
+    {'longterm-care-insured', 'longterm-care-beneficiaries'},
+    {'migrant-bathing', 'migrant-internet'},
     {'rail-passengers', 'road-passengers', 'water-passengers', 'air-passengers'},
 )
 MONTHLY = {'urban-unemployment', 'exports', 'imports', 'cpi', 'cpi-core'}
@@ -39,6 +44,12 @@ SIGNED = {'gdp-annual-growth', 'gdp-quarter-growth', 'cpi', 'cpi-core', 'cpi-ann
           'cpi-transport-annual', 'cpi-education-annual', 'cpi-health-annual', 'cpi-other-annual'}
 POPULATION_SAMPLE = {'sample-households', 'sample-household-size', 'sample-university',
                      'sample-high-school', 'sample-junior-school', 'sample-primary-school'}
+INSURANCE_FINAL = {'medical-insurance', 'insurance-workers', 'insurance-residents',
+                   'insurance-workers-hospital-pay', 'insurance-residents-hospital-pay',
+                   'insurance-workers-hospital-cost', 'insurance-residents-hospital-cost',
+                   'longterm-care-insured', 'longterm-care-beneficiaries',
+                   'medical-assistance-fund', 'medical-assistance-insured'}
+MIGRANT_FINAL = {'migrant-housing-area', 'migrant-bathing', 'migrant-internet'}
 FIELD = r"(?:'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|[-A-Za-z0-9_.]+)"
 
 
@@ -159,7 +170,9 @@ def main():
         health_source_changed = key in {'life-expectancy', 'beds', 'doctors', 'nurses', 'health-visits'} and parsed.hostname == 'www.nhc.gov.cn' and old_source != url
         sample_source_changed = key in POPULATION_SAMPLE and url != old_source
         culture_source_changed = key == 'library-loans' and url != old_source
-        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed and not sample_source_changed and not culture_source_changed:
+        insurance_source_changed = key in INSURANCE_FINAL and parsed.hostname == 'www.nhsa.gov.cn' and old_source != url
+        migrant_source_changed = key in MIGRANT_FINAL and old_source != url
+        if value == old_value and period == old_period and status == string(field(line, 'status')) and not description_changed and not research_source_changed and not quarter_source_changed and not health_source_changed and not sample_source_changed and not culture_source_changed and not insurance_source_changed and not migrant_source_changed:
             continue
         if key in history_locations and period_end(period) > period_end(old_period):
             history_index = history_locations[key]
