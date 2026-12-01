@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本住戶收入、生活支出、住屋及收入分配官方資料。">
+  <title>日本生活負擔｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./society.css">
+  <link rel="stylesheet" href="./china.css?v=20261130-china">
+  <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261201-jp-full"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script type="module" src="./japan-living.js"></script>
+</head>
+<body class="us-economy-page society-page china-page" data-region="jp">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：日本、物價" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="日本主題"><span>L2 主題</span><a href="./japan.html">日本概覽</a><a href="./japan-population-detail.html">人口與家庭</a><a href="./japan-economy-detail.html">經濟細分</a><a href="./japan-fiscal.html">財政與利率</a><a href="./japan-living.html" aria-current="page">生活負擔</a><a href="./japan-social-detail.html">教育與社會</a><a href="./japan-industry.html">行業及企業</a><a href="./japan-prefectures.html">都道府縣</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">日本 · 官方統計</p><h1 id="page-title">日本生活負擔</h1><p>以住戶收入、消費、住屋與分配資料了解生活情況。</p><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div></section>
+    <noscript><p class="us-notice">圖表需要 JavaScript；可直接閱讀<a href="https://www.stat.go.jp/english/data/kakei/">日本官方家計調查</a>及<a href="https://www.stat.go.jp/english/data/jyutaku/">住宅及土地調查</a>。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#income">住戶收入</a><a href="#spending">生活支出</a><a href="#housing">住屋</a><a href="#distribution">收入分配</a></nav>
+    <p id="data-error" class="us-notice" role="status" hidden>部分數據未能載入，請稍後重試。</p>
+    <section class="society-section" id="income"><p class="us-kicker">INCOME</p><h2>住戶收入</h2><p>數據為兩人或以上勤勞者住戶的全年平均每月名義金額，不包括單人住戶，也不代表全部家庭。可支配收入是扣除稅款及社會保險等非消費支出後的收入。</p><div class="society-grid" data-topic="income"></div></section>
+    <section class="society-section" id="spending"><p class="us-kicker">EXPENDITURE</p><h2>生活支出</h2><p>以下為兩人或以上住戶全年平均每月名義消費支出，與上方只涵蓋勤勞者住戶的收入不是同一組住戶，不能相減計算儲蓄。住屋支出混合自置和租住，並非租戶的平均租金。</p><div class="society-grid" data-topic="spending"></div></section>
+    <section class="society-section" id="housing"><p class="us-kicker">HOUSING</p><h2>住屋</h2><p>住宅及土地調查通常每五年進行；只計有住戶居住的住宅，空置待租住宅不在內；數字是住宅數或每個住宅的樓面面積，不是人均面積或住戶比例。租住包括公營、民營、UR／公社及僱主提供的住房。</p><div class="society-grid" data-topic="housing"></div></section>
+    <section class="society-section" id="distribution"><p class="us-kicker">DISTRIBUTION</p><h2>收入分配</h2><p>堅尼系數由 0 至 1；接近 0 代表較平均，接近 1 代表較不平均。等價可支配收入已按住戶人數調整，但不代表每個人的實際收入。2019 年數值採 OECD 新基準；<a href="https://www.stat.go.jp/data/zenkokukakei/2019/pdf/gaiyou0831.pdf">官方報告</a>另列舊基準的數值，不應直接混用。</p><div class="society-grid" data-topic="distribution"></div></section>
+    <section class="society-section"><h2>來源及更新</h2><p>資料來自日本統計局的家計調查、住宅及土地調查和全國家庭收支及財富調查。每項顯示原始資料及統計 Dashboard 連結。自動檢查提出候選並須人手審核；來源不可用時保留上次快照。</p><p lang="en">This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.</p><p>本服務使用日本統計 Dashboard API，但服務內容不由日本統計局保證。</p></section>
+  </main><footer class="us-footer"><a href="./japan.html">返回日本概覽</a></footer>
+</body>
+</html>

@@ -8032,6 +8032,388 @@ export const japanEconomyDetail = {
           ]
         }
       ]
+    },
+    {
+      "id": "production",
+      "label": "工業生產",
+      "items": [
+        {
+          "id": "industrial-production",
+          "label": "工業生產指數",
+          "value": 102.2,
+          "unit": "2020 年＝100",
+          "period": "2026-10",
+          "status": "速報",
+          "sourceUrl": "https://www.meti.go.jp/statistics/tyo/iip/",
+          "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0502070301000090010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=2&TimeFrom=20210100&MetaGetFlg=Y",
+          "description": "經季節調整，按增加值權重計算的工業生產指數；2020 年平均為 100，不等於工業增加值金額。",
+          "officialName": "Indices of Industrial Production (2020 base)",
+          "statCode": "00550300",
+          "statName": "Indices of Industrial Production",
+          "observations": [
+            {
+              "period": "2021-11",
+              "value": 107.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2021-12",
+              "value": 105.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-01",
+              "value": 104.6,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-02",
+              "value": 106.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-03",
+              "value": 105.7,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-04",
+              "value": 105.3,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-05",
+              "value": 100.7,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-06",
+              "value": 105.7,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-07",
+              "value": 106.3,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-08",
+              "value": 107.8,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-09",
+              "value": 107.3,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-10",
+              "value": 105.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-11",
+              "value": 105.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2022-12",
+              "value": 104.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-01",
+              "value": 101.1,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-02",
+              "value": 104.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-03",
+              "value": 104.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-04",
+              "value": 105.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-05",
+              "value": 104.1,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-06",
+              "value": 105.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-07",
+              "value": 103.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-08",
+              "value": 103.1,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-09",
+              "value": 103.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-10",
+              "value": 104.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-11",
+              "value": 103.8,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-12",
+              "value": 105.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-01",
+              "value": 97.7,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-02",
+              "value": 98.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-03",
+              "value": 101.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-04",
+              "value": 100.8,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-05",
+              "value": 101.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-06",
+              "value": 100.7,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-07",
+              "value": 102.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-08",
+              "value": 100.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-09",
+              "value": 101.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-10",
+              "value": 103.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-11",
+              "value": 101.3,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2024-12",
+              "value": 101.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-01",
+              "value": 101.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-02",
+              "value": 102.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-03",
+              "value": 101.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-04",
+              "value": 100.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-05",
+              "value": 101.8,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-06",
+              "value": 101.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-07",
+              "value": 100.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-08",
+              "value": 99.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-09",
+              "value": 101.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-10",
+              "value": 101.6,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-11",
+              "value": 99.6,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-12",
+              "value": 100.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-01",
+              "value": 104.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-02",
+              "value": 102.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-03",
+              "value": 102.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-04",
+              "value": 102.5,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-05",
+              "value": 102.6,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-06",
+              "value": 104.6,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-07",
+              "value": 104.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-08",
+              "value": 101.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-09",
+              "value": 103.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 102.2,
+              "status": "速報",
+              "note": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 };

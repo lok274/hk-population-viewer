@@ -111,12 +111,27 @@ const regions = [
     topics: [
       ['日本概覽', './japan.html', '日本 全國 人口 經濟 社會 Japan'],
       ['日本人口', './japan.html#population', '人口 年齡 性別'],
+      ['日本人口及家庭', './japan-population-detail.html', '人口 家庭 出生 死亡 婚姻'],
+      ['日本年齡結構', './japan-population-detail.html#age', '年齡 長者 兒童'],
+      ['日本出生及死亡', './japan-population-detail.html#vital', '出生 死亡 自然增減'],
+      ['日本婚姻', './japan-population-detail.html#family', '婚姻 離婚 初婚'],
+      ['日本住戶', './japan-population-detail.html#households', '家庭 獨居 住戶'],
       ['日本經濟', './japan.html#economy', 'GDP 物價 就業 失業'],
       ['日本民生', './japan.html#living', '收入 消費 住屋'],
+      ['日本生活負擔', './japan-living.html', '住戶 收入 消費 住屋'],
+      ['日本住戶收入', './japan-living.html#income', '家計 可支配收入'],
+      ['日本生活支出', './japan-living.html#spending', '生活 消費 住屋 支出'],
+      ['日本住屋', './japan-living.html#housing', '住宅 自置 租住 面積'],
+      ['日本收入分配', './japan-living.html#distribution', '堅尼 不平等'],
+      ['日本財政及利率', './japan-fiscal.html', '日本銀行 政策利率 國債 財政'],
+      ['日本利率', './japan-fiscal.html#rates', '日本銀行 政策 市場 利率'],
+      ['日本政府預算', './japan-fiscal.html#budget', '收入 支出 預算 決算'],
+      ['日本政府債務', './japan-fiscal.html#debt', '國債 借款 政府擔保'],
       ['日本經濟細分', './japan-economy-detail.html', '物價 工資 零售 增長 消費'],
       ['日本物價分項', './japan-economy-detail.html#prices', '食品 住房 交通 通脹'],
       ['日本工資', './japan-economy-detail.html#wages', '薪酬 購買力'],
       ['日本零售', './japan-economy-detail.html#retail', '零售 銷售'],
+      ['日本工業生產', './japan-economy-detail.html#production', '工業 製造 生產 指數'],
       ['日本 GDP 組成', './japan-economy-detail.html#output', '需求 淨出口 貢獻'],
       ['日本教育與社會細分', './japan-social-detail.html', '教育 科技 健康 學校 研究 護士'],
       ['日本教育細分', './japan-social-detail.html#education', '學校 學生 教師'],
@@ -151,7 +166,7 @@ const modules = {
     ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
-  jp: [['日本概覽', './japan.html'], ['經濟細分', './japan-economy-detail.html'], ['教育與社會', './japan-social-detail.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
+  jp: [['日本概覽', './japan.html'], ['人口與家庭', './japan-population-detail.html'], ['經濟細分', './japan-economy-detail.html'], ['財政與利率', './japan-fiscal.html'], ['生活負擔', './japan-living.html'], ['教育與社會', './japan-social-detail.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];

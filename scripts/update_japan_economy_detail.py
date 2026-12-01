@@ -40,6 +40,7 @@ ECON = [
  ('retail','retail','零售銷售額','0601010201010010000','1','1','billion yen','十億日圓','https://www.meti.go.jp/english/statistics/tyo/syoudou/index.html','每月商業動態統計的名義零售銷售額，未季調，可能修訂。'),
  ('domestic','output','實質國內需求增長貢獻','0705020502000020010','2','2','%','百分點',SNA,'季調後相對上一季的 GDP 增長貢獻，不是年率化；基期 2020。'),
  ('netexports','output','實質商品及服務淨出口增長貢獻','0705020501000020050','2','2','%','百分點',SNA,'季調後相對上一季的 GDP 增長貢獻，不是出口額或年率化；基期 2020。'),
+ ('industrial-production','production','工業生產指數','0502070301000090010','1','2','','2020 年＝100','https://www.meti.go.jp/statistics/tyo/iip/','經季節調整，按增加值權重計算的工業生產指數；2020 年平均為 100，不等於工業增加值金額。'),
 ]
 
 def cpi_file(base):
@@ -140,7 +141,7 @@ def main():
             failures.append(spec[0]); print(f'{spec[0]}: {error}', file=sys.stderr)
         time.sleep(.25)
     topics = [{'id':'prices','label':'消費物價分項','items':[items[x[0]] for x in CPI if x[0] in items]}]
-    for ident, label in [('wages','就業工資'),('retail','零售'),('output','國內需求及淨出口')]:
+    for ident, label in [('wages','就業工資'),('retail','零售'),('output','國內需求及淨出口'),('production','工業生產')]:
         topics.append({'id':ident,'label':label,'items':[items[x[0]] for x in ECON if x[1] == ident and x[0] in items]})
     if not old['topics'] and failures:
         raise ValueError('Initial snapshot requires every source')
