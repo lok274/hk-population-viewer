@@ -188,14 +188,60 @@ def official_group(group, previous_url=None):
         if f'{year}年文化和旅游发展统计公报' not in text or '公共图书馆方面' not in text:
             raise ValueError('Culture bulletin year or scope mismatch')
         fields = [('library-loans', r'书刊文献外借' + NUMBER + r'亿册次', 1000)]
-    elif group == 'insurance-final':
+    elif group == 'migrant-final':
+        host = 'www.stats.gov.cn'
+        base = 'https://www.stats.gov.cn/sj/zxfb/'
+        found = []
+        for page in range(4):
+            index = base if not page else f'{base}index_{page}.html'
+            p = Index()
+            p.feed(official_html(index, host))
+            for title, href in p.links:
+                match = re.fullmatch(r'(\d{4})年农民工监测调查报告', re.sub(r'\s+', '', title))
+                if match:
+                    candidate_url = urljoin(index, href)
+                    if urlparse(candidate_url).scheme != 'https' or urlparse(candidate_url).hostname != host:
+                        raise ValueError('Unexpected migrant survey URL')
+                    found.append((int(match.group(1)), candidate_url))
+        if not found:
+            fallback = previous_url or 'https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html'
+            fallback_text = text_of(official_html(fallback, host))
+            matches = {int(value) for value in re.findall(r'(\d{4})年农民工监测调查报告', fallback_text)}
+            if len(matches) != 1:
+                raise ValueError('Previous migrant survey unavailable or ambiguous')
+            found = [(matches.pop(), fallback)]
+        year = max(item[0] for item in found)
+        urls = {candidate_url for candidate_year, candidate_url in found if candidate_year == year}
+        if len(urls) != 1 or not 2025 <= year < dt.datetime.now(dt.timezone.utc).year:
+            raise ValueError('Migrant survey year or URL ambiguous')
+        url = urls.pop()
+        text = text_of(official_html(url, host))
+        if f'{year}年农民工监测调查报告' not in text or '进城农民工生活状况' not in text:
+            raise ValueError('Migrant survey year or scope mismatch')
+        fields = [
+            ('migrant-housing-area', r'进城农民工人均居住面积为' + NUMBER + r'平方米', 1000),
+            ('migrant-bathing', r'有洗澡设施的户数占比为' + NUMBER + r'%', 100),
+            ('migrant-internet', r'能上网的户数占比为' + NUMBER + r'%', 100),
+        ]
+    elif group in {'insurance-final', 'insurance-detail-final'}:
         index = 'https://www.nhsa.gov.cn/col/col7/index.html'
         host = 'www.nhsa.gov.cn'
         year, url = latest_link(index, r'(\d{4})年全国医疗保障事业发展统计公报', host)
         text = text_of(official_html(url, host))
         if f'{year}年全国医疗保障事业发展统计公报' not in text:
             raise ValueError('Insurance bulletin year mismatch')
-        fields = [('medical-insurance', rf'截至{year}年底，全国基本医疗保险（以下简称基本医保）参保' + NUMBER + r'万人', 200000)]
+        fields = [('medical-insurance', rf'截至{year}年底，全国基本医疗保险（以下简称基本医保）参保' + NUMBER + r'万人', 200000)] if group == 'insurance-final' else [
+            ('insurance-workers', rf'截至{year}年底，职工医保参保' + NUMBER + r'万人', 200000),
+            ('insurance-residents', r'居民医保）参保' + NUMBER + r'万人', 200000),
+            ('insurance-workers-hospital-pay', rf'{year}年职工医保住院费用目录内基金支付比例' + NUMBER + r'%', 100),
+            ('insurance-residents-hospital-pay', rf'{year}年居民医保住院费用目录内基金支付比例' + NUMBER + r'%', 100),
+            ('insurance-workers-hospital-cost', rf'{year}年职工医保参保人员次均住院费用为' + NUMBER + r'元', 1000000),
+            ('insurance-residents-hospital-cost', rf'{year}年居民医保次均住院费用' + NUMBER + r'元', 1000000),
+            ('longterm-care-insured', r'长期护理保险参保人数共' + NUMBER + r'万人', 200000),
+            ('longterm-care-beneficiaries', r'待遇享受人数' + NUMBER + r'万人', 200000),
+            ('medical-assistance-fund', rf'{year}年全国医疗救助总金额' + NUMBER + r'亿元', 1000000),
+            ('medical-assistance-insured', r'医疗救助基金资助' + NUMBER + r'万人', 200000),
+        ]
     else:
         raise ValueError('Unknown formal group')
     result = []
@@ -353,7 +399,7 @@ def extract(group, year, url, html):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--json', action='store_true', required=True)
-    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'development-detail', 'development-prices', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final'])
+    parser.add_argument('--group', required=True, choices=['education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'development-detail', 'development-prices', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'insurance-detail-final', 'migrant-final', 'research-final', 'culture-final'])
     parser.add_argument('--previous-url', help='Last reviewed official research bulletin URL, for index fallback')
     args = parser.parse_args()
     if args.group.endswith('-final'):

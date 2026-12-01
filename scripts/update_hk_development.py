@@ -35,6 +35,10 @@ SPECS = {
         '年底病床數。私家醫院 2019 年起包括日間病床；醫管局醫院、私家醫院及懲教機構為不同類別。病床數量不等於可即時使用的病床或醫療服務質素。',
         [('醫院管理局醫院', {'TYPE_INS': 'HA_HOSP'}), ('私家醫院', {'TYPE_INS': 'PRIVATE_HOSP'}), ('懲教機構醫院', {'TYPE_INS': 'HOSP_CORR_INS'})],
         {'DC': '', 'sv': 'HOSP_BED', 'svDesc': 'Number'}),
+    'professionals': spec('註冊醫護專業人員', '930-92082', '人',
+        '年底註冊人數，並非當時在港執業或可即時提供服務的人數；醫生包括本地及海外名冊正式註冊者，不包括有限度註冊。註冊及登記護士數量為完整註冊或登記者；助產士與護士可能重疊，因此各類不能相加。',
+        [('醫生', {'OCC': 'DOCTORS'}), ('牙醫', {'OCC': 'DENTIST'}), ('註冊護士', {'OCC': 'REG_NURSE'}), ('登記護士', {'OCC': 'ENROL_NURSE'}), ('助產士', {'OCC': 'MIDWIVES'}), ('藥劑師', {'OCC': 'PHARMACIST'}), ('物理治療師', {'OCC': 'PHYSIO'}), ('職業治療師', {'OCC': 'OCCUP_THER'})],
+        {'sv': 'REG_H_PRO', 'svDesc': 'Number'}),
     'finance': spec('一般收入帳目收支', '340-47001', '百萬港元',
         '財政年度由 4 月 1 日至翌年 3 月 31 日；收入及開支包括與基金之間的轉撥，一般收入帳目不等同包含全部基金的政府整體收支，也不能直接當作政府財政盈餘。',
         [('直接稅', {'TYPE_GRA': 'REV_1', 'sv': 'REV_GRA'}), ('間接稅', {'TYPE_GRA': 'REV_2', 'sv': 'REV_GRA'}), ('其他收入', {'TYPE_GRA': 'REV_3', 'sv': 'REV_GRA'}), ('由基金轉入', {'TYPE_GRA': 'REV_4', 'sv': 'REV_GRA'}), ('收入總額', {'TYPE_GRA': 'REV_5', 'sv': 'REV_GRA'}), ('期內實際開支', {'TYPE_GRA': 'EXP_1', 'sv': 'EXP_GRA'}), ('轉撥基金', {'TYPE_GRA': 'EXP_2', 'sv': 'EXP_GRA'}), ('開支總額', {'TYPE_GRA': 'EXP_8', 'sv': 'EXP_GRA'})],
@@ -58,6 +62,66 @@ SPECS = {
 }
 
 ACCESS_URL = 'https://www.ha.org.hk/HAConnect/zh/WaitingTime/NewCaseSP/416?fontsize=small'
+SOCIAL_URL = 'https://www.swd.gov.hk/tc/pubsvc/socsecu/ss_info/statistics/statistics_ss/'
+
+
+class SocialTables(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables, self.table, self.row, self.cell = [], None, None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'table': self.table = []
+        elif tag == 'tr' and self.table is not None: self.row = []
+        elif tag in ('th', 'td') and self.row is not None: self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None: self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ('th', 'td') and self.cell is not None:
+            self.row.append(' '.join(''.join(self.cell).split())); self.cell = None
+        elif tag == 'tr' and self.row is not None:
+            self.table.append(self.row); self.row = None
+        elif tag == 'table' and self.table is not None:
+            self.tables.append(self.table); self.table = None
+
+
+def make_social(topic):
+    with urlopen(Request(SOCIAL_URL, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as response:
+        target = urlsplit(response.geturl())
+        if target.scheme != 'https' or target.hostname != 'www.swd.gov.hk': raise ValueError('Unexpected Social Welfare Department redirect')
+        content = response.read(3_000_001)
+        if len(content) > 3_000_000: raise ValueError('Social welfare page too large')
+    html = content.decode('utf-8')
+    heading = '按個案類別劃分的綜援個案數目' if topic == 'social' else '按津貼類別劃分的公共福利金個案數目'
+    match = re.search(heading + r'（於(\d{4})年(\d{1,2})月(\d{1,2})日）', html)
+    if not match: raise ValueError('Social assistance period missing')
+    observation_date = date(*(int(value) for value in match.groups()))
+    if observation_date > datetime.now(timezone.utc).date(): raise ValueError('Social assistance date is in the future')
+    period = observation_date.isoformat()
+    parser = SocialTables(); parser.feed(html)
+    categories = ['年老', '永久性殘疾', '健康欠佳', '單親', '低收入', '失業', '其他'] if topic == 'social' else ['高齡津貼', '長者生活津貼', '廣東計劃', '福建計劃', '高額傷殘津貼', '普通傷殘津貼']
+    column = '個案類別' if topic == 'social' else '津貼類別'
+    candidates = [table for table in parser.tables if table and table[0] == [column, '個案數目']]
+    if len(candidates) != 1: raise ValueError('Social assistance table missing or ambiguous')
+    rows = candidates[0][1:]
+    if topic == 'benefits':
+        if len(rows) != 8 or rows[4][:2] != ['傷殘津貼', '高額傷殘津貼'] or rows[6][0] != '合計':
+            raise ValueError('Public allowance categories changed')
+        rows = rows[:4] + [rows[4][1:], rows[5], rows[7]]
+    if any(len(row) != 2 for row in rows) or [row[0] for row in rows] != [*categories, '總計']:
+        raise ValueError('Social assistance categories changed')
+    numbers = [re.sub(r'\s+', '', row[1]) for row in rows]
+    if any(not re.fullmatch(r'\d+', value) for value in numbers): raise ValueError('Invalid social assistance count')
+    counts = [int(value) for value in numbers]
+    if sum(counts[:-1]) != counts[-1] or counts[-1] == 0: raise ValueError('Social assistance totals do not match')
+    title = '按類別劃分的綜援個案' if topic == 'social' else '按類別劃分的公共福利金個案'
+    note = ('截至所示日期的綜合社會保障援助個案，分類按個案主要情況；個案可包括多名受助人，不能當作受助人數或貧窮人口。計劃資格及申請情況亦會影響數字。' if topic == 'social' else
+            '截至所示日期的公共福利金計劃個案，包括高齡、長者生活、廣東、福建及傷殘津貼。個案數不等同合資格人口或貧窮人口；計劃資格及申請情況會影響數字。')
+    return {'title': title, 'unit': '宗', 'note': note,
+            'source': SOCIAL_URL, 'period': period, 'fiscal': False,
+            'series': [{'label': label, 'observations': [{'year': period, 'value': value, 'status': '表列數字'}]} for label, value in zip(categories, counts)]}
 
 
 class AccessRows(HTMLParser):
@@ -190,10 +254,10 @@ def make_dataset(cfg):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--topic', required=True, choices=[*SPECS, 'access'])
+    parser.add_argument('--topic', required=True, choices=[*SPECS, 'access', 'social', 'benefits'])
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    data = make_access() if args.topic == 'access' else make_dataset(SPECS[args.topic])
+    data = make_access() if args.topic == 'access' else make_social(args.topic) if args.topic in ('social', 'benefits') else make_dataset(SPECS[args.topic])
     path = ROOT / 'dist' / f'hk-detail-{args.topic}.js'
     start = PREFIX + json.dumps(args.topic) + '] = '
     old = None

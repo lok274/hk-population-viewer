@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        topic: [income, work, population, health, access, finance, spending, internet, water, education]
+        topic: [income, work, population, health, professionals, access, social, benefits, finance, spending, internet, water, education]
     concurrency:
       group: hk-development-${{ matrix.topic }}
       cancel-in-progress: false

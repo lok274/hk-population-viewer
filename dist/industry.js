@@ -163,7 +163,7 @@ async function selectFromHash() {
   focusAfterSelection = false;
 }
 
-import('./industry-data.js?v=20261201-development').then(module => {
+import('./industry-data.js?v=20261201-more').then(module => {
   ({ catalogue, loadIndustry } = module);
   document.querySelector('.skip-link').addEventListener('click', event => {
     event.preventDefault();

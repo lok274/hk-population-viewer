@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
     ('population', 'update_china_population_detail.py', None),
     *[(f'economy-{group}', 'update_china_economy.py', group) for group in ('annual', 'quarter', 'monthly', 'price', 'income')],
-    *[(f'society-{group}', 'update_china_society.py', group) for group in ('education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'development-detail', 'development-prices', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'research-final', 'culture-final')],
+    *[(f'society-{group}', 'update_china_society.py', group) for group in ('education', 'health', 'environment', 'technology', 'culture', 'fiscal', 'annual-price', 'transport', 'development-detail', 'development-prices', 'education-final', 'education-finance-final', 'population-sample-final', 'insurance-final', 'insurance-detail-final', 'migrant-final', 'research-final', 'culture-final')],
     ('society-health-final', 'update_china_health.py', None),
 ]
 
@@ -34,6 +34,13 @@ def collect(source):
         if not match:
             return name, None, 'Last official bulletin URL is missing'
         cmd.extend(['--previous-url', match.group(1)])
+    if group == 'migrant-final':
+        from apply_china_candidates import field, string
+        lines = (ROOT / 'dist' / 'china-snapshot.js').read_text(encoding='utf-8').splitlines()
+        found = [line for line in lines if "id: 'migrant-housing-area'" in line]
+        if len(found) != 1:
+            return name, None, 'Last migrant survey URL is missing or ambiguous'
+        cmd.extend(['--previous-url', string(field(found[0], 'sourceUrl'))])
     env = {**os.environ, 'PYTHONUTF8': '1'}
     for attempt in range(2):
         try:

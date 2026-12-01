@@ -8,12 +8,12 @@
     return node;
   };
   const format = value => new Intl.NumberFormat('zh-HK', {maximumFractionDigits: 1}).format(value);
-  const date = (year, fiscal) => year.includes(' 至 ') ? year : fiscal ? `${year}–${Number(year) + 1} 財政年度` : `${year} 年`;
+  const date = (year, fiscal) => year.includes(' 至 ') ? year : /^\d{4}-\d{2}-\d{2}$/.test(year) ? `截至 ${year}` : fiscal ? `${year}–${Number(year) + 1} 財政年度` : `${year} 年`;
   const targets = {
     income: '#hk-detail-income', work: '#hk-detail-work', education: '#hk-detail-education',
-    population: '#population .society-grid', health: '#health .society-grid', access: '#health .society-grid',
+    population: '#population .society-grid', health: '#health .society-grid', professionals: '#health .society-grid', access: '#health .society-grid', social: '#government .society-grid', benefits: '#government .society-grid',
     finance: '#government .society-grid', spending: '#government .society-grid',
-    internet: '#transport .society-grid', transport: '#transport .society-grid', water: '#environment .society-grid'
+    internet: '#transport .society-grid', transport: '#transport .society-grid', water: '#environment .society-grid', mortgage: '#rent-burden .society-grid', housingwait: '#housing-access .society-grid'
   };
   for (const [key, target] of Object.entries(targets)) {
     const section = document.querySelector(target);
@@ -48,7 +48,7 @@
     }
     card.append(bars);
     const details = make('details');
-    details.append(make('summary', '查看近年數據表及來源'));
+    details.append(make('summary', '查看數據表及來源'));
     const wrapper = make('div', undefined, 'society-table-wrap');
     wrapper.tabIndex = 0; wrapper.setAttribute('role', 'region');
     wrapper.setAttribute('aria-label', `${item.title}數據表，可水平捲動`);
@@ -73,7 +73,7 @@
     wrapper.append(table); details.append(wrapper);
     try {
       const url = new URL(item.source);
-      const sources = {'www.censtatd.gov.hk': '政府統計處', 'www.ha.org.hk': '醫院管理局', 'www.td.gov.hk': '運輸署'};
+      const sources = {'www.censtatd.gov.hk': '政府統計處', 'www.ha.org.hk': '醫院管理局', 'www.td.gov.hk': '運輸署', 'www.swd.gov.hk': '社會福利署', 'www.info.gov.hk': '政府新聞處'};
       if (url.protocol === 'https:' && sources[url.hostname]) {
         const link = make('a', `${sources[url.hostname]}官方來源 ↗`);
         link.href = url.href; details.append(link);
