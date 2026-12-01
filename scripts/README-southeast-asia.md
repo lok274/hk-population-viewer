@@ -12,6 +12,8 @@ WDI 是世界銀行發布的跨國統計資料庫，引用各國、聯合國、I
 
 商品出口結構採 WDI SITC Rev. 3 商品出口分母，食品包含飲品及煙草、農業原材料不等於全部農產品；高科技出口比例分母為製成品出口。服務出口採國際收支口徑，運輸、旅行和資訊通訊服務按服務出口計算；類別可能重疊，不可直接相加。它們不包含出口目的地或各國特定細項產品，不能聲稱已涵蓋貿易夥伴資料。
 
+新註冊公司數 `IC.BUS.NREG` 和密度 `IC.BUS.NDNS.ZS` 來自世界銀行 Entrepreneurship Database。兩者只涵蓋每個曆年新登記的有限責任公司或相等法律形式，密度分母是每千名 15–64 歲人口。各國最新年度不同，登記數不可代替現存企業數或中小企數。
+
 更新器驗證指標 ID、WDI 來源、11 個 ISO 代碼、年份、完整 API 頁數、有限數值、來源定義及單一資料庫版本。每次重新讀取足夠長的歷史範圍以捕捉十年窗口內修訂。若原有非空值在仍覆蓋的期間內消失，原因不明，保留整個該系列舊資料並報錯；其他成功來源仍可提出候選。來源未回應、結構不符或序列缺失時，受影響系列保留舊值。不能把空白狀態推斷成保密或修訂批准。
 
 `.github/workflows/refresh-southeast-asia.yml` 每天讀取來源；有變動時上傳候選並建立待審 PR。已有待審 PR 時不重複開 PR，候選仍存為 artifact；無變動不建立 PR。來源故障時工作流報錯；候選即使有部分成功也必須核對原始來源、期間、單位、修訂及估算說明後才合併，由既有 GitHub Pages 流程發布。
@@ -22,3 +24,13 @@ WDI 是世界銀行發布的跨國統計資料庫，引用各國、聯合國、I
 - [東帝汶成為東盟第 11 個成員](https://asean.org/forging-a-new-era-timor-leste-admitted-into-asean/)
 - [ASEAN Key Figures 2025](https://www.aseanstats.org/publication/akf2025/)；東盟官方統計和 WDI 的口徑、估計及期間不一定相同。
 - [ASEANStats API 文件](https://api.aseanstats.org/docs)；大部分資料 API 目前需要註冊和 bearer token，本更新器沒有使用。
+
+## 中小微企
+
+`update_southeast_asia_sme.py --write` 讀取亞洲開發銀行 Asia SME Monitor 公開附表，寫入 `dist/southeast-asia-sme-snapshot.js`。首次快照為 2025 年版所載 2019–2024 年數字，涵蓋八國至少一項。柬埔寨附表內各年均缺數，緬甸和東帝汶未列於同一附表。各國企業分類及僱員統計範圍依國別定義，貸款比例採銀行貸款餘額。印尼就業佔比的 2019 年資料只見於區域附表，在 2020 年標示線段分界。泰國比例採商業銀行貸款。每個系列連到官方附表頁。
+
+工作流每週和手動重新查閱 ADB 出版清單，無須 API 金鑰。更新器核對年度報告、目錄、印刷頁碼、欄位順序、單位和國別列；來源結構改變或重疊年份的現有值消失時會報錯並保留快照。若某系列的所有已核對值自然超出新版年份窗，保留該系列舊值及舊來源。新版或數值修訂通過格式驗證才提出待審 PR；無變動時不重寫日期或建立 PR。合併前比對最新版附表及各國口徑。這套流程採 ADB 出版社公開 PDF，本次資料庫工作簿下載回應 HTTP 403。
+
+- [ADB Asia SME Monitor 出版清單](https://www.adb.org/publications/series/asia-small-medium-sized-enterprise-monitor)
+- [2025 附表 A-1 企業及僱員比例](https://www.adb.org/sites/default/files/publication/1096981/asia-sme-monitor-2025.pdf#page=72)
+- [2025 附表 A-5 銀行貸款比例](https://www.adb.org/sites/default/files/publication/1096981/asia-sme-monitor-2025.pdf#page=76)

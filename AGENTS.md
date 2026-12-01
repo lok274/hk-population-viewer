@@ -122,6 +122,7 @@
 - 更新企業多年走勢前先讀 [企業歷史資料](scripts/README-southeast-asia-company-history.md)，保留財年、口徑中斷及人工核對方式。
 - 維護商品及貿易夥伴資料前先讀 [WITS 貿易資料](scripts/README-southeast-asia-trade.md)，保留分類、來源、缺值及待審 PR 流程。
 - 維護馬來西亞或新加坡的購買力與住戶開支前先讀 [民生數據更新說明](scripts/README-southeast-asia-living.md)，保留各自調查對象、發布狀態及調查年份。
+- 維護東南亞外資、中小微企及金融可及性前，分別讀取 [東盟外資](scripts/README-southeast-asia-fdi.md)、[中小微企](scripts/README-southeast-asia.md#中小微企)及 [Global Findex](scripts/README-southeast-asia-findex.md)。保留各國統計範圍、缺數和實際調查年份。
 
 ## GitHub Pages 發佈
 

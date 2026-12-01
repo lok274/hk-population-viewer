@@ -24,6 +24,11 @@
 .sea-trade-bars strong { overflow-wrap: anywhere; text-align: right; }
 .sea-trade-bar { display: block; height: .6rem; overflow: hidden; border-radius: .3rem; background: var(--us-line); }
 .sea-trade-bar > span { display: block; height: 100%; background: var(--us-primary); }
+.sea-fdi-bar { position: relative; display: block; height: .8rem; background: var(--us-line); }
+.sea-fdi-bar::after { content: ''; position: absolute; inset: -.15rem auto -.15rem 50%; border-left: 1px solid var(--us-muted); }
+.sea-fdi-bar > span { position: absolute; inset-block: 0; }
+.sea-fdi-bar > .positive { left: 50%; background: var(--us-primary); }
+.sea-fdi-bar > .negative { right: 50%; background: var(--us-negative); }
 .sea-regional-table thead { z-index: 1; }
 .sea-regional-table tbody th { position: sticky; inset-inline-start: 0; background: var(--us-paper); }
 .sea-regional-table td { white-space: nowrap; }

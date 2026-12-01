@@ -110,6 +110,8 @@ SPECS = [
  ('trade-services-transport','economy','運輸服務出口比例','BX.GSR.TRAN.ZS','佔服務出口 %','國際收支口徑的運輸、相關輔助及郵政快遞服務；部分通訊類服務分類可能重疊，不能機械相加。'),
  ('trade-services-travel','economy','旅行服務出口比例','BX.GSR.TRVL.ZS','佔服務出口 %','國際收支口徑，反映非居民旅客在本地取得的商品及服務；不是旅客人數。'),
  ('trade-services-ict','economy','資訊及通訊服務出口比例','BX.GSR.CCIS.ZS','佔服務出口 %','包括電腦、通訊及資訊服務，分母為服務出口；定義可能與其他服務分類重疊。'),
+ ('new-company-registrations','industry','新註冊有限責任公司','IC.BUS.NREG','間','當年新登記的有限責任公司或相等法律形式的企業數量。'),
+ ('new-company-density','industry','新註冊有限責任公司密度','IC.BUS.NDNS.ZS','每千名 15–64 歲人口','以當年新登記的有限責任公司或相等法律形式的企業數量計算。各國登記程序與涵蓋範圍有別。'),
 ]
 
 
