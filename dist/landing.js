@@ -46,6 +46,13 @@ function chinaMetrics(chinaSnapshot, chinaPopulation) {
     return metric(label, value, `${item.period} · ${item.status}`, item.sourceUrl);
   });
 }
+function japanMetrics(snapshot) {
+  return ['population', 'economy', 'living'].flatMap(id => {
+    const item = snapshot.topics.find(topic => topic.id === id)?.items.find(entry => entry.value != null);
+    if (!item) return [];
+    return [metric(item.label, `${number.format(item.value)} ${item.unit}`, `${item.period} · ${item.status}`, item.sourceUrl)];
+  });
+}
 let selectionVersion = 0;
 async function selectRegion(id) {
   const region = window.siteRegions.find(item => item.id === id);
@@ -61,6 +68,17 @@ async function selectRegion(id) {
     link.setAttribute('aria-label', `選取${item.label}，查看摘要`);
   });
   try {
+    if (id === 'jp') {
+      const loading = document.createElement('p');
+      loading.textContent = '正在載入日本摘要…';
+      metrics.replaceChildren(loading);
+      const {japanSnapshot} = await import('./japan-snapshot.js');
+      if (selectedVersion !== selectionVersion) return;
+      const cards = japanMetrics(japanSnapshot);
+      if (!cards.length) throw new Error('Japan summary unavailable');
+      metrics.replaceChildren(...cards);
+      return;
+    }
     if (id === 'cn') {
       const loading = document.createElement('p');
       loading.textContent = '正在載入中國內地摘要…';
