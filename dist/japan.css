@@ -10,13 +10,18 @@
 .japan-table-wrap:focus-visible { outline: 3px solid #258c75; outline-offset: 3px; }
 
 /* Match the shared dark theme for Japan's data cards. */
-:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .society-card { background: #1a3028; color: #e7f4eb; border-color: #38574a; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .society-card { --surface: #1a3028; background: #1a3028; color: #e7f4eb; border-color: #38574a; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .society-card a,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .society-stat { color: #9be7bd; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .china-metadata { color: #c1d7c9; }
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-card { background: #1a3028; color: #e7f4eb; border-color: #38574a; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-card { --surface: #1a3028; background: #1a3028; color: #e7f4eb; border-color: #38574a; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-card a,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-stat { color: #9be7bd; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .china-metadata { color: #c1d7c9; }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body[data-region="jp"] .society-card details { color: #e7f4eb; color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body[data-region="jp"] .society-card details { color: #e7f4eb; color-scheme: dark; }
 }
