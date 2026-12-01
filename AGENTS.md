@@ -114,6 +114,11 @@
 - 維護各國企業案例前先讀 [企業資料說明](scripts/README-eu-country-companies.md)；公司合併報表以官方來源人工核對，不等於國內行業數據。
 - 重新下載受修訂的完整窗口，核對資料維度；來源異常時保留現有快照。更新工作流只建立待審 PR，由人審核後合併。
 
+## 東南亞資料維護
+
+- 維護東南亞 11 國數據及比較前，先讀 [東南亞數據更新說明](scripts/README-southeast-asia.md)；WDI 是國際機構彙編，保留來源、估算方法、各國期間與缺值，同期比較。資料變動由工作流建立待審 PR。
+- 更新東南亞企業案例前，先讀 [企業資料說明](scripts/README-southeast-asia-companies.md)；企業財務由官方報告人工核對，不等於國內行業統計。
+
 ## GitHub Pages 發佈
 
 - 公開來源庫係 `lok274/hk-population-viewer`，網站係 `https://lok274.github.io/hk-population-viewer/`。來源改動合併到 `main` 後，由 GitHub 上現有的 Pages 工作流程發佈。

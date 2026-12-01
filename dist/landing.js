@@ -68,6 +68,15 @@ async function selectRegion(id) {
     link.setAttribute('aria-label', `選取${item.label}，查看摘要`);
   });
   try {
+    if (id === 'sea') {
+      const message = document.createElement('p');
+      message.textContent = '東南亞各國資料按各自的期間及統計口徑顯示。';
+      const link = document.createElement('a');
+      link.href = region.href;
+      link.textContent = '查看 11 個國家的數據與比較 ↗';
+      metrics.replaceChildren(message, link);
+      return;
+    }
     if (id === 'eu') {
       const loading = document.createElement('p');
       loading.textContent = '正在載入歐盟摘要…';

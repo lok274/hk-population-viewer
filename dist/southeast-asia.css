@@ -1,0 +1,18 @@
+.sea-intro { max-width: 70rem; line-height: 1.65; }
+.sea-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-block: 1.5rem; }
+.sea-controls label { display: grid; gap: .4rem; font-weight: 700; }
+.sea-controls select, .sea-controls button { min-height: 44px; min-width: min(16rem, 80vw); padding: .6rem; border: 1px solid var(--us-muted); border-radius: .5rem; background: var(--us-paper); color: var(--us-ink); font: inherit; }
+.sea-controls button { min-width: auto; padding-inline: 1rem; cursor: pointer; font-weight: 700; }
+.sea-controls :focus-visible, .sea-table:focus-visible, .sea-countries a:focus-visible { outline: 3px solid var(--us-primary); outline-offset: 3px; }
+.sea-countries { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; padding-left: 1.3rem; }
+.sea-countries a { display: inline-block; padding-block: .45rem; }
+.sea-table { max-width: 100%; max-height: 28rem; overflow: auto; }
+.sea-table table { border-collapse: collapse; width: 100%; text-align: left; }
+.sea-table caption { text-align: left; padding: .5rem 0; font-weight: 700; }
+.sea-table th, .sea-table td { padding: .6rem; border-bottom: 1px solid var(--us-line); }
+.sea-table thead { position: sticky; top: 0; background: var(--us-paper); }
+.sea-table tbody th { white-space: nowrap; }
+.sea-footnote { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sea-table .sea-footnote { min-width: 12rem; max-width: 32rem; }
+.sea-source-note { overflow-wrap: anywhere; }
+.sea-controls select { max-width: 100%; }
