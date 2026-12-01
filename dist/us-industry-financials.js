@@ -56,6 +56,46 @@
   }
 })();
 
+// 經官方年報核對的企業現金流、資產及研發資料。新年報仍須人工審核。
+(() => {
+  const data = {
+    information: {
+      url: 'https://www.microsoft.com/investor/reports/ar26/', years: ['2026-06-30', '2025-06-30', '2024-06-30'],
+      metrics: [
+        ['經營活動現金淨額', [182935, 136162, 118548]],
+        ['購置物業及設備現金流出', [-115948, -64551, -44477]],
+        ['研發費用', [35562, 32488, 29510]],
+        ['生產力與商務流程分部收入', [139996, 120810, 106820]],
+        ['智能雲端分部收入', [137791, 106265, 87464]],
+        ['個人電腦分部收入', [54052, 54649, 50838]],
+        ['總資產', [758376, 619003], true],
+        ['總負債', [315989, 275524], true],
+        ['現金及現金等價物', [20935, 30242], true],
+        ['全球全職員工人數（約）', [223000], true, '人']
+      ]
+    },
+    transport: {
+      url: 'https://investors.ups.com/sec-filings/all-sec-filings/content/0001628280-26-008432/ups-20251231.htm', years: ['2025-12-31', '2024-12-31', '2023-12-31'],
+      metrics: [
+        ['經營活動現金淨額', [8450, 10122, 10238]],
+        ['資本支出現金流出', [-3685, -3909, -5158]],
+        ['總資產', [73090, 70070], true]
+      ]
+    }
+  };
+  for (const [id, item] of Object.entries(data)) {
+    const company = window.usIndustryCases[id];
+    if (!company || !Array.isArray(company.financials)) continue;
+    for (const [label, values, pointInTime, unit] of item.metrics) {
+      values.forEach((value, index) => company.financials.push({
+        label, period: pointInTime ? `${item.years[index]} 財政期末` : `截至 ${item.years[index]} 的財政年度`,
+        value: value.toLocaleString('en-US'), unit: unit || '百萬美元', sourceUrl: item.url, sourceLabel: '官方合併年報',
+        note: label.includes('流出') ? '負數表示現金流出；集團合併，可能包含海外業務。' : label.includes('分部') ? '2026 年報採用的分部；之後公司可能調整分類。全球集團。' : '集團合併，可能包含海外業務。'
+      }));
+    }
+  }
+})();
+
 ;(() => {
   const data = {
   "finance": [

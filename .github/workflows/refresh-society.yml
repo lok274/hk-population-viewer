@@ -82,7 +82,7 @@ jobs:
           elif [[ "$SOURCE" == 'crime' ]]; then
             python scripts/update_us_crime.py --write
           elif [[ "$SOURCE" == 'health' ]]; then
-            python scripts/update_us_health.py --write
+            python scripts/update_us_health.py --write || echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           elif [[ "$SOURCE" == 'air' || "$SOURCE" == 'electricity' ]]; then
             python scripts/update_us_society_detail.py --source "$SOURCE" --write
           elif [[ "$REGION" == 'us' ]]; then
@@ -124,3 +124,8 @@ jobs:
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title "Refresh $REGION society $SOURCE observations" \
             --body 'Updates selected official data. Review the period, values and source before merging.'
+      - name: Report unavailable health source
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one CDC health source could not be read; its earlier value was retained.'
+          exit 1

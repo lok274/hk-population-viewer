@@ -65,7 +65,7 @@ window.usIndustryCases = {
   },
   information: {
     name: 'Microsoft｜軟件及雲端服務',
-    description: 'Microsoft 提供軟件授權、雲端服務及其他產品。其 2026 財年伺服器產品與雲端服務收入增加，年報指出與 Azure 等雲端服務需求有關。',
+    description: 'Microsoft 提供軟件授權、雲端服務及其他產品。其 2026 財年伺服器產品與雲端服務收入增加，年報指出與 Azure 等雲端服務需求有關。年報亦指出，資料中心依賴能源、網絡和伺服器供應；部分零件供應商有限，供應中斷可能影響服務及設備生產。',
     scope: '全球集團；資訊業亦包括出版、媒體及電訊等其他活動。',
     period: '截至 2026 年 6 月的財政年度',
     sourceUrl: 'https://www.microsoft.com/investor/reports/ar26/',

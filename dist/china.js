@@ -1,4 +1,4 @@
-import {chinaSnapshot} from './china-snapshot.js?v=20261130-china-society';
+import {chinaSnapshot} from './china-snapshot.js?v=20261201-health';
 import {chinaPopulation} from './china-population-snapshot.js';
 
 const format = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4});

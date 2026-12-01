@@ -157,6 +157,16 @@ def refresh_hk_social(html):
     card = bar_card('出生時預期壽命', f'{year} 年 · 反映當年死亡率的估算，並非對個人壽命的預測。', '歲', list(zip(['男性', '女性'], values)), year, url, '衞生防護中心 · 主要健康指標')
     html = replace_card(html, '出生時預期壽命', card, year, '2025')
 
+    infant_label = 'Infant mortality rate@ (Number of infant deaths per 1 000 registered live births)'
+    infant_rows = [row for row in table if row and row[0] == infant_label]
+    if len(infant_rows) != 1 or len(infant_rows[0]) != len(header):
+        raise ValueError('Unexpected infant mortality row or definition')
+    rate = float(infant_rows[0][-1])
+    if not math.isfinite(rate) or not 0 <= rate <= 100:
+        raise ValueError('Invalid infant mortality rate')
+    card = stat_card('嬰兒死亡率', f'{rate:.1f}／千名登記活產', f'{year} 年 · 按香港出生及死亡登記編製；與其他地區婦幼健康監測方法可能不同，不宜直接比較。', year, url, '衞生防護中心 · 主要健康指標')
+    html = replace_card(html, '嬰兒死亡率', card, year, '2025')
+
     url = 'https://www.lcsd.gov.hk/en/aboutlcsd/ppr/statistics/cultural.html'
     label = 'Books, periodicals, audio-cassettes, compact audio disc and CD-ROMs borrowed'
     table = source_table(url, label)

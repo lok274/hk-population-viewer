@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以中國官方數據認識中國內地人口、經濟及社會。">
+  <title>中國內地住戶收入與居住消費</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./society.css">
+  <link rel="stylesheet" href="./china.css?v=20261130-china">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261201-living"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+<link rel="stylesheet" href="./living-hk-china.css">
+<script defer src="./china-living-snapshot.js"></script>
+<script defer src="./living-hk-china.js"></script>
+</head>
+<body class="living-page us-economy-page society-page china-page" data-region="cn">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./us-economy.html">美國</a><a href="./china.html">中國內地</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+    <div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div>
+    <label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：中國、人口、教育" autocomplete="off">
+    <p data-search-status role="status"></p><ul data-search-results></ul>
+  </dialog>
+  <nav class="hk-module-nav" aria-label="中國內地主題"><span>L2 主題</span><a href="./china.html">中國概覽</a></nav>
+  <main id="main" tabindex="-1"><section class="us-hero"><div class="us-hero-copy"><p class="us-kicker">LIVING &amp; HOUSEHOLDS</p><h1>中國內地住戶收入與居住消費</h1><p class="living-intro">收入與住屋資料有不同統計對象和計算方法；看數字時請留意期間、單位及官方定義。</p><p id="checked">正在載入資料快照…</p></div></section><p id="living-error" role="status" hidden>資料未能載入，請稍後重試。</p><noscript>請開啟 JavaScript 以查看資料；官方來源：<a href="https://www.stats.gov.cn/">國家統計局</a>。</noscript><nav class="us-topics" aria-label="本頁主題"><a href="#income">收入分布</a><a href="#housing">居住開支</a></nav><section class="living-section" id="income"><h2>收入分布</h2><p>按住戶人均收入由低至高分成五組，列出各組的平均人均可支配收入。組別平均數並非收入中位數，也不是貧窮率。</p></section><section class="living-section" id="housing"><h2>居住開支</h2><p>居住消費是全體居民平均每人全年消費的一部分，並非房價、租金或個別住戶的收入負擔比例。</p></section></main></body></html>

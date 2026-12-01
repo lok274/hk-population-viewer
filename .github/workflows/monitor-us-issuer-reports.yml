@@ -71,7 +71,7 @@ jobs:
           git push origin "HEAD:refs/heads/$branch"
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title 'Review U.S. company report changes' \
-            --body 'Company-hosted report lists or report contents changed. Review the official filing and whether financial figures or prior years were revised; this PR does not update website figures. Coverage is Walmart, Prologis, Live Nation and Microsoft only. Walmart monitors filing lists only, not same-URL content changes; Microsoft covers its annual report list and report landing pages, not every report page or filing amendment.'
+            --body 'Company-hosted report lists or report contents changed. Review the official filing and whether financial figures or prior years were revised; this PR does not update website figures. Coverage is Walmart, Prologis, Live Nation, Microsoft and UPS only. Walmart monitors filing lists only, not same-URL content changes; Microsoft covers its annual report list and report landing pages, not every report page or filing amendment.'
       - name: Report source failures
         if: steps.refresh.outputs.source_failed == 'true'
         run: |

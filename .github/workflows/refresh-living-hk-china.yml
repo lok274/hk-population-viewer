@@ -1,0 +1,76 @@
+name: Refresh Hong Kong and mainland living data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-living-hk-china.yml'
+      - 'scripts/update_living_hk_china.py'
+  schedule:
+    - cron: '12 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [hk, china]
+    concurrency:
+      group: refresh-living-${{ matrix.region }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Download and validate official data
+        id: refresh
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          python scripts/update_living_hk_china.py --region "$REGION" --write
+          if ! git diff --quiet -- "dist/$REGION-living-snapshot.js"; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep candidate snapshot
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: living-${{ matrix.region }}-snapshot
+          path: dist/${{ matrix.region }}-living-snapshot.js
+          if-no-files-found: error
+      - name: Create review PR
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          REGION: ${{ matrix.region }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq ".[] | select(.headRefName | startswith(\"automation/living-$REGION/\")) | .url")
+          if [[ -n "$existing" ]]; then
+            printf 'A review PR already exists: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/living-$REGION/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "dist/$REGION-living-snapshot.js"
+          git commit -m "Refresh $REGION living observations"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title "Review $REGION household living data" \
+            --body 'Review the official source, period, units, statistical definitions and revisions before merging. If this job fails, the published snapshot stays unchanged.'

@@ -7,7 +7,7 @@ import sys
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +17,7 @@ SOURCES = {
     'realestate': 'https://ir.prologis.com/financials/annual-reports',
     'arts': 'https://investors.livenationentertainment.com/sec-filings/annual-reports',
     'information': 'https://www.microsoft.com/en-us/investor/annual-reports',
+    'transport': 'https://investors.ups.com/sec-filings/annual-filings',
 }
 HEADERS = {'User-Agent': 'hk-population-viewer issuer-report-monitor'}
 MAX_BYTES = 20 * 1024 * 1024
@@ -85,7 +86,7 @@ def filing_entries(html, source):
         if len(forms) != 1 or len(dates) != 1:
             continue
         date = datetime.strptime(dates[0], '%m/%d/%y').date().isoformat()
-        links = [link for cell in row for link in cell['links']]
+        links = [urljoin(source, link) for cell in row for link in cell['links']]
         links = [link for link in links if urlsplit(link).scheme == 'https'
                  and urlsplit(link).hostname == urlsplit(source).hostname
                  and not urlsplit(link).username and not urlsplit(link).password

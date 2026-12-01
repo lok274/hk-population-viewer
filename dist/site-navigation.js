@@ -3,6 +3,9 @@ const regions = [
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業及科技', href: './hk-population.html#total',
     map: {longitude: 114.17, latitude: 22.32},
     topics: [
+      ['生活負擔', './hk-living.html', '收入 住屋 居住 開支 負擔'],
+      ['住戶收入', './hk-living.html#income', '收入 中位數 房屋'],
+      ['住屋開支', './hk-living.html#housing', '住屋 居住 開支'],
       ['公共衛生', './hk-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './hk-society.html#transport', '交通 運輸 基建'],
       ['公共安全', './hk-society.html#safety', '罪案 安全'],
@@ -36,6 +39,9 @@ const regions = [
     id: 'cn', label: '中國內地', english: 'Mainland China', summary: '人口、經濟、行業及社會數據', href: './china.html',
     map: {longitude: 101, latitude: 39, shape: 'CHN'},
     topics: [
+      ['生活負擔', './china-living.html', '收入 住屋 居住 消費 負擔'],
+      ['住戶收入', './china-living.html#income', '收入 五等份'],
+      ['居住消費', './china-living.html#housing', '居住 消費 開支'],
       ['中國內地概覽', './china.html', '中國 內地 大陸 人口 經濟 社會'],
       ['中國行業總覽', './china-industry.html', '中國 行業 產業 製造 農業 工資 企業'],
       ['人口', './china.html#population', '人口 總人口 年齡 population'],
@@ -53,6 +59,10 @@ const regions = [
     id: 'us', label: '美國', english: 'United States', summary: '全國經濟、行業、各州及社會數據', href: './us-economy.html',
     map: {longitude: -98.58, latitude: 39.83, shape: 'USA'},
     topics: [
+      ['生活負擔', './us-living.html', '收入 貧窮 住屋 租金 負擔'],
+      ['住戶收入', './us-living.html#income', '收入 中位數'],
+      ['貧窮', './us-living.html#poverty', '貧窮 貧困'],
+      ['住屋負擔', './us-living.html#housing', '住屋 租金 收入 開支'],
       ['公共衛生', './us-society.html#health', '醫療 健康 壽命'],
       ['交通與基建', './us-society.html#transport', '交通 運輸 基建'],
       ['公共安全', './us-society.html#safety', '罪案 安全'],
@@ -86,14 +96,14 @@ const modules = {
   hk: [
     ['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'],
     ['教育', './education.html'], ['行業', './industry.html'], ['科技', './technology.html'],
-    ['社會與環境', './hk-society.html']
+    ['社會與環境', './hk-society.html'], ['生活負擔', './hk-living.html']
   ],
   us: [
     ['人口與家庭', './us-population.html'], ['全國經濟', './us-economy.html'], ['各州經濟', './us-states.html'], ['行業發展', './us-industry.html'],
     ['教育與科技', './us-education-technology.html'],
-    ['社會與環境', './us-society.html']
+    ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
-  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html']]
+  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']]
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];

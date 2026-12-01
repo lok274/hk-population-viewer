@@ -92,6 +92,10 @@
 
 - 新增資料及更新規則見 [更新操作說明](scripts/README.md)。一般公共預算不是全部政府收支；鐵路及文旅部圖書館外借按年度保留來源和歷史，公路客運自 2024 年擴大範圍。法院一審刑事結案數不等同警方記錄罪案，現為人工維護。
 
+## 生活負擔與健康資料
+
+- 維護香港、美國或中國的收入、住屋及新增健康指標時，先讀 [生活資料更新說明](scripts/README-living.md)，依各來源的統計對象、期間及修訂規則核對；自動更新只提出待審 PR。
+
 ## GitHub Pages 發佈
 
 - 公開來源庫係 `lok274/hk-population-viewer`，網站係 `https://lok274.github.io/hk-population-viewer/`。來源改動合併到 `main` 後，由 GitHub 上現有的 Pages 工作流程發佈。

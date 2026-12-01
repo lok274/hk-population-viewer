@@ -26,6 +26,7 @@ SPECS = {
         ('operatingCashFlow', 'Net cash from operating activities', 'cashflow'),
         ('cash', 'Cash and cash equivalents at 31 Dec', 'cashflow'),
         ('debtSecurities', 'Debt securities in issue', 'summary'), ('customerDeposits', 'Customer accounts', 'summary'),
+        ('totalAssets', 'Total assets at 31 Dec', 'summary'), ('totalLiabilities', 'Total liabilities at 31 Dec', 'summary'),
     ),
     'linkreit': (
         ('revenue', 'Revenue', 'profit'), ('netPropertyIncome', 'Net property income', 'profit'),
