@@ -47,6 +47,10 @@ function chart(item, country) {
 }
 function renderMember() {
   const country = select.value;
+  const detailLink = document.querySelector('#country-detail-link');
+  detailLink.href = `./eu-country-${country.toLowerCase()}.html`;
+  detailLink.textContent = `查看${countries[country]}詳細資料頁`;
+  detailLink.hidden = false;
   document.querySelector('#member-title').textContent = `${countries[country]} · 各項走勢`;
   document.querySelector('#member-charts').innerHTML = metrics.map(item => chart(item,country)).join('');
 }

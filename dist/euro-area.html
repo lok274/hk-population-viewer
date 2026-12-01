@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="歐元區固定 21 國及歐洲央行官方數據。">
+  <title>歐元區｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./society.css">
+  <link rel="stylesheet" href="./china.css?v=20261130-china">
+  <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
+  <link rel="stylesheet" href="./eu-core.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261201-eu-expansion"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script type="module" src="./euro-area.js"></script>
+</head>
+<body class="us-economy-page society-page china-page" data-region="eu">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html" aria-current="page">歐盟</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：日本、物價" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="歐盟主題"><span>L2 主題</span><a href="./eu.html">歐盟概覽</a><a href="./euro-area.html" aria-current="page">歐元區</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html">行業及企業</a><a href="./eu-members.html">成員國比較</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">EURO AREA · 官方統計</p><h1 id="page-title">歐元區人口、經濟與社會</h1><p>以固定 21 國的官方數據，了解歐元區發展。</p><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div></section>
+    <p class="china-scope">歐元區是使用歐元的歐盟成員，並非全部歐盟國家。保加利亞於 2026 年加入後共有 21 國；以下 Eurostat EA21 系列採固定 21 國，2026 年以前的資料是按現有組成回溯，不表示當時已有 21 個成員。歐洲央行政策利率則按當時歐元區組成適用。</p>
+    <noscript><p class="us-notice">圖表需要 JavaScript；可直接查閱<a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a>及<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html">歐洲央行政策利率</a>。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#population">人口</a><a href="#output">經濟</a><a href="#prices">物價</a><a href="#labour">就業</a><a href="#living">生活</a><a href="#fiscal">財政</a><a href="#rates">政策利率</a><a href="#industry">行業</a><a href="#education">教育</a><a href="#health">健康</a><a href="#security">保障</a><a href="#technology">科研</a><a href="#availability">其他資料</a></nav>
+    <p id="data-error" class="us-notice" role="status" hidden>部分數據未能載入，請參閱官方來源。</p>
+    <section class="society-section" id="population"><h2>人口</h2><p>每年 1 月 1 日常住人口，統計可能有估計或暫定標記。</p><div class="society-grid" data-topic="population"></div></section>
+    <section class="society-section" id="output"><h2>經濟產出及消費</h2><p>現價 GDP 與實質增長口徑不同；季度增長並非年率化。</p><div class="society-grid" data-topic="output"></div></section>
+    <section class="society-section" id="prices"><h2>物價</h2><p>調和消費物價指數按年變動；各分項不能直接相加。</p><div class="society-grid" data-topic="prices"></div></section>
+    <section class="society-section" id="labour"><h2>就業及工資</h2><p>失業率按各組勞動人口計算，標準工資情境不等於收入中位數。</p><div class="society-grid" data-topic="labour"></div></section>
+    <section class="society-section" id="living"><h2>收入與住屋</h2><p>購買力標準用於調整物價差異，並非實收歐元。</p><div class="society-grid" data-topic="living"></div></section>
+    <section class="society-section" id="fiscal"><h2>政府財政</h2><p>一般政府包括中央及地方政府等部門。</p><div class="society-grid" data-topic="fiscal"></div></section>
+    <section class="society-section" id="rates"><h2>歐元區政策利率</h2><p>歐洲央行政策利率按生效日顯示，適用歐元區，歷史上成員組成會改變。</p><p id="ecb-snapshot-meta"></p><div class="society-grid" data-topic="rates"></div></section>
+    <section class="society-section" id="industry"><h2>行業</h2><p>使用 NACE Rev. 2；製造業是工業子項，不能重複相加；就業包括僱員及自僱。</p><div data-topic="industry"><details><summary>按行業查看現價增加值</summary><div class="society-grid" data-industry="output"></div></details><details><summary>按行業查看實質增長</summary><div class="society-grid" data-industry="growth"></div></details><details><summary>按行業查看就業人數</summary><div class="society-grid" data-industry="employment"></div></details></div></section>
+    <section class="society-section" id="education"><h2>教育</h2><p>教育程度比例不是在學率。</p><div class="society-grid" data-topic="education"></div></section>
+    <section class="society-section" id="health"><h2>醫療及健康</h2><p>預期壽命按當年死亡率推算。</p><div class="society-grid" data-topic="health"></div></section>
+    <section class="society-section" id="security"><h2>社會保障</h2><p>社會保障子項不可與總額重複相加。</p><div class="society-grid" data-topic="security"></div></section>
+    <section class="society-section" id="technology"><h2>研究及發展</h2><p>研發支出與其他地區數字可能採用不同口徑。</p><div class="society-grid" data-topic="technology"></div></section>
+    <section class="society-section" id="availability"><h2>其他資料及限制</h2><p>本次核對中，Eurostat 現有表格未提供可核對的 EA21 教育在學人數、溫室氣體、再生能源、住戶網絡、航空、道路死亡及文化就業合計；這些數據目前留空，不以歐盟 27 國數字替代。</p><p>歐元區對外貿易亦不等同歐盟對外貿易：歐元區以外包括部分歐盟成員。本頁暫未加入已核對的固定 EA21 貿易序列，可參閱 <a href="https://ec.europa.eu/eurostat/en/web/euro-indicators/information-data/international-trade">Eurostat 對外貿易資料</a>。</p><p>固定快照每日檢查，更新須經人手審核。<a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary%3AEA-19">歐元區組成說明</a> · <a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html">歐洲央行政策利率</a></p></section>
+  </main><footer class="us-footer"><a href="./eu.html">返回歐盟概覽</a></footer>
+</body>
+</html>

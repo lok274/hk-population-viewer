@@ -1,0 +1,14 @@
+.country-switch-button {
+  min-height: 44px;
+  padding: .6rem 1rem;
+  border: 1px solid var(--us-muted);
+  border-radius: .5rem;
+  background: var(--us-paper);
+  color: var(--us-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.country-industry-group { margin-block: .75rem; }
+.country-industry-group > summary { padding-block: .3rem; }
+.country-industry-group > .state-grid { margin-block-start: 1rem; }
