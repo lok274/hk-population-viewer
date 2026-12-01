@@ -150,6 +150,11 @@ const regions = [
       ['日本行業工資', './japan-industry.html#wages', '行業 工資 薪酬'],
       ['日本企業', './japan-industry.html#companies', '豐田 Sony NTT']
     ]
+  },
+  {
+    id: 'eu', label: '歐盟', english: 'European Union', summary: '歐盟 27 國人口及經濟數據', href: './eu.html',
+    map: {longitude: 12, latitude: 52},
+    topics: [['歐盟概覽', './eu.html', '歐洲 聯盟 Europe EU'], ['歐盟人口', './eu.html#population', '人口 年齡 性別'], ['歐盟經濟', './eu.html#output', 'GDP 增長'], ['歐盟物價', './eu.html#prices', '通脹 HICP'], ['歐盟就業', './eu.html#labour', '就業 失業 工資'], ['歐盟民生', './eu.html#living', '消費 住房'], ['歐盟貿易', './eu.html#trade', '出口 進口'], ['歐盟財政', './eu.html#fiscal', '財政 政府 債務'], ['歐元區政策利率', './eu.html#rates', 'ECB 歐洲央行']]
   }
 ];
 
@@ -166,6 +171,7 @@ const modules = {
     ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
+  eu: [['歐盟概覽', './eu.html']],
   jp: [['日本概覽', './japan.html'], ['人口與家庭', './japan-population-detail.html'], ['經濟細分', './japan-economy-detail.html'], ['財政與利率', './japan-fiscal.html'], ['生活負擔', './japan-living.html'], ['教育與社會', './japan-social-detail.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
 };
 const pageRegion = document.body.dataset.region;
