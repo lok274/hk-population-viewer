@@ -113,6 +113,16 @@ const regions = [
       ['日本人口', './japan.html#population', '人口 年齡 性別'],
       ['日本經濟', './japan.html#economy', 'GDP 物價 就業 失業'],
       ['日本民生', './japan.html#living', '收入 消費 住屋'],
+      ['日本經濟細分', './japan-economy-detail.html', '物價 工資 零售 增長 消費'],
+      ['日本物價分項', './japan-economy-detail.html#prices', '食品 住房 交通 通脹'],
+      ['日本工資', './japan-economy-detail.html#wages', '薪酬 購買力'],
+      ['日本零售', './japan-economy-detail.html#retail', '零售 銷售'],
+      ['日本 GDP 組成', './japan-economy-detail.html#output', '需求 淨出口 貢獻'],
+      ['日本教育與社會細分', './japan-social-detail.html', '教育 科技 健康 學校 研究 護士'],
+      ['日本教育細分', './japan-social-detail.html#education', '學校 學生 教師'],
+      ['日本研究與科技細分', './japan-social-detail.html#technology', '研發 研究 開支'],
+      ['日本醫療細分', './japan-social-detail.html#health', '醫療 護士'],
+      ['日本社會保障', './japan-social-detail.html#security', '生活保護 福利 保障'],
       ['日本教育', './japan.html#education', '學校 學生'],
       ['日本健康', './japan.html#health', '醫療 衛生'],
       ['日本環境', './japan.html#environment', '氣候 能源'],
@@ -122,6 +132,7 @@ const regions = [
       ['日本都道府縣', './japan-prefectures.html', '縣 都 道 府 人口 比較'],
       ['日本地區比較', './japan-prefectures.html#prefecture-comparison', '縣 都 道 府 比較'],
       ['日本行業', './japan-industry.html', '產業 就業 企業'],
+      ['日本行業工資', './japan-industry.html#wages', '行業 工資 薪酬'],
       ['日本企業', './japan-industry.html#companies', '豐田 Sony NTT']
     ]
   }
@@ -140,7 +151,7 @@ const modules = {
     ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
-  jp: [['日本概覽', './japan.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
+  jp: [['日本概覽', './japan.html'], ['經濟細分', './japan-economy-detail.html'], ['教育與社會', './japan-social-detail.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];

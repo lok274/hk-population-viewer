@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本物價、工資、零售及經濟組成官方資料。">
+  <title>日本經濟細分｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./society.css">
+  <link rel="stylesheet" href="./china.css?v=20261130-china">
+  <link rel="stylesheet" href="./japan.css?v=20261201-alignment">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261201-jp-alignment"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script type="module" src="./japan-economy-detail.js"></script>
+</head>
+<body class="us-economy-page society-page china-page" data-region="jp">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：日本、物價" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="日本主題"><span>L2 主題</span><a href="./japan.html">日本概覽</a><a href="./japan-economy-detail.html" aria-current="page">經濟細分</a><a href="./japan-social-detail.html">教育與社會</a><a href="./japan-industry.html">行業及企業</a><a href="./japan-prefectures.html">都道府縣</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">日本 · 官方統計</p><h1 id="page-title">日本經濟細分</h1><p>以物價、工資、零售及 GDP 組成，了解不同經濟變化。</p><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div></section>
+    <noscript><p class="us-notice">圖表需要 JavaScript；可直接查看<a href="https://www.stat.go.jp/data/cpi/1.htm">日本統計局物價資料</a>及<a href="https://www.esri.cao.go.jp/en/sna/menu.html">內閣府國民經濟計算</a>。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#prices">物價分項</a><a href="#wages">工資</a><a href="#retail">零售</a><a href="#output">GDP 組成</a></nav>
+    <p id="data-error" class="us-notice" role="status" hidden>部分數據未能載入，請稍後重試。</p>
+    <section class="society-section" id="prices"><p class="us-kicker">PRICES</p><h2>消費物價分項</h2><p>按全國未季調指數與上年同月比較；指數是日本統計局提供的小數三位參考值，變動由本網站計算，可能與官方公布的變動率略有不同。2021–2025 年採 2020 基期，2026 年起採 2025 基期；不同基期的消費權重有變。</p><div class="society-grid" data-topic="prices"></div></section>
+    <section class="society-section" id="wages"><p class="us-kicker">WAGES</p><h2>工資與購買力</h2><p>平均工資受工時、僱員組成和獎金發放月份影響；名義工資未扣除物價，實質工資指數則反映價格調整。</p><div class="society-grid" data-topic="wages"></div></section>
+    <section class="society-section" id="retail"><p class="us-kicker">RETAIL</p><h2>零售</h2><p>零售額為名義金額，未扣除物價變化。</p><div class="society-grid" data-topic="retail"></div></section>
+    <section class="society-section" id="output"><p class="us-kicker">GDP</p><h2>GDP 增長組成</h2><p>國內需求和淨出口的貢獻衡量對按季實質 GDP 增長的影響；不等於年率化增長或各自的金額。</p><div class="society-grid" data-topic="output"></div></section>
+    <section class="society-section"><h2>來源及更新</h2><p>資料來自日本統計局、日本內閣府、厚生勞動省及經濟產業省。每項顯示原始資料及統計 Dashboard 連結。自動檢查提出候選並須人手審核；來源不可用時保留上次快照。</p><p lang="en">This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.</p><p>本服務使用日本統計 Dashboard API，但服務內容不由日本統計局保證。</p></section>
+  </main><footer class="us-footer"><a href="./japan.html">返回日本概覽</a></footer>
+</body>
+</html>
