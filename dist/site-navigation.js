@@ -4,6 +4,10 @@ const euCountryNames = {
   LV: '拉脫維亞', LT: '立陶宛', LU: '盧森堡', MT: '馬耳他', NL: '荷蘭', PL: '波蘭', PT: '葡萄牙',
   RO: '羅馬尼亞', SK: '斯洛伐克', SI: '斯洛文尼亞', ES: '西班牙', SE: '瑞典'
 };
+const southeastAsiaCountries = {
+  BN: '汶萊', KH: '柬埔寨', ID: '印尼', LA: '老撾', MY: '馬來西亞', MM: '緬甸',
+  PH: '菲律賓', SG: '新加坡', TH: '泰國', TL: '東帝汶', VN: '越南'
+};
 const regions = [
   {
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業及科技', href: './hk-population.html#total',
@@ -158,6 +162,14 @@ const regions = [
     ]
   },
   {
+    id: 'sea', label: '東南亞', english: 'Southeast Asia', summary: '11 國人口、經濟、行業及社會數據', href: './southeast-asia.html',
+    map: {longitude: 105, latitude: 6},
+    topics: [
+      ['東南亞各國比較', './southeast-asia.html#comparison', '東盟 ASEAN Southeast Asia 11 國 比較'],
+      ...Object.entries(southeastAsiaCountries).map(([code, name]) => [`${name}數據`, `./southeast-asia-${code.toLowerCase()}.html`, `${name} 東南亞 ASEAN ${code} 人口 經濟 民生 教育 行業 科技 健康 環境 能源`])
+    ]
+  },
+  {
     id: 'eu', label: '歐盟', english: 'European Union', summary: '歐盟 27 國人口及經濟數據', href: './eu.html',
     map: {longitude: 12, latitude: 52},
     topics: [['歐盟概覽', './eu.html', '歐洲 聯盟 Europe EU'], ['歐盟人口', './eu.html#population', '人口 年齡 性別'], ['歐盟經濟', './eu.html#output', 'GDP 增長'], ['歐盟物價', './eu.html#prices', '通脹 HICP'], ['歐盟就業', './eu.html#labour', '就業 失業 工資'], ['歐盟民生', './eu.html#living', '消費 住房'], ['歐盟貿易', './eu.html#trade', '出口 進口'], ['歐盟財政', './eu.html#fiscal', '財政 政府 債務'], ['歐元區政策利率', './eu.html#rates', 'ECB 歐洲央行'],
@@ -180,6 +192,7 @@ const modules = {
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
   eu: [['歐盟概覽', './eu.html'], ['歐元區', './euro-area.html'], ['社會與環境', './eu-society.html'], ['行業及企業', './eu-industry.html'], ['成員國比較', './eu-members.html']],
+  sea: [['東南亞各國比較', './southeast-asia.html']],
   jp: [['日本概覽', './japan.html'], ['人口與家庭', './japan-population-detail.html'], ['經濟細分', './japan-economy-detail.html'], ['財政與利率', './japan-fiscal.html'], ['生活負擔', './japan-living.html'], ['教育與社會', './japan-social-detail.html'], ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']]
 };
 const pageRegion = document.body.dataset.region;
@@ -194,14 +207,15 @@ if (regionBar) {
 }
 if (pageModules) {
   const page = location.pathname.split('/').pop();
-  const countryCode = pageRegion === 'eu' ? /^eu-country-([a-z]{2})\.html$/.exec(page)?.[1]?.toUpperCase() : null;
-  const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page) || (countryCode && euCountryNames[countryCode] ? pageModules.find(([, href]) => href === './eu-members.html') : null);
+  const countryCode = (pageRegion === 'eu' ? /^eu-country-([a-z]{2})\.html$/ : pageRegion === 'sea' ? /^southeast-asia-([a-z]{2})\.html$/ : /$^/).exec(page)?.[1]?.toUpperCase();
+  const countryName = pageRegion === 'eu' ? euCountryNames[countryCode] : pageRegion === 'sea' ? southeastAsiaCountries[countryCode] : null;
+  const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page) || (countryName ? pageModules.find(([, href]) => href === (pageRegion === 'eu' ? './eu-members.html' : './southeast-asia.html')) : null);
   const currentRegion = regions.find(region => region.id === pageRegion);
   const breadcrumb = document.createElement('p');
   breadcrumb.className = 'level-breadcrumb';
   const crumbs = ['各地總覽', currentRegion.label];
   if (activeModule) crumbs.push(activeModule[0]);
-  if (countryCode && euCountryNames[countryCode]) crumbs.push(euCountryNames[countryCode]);
+  if (countryName) crumbs.push(countryName);
   breadcrumb.textContent = `所在位置：${crumbs.join(' / ')}`;
   const nav = document.createElement('nav');
   nav.className = 'hk-module-nav';
