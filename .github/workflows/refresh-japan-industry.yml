@@ -1,0 +1,76 @@
+name: Refresh Japan industry data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-japan-industry.yml'
+      - 'scripts/update_japan_industry.py'
+      - 'dist/japan-industry-snapshot.js'
+  schedule:
+    - cron: '21 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-japan-industry
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install spreadsheet reader
+        run: python -m pip install openpyxl==3.1.5
+      - name: Check Cabinet Office sources
+        id: refresh
+        run: |
+          python scripts/update_japan_industry.py --write
+          if ! git diff --quiet -- dist/japan-industry-snapshot.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: japan-industry-snapshot
+          path: dist/japan-industry-snapshot.js
+          if-no-files-found: error
+      - name: Propose data update
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/japan-industry/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'A Japan industry PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/japan-industry/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/japan-industry-snapshot.js
+          git commit -m 'Refresh Japan industry data'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對日本行業國民經濟計算更新' \
+            --body '請核對內閣府官方報告版本、曆年、16 個行業分類、現價及實質口徑、就業人數、僱員工時、原始表格和修訂。企業案例不在此自動更新範圍。'; then
+            echo '::error::Could not create the PR; candidate remains in the artifact.'
+            exit 1
+          fi

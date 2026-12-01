@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本行業的產出、就業、工時與企業案例。">
+  <title>日本行業及企業｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-industry.css">
+  <link rel="stylesheet" href="./japan-industry.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <script defer src="./site-navigation.js?v=20261201-jp-industry"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script defer src="./japan-industry-snapshot.js"></script>
+  <script defer src="./japan-industry.js"></script>
+</head>
+<body class="us-economy-page us-industry-page" data-region="jp">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="日本主題"><span>L2 主題</span><a href="./japan.html">日本概覽</a><a href="./japan-industry.html" aria-current="page">行業及企業</a><a href="./japan-prefectures.html">都道府縣</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero"><div class="us-hero-copy"><p class="us-kicker">日本 · 官方統計</p><h1>日本行業及企業</h1><p>用產出、就業及工時了解行業，並透過企業年報認識不同業務。</p></div><p class="us-version" id="snapshot-date">正在讀取快照…</p></section>
+    <p class="us-notice">各項數字來自不同來源，更新年份及範圍不同。日本國內行業統計不等於企業在全球的業務。</p>
+    <noscript><p class="us-notice">圖表需要 JavaScript；可直接閱讀<a href="https://www.esri.cao.go.jp/en/sna/kakuhou/kakuhou_top.html">日本內閣府國民經濟計算</a>及下方企業資料。</p></noscript>
+    <nav class="us-topics" aria-label="本頁主題"><a href="#output">行業產出</a><a href="#employment">就業及工時</a><a href="#companies">企業案例</a><a href="#methods">如何閱讀</a></nav>
+    <section class="us-topic" id="output"><h2>行業產出</h2><p class="us-lead">比較日本國內各行業的增加值，或查看官方公布的實質按年增長。現價增加值是產出扣除中間投入，不是營收或盈利。</p><div class="industry-panel">
+      <div class="japan-controls"><label>指標 <select id="output-metric"><option value="output">現價增加值</option><option value="growth">實質按年增長</option></select></label><label>年度 <select id="output-year"></select></label></div><h3 id="output-title">行業產出</h3><div id="output-chart"><p>正在讀取資料。</p></div><details><summary>查看數據表及官方來源</summary><div id="output-table"></div><p id="output-source"></p></details></div></section>
+    <section class="us-topic" id="employment"><h2>行業就業及工時</h2><p class="us-lead">就業人數包括僱員及其他就業人士；工時則為僱員全年平均工時，兩者統計對象不同。</p><div class="industry-panel">
+      <div class="japan-controls"><label>指標 <select id="employment-metric"><option value="employment">就業人數</option><option value="hours">僱員全年平均工時</option></select></label><label>年度 <select id="employment-year"></select></label></div><h3 id="employment-title">行業就業</h3><div id="employment-chart"><p>正在讀取資料。</p></div><details><summary>查看數據表及官方來源</summary><div id="employment-table"></div><p id="employment-source"></p></details></div></section>
+    <section class="us-topic" id="companies"><h2>企業案例</h2><p class="us-lead">以下為企業全球合併業績及員工資料，不能代表整個日本行業。各公司財政年度命名不同，以下均寫出實際截止日。數字人工核對及維護。</p>
+      <div class="industry-panel"><h3>豐田汽車 Toyota</h3><p>截至 2026 年 3 月的年度：營收 50,684.952 十億日圓，營業盈利 3,766.216 十億日圓，歸屬母公司盈利 3,848.098 十億日圓。汽車及金融服務分部收入分別為 45,417.703 及 4,857.115 十億日圓；分部收入含內部交易，不可直接加總。</p><p>截至 2026 年 3 月 31 日，集團合併員工 390,927 人；該年度研發支出約 1,522.8 十億日圓。</p><p><a href="https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_summary_en.pdf">豐田官方財務摘要</a> · <a href="https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf">官方年報</a></p></div>
+      <div class="industry-panel"><h3>Sony 集團</h3><p>截至 2026 年 3 月的年度，持續經營業務銷售額 12,479.620 十億日圓、營業盈利 1,447.507 十億日圓、歸屬股東盈利 1,030.893 十億日圓。計入終止經營業務後，歸屬股東淨虧損 326.865 十億日圓。</p><p>同年度持續經營研發費用約 762.0 十億日圓；2026 年 3 月 31 日約有 94,900 名員工，較上年減少主要與金融服務業務分拆等因素有關。</p><p><a href="https://www.sony.com/en/SonyInfo/IR/library/FY2025_20F_PDF.pdf">Sony 官方年報</a> · <a href="https://www.sony.com/en/SonyInfo/IR/library/er/pdf/25q4_sony.pdf">官方財務摘要</a></p></div>
+      <div class="industry-panel"><h3>NTT 集團</h3><p>截至 2026 年 3 月的年度：營運收入 14,409.1 十億日圓、營業盈利 1,706.2 十億日圓、歸屬 NTT 盈利 1,037.0 十億日圓，採國際財務報告準則。</p><p><a href="https://group.ntt/en/ir/library/timely_disclosure/2026/pdf/004.pdf">NTT 官方業績報告</a></p></div>
+    </section>
+    <section class="us-topic" id="methods"><h2>如何閱讀</h2><p>行業數據為日本內閣府國民經濟計算的曆年數據，與日本財政年度或企業財政年度不同。實質增長使用官方按年變化率；工時為僱員平均，非就業人口總工時。房地產包括住宅租金，可能包含自住住宅的估算租金。</p><p>行業數據由程式檢查官方年報，變動先提出待審 PR；企業財務、員工和研發資料現時人工維護。行業工資暫未加入；不同機構的行業分類和調查範圍不可直接混合。</p></section>
+  </main>
+</body>
+</html>

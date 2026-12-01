@@ -106,7 +106,7 @@ const regions = [
     ]
   },
   {
-    id: 'jp', label: '日本', english: 'Japan', summary: '人口、經濟及社會數據', href: './japan.html',
+    id: 'jp', label: '日本', english: 'Japan', summary: '人口、經濟、行業及社會數據', href: './japan.html',
     map: {longitude: 138, latitude: 36, shape: 'JPN'},
     topics: [
       ['日本概覽', './japan.html', '日本 全國 人口 經濟 社會 Japan'],
@@ -118,7 +118,9 @@ const regions = [
       ['日本環境', './japan.html#environment', '氣候 能源'],
       ['日本科技', './japan.html#technology', '研發 技術'],
       ['日本文化', './japan.html#culture', '文化 出行'],
-      ['日本安全', './japan.html#safety', '公共安全']
+      ['日本安全', './japan.html#safety', '公共安全'],
+      ['日本行業', './japan-industry.html', '產業 就業 企業'],
+      ['日本企業', './japan-industry.html#companies', '豐田 Sony NTT']
     ]
   }
 ];
@@ -136,7 +138,7 @@ const modules = {
     ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
   ],
   cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
-  jp: [['日本概覽', './japan.html']]
+  jp: [['日本概覽', './japan.html'], ['行業及企業', './japan-industry.html']]
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
