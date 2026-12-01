@@ -32,6 +32,7 @@ SPECS = [
  ('gdp-growth','economy','實質 GDP 增長','NY.GDP.MKTP.KD.ZG','%','WDI 按不變價格估算的年度增長；與現價增長不同。'),
  ('gdp-per-capita','economy','人均現價 GDP','NY.GDP.PCAP.CD','美元／人','GDP 除以年中人口；不是個人收入。'),
  ('inflation','prices','消費物價按年變動','FP.CPI.TOTL.ZG','%','各國消費物價指數的年度變動；籃子和方法可能不同。'),
+ ('cpi-index','prices','消費物價年度指數','FP.CPI.TOTL','2010 年 = 100','世界銀行 WDI 轉載 IMF 的年度消費物價指數，2010 年為 100；各國消費籃子及口徑可能不同。'),
  ('unemployment','labour','失業率（ILO 模型估計）','SL.UEM.TOTL.ZS','%','國際勞工組織模型估計，分母為勞動人口，不等同各國調查公布值。'),
  ('unemployment-female','labour','女性失業率（ILO 模型估計）','SL.UEM.TOTL.FE.ZS','%','按女性勞動人口計算的國際勞工組織模型估計。'),
  ('unemployment-youth','labour','青年失業率（ILO 模型估計）','SL.UEM.1524.ZS','%','15 至 24 歲失業人士佔同齡勞動人口比例的模型估計，不是全部青年比例。'),
@@ -67,6 +68,48 @@ SPECS = [
  ('jobs-agriculture','industry','農林漁業就業比例（ILO 模型估計）','SL.AGR.EMPL.ZS','%','農林漁業佔總就業的國際勞工組織模型估計；並非各國調查原值。'),
  ('jobs-industry','industry','工業就業比例（ILO 模型估計）','SL.IND.EMPL.ZS','%','工業佔總就業的國際勞工組織模型估計，涵蓋建造業。'),
  ('jobs-services','industry','服務業就業比例（ILO 模型估計）','SL.SRV.EMPL.ZS','%','服務業佔總就業的國際勞工組織模型估計。'),
+ ('gdp-ppp','economy','購買力平價人均 GDP','NY.GDP.PCAP.PP.CD','現價國際元／人','按購買力平價換算的人均 GDP，不是個人收入；現價國際元不同年份不可直接當作實質增長。'),
+ ('gdp-per-capita-growth','economy','人均實質 GDP 按年增長','NY.GDP.PCAP.KD.ZG','%','按不變價格計算的人均 GDP 年度增長，不是個人收入增長。'),
+ ('investment','economy','固定資本形成總額','NE.GDI.FTOT.ZS','佔 GDP %','包括廠房、機器及住宅等固定資產投資，不等於外國直接投資。'),
+ ('remittances','economy','個人匯款收入','BX.TRF.PWKR.DT.GD.ZS','佔 GDP %','包括個人轉移及僱員報酬，是流入而不是匯出金額。'),
+ ('tax-revenue','fiscal','稅收','GC.TAX.TOTL.GD.ZS','佔 GDP %','政府強制徵收且非直接對價的款項；各國政府層級及期間須核對。'),
+ ('labour-productivity','industry','每名就業者實質 GDP','SL.GDP.PCAP.EM.KD','2021 年不變購買力平價國際元／人','GDP 除以總就業人數，並非每小時產出或工資。'),
+ ('manufacturing-growth','industry','製造業實質增加值增長','NV.IND.MANF.KD.ZG','%','製造業增加值按不變價格相對上年增長；不是企業收入增長。'),
+ ('vulnerable-employment','labour','脆弱就業比例（ILO 模型估計）','SL.EMP.VULN.ZS','%','自營及協助家庭工作的就業者佔總就業比例；不等同非正式就業。'),
+ ('employees','labour','受僱人士佔就業比例（ILO 模型估計）','SL.EMP.WORK.ZS','%','領取工資或薪金的僱員佔總就業比例，不是平均薪金。'),
+ ('participation-female','labour','女性勞動參與率（ILO 模型估計）','SL.TLF.CACT.FE.ZS','%','15 歲或以上女性勞動人口佔同齡女性人口的比例。'),
+ ('poverty-international','living','國際貧窮線以下人口','SI.POV.DDAY','%','按 2021 年購買力平價每日 3 美元國際線計算；與各國本地貧窮線不同。'),
+ ('poverty-national','living','本地貧窮線以下人口','SI.POV.NAHC','%','各國按自身貧窮線及調查估算；標準不同，不宜直接跨國排名。'),
+ ('health-out-of-pocket','health','自付醫療開支佔經常醫療開支','SH.XPD.OOPC.CH.ZS','%','分母是全國經常醫療開支，不是住戶收入或消費；不等於陷入醫療財困的人口比例。'),
+ ('nurses','health','護士及助產士','SH.MED.NUMW.P3','每千人','按人口計算的護士及助產士人數；各國登記及統計範圍可能不同。'),
+ ('under-five-mortality','health','五歲以下死亡率','SH.DYN.MORT','每千名活產嬰兒','依當年年齡別死亡率估算嬰兒在五歲前死亡的概率。'),
+ ('maternal-mortality','health','孕產婦死亡率（模型估計）','SH.STA.MMRT','每十萬名活產嬰兒','懷孕或妊娠終止 42 日內與妊娠相關死亡的國際模型估計。'),
+ ('life-expectancy-female','health','女性出生時預期壽命','SP.DYN.LE00.FE.IN','歲','依該年女性死亡率估算，並非個人壽命預測。'),
+ ('primary-completion-proxy','education','小學最後年級新入學總比率','SE.PRM.CMPT.ZS','%','不論年齡的小學最後年級新入學人數佔相應年齡人口；為小學完成的代理指標，不等於實際畢業率，可超過 100%。'),
+ ('lower-secondary-completion-proxy','education','初中最後年級新入學總比率','SE.SEC.CMPT.LO.ZS','%','最後年級新入學人數佔相應年齡人口；為完成的代理指標，不等於實際畢業率，可超過 100%。'),
+ ('education-spending','education','政府教育開支','SE.XPD.TOTL.GD.ZS','佔 GDP %','一般政府教育經常及資本開支和轉移，包含國際資金來源；不同國家範圍可能不同。'),
+ ('birth-rate','population','粗出生率','SP.DYN.CBRT.IN','每千人','每年活產嬰兒數相對年中人口；與總和生育率不同。'),
+ ('death-rate','population','粗死亡率','SP.DYN.CDRT.IN','每千人','每年死亡人數相對年中人口；年齡結構會影響跨國比較。'),
+ ('old-age-dependency','population','老年人口撫養比','SP.POP.DPND.OL','每百名 15–64 歲人口','65 歲以上人口相對 15–64 歲人口；屬年齡結構比率，不是實際財務負擔。'),
+ ('net-migration','population','淨移民','SM.POP.NETM','人','移入人數減移出人數的聯合國估計，包括公民及非公民；負數代表淨移出。'),
+ ('urban-growth','population','城市人口增長率','SP.URB.GROW','%','按前後兩年年中城市人口計算的指數增長率；各國對城市定義不同。'),
+ ('pm25','environment','PM2.5 人口加權平均暴露','EN.ATM.PM25.MC.M3','微克／立方米','人口加權的全年室外細懸浮粒子暴露，為 IHME 全球疾病負擔研究估計，並非每個國家的直接量度。'),
+ ('renewable-electricity','energy','可再生能源發電比例','EG.ELC.RNEW.ZS','佔總發電量 %','可再生電力佔總發電量，包括水力；與全部最終能源消費比例不同。'),
+ ('fossil-electricity','energy','油、氣及煤發電比例','EG.ELC.FOSL.ZS','佔總發電量 %','以石油、天然氣及煤為來源的發電量比例，不等同全部化石能源消費。'),
+ ('net-energy-imports','energy','能源淨進口','EG.IMP.CONS.ZS','佔能源使用 %','能源進口減出口後佔能源使用比例；負數表示淨出口，不等同總進口依賴。'),
+ ('broadband','technology','固定寬頻訂戶','IT.NET.BBND.P2','每百人訂戶數','固定寬頻訂閱數按人口計算，不等同個人上網比例。'),
+ ('resident-patents','technology','居民專利申請','IP.PAT.RESD','宗','本國居民提出的專利申請數，並非獲批專利；各國申請制度不同。'),
+ ('trade-food','economy','食品及飲品等商品出口比例','TX.VAL.FOOD.ZS.UN','佔商品出口 %','SITC Rev. 3 食品、活牲畜、飲品、煙草、植物油及油籽等佔商品出口；不包括服務出口。'),
+ ('trade-fuel','economy','燃料商品出口比例','TX.VAL.FUEL.ZS.UN','佔商品出口 %','礦物燃料、潤滑油及相關產品佔商品出口，不包括服務出口。'),
+ ('trade-manufactures','economy','製成品商品出口比例','TX.VAL.MANF.ZS.UN','佔商品出口 %','化學品、機械及其他製成品等佔商品出口；高科技製成品是其中部分，不能相加。'),
+ ('trade-agri-raw','economy','農業原材料商品出口比例','TX.VAL.AGRI.ZS.UN','佔商品出口 %','非食用農業原材料的 SITC 類別，不是所有農產品出口；不包括食品出口。'),
+ ('trade-ores-metals','economy','礦石及金屬商品出口比例','TX.VAL.MMTL.ZS.UN','佔商品出口 %','礦石、部分礦物及非鐵金屬佔商品出口；按 SITC Rev. 3 分類。'),
+ ('trade-high-tech-share','economy','高科技產品出口比例','TX.VAL.TECH.MF.ZS','佔製成品出口 %','航空、電腦、藥物等研發密集產品；分母是製成品出口，不是全部商品出口。'),
+ ('trade-high-tech-value','economy','高科技產品出口額','TX.VAL.TECH.CD','現價美元','高科技產品出口額，類別依國際產品分類；現價金額未扣除物價變動。'),
+ ('trade-services-value','economy','服務出口額（國際收支口徑）','BX.GSR.NFSV.CD','現價美元','居民向非居民提供服務的出口額；與國民帳戶商品及服務出口總額口徑不同。'),
+ ('trade-services-transport','economy','運輸服務出口比例','BX.GSR.TRAN.ZS','佔服務出口 %','國際收支口徑的運輸、相關輔助及郵政快遞服務；部分通訊類服務分類可能重疊，不能機械相加。'),
+ ('trade-services-travel','economy','旅行服務出口比例','BX.GSR.TRVL.ZS','佔服務出口 %','國際收支口徑，反映非居民旅客在本地取得的商品及服務；不是旅客人數。'),
+ ('trade-services-ict','economy','資訊及通訊服務出口比例','BX.GSR.CCIS.ZS','佔服務出口 %','包括電腦、通訊及資訊服務，分母為服務出口；定義可能與其他服務分類重疊。'),
 ]
 
 
@@ -113,7 +156,7 @@ def fetch(spec):
             raise ValueError('Unexpected country or period')
         if period in points[country] or (value is not None and (isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value))) or not isinstance(status,str) or len(status)>80 or not isinstance(footnote,str) or len(footnote)>10000:
             raise ValueError('Duplicate or invalid observation')
-        if value is not None and value < 0 and key not in ('pop-growth','gdp-growth','inflation','fdi'):
+        if value is not None and value < 0 and key not in ('pop-growth','gdp-growth','inflation','fdi','gdp-per-capita-growth','manufacturing-growth','net-migration','urban-growth','net-energy-imports'):
             raise ValueError('Unexpected negative value')
         points[country][period]=[period,value,status,footnote]
     if any(not rows for rows in points.values()):

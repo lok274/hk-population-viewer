@@ -16,3 +16,12 @@
 .sea-table .sea-footnote { min-width: 12rem; max-width: 32rem; }
 .sea-source-note { overflow-wrap: anywhere; }
 .sea-controls select { max-width: 100%; }
+.sea-survey { margin-block: 1.2rem; padding-block-start: .6rem; border-top: 1px solid var(--us-line); }
+.sea-survey h4 { margin-block: .4rem; }
+.sea-trade-bars { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .65rem; }
+.sea-trade-bars li { display: grid; grid-template-columns: minmax(5rem, 12rem) minmax(2.5rem, 1fr) auto; gap: .6rem; align-items: center; }
+.sea-trade-bars li > span:first-child { overflow-wrap: anywhere; }
+.sea-trade-bars strong { overflow-wrap: anywhere; text-align: right; }
+.sea-trade-bar { display: block; height: .6rem; overflow: hidden; border-radius: .3rem; background: var(--us-line); }
+.sea-trade-bar > span { display: block; height: 100%; background: var(--us-primary); }
+@media (max-width: 480px) { .sea-trade-bars li { grid-template-columns: minmax(4rem, 7rem) minmax(2rem, 1fr) auto; gap: .4rem; } }
