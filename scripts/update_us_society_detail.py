@@ -12,7 +12,7 @@ from update_society import bar_card, fetch, replace_card, source_table
 
 ROOT = Path(__file__).resolve().parents[1]
 EPA = 'https://www.epa.gov/air-emissions-inventories/air-pollutant-emissions-trends-data'
-EIA = 'https://www.eia.gov/electricity/annual/table.php?t=epa_02_05.html'
+EIA = 'https://www.eia.gov/electricity/annual/html/epa_02_05.html'
 
 
 def history_table(title, labels, history, unit):
