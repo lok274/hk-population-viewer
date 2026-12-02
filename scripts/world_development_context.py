@@ -95,9 +95,12 @@ def render_culture(record):
             f'<td>{number(row["value"])}</td><td>{escape(row["status"])}</td><td>{source_link(row["source"])}</td></tr>'
             for row in series['observations']
         ]
-        cards.append(chart_card(series['label'], series['unit'],
-                                table(series['label'], ['年份', '數值', '狀態', '來源'], rows),
-                                series['scope']))
+        unit = series['unit']
+        label = f'{series["label"]}（{unit}）'
+        latest = series['observations'][-1]
+        note = f'{latest["year"]} 年為 {number(latest["value"])} {unit}（{latest["status"]}）。{series["scope"]}'
+        cards.append(chart_card(series['label'], unit,
+                                table(label, ['年份', '數值', '狀態', '來源'], rows), note))
     return '\n    '.join([
         '<section class="us-topic world-context" id="culture-development" tabindex="-1">',
         '<h2>文化與創意產業</h2>',
