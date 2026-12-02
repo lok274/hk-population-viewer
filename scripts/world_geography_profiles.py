@@ -23,13 +23,15 @@ def read_geography_profiles(directory):
     return profiles
 
 
-def render_geography(record):
+def render_geography(record, studies):
+    links = ' · '.join(f'<a href="./world-industry-studies.html#{study["id"]}">{escape(study["title"])}專題</a>' for study in studies)
     return '\n    '.join([
         '<section class="us-topic world-geography" id="geography-development" tabindex="-1">',
         '<h2>地理與發展</h2>',
         f'<h3>{escape(record["title"])}</h3>',
         f'<p>{escape(record["text"])}</p>',
         source_list(record['sources']),
+        f'<p>{links}</p>' if links else '',
         '<details class="world-topic-details" id="geography-indicators">',
         '<summary>地理指標 · 5 項</summary>',
         '<div class="world-topic-panel"><p>各指標按實際可用年份顯示。'

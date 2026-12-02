@@ -170,7 +170,7 @@ def related_page(economy):
     return ''
 
 
-def render_case(case):
+def render_case(case, history=''):
     anchor = f'company-{escape(case["id"])}'
     name = escape(case['name'])
     lines = [f'<article class="state-card world-company-card" id="{anchor}" tabindex="-1">',
@@ -186,11 +186,14 @@ def render_case(case):
         if 'period' in detail:
             title += f' · {escape(detail["period"])}'
         lines.extend([f'<h4>{title}</h4>', f'<p>{escape(detail["text"])}</p>', source_list(detail['sources'])])
-    lines.extend(['</details>', '</article>'])
+    lines.append('</details>')
+    if history:
+        lines.append(history)
+    lines.append('</article>')
     return lines
 
 
-def render_profile(economy, profile):
+def render_profile(economy, profile, histories):
     industry = profile['industry']
     result = ['<section class="us-topic world-industry-profile" id="industry-profile">',
               '<h2>特色產業與企業</h2>',
@@ -203,7 +206,7 @@ def render_profile(economy, profile):
     if cases:
         result.append('<div class="state-grid">')
         for case in cases:
-            result.extend(render_case(case))
+            result.extend(render_case(case, histories.get(case['id'], '')))
         result.append('</div>')
         if any(case.get('financials') for case in cases):
             result.append('<p class="us-lead">企業數字採用各自報表的財年、貨幣及範圍。集團合併業績可涵蓋境內外業務，與上面的本地產業統計口徑不同。</p>')

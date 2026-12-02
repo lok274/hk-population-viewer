@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看全球產業分工、背景指標及有年報來源的企業五年走勢。">
+  <title>全球產業專題｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-states.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <link rel="stylesheet" href="./southeast-asia.css">
+  <link rel="stylesheet" href="./world-economies.css?v=20261202-industry-studies">
+  <script defer src="./site-navigation.js?v=20261202-industry-studies"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script type="module" src="./world-industry-history.js?v=20261202"></script>
+</head>
+<body class="us-economy-page world-data-page" data-region="world">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="全球主題"><span>L2 主題</span><a href="./world-economies.html">全球總覽</a><a href="./world-economies.html#comparison">同年比較</a><a href="./world-economies.html#aggregates">官方匯總</a><a href="./world-industry-studies.html" aria-current="page">產業專題</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><h1 id="page-title">全球產業專題</h1><p>由產業分工入手，查看各地背景數據及企業五年走勢。</p></div></section>
+    <nav class="page-chapters" aria-label="產業專題"><span>L3 主題</span><a href="#semiconductors">半導體</a></nav>
+    <section class="us-topic world-study" id="semiconductors"><h2>半導體</h2>
+    <p>設計公司定義晶片的功能，設備供應商提供製造工具，製造商把設計變成晶片，測試商驗證產品。五個案例展示這些環節。韓國的出口數據按商品分類的貨物貿易統計，與各企業全球合併收入的範圍不同。</p>
+    <h3>產業環節與企業</h3>
+    <ol class="state-grid world-study-roles">
+    <li class="state-card" id="company-nvidia"><h4>晶片設計 · NVIDIA</h4><p>設計 GPU 和相關運算平台，委託晶圓製造及封裝供應商生產。產品涵蓋數據中心、遊戲和其他應用。</p><p class="world-wdi-source">來源：<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm">NVIDIA 2026 財年 Form 10-K</a></p><a href="./world-economy-usa.html#history-nvidia">NVIDIA五年走勢</a></li>
+    <li class="state-card" id="company-asml"><h4>光刻設備 · ASML</h4><p>供應 EUV 和 DUV 光刻設備，讓晶圓廠把電路圖形轉移到晶圓上，並提供已安裝設備的支援。</p><p class="world-wdi-source">來源：<a href="https://www.asml.com/investors/annual-report/2025">ASML 2025 年報</a></p><a href="./world-economy-nld.html#history-asml">ASML五年走勢</a></li>
+    <li class="state-card" id="company-samsung-electronics"><h4>晶圓代工及記憶體 · 三星電子（Samsung Electronics）</h4><p>製造 DRAM 和 NAND 等記憶體，也為外部客戶提供晶圓代工。財務數據涵蓋三星電子的整個合併集團，包括其他電子產品。</p><p class="world-wdi-source">來源：<a href="https://semiconductor.samsung.com/about-us/business-area/">三星半導體業務</a></p><a href="./world-economy-kor.html#history-samsung-electronics">三星電子（Samsung Electronics）五年走勢</a></li>
+    <li class="state-card" id="company-sk-hynix"><h4>記憶體 · SK 海力士（SK hynix）</h4><p>開發和生產 DRAM、NAND 及高頻寬記憶體。高頻寬記憶體把多層 DRAM 堆疊，供需要大量傳輸資料的運算應用使用。</p><p class="world-wdi-source">來源：<a href="https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-industry-first-hbm3e/">SK 海力士 HBM3E 量產公告</a></p><a href="./world-economy-kor.html#history-sk-hynix">SK 海力士（SK hynix）五年走勢</a></li>
+    <li class="state-card" id="company-aem-holdings"><h4>晶片測試設備 · AEM Holdings</h4><p>提供系統級測試設備，在接近實際使用情境的條件下驗證晶片功能。</p><p class="world-wdi-source">來源：<a href="https://aem.com.sg/solutions/system-level-test-solutions/">AEM 系統級測試方案</a></p><a href="./world-economy-sgp.html#history-aem-holdings">AEM Holdings五年走勢</a></li>
+    </ol>
+    <h3>背景指標</h3>
+    <article class="state-card" data-world-trend="韓國半導體出口額（十億美元）"><h4>韓國半導體出口額（十億美元）</h4><p>按韓國貿易主管部門全年貨物貿易公告的半導體品目，以美元計值。2021 年及 2023 年按原公告的億美元換算為十億美元。各年保留公告所列精度。</p><div data-world-trend-plot hidden></div><details class="world-study-disclosure"><summary>數據表與來源 · 韓國半導體出口額</summary><div class="state-table sea-table world-study-table" role="region" aria-label="韓國半導體出口額" tabindex="0"><table><caption>韓國半導體出口額</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">來源</th></tr></thead><tbody><tr data-year="2021" data-value="128.0"><th scope="row">2021</th><td>128.0</td><td><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/165108/view">韓國產業通商資源部 2021 年全年貨物貿易公告</a></td></tr><tr data-year="2022" data-value="129.2"><th scope="row">2022</th><td>129.2</td><td><a href="https://english.motir.go.kr/eng/article/EATCLdfa319ada/1167/view">韓國產業通商資源部 2022 年全年貨物貿易公告</a></td></tr><tr data-year="2023" data-value="98.63"><th scope="row">2023</th><td>98.63</td><td><a href="https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/4a7de7455a5f8828f95f6fbbc5d5926a/9a9db098b587ee18b321c826f3707a49#page=7">韓國產業通商資源部 2023 年全年貨物貿易公告・主要品目表</a></td></tr><tr data-year="2024" data-value="141.9"><th scope="row">2024</th><td>141.9</td><td><a href="https://english.motir.go.kr/eng/article/EATCLdfa319ada/2185/view?bbsCdN=2">韓國產業通商資源部 2024 年全年貨物貿易公告</a></td></tr><tr data-year="2025" data-value="173.4"><th scope="row">2025</th><td>173.4</td><td><a href="https://english.motir.go.kr/eng/article/EATCLdfa319ada/2470/view">韓國貿易產業資源部 2025 年全年貨物貿易公告</a></td></tr></tbody></table></div></details></article>
+    <h3>企業收入變動</h3>
+    <p>以各公司原幣的收入計算。表內保留財年截至日。橫線表示年份或可比數值不足。</p>
+    <div class="state-table sea-table world-study-table" role="region" aria-label="收入按年變動（按財年結束曆年）" tabindex="0"><table><caption>收入按年變動（按財年結束曆年）</caption><thead><tr><th scope="col">企業</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody><tr><th scope="row"><a href="./world-economy-usa.html#history-nvidia">NVIDIA</a></th><td>—<small>2022-01-30</small></td><td>+0.2%<small>2023-01-29</small></td><td>+125.9%<small>2024-01-28</small></td><td>+114.2%<small>2025-01-26</small></td><td>+65.5%<small>2026-01-25</small></td></tr><tr><th scope="row"><a href="./world-economy-nld.html#history-asml">ASML</a></th><td>+13.8%<small>2022-12-31</small></td><td>+30.2%<small>2023-12-31</small></td><td>+2.6%<small>2024-12-31</small></td><td>+15.6%<small>2025-12-31</small></td><td>—</td></tr><tr><th scope="row"><a href="./world-economy-kor.html#history-samsung-electronics">三星電子（Samsung Electronics）</a></th><td>+8.1%<small>2022-12-31</small></td><td>-14.3%<small>2023-12-31</small></td><td>+16.2%<small>2024-12-31</small></td><td>+10.9%<small>2025-12-31</small></td><td>—</td></tr><tr><th scope="row"><a href="./world-economy-kor.html#history-sk-hynix">SK 海力士（SK hynix）</a></th><td>—<small>2022-12-31</small></td><td>-26.6%<small>2023-12-31</small></td><td>+102.0%<small>2024-12-31</small></td><td>+46.8%<small>2025-12-31</small></td><td>—</td></tr><tr><th scope="row"><a href="./world-economy-sgp.html#history-aem-holdings">AEM Holdings</a></th><td>+53.9%<small>2022-12-31</small></td><td>-44.7%<small>2023-12-31</small></td><td>-21.0%<small>2024-12-31</small></td><td>+5.0%<small>2025-12-31</small></td><td>—</td></tr></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>

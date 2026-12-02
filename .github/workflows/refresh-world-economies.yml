@@ -11,6 +11,9 @@ on:
       - 'scripts/world-industry-profiles/**'
       - 'scripts/world_geography_profiles.py'
       - 'scripts/world-geography-profiles/**'
+      - 'scripts/world_industry_studies.py'
+      - 'scripts/world-industry-studies/**'
+      - 'scripts/world-industry-studies-template.html'
       - 'scripts/world-economy-continents.json'
       - 'dist/southeast-asia-snapshot.js'
       - 'dist/world-economies-catalog.js'
@@ -61,7 +64,7 @@ jobs:
       - name: Detect candidate changes
         id: candidate
         run: |
-          if [[ -n "$(git status --porcelain -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html)" ]]; then
+          if [[ -n "$(git status --porcelain -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html dist/world-industry-studies.html)" ]]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Keep validated candidate
@@ -73,6 +76,7 @@ jobs:
             dist/world-economies-catalog.js
             dist/world-economy-data
             dist/world-economy-*.html
+            dist/world-industry-studies.html
           if-no-files-found: error
       - name: Propose data update
         if: steps.candidate.outputs.changed == 'true'
@@ -95,7 +99,7 @@ jobs:
           branch="automation/world-economies/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html
+          git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html dist/world-industry-studies.html
           git commit -m 'Refresh global World Bank economy data'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"

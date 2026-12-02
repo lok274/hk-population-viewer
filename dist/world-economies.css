@@ -97,6 +97,20 @@
 .world-wdi-source { overflow-wrap: anywhere; }
 .world-geography h3 { color: var(--world-copy); }
 .world-geography .world-wdi-source a { text-underline-offset: .15em; }
+.world-study-roles { padding-inline-start: 1.25rem; align-items: start; }
+.world-study-roles li { scroll-margin-top: 135px; overflow-wrap: anywhere; }
+.world-study-roles h4,
+.world-data-page .world-study-disclosure > summary,
+.world-study-history h4 { color: var(--world-copy); }
+.world-study-disclosure > summary { min-height: 44px; padding-block: .65rem; font-weight: 700; cursor: pointer; }
+.world-study-history { margin-block-start: 1rem; border-top: 1px solid var(--world-border); scroll-margin-top: 135px; }
+.world-study-history > .state-grid { align-items: start; }
+.world-study-table { border: 1px solid var(--world-border); border-radius: .6rem; }
+.world-study-table caption { text-align: left; padding: .55rem; color: var(--world-copy); font-weight: 700; }
+.world-study-table td { white-space: nowrap; }
+.world-study-table td:last-child { white-space: normal; }
+.world-study-table small { display: block; color: var(--world-muted); }
+.world-study-table:focus-visible { outline: 3px solid var(--us-primary); outline-offset: 2px; }
 
 .world-industry-profile .state-card { overflow-wrap: anywhere; }
 .world-industry-profile .world-profile-metrics { margin-block: .75rem; }
