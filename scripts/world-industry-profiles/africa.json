@@ -56,6 +56,31 @@
               "url": "https://www.sonangol.co.ao/wp-content/uploads/2026/05/Relatorio-Anual-e-Contas-2025.pdf"
             }
           }
+        ],
+        "id": "sonangol",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "集團在羅安達設有煉油業務。年報分開說明羅安達煉油廠的營運，以及卡賓達新廠投運，這兩座廠承擔把原油加工成燃料的下游環節。",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "Sonangol 2025 年報",
+                "url": "https://www.sonangol.co.ao/wp-content/uploads/2026/05/Relatorio-Anual-e-Contas-2025.pdf#page=48"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "卡賓達煉油廠在 9 月 1 日揭幕。項目是公私合營，Sonangol 持有 10% 股權，其餘股權由 Imbono 持有。",
+            "period": "2025 年 9 月",
+            "sources": [
+              {
+                "label": "卡賓達煉油廠項目介紹",
+                "url": "https://cabindaoilrefinery.com/en/a-refinaria"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -90,6 +115,31 @@
           {
             "label": "世界銀行《布隆迪景觀復修項目》咖啡機構附錄",
             "url": "https://documents1.worldbank.org/curated/en/281481621991064974/pdf/Burundi-Landscape-Restoration-and-Resilience-Project-Additional-Financing.pdf#page=92"
+          }
+        ],
+        "id": "odeca",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "世界銀行當時記錄，辦事處接手公共咖啡水洗站，並為種植戶提供生產物資及技術指導。水洗站處理農戶送來的咖啡鮮果，是出口前的加工環節。",
+            "period": "2021 年項目評估",
+            "sources": [
+              {
+                "label": "世界銀行《布隆迪景觀復修項目》咖啡機構附錄",
+                "url": "https://documents1.worldbank.org/curated/en/281481621991064974/pdf/Burundi-Landscape-Restoration-and-Resilience-Project-Additional-Financing.pdf#page=92"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "改革前，監管、農戶支援與行業協調原由不同機構負責。辦事處承接了多項公共職能，文件同時指出改革原意是保留私人業者在產業中的角色。",
+            "period": "2021 年項目評估",
+            "sources": [
+              {
+                "label": "世界銀行《布隆迪景觀復修項目》咖啡機構附錄",
+                "url": "https://documents1.worldbank.org/curated/en/281481621991064974/pdf/Burundi-Landscape-Restoration-and-Resilience-Project-Additional-Financing.pdf#page=92"
+              }
+            ]
           }
         ]
       }
@@ -126,6 +176,31 @@
             "label": "Glo-Djigbé 工業區－Benin Textile S.A.",
             "url": "https://gdiz-benin.com/official-launch-of-susu-a-collective-achievement-by-benin-textile-s-a-btex/"
           }
+        ],
+        "id": "benin-textile",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "在格洛吉貝工業區，B-Tex 將貝寧棉花加工為床單、枕袋及毛巾等成品，並在本地完成產品設計。",
+            "period": "2026 年",
+            "sources": [
+              {
+                "label": "Glo-Djigbé 工業區－Benin Textile S.A.",
+                "url": "https://gdiz-benin.com/official-launch-of-susu-a-collective-achievement-by-benin-textile-s-a-btex/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司推出家用紡織品牌 SùSù，並透過在科托努的授權經銷商 Dixtri Textile 發售，為本地生產的產品設立本地零售渠道。",
+            "period": "2026 年 4 月",
+            "sources": [
+              {
+                "label": "Glo-Djigbé 工業區－Benin Textile S.A.",
+                "url": "https://gdiz-benin.com/official-launch-of-susu-a-collective-achievement-by-benin-textile-s-a-btex/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -160,6 +235,30 @@
           {
             "label": "Endeavour Mining－Houndé 金礦",
             "url": "https://www.endeavourmining.com/our-portfolio/hounde-mine/"
+          }
+        ],
+        "id": "endeavour-mining",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司在 Houndé 廠區附近開發多個礦區，包括後來投入開採的 Kari Pump，以接續向選礦廠供應礦石。",
+            "sources": [
+              {
+                "label": "Endeavour Mining－Houndé 金礦",
+                "url": "https://www.endeavourmining.com/our-portfolio/hounde-mine/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Houndé 於 10 月首次鑄出金錠。同月下旬，公司在選礦廠達到設計產能後，宣布進入商業生產。",
+            "period": "2017 年第四季",
+            "sources": [
+              {
+                "label": "Endeavour Mining 商業投產公告",
+                "url": "https://www.endeavourmining.com/news-and-media/news/endeavour-declares-commercial-production-hounde-after-quick-ramp-nameplate-capacity/"
+              }
+            ]
           }
         ]
       }
@@ -196,6 +295,30 @@
             "label": "Debswana－鑽石礦場",
             "url": "https://www.debswana.com/operations/"
           }
+        ],
+        "id": "debswana",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司把 Orapa、Letlhakane 和 Damtshaa 三座礦場歸為一個營運組別。Jwaneng 單獨列出，首都嘉柏隆里的企業中心為各礦場提供支援。",
+            "sources": [
+              {
+                "label": "Debswana－鑽石礦場",
+                "url": "https://www.debswana.com/operations/"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "Debswana 由博茨瓦納政府與戴比爾斯各持一半股權。新協議把聯營公司的採礦許可延長 25 年，為 Jwaneng 和 Orapa 的延壽項目提供開發時間。",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "De Beers 博茨瓦納合作協議",
+                "url": "https://www.debeersgroup.com/about-us/case-studies/2025/strengthening-our-partnership-with-botswana"
+              }
+            ]
+          }
         ]
       },
       {
@@ -205,6 +328,31 @@
           {
             "label": "戴比爾斯－與博茨瓦納的合作",
             "url": "https://www.debeersgroup.com/about-us/case-studies/2025/strengthening-our-partnership-with-botswana"
+          }
+        ],
+        "id": "de-beers",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "戴比爾斯既是礦場聯營公司的股東，也是其未經切割鑽石的銷售方。按協議，2025 至 2030 年由戴比爾斯銷售 70%，由國有的 Okavango Diamond Company 銷售 30%，其後分階段調整。",
+            "period": "2025 年公布",
+            "sources": [
+              {
+                "label": "戴比爾斯－與博茨瓦納的合作",
+                "url": "https://www.debeersgroup.com/about-us/case-studies/2025/strengthening-our-partnership-with-botswana"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "新協議續訂 Debswana 未經切割鑽石的銷售安排，基礎年期為十年，另設可延長五年的安排。",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "戴比爾斯－與博茨瓦納的合作",
+                "url": "https://www.debeersgroup.com/about-us/case-studies/2025/strengthening-our-partnership-with-botswana"
+              }
+            ]
           }
         ]
       }
@@ -240,6 +388,24 @@
           {
             "label": "中非共和國 EITI 2021 年報告－礦業登記",
             "url": "https://eiti.org/sites/default/files/2024-03/Raport%20ITIE%20RCA%202021_Annexes%201.pdf#page=3"
+          }
+        ],
+        "id": "africa-gold",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "中非共和國 EITI 附錄把合作社列在 Nola Sangha，登記礦種為金和鑽石，許可類別 PEASM 指半機械化手工採礦。該筆登記的生效日和到期日均標作未列明，因此目前營運或產量無法由這筆紀錄確認。",
+            "period": "2021 年登記附錄",
+            "sources": [
+              {
+                "label": "中非共和國 EITI 2021 年登記附錄",
+                "url": "https://eiti.org/sites/default/files/2024-03/Raport%20ITIE%20RCA%202021_Annexes%201.pdf#page=3"
+              },
+              {
+                "label": "中非共和國 EITI 2023 年報告術語表",
+                "url": "https://eiti.org/sites/default/files/RAPPORT%20ITIE%20RCA%202023.pdf#page=6"
+              }
+            ]
           }
         ]
       }
@@ -302,6 +468,31 @@
               "url": "https://www.barry-callebaut.com/system/files/2026-11/Barry-Callebaut-Group-Full-Year-Results-Fiscal-Year%202025-26_Report_2.pdf"
             }
           }
+        ],
+        "id": "barry-callebaut",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "旗下 SACO 在阿比讓和聖佩德羅設廠，把可可豆加工成可可漿、可可脂和可可粉，再向區內和海外客戶供應。",
+            "period": "2019 年公司披露",
+            "sources": [
+              {
+                "label": "Barry Callebaut－阿比讓可可加工廠",
+                "url": "https://www.barry-callebaut.com/en-IL/about-us/media/news-stories/barry-callebaut-expands-its-cocoa-processing-capacities-cote-divoire"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司在阿比讓 Zone 4C 廠區啟用新的研磨設備。當時公布的產能預期屬擴建目標，實際產量要另查營運數據。",
+            "period": "2019 年 3 月",
+            "sources": [
+              {
+                "label": "Barry Callebaut－阿比讓可可加工廠",
+                "url": "https://www.barry-callebaut.com/en-IL/about-us/media/news-stories/barry-callebaut-expands-its-cocoa-processing-capacities-cote-divoire"
+              }
+            ]
+          }
         ]
       },
       {
@@ -311,6 +502,29 @@
           {
             "label": "咖啡及可可委員會－法定職能",
             "url": "https://conseilcafecacao.ci/index.php?id=111&option=com_content&view=article"
+          }
+        ],
+        "id": "conseil-cafe-cacao",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "委員會負責執行咖啡與可可的生產者價格穩定措施，並介入生產質量、包裝和農業推廣的安排。",
+            "sources": [
+              {
+                "label": "科特迪瓦政府貿易窗口：委員會職責",
+                "url": "https://pwic.gouv.ci/conseil-du-cafe-cacao/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "科特迪瓦出口咖啡和可可有專門規則。出口商須獲核准，政府貿易窗口把委員會列為處理這類核准的主管機構。",
+            "sources": [
+              {
+                "label": "科特迪瓦政府貿易窗口：咖啡及可可出口",
+                "url": "https://pwic.gouv.ci/cafe-cacao/"
+              }
+            ]
           }
         ]
       }
@@ -346,6 +560,34 @@
           {
             "label": "SNH－2025 年油氣主要數字",
             "url": "https://www.snh.cm/en/key-figures-from-1st-january-to-31st-december-2025/"
+          }
+        ],
+        "id": "snh",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "公司把代國家出口的原油及液化天然氣，與供應本地市場的燃氣分項披露。報告另外列出全國產量，涵蓋範圍較公司的出口分項廣。",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "SNH－2025 年油氣主要數字",
+                "url": "https://www.snh.cm/en/key-figures-from-1st-january-to-31st-december-2025/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "在克里比，公司的天然氣可供電廠發電，也向 Keda 陶瓷廠供氣，說明當地油氣活動如何直接連到工業用戶。",
+            "sources": [
+              {
+                "label": "SNH：克里比陶瓷廠供氣",
+                "url": "https://www.snh.cm/cap-sur-la-fourniture-de-gaz-naturel-a-keda/"
+              },
+              {
+                "label": "SNH 2024 年上半年營運數據",
+                "url": "https://www.snh.cm/en/key-figures-from-1st-january-to-30-june-2024/"
+              }
+            ]
           }
         ]
       }
@@ -396,6 +638,33 @@
               "url": "https://en.cmoc.com/html/Business/Congo-Cu-Co//"
             }
           }
+        ],
+        "id": "cmoc",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Kisanfu 礦場位於盧阿拉巴省，產品包括陰極銅和氫氧化鈷。公司指出 Kisanfu 與 Tenke Fungurume 兩個項目相距約 33 公里。",
+            "sources": [
+              {
+                "label": "Kisanfu：發展歷程及產品",
+                "url": "https://kfm.cmoc.com/fr/html/AboutUs/OurStory/"
+              },
+              {
+                "label": "洛陽鉬業：Kisanfu 項目公告",
+                "url": "https://en.cmoc.com/html/2022/News_0701/60.html"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "公司披露兩礦場均設有銅、鈷產品追蹤系統，從礦場生產、產品交接一路追蹤到交付客戶。",
+            "sources": [
+              {
+                "label": "洛陽鉬業：產品追蹤",
+                "url": "https://en.cmoc.com/html/SustainableDevelopment/ResponsibleSupplyChain/ProductStewardship/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -430,6 +699,30 @@
           {
             "label": "TotalEnergies 2025 年登記文件－剛果共和國業務",
             "url": "https://prd-backoffice.totalenergies.com/sites/g/files/nytnzq121/files/mini-site/totalenergies_document-enregistrement-universel-2025_2026_fr.zip-extract/index.html"
+          }
+        ],
+        "id": "totalenergies-ep-congo",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Moho 油田開發使用 Alima 和 Likouf 兩座浮式生產裝置，將海底採出的石油送到海上設施處理。",
+            "sources": [
+              {
+                "label": "TotalEnergies：Moho 權益及生產設施",
+                "url": "https://totalenergies.com/newsroom/republic-congo-totalenergies-increases-its-interest-giant-field-moho-and/?lang=eng"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "離黑角約 75 公里的 Moho Nord 深海項目投產。油井連接新建的張力腿平台和 Likouf 浮式生產裝置。",
+            "period": "2017 年 3 月",
+            "sources": [
+              {
+                "label": "TotalEnergies：Moho Nord 投產公告",
+                "url": "https://totalenergies.com/newsroom/congo-total-brings-stream-moho-nord-deep-offshore-project/?lang=eng"
+              }
+            ]
           }
         ]
       }
@@ -466,6 +759,29 @@
             "label": "Biolandes－科摩羅依蘭精油業務",
             "url": "https://biolandes.com/biolandes-hec-aux-comores/"
           }
+        ],
+        "id": "biolandes-hec",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "昂儒昂島的廠房從合作農戶取得新鮮依蘭花，在島上用不鏽鋼蒸餾器製成精油。公司稱新式裝置的能源用量低於傳統設備。",
+            "sources": [
+              {
+                "label": "Biolandes：科摩羅蒸餾廠",
+                "url": "https://biolandes.com/en/biolandes-hec-in-the-comoros/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "公司也在當地採購丁香並就地加工。廠方把合作農戶的鮮花納入原料追蹤，並披露有機認證適用於旗下部分產品。",
+            "sources": [
+              {
+                "label": "Biolandes：科摩羅蒸餾廠",
+                "url": "https://biolandes.com/en/biolandes-hec-in-the-comoros/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -501,6 +817,31 @@
             "label": "VINCI Airports－佛得角機場網絡",
             "url": "https://vinci-airports.com/en/our-airports/cabo-verde/"
           }
+        ],
+        "id": "vinci-airports",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "機場業務採用特許經營。按簽約公告，VINCI Airports 和葡萄牙子公司 ANA 分別持有特許經營公司 70% 和 30%，並負責營運及發展機場。",
+            "period": "2022 年簽署",
+            "sources": [
+              {
+                "label": "VINCI Airports：特許經營簽約公告",
+                "url": "https://fr.newsroom.vinci-airports.com/actualites/le-cap-vert-et-vinci-airports-signent-le-contrat-de-concession-des-7-aeroports-du-pays-0570-4b03d.html"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "VINCI Airports 宣布完成融資並接手佛得角七座機場，特許經營期為四十年。",
+            "period": "2023 年 7 月",
+            "sources": [
+              {
+                "label": "VINCI Airports：接手營運公告",
+                "url": "https://en.newsroom.vinci-airports.com/download-pdf/64bea2a4d6f26bc0ea0a1a5d#page=1"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -535,6 +876,29 @@
           {
             "label": "DPFZA－多哈雷多用途港",
             "url": "https://www.dpfza.gov.dj/facilities/DMP"
+          }
+        ],
+        "id": "dpfza",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Doraleh 多用途碼頭可處理散貨、件雜貨、貨櫃及可駛上駛落的車輛貨物，並直接連接吉布提至亞的斯亞貝巴鐵路。",
+            "sources": [
+              {
+                "label": "DPFZA－多哈雷多用途港",
+                "url": "https://www.dpfza.gov.dj/facilities/DMP"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "管理局負責監管港口、自貿區及相關運輸服務，另透過附屬投資機構 GHIH 參與大型基建。",
+            "sources": [
+              {
+                "label": "DPFZA－多哈雷多用途港",
+                "url": "https://www.dpfza.gov.dj/facilities/DMP"
+              }
+            ]
           }
         ]
       }
@@ -585,6 +949,19 @@
               "url": "https://sonatrach.com/wp-content/uploads/2025/12/RAPPORT-ANNUEL-2024.pdf#page=89"
             }
           }
+        ],
+        "id": "sonatrach",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "美國能源資訊署把 Sonatrach 列在多條跨境天然氣管道的參與方中。TransMed 經突尼斯通往意大利，Medgaz 則經地中海直達西班牙，為兩條各自獨立的輸氣路線。",
+            "sources": [
+              {
+                "label": "美國能源資訊署－Sonatrach 液化設施",
+                "url": "https://www.eia.gov/international/analysis/country/DZA/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -619,6 +996,34 @@
           {
             "label": "蘇伊士運河管理局《通航統計年報 2025》",
             "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2025.pdf#page=3"
+          }
+        ],
+        "id": "suez-canal-authority",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "管理局可向過境船舶徵收通行費，也可就領航、拖船和泊位服務收費。公布的通行費表會按船種和實際通航狀態等條件套用。",
+            "sources": [
+              {
+                "label": "蘇伊士運河管理局職責",
+                "url": "https://www.suezcanal.gov.eg/English/About/SuezCanalAuthority/Pages/SCAOverview.aspx"
+              },
+              {
+                "label": "蘇伊士運河通行費表",
+                "url": "https://www.suezcanal.gov.eg/English/Navigation/Tolls/Pages/TollsTable.aspx"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "新運河航段於 8 月 6 日開放通航，管理局同日按公告安排兩個通航船隊。",
+            "period": "2015 年 8 月",
+            "sources": [
+              {
+                "label": "蘇伊士運河管理局 2015 年通航通告",
+                "url": "https://www.suezcanal.gov.eg/english/Navigation/NavigationCirculars/Pages/nc05.2015.aspx"
+              }
+            ]
           }
         ]
       }
@@ -669,6 +1074,35 @@
               "url": "https://www.zijinmining.com/upload/file/2026/03/22/1e8efd3e90ea41cea078a8051f901277.pdf#page=1"
             }
           }
+        ],
+        "id": "zijin-bisha",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司披露，Hambok 露天礦坑在完成前期剝離後開始採礦，Asheli 地下礦亦在同年投產。2025 年業績表列紫金礦業持有 Bisha 55% 權益，與 2019 年收購時公布的比例不同。",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "紫金礦業：Bisha 項目營運",
+                "url": "https://www.zijinmining.com/global/program-detail-71760.htm"
+              },
+              {
+                "label": "紫金礦業 2025 年業績",
+                "url": "https://www.zijinmining.com/investor/2025-newyeji.htm"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "紫金礦業完成收購 Bisha 礦山 60% 權益。這個比例是礦山股權，與礦場當期銅、鋅的實際產量是兩項資料。",
+            "period": "2019 年",
+            "sources": [
+              {
+                "label": "紫金礦業－Bisha 鋅銅礦",
+                "url": "https://www.zijinmining.com/global/program-detail-71760.htm"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -703,6 +1137,30 @@
           {
             "label": "埃塞俄比亞政府－貿易及出口聯絡",
             "url": "https://ethiopia.gov.et/pathways/trade"
+          }
+        ],
+        "id": "ecta",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "政府把向買家配對持牌出口商列為管理局的職能之一。海外買家查詢咖啡、茶或香料供應時可由該局轉介。",
+            "sources": [
+              {
+                "label": "埃塞俄比亞政府－貿易及出口聯絡",
+                "url": "https://ethiopia.gov.et/pathways/trade"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "咖啡買賣及品質管制法規亦授權該局規管供應鏈的品質，當中包括出口咖啡的品質認證。",
+            "period": "《咖啡買賣及品質管制公告》",
+            "sources": [
+              {
+                "label": "埃塞俄比亞咖啡及茶葉管理局：咖啡法規",
+                "url": "https://ethiocta.gov.et/wp-content/uploads/2022/09/coffee-proclamation.pdf#page=22"
+              }
+            ]
           }
         ]
       }
@@ -753,6 +1211,34 @@
               "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-Eramet-URD-2025-EN.pdf#page=50"
             }
           }
+        ],
+        "id": "eramet-comilog-setrag",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "旗下 Setrag 營運連接弗朗斯維爾和奧文多港的鐵路，把 Comilog 的礦石運往沿海，並同時承運木材、其他貨物和乘客。",
+            "sources": [
+              {
+                "label": "Eramet：Setrag 鐵路現代化說明",
+                "url": "https://www.eramet.com/fr/news/moderniser-le-chemin-de-fer-gabonais-le-grand-engagement-de-la-setrag/"
+              },
+              {
+                "label": "Setrag：路線及專營權",
+                "url": "https://setrag.eramet.com/setrag/la-setrag-en-un-clin-doeil/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "國際金融公司、Proparco 與 Setrag 簽署鐵路現代化融資協議，支援改善跨加蓬鐵路的運行安全。",
+            "period": "2026 年",
+            "sources": [
+              {
+                "label": "國際金融公司：跨加蓬鐵路融資公告",
+                "url": "https://www.ifc.org/en/pressroom/2026/proparco-ifc-and-setrag-sign-a-312-million-financing-agreement-to-modernize-the-tr"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -787,6 +1273,29 @@
           {
             "label": "COCOBOD－法定職能",
             "url": "https://cocobod.gh/objectives-of-board"
+          }
+        ],
+        "id": "cocobod",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "委員會職責涵蓋研究作物品質及防治病蟲害，也監管可可等作物的國內交易，並安排分級、封存和認證。",
+            "sources": [
+              {
+                "label": "COCOBOD－法定職能",
+                "url": "https://cocobod.gh/objectives-of-board"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "委員會的職責同時包括推動可可、咖啡與乳木果的本地加工，以及把可可廢料再加工為可用的產品。",
+            "sources": [
+              {
+                "label": "COCOBOD－法定職能",
+                "url": "https://cocobod.gh/objectives-of-board"
+              }
+            ]
           }
         ]
       }
@@ -827,6 +1336,30 @@
             "label": "Rio Tinto 2024 年報－礦場連接及港口",
             "url": "https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2024-annual-report.pdf?rev=af45e9c438764f07ab7944c263ca3615#page=316"
           }
+        ],
+        "id": "cbg",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "按國際金融公司披露的項目安排，鋁土礦由 Sangarédi 經鐵路送至 Kamsar 廠處理。幾內亞國營機構持有鐵路基建，由 CBG 按特許權營運。",
+            "sources": [
+              {
+                "label": "IFC：CBG 擴建項目披露",
+                "url": "https://disclosures.ifc.org/project-detail/ESRS/34203/cbg-expansion"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "CBG 表示 Sangarédi 至 Kamsar 的工業線亦接載沿線居民和他們的貨品。2025 年 6 月，公司在 Kamsar 接收新一批鐵路車輛，其中包括客運列車。",
+            "period": "2025 年公司公告",
+            "sources": [
+              {
+                "label": "CBG：沿線社區客運服務",
+                "url": "https://cbg-guinee.com/les-mines-au-service-du-developpement-communautaire/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -862,6 +1395,30 @@
             "label": "岡比亞《旅遊局法》",
             "url": "https://visitthegambia.com/wp-content/uploads/2017/08/Gambia-Tourism-Board-Act.pdf#page=4"
           }
+        ],
+        "id": "gambia-tourism-board",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "旅遊局的工作延伸到旅遊開發區的營業規管。旅遊部披露，該局曾向區內未獲許可的海灘酒吧發出合規通知。",
+            "sources": [
+              {
+                "label": "岡比亞旅遊部：旅遊區營業合規通知",
+                "url": "https://motc.gov.gm/gambia-tourism-board-issues-compliance-notice-to-unauthorized-beach-bars-within-tourism-development-area/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "政府的發展計劃援引《2011 年旅遊局法》，把旅遊局的責任界定為協調業界、行政管理及推廣岡比亞作為旅遊目的地。",
+            "period": "2023 至 2027 年發展計劃",
+            "sources": [
+              {
+                "label": "岡比亞財政部：國家發展計劃",
+                "url": "https://mofea.gov.gm/wp-content/uploads/2024/02/RF-NDP-2023-2027.pdf#page=109"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -896,6 +1453,31 @@
           {
             "label": "世界貿易組織－畿內亞比紹貿易政策審議",
             "url": "https://www.wto.org/french/tratop_f/tpr_f/s362-04_f.pdf#page=24"
+          }
+        ],
+        "id": "anca",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "世貿報告指出，國家腰果局為出口腰果核對含水量和大小等質量指標並簽發證明。報告當時亦記錄出口包裝須標明收成年份及原產地。",
+            "period": "2017 年貿易政策審議",
+            "sources": [
+              {
+                "label": "世貿組織：畿內亞比紹出口手續",
+                "url": "https://www.wto.org/english/tratop_e/tpr_e/s362-04_e.pdf#page=23"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "國家腰果局接替原有的國家腰果委員會。世貿審議文件記錄，新機構可自行管理行政及財務，並向總理匯報。",
+            "period": "2012 年",
+            "sources": [
+              {
+                "label": "世貿組織：畿內亞比紹腰果行業",
+                "url": "https://www.wto.org/english/tratop_e/tpr_e/s362-04_e.pdf#page=29"
+              }
+            ]
           }
         ]
       }
@@ -946,6 +1528,30 @@
               "url": "https://static.conocophillips.com/files/resources/2025-conocophillips-annual-report.pdf"
             }
           }
+        ],
+        "id": "conocophillips",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "赤道幾內亞的液化天然氣設施按加工收費及分潤安排處理天然氣。ConocoPhillips 把按股權分配取得的液化天然氣交付海外市場。",
+            "sources": [
+              {
+                "label": "ConocoPhillips－赤道幾內亞液化天然氣業務",
+                "url": "https://globallng.conocophillips.com/equatorial-guinealng/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "ConocoPhillips 透過收購 Marathon Oil 成為當地液化天然氣項目的股東。設施本身早於 2007 年開始營運。",
+            "period": "2024 年",
+            "sources": [
+              {
+                "label": "ConocoPhillips－赤道幾內亞液化天然氣業務",
+                "url": "https://globallng.conocophillips.com/equatorial-guinealng/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -980,6 +1586,29 @@
           {
             "label": "KTDA－職能及小農與加工廠",
             "url": "https://ktdateas.com/faqs/"
+          }
+        ],
+        "id": "ktda",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "小農交付鮮茶葉，由工廠加工成可出售的茶，再經蒙巴薩拍賣等渠道出售。KTDA 估計通常需要約 4.3 公斤鮮葉才能製成 1 公斤成茶，所以兩者的每公斤價格口徑不同。",
+            "sources": [
+              {
+                "label": "KTDA－職能及小農與加工廠",
+                "url": "https://ktdateas.com/faqs/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "集團披露透過附屬機構為茶農安排信貸和小額保險，農戶除了向工廠交葉，也可取得與種茶相關的金融服務。",
+            "sources": [
+              {
+                "label": "KTDA－職能及小農與加工廠",
+                "url": "https://ktdateas.com/faqs/"
+              }
+            ]
           }
         ]
       }
@@ -1016,6 +1645,29 @@
             "label": "普利司通美洲－業務組合",
             "url": "https://www.bridgestoneamericas.com/content/bscorpcomm-sites/americas/en/brands-and-products/businesses.html"
           }
+        ],
+        "id": "firestone-liberia",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司在馬吉比縣 Harbel 設有橡膠種植及加工設施。Bridgestone 將當地設施納入其集團內部天然橡膠供應。",
+            "sources": [
+              {
+                "label": "Bridgestone 綜合報告：天然橡膠供應",
+                "url": "https://www.bridgestone.com/ir/library/integrated_report/pdf/2026/ir2026_51-73.pdf#page=18"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "集團披露，Harbel 廠區除了種植及製造，也經營自有水力發電設施，以及供員工與家屬使用的醫療和教育設施。",
+            "sources": [
+              {
+                "label": "普利司通美洲－業務組合",
+                "url": "https://www.bridgestoneamericas.com/content/bscorpcomm-sites/americas/en/brands-and-products/businesses.html"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1050,6 +1702,29 @@
           {
             "label": "美國能源資訊署－利比亞能源分析",
             "url": "https://www.eia.gov/international/analysis/country/LBY"
+          }
+        ],
+        "id": "national-oil-corporation",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "美國能源資訊署記錄，NOC 於 2023 年簽訂南部煉油廠工程合約。該廠在報告內列為規劃項目，國內已有的煉油設施則分開列出。",
+            "sources": [
+              {
+                "label": "美國能源資訊署－利比亞能源分析",
+                "url": "https://www.eia.gov/international/analysis/country/LBY"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "美國能源資訊署的國別分析把 NOC 列為利比亞石油業核心國企。分析按營運商列出油田，當中既有 NOC 旗下公司，也有與海外公司合作的項目。",
+            "sources": [
+              {
+                "label": "美國能源資訊署－利比亞能源分析",
+                "url": "https://www.eia.gov/international/analysis/country/LBY"
+              }
+            ]
           }
         ]
       }
@@ -1089,6 +1764,20 @@
           {
             "label": "世界銀行－南部非洲貿易及服裝供應鏈研究",
             "url": "https://documents1.worldbank.org/curated/en/336441468010496938/pdf/399940AFR0Text1ver0P09838301PUBLIC1.pdf#page=72"
+          }
+        ],
+        "id": "nien-hsing",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "世界銀行記錄，年興紡織把樣辦交給萊索托國家發展公司，在拉斯維加斯的採購展展出，公司人員沒有親自到場。該記錄有助確認它參與了由當地發展機構安排的出口推廣，未列展後訂單或工廠的現時營運狀況。",
+            "period": "2024 年 2 月",
+            "sources": [
+              {
+                "label": "世界銀行－萊索托紡織業項目報告",
+                "url": "https://documents1.worldbank.org/curated/en/099062524162010071/pdf/P175783-54e3a477-e84a-4f63-8006-b422c17a4a86.pdf#page=13"
+              }
+            ]
           }
         ]
       }
@@ -1139,6 +1828,30 @@
               "url": "https://events.renaultgroup.com/app/uploads/sites/7/2026/02/RG_2025_FY_Results_Financial-Report_FR.pdf#page=20"
             }
           }
+        ],
+        "id": "renault-group",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "丹吉爾廠有鐵路直入廠區，把下線汽車送往丹吉爾地中海港的車輛碼頭。零件商與工廠及港口集中在附近，便利生產與出口銜接。",
+            "sources": [
+              {
+                "label": "雷諾集團－丹吉爾工廠及供應鏈",
+                "url": "https://www.renaultgroup.com/en/magazine/our-group-news/tangier-factory-the-industrial-and-logistics-hub-where-everything-comes-together/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "集團在丹吉爾及卡薩布蘭卡 SOMACA 廠生產 Renault 和 Dacia 汽車，供應摩洛哥及海外市場。公司公布兩廠所在的摩洛哥生產基地於 2025 年合計生產逾 39.4 萬輛。",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "雷諾集團－丹吉爾工廠及供應鏈",
+                "url": "https://www.renaultgroup.com/en/magazine/our-group-news/tangier-factory-the-industrial-and-logistics-hub-where-everything-comes-together/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1187,6 +1900,29 @@
               "label": "Symrise 2025 年報－集團主要數字",
               "url": "https://www.symrise.com/corporatereport/2025/downloads/Symrise_Unternehmensbericht_25_EN_interaktiv_geschuetzt.pdf#page=2"
             }
+          }
+        ],
+        "id": "symrise",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "公司在馬達加斯加採購及加工多種原料，讓合作農戶可以在不同收成季節出售不同作物，減少收入只集中在雲呢拿收成期。",
+            "sources": [
+              {
+                "label": "Symrise－馬達加斯加香草供應鏈",
+                "url": "https://www.symrise.com/our-stories/as-holistically-as-possible/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "公司在 Benavony 設立農業創新中心，與合作種植戶分享耕作方法，並研究以有機方式防治病蟲害和改善雲呢拿藤的生長條件。",
+            "sources": [
+              {
+                "label": "Symrise－馬達加斯加香草供應鏈",
+                "url": "https://www.symrise.com/our-stories/as-holistically-as-possible/"
+              }
+            ]
           }
         ]
       }
@@ -1249,6 +1985,29 @@
               "url": "https://www.rml.com.au/wp-content/uploads/2026/03/Resolute-2025-Annual-Report.pdf"
             }
           }
+        ],
+        "id": "resolute-syama",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Syama 礦區包括地下主礦、Tabakoroni 和數個露天氧化礦坑。地下主礦供應硫化礦，氧化礦坑供應另一類礦石，兩種礦石在營運資料中分開列出。",
+            "sources": [
+              {
+                "label": "Resolute：Syama 營運",
+                "url": "https://www.rml.com.au/assets/syama-mali/"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "礦區由當地公司 SOMISY 營運，Resolute 持有該公司 80%，馬里政府持有餘下 20%。這個股權比例適用於營運公司。",
+            "sources": [
+              {
+                "label": "Resolute：Syama 營運",
+                "url": "https://www.rml.com.au/assets/syama-mali/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1283,6 +2042,30 @@
           {
             "label": "Eni－Coral South 項目",
             "url": "https://www.eni.com/en-IT/actions/global-activities/mozambique/coral-south.html"
+          }
+        ],
+        "id": "eni-coral-south",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Coral Sul 是設在海上的浮式液化天然氣裝置，可在海上把 Coral South 氣田的天然氣處理及液化，再轉載到船上。",
+            "sources": [
+              {
+                "label": "Eni－Coral South 項目",
+                "url": "https://www.eni.com/en-IT/actions/global-activities/mozambique/coral-south.html"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "項目的第一批液化天然氣由 Coral Sul 海上設施裝船離開，標誌項目由設備啟動進入實際出貨。",
+            "period": "2022 年 11 月",
+            "sources": [
+              {
+                "label": "Eni－Coral South 項目",
+                "url": "https://www.eni.com/en-IT/actions/global-activities/mozambique/coral-south.html"
+              }
+            ]
           }
         ]
       }
@@ -1333,6 +2116,29 @@
               "url": "https://snim.com/en/contribution-economic-and-social-development-mauritania"
             }
           }
+        ],
+        "id": "snim",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "礦床位於北部 Tiris Zemour。SNIM 除了勘探和採礦，也管理供水、供電、礦石運輸和努瓦迪布裝運港。",
+            "sources": [
+              {
+                "label": "SNIM－公司業務",
+                "url": "https://snim.com/index.php/en/qui-sommes-nous"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "SNIM 擁有及營運一條長逾 700 公里的鐵路，主要把內陸礦區的鐵礦石送往沿海裝運。",
+            "sources": [
+              {
+                "label": "SNIM－公司業務",
+                "url": "https://snim.com/index.php/en/qui-sommes-nous"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1368,6 +2174,29 @@
             "label": "Princes Group－Marine Road 加工廠",
             "url": "https://www.princesgroup.com/location/princes-tuna-mauritius-marine-road/"
           }
+        ],
+        "id": "princes-tuna-mauritius",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "路易港 Marine Road 廠以鰹魚為主要原料，可製成預煮急凍魚柳、餐飲用袋裝、零售瓶裝及罐頭。",
+            "sources": [
+              {
+                "label": "Princes Group－Marine Road 加工廠",
+                "url": "https://www.princesgroup.com/location/princes-tuna-mauritius-marine-road/"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "Marine Road 負責罐裝前的前段加工，增加魚柳及袋裝加工後，也為集團在 Riche Terre 的營運提供支援，服務零售、餐飲和工業客戶。",
+            "sources": [
+              {
+                "label": "Princes Group－Marine Road 加工廠",
+                "url": "https://www.princesgroup.com/location/princes-tuna-mauritius-marine-road/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1402,6 +2231,31 @@
           {
             "label": "馬拉維煙草委員會－職能",
             "url": "https://tc.mw/about-us/"
+          }
+        ],
+        "id": "tobacco-commission",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "委員會的法定職責涵蓋煙葉種植、分級、加工和買賣，以及進出口。委員會也執行煙草品質標準，網站分開公布牌照和市場資料。",
+            "period": "2024 年《煙草業法》",
+            "sources": [
+              {
+                "label": "馬拉維煙草委員會－職能",
+                "url": "https://tc.mw/about-us/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "委員會公告當年煙葉市場於 4 月 20 日在利隆圭開市，並在同一公告列出上一交易季的成交重量、總額和平均單價，方便按同一市場口徑閱讀買賣數據。",
+            "period": "2026 年交易季",
+            "sources": [
+              {
+                "label": "馬拉維煙草委員會：2026 年交易季公告",
+                "url": "https://tc.mw/2026-tobacco-marketing-season-opens-april-20/"
+              }
+            ]
           }
         ]
       }
@@ -1452,6 +2306,30 @@
               "url": "https://www.rossing.com/wp-content/uploads/2025/06/RUL-SUSTAINABILITY-AND-PERFORMANCE-REPORT-2024.pdf#page=45"
             }
           }
+        ],
+        "id": "rossing-uranium",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司的露天礦和加工廠位於埃龍戈地區。工廠將開採的礦石粉碎及加工，出售的礦產品為氧化鈾。",
+            "sources": [
+              {
+                "label": "國際原子能機構資料庫：Rössing 礦及加工廠",
+                "url": "https://inis.iaea.org/records/sb2jk-3dg27"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Rössing 於 1976 年成為納米比亞首座商業運作的鈾礦。公司在年度營運與可持續發展報告中把這一年列為礦場投產起點。",
+            "period": "1976 年",
+            "sources": [
+              {
+                "label": "Rössing 2024 年營運與可持續發展報告",
+                "url": "https://www.rossing.com/wp-content/uploads/2025/06/RUL-SUSTAINABILITY-AND-PERFORMANCE-REPORT-2024.pdf#page=21"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1486,6 +2364,31 @@
           {
             "label": "中國石油－尼日爾項目首批原油出海",
             "url": "https://trxf.cnpc.com.cn/content/h/content_36438.shtml"
+          }
+        ],
+        "id": "cnpc",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "尼日爾政府與中國石油天然氣集團簽訂 Agadem 油田的產量分成協議，能源監管局把該協議與津德爾煉油公司 SORAZ 的成立聯繫起來。",
+            "period": "2008 年",
+            "sources": [
+              {
+                "label": "尼日爾能源監管局：SORAZ 發展沿革",
+                "url": "https://arse.ne/sous-secteur-hydrocarburessoraz/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "尼日爾石油部的統計年鑑記載，Agadem 油田在 2011 年開始生產，SORAZ 同年啟動煉油業務。",
+            "period": "2011 年",
+            "sources": [
+              {
+                "label": "尼日爾石油部：石油統計年鑑",
+                "url": "https://stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/petrole/as_2011_2024_min_petrole_edition_aout_2026.pdf#page=14"
+              }
+            ]
           }
         ]
       }
@@ -1522,6 +2425,29 @@
             "label": "Nigeria LNG－博尼島生產廠",
             "url": "https://www.nlng.com/operations/production-plant"
           }
+        ],
+        "id": "nigeria-lng",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "位於邦尼島的工廠有六條並列的液化生產線。公司把 Train 7 另外列為擴建項目，兩者可由營運頁的正式設施和項目資料區分。",
+            "sources": [
+              {
+                "label": "Nigeria LNG－博尼島生產廠",
+                "url": "https://www.nlng.com/operations/production-plant"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "公司以長期供氣協議從上游合營企業採購天然氣，在工廠處理後供應液化天然氣和相關產品。",
+            "sources": [
+              {
+                "label": "Nigeria LNG：工廠及供氣",
+                "url": "https://www.nlng.com/operations/production-plant"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1556,6 +2482,30 @@
           {
             "label": "NAEB－盧旺達茶葉產業策略",
             "url": "https://www.naeb.gov.rw/1/updates/news-detail/fostering-rwanda-tea-brand-to-the-world-stage-new-sector-strategy-in-the-making"
+          }
+        ],
+        "id": "naeb",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "按其設立法例，NAEB 可參與本地、區內及國際商貿展覽，推廣可出口的農產及畜牧產品。茶葉推廣是這項較廣職責的一部分。",
+            "sources": [
+              {
+                "label": "NAEB：法定職責",
+                "url": "https://www.naeb.gov.rw/about-naeb/overview/read-more"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "NAEB 在基加利召集茶葉產業的持份者，啟動茶業策略的制定工作並舉行第一次諮詢會議。",
+            "period": "2025 年 9 月",
+            "sources": [
+              {
+                "label": "NAEB－盧旺達茶葉產業策略",
+                "url": "https://www.naeb.gov.rw/1/updates/news-detail/fostering-rwanda-tea-brand-to-the-world-stage-new-sector-strategy-in-the-making"
+              }
+            ]
           }
         ]
       }
@@ -1592,6 +2542,31 @@
             "label": "Ariab Mining－公司歷史及 Hassai 金礦",
             "url": "https://ariabmining.net/our-history/"
           }
+        ],
+        "id": "ariab-mining",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Hassai 主營地支援附近礦場、偏遠營地及分散的作業單位。公司的介紹把營地支援和礦石加工列為礦區運作的兩部分。",
+            "period": "公司營運介紹",
+            "sources": [
+              {
+                "label": "Ariab Mining：營運設施",
+                "url": "https://ariabmining.net/operations/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司沿革記載，蘇丹政府與 Ariab 簽訂協議開發 Hassai 金礦，原定專營期為 25 年並附續期選項。該沿革沒有附上最新許可登記。",
+            "period": "1991 年",
+            "sources": [
+              {
+                "label": "Ariab Mining－公司歷史及 Hassai 金礦",
+                "url": "https://ariabmining.net/our-history/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1626,6 +2601,33 @@
           {
             "label": "Indorama－關聯公司及當地業務",
             "url": "https://www.indorama.com/affiliated-companies"
+          }
+        ],
+        "id": "industries-chimiques-du-senegal",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "採礦及加工分布在不同地點。EITI 報告記錄 ICS 開採磷礦，Darou 廠製磷酸，靠近達喀爾的 Mbao 廠則生產肥料。",
+            "sources": [
+              {
+                "label": "塞內加爾 EITI 2024 年報告",
+                "url": "https://api.eiti.org/sites/default/files/0.%20Rapport%20final%20ITIE-S%C3%A9n%C3%A9gal%202024%20-%20Version%20Finale%20-%20VF221225-1.pdf#page=129"
+              },
+              {
+                "label": "歐洲對外事務部：ICS 工業設施",
+                "url": "https://www.eeas.europa.eu/node/13024_en"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "印度合作夥伴 IFFCO 披露，ICS 出產的磷酸是其印度坎德拉肥料廠的原料來源之一。",
+            "sources": [
+              {
+                "label": "IFFCO：塞內加爾合營公司",
+                "url": "https://www.iffco.in/en/chimiques-du-senegal"
+              }
+            ]
           }
         ]
       }
@@ -1662,6 +2664,35 @@
             "label": "塞拉利昂本地參與局－鐵礦及運輸業務",
             "url": "https://www.localcontent.gov.sl/index.php/2025/04/"
           }
+        ],
+        "id": "leone-rock-metal-group",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "塞拉利昂本地內容管理局的審核紀錄列出兩家集團子公司：Kingho Mining 位於 Tonkolili 的 Feregbenya，Kingho Railway and Port 位於 Port Loko 的 Pepel。這份紀錄可用來區分集團的採礦與運輸單位。",
+            "period": "2025 年 4 月",
+            "sources": [
+              {
+                "label": "塞拉利昂本地參與局－鐵礦及運輸業務",
+                "url": "https://www.localcontent.gov.sl/index.php/2025/04/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "塞拉利昂國會通過政府與 Kingho Railway and Port 的鐵路及港口租賃協議。EITI 報告指租賃涵蓋 Pepel 港的設施及連接 Tonkolili 的鐵路。",
+            "period": "2023 年 11 月",
+            "sources": [
+              {
+                "label": "塞拉利昂國會：租賃協議通過公告",
+                "url": "https://parliament.gov.sl/uploads/press_release/pdf/PARLIAMENT%20RATIFIES%20KINGHO%20RAILWAY%20AND%20PORT%20AGREEMENT-%209th%20November%2C%202023.pdf#page=1"
+              },
+              {
+                "label": "塞拉利昂 EITI 2022–2023 年報告",
+                "url": "https://sleiti.gov.sl/wp-content/uploads/2024/12/Sierra-Leone-Final-EITI-Report-2022-23.pdf#page=62"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1696,6 +2727,20 @@
           {
             "label": "聯合國糧農組織－基斯馬尤畜牧項目",
             "url": "https://www.fao.org/africa/news-stories/news-detail/FAO-and-partners-carry-out-slaughter-destocking-in-Kismayo-to-increase-drought-affected-communities-immediate-access-to-food-and-income/en"
+          }
+        ],
+        "id": "sowelpa",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "糧農組織與 SOWELPA 合作，在基斯馬尤附近的 Buulagud 與 Luglow 向牧民購買仍健康但因旱災轉弱的牲畜，經檢查後將肉類供給有需要的家庭。計劃讓牧戶同時取得現金。",
+            "period": "2022 年旱災行動",
+            "sources": [
+              {
+                "label": "聯合國糧農組織－基斯馬尤畜牧項目",
+                "url": "https://www.fao.org/africa/news-stories/news-detail/FAO-and-partners-carry-out-slaughter-destocking-in-Kismayo-to-increase-drought-affected-communities-immediate-access-to-food-and-income/en"
+              }
+            ]
           }
         ]
       }
@@ -1732,6 +2777,20 @@
             "label": "南蘇丹石油部－勘探及生產",
             "url": "https://mop.gov.ss/exploration_and_production"
           }
+        ],
+        "id": "nilepet",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "南蘇丹石油部列出 Nilepet 參與的三組合營業務，涵蓋 Dar Petroleum 的第 3、7 區塊、Greater Pioneer 的第 1、2、4 區塊和 Sudd 的第 5A 區塊。名單可辨認公司參與的項目，但未標示每項股權的最新生效日。",
+            "period": "石油部披露的合營名單",
+            "sources": [
+              {
+                "label": "南蘇丹石油部－勘探及生產",
+                "url": "https://mop.gov.ss/exploration_and_production"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1766,6 +2825,29 @@
           {
             "label": "國際農業發展基金－聖多美和普林西比可可合作社",
             "url": "https://www.ifad.org/en/w/rural-voices/cacao-how-just-one-crop-has-boosted-an-entire-country-s-exports"
+          }
+        ],
+        "id": "cecab",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "國際農業發展基金記錄，合作社協助農戶學習加工和可持續種植，利用原有樹冠遮蔭種植有機可可，另為可可豆設置品質檢查。",
+            "sources": [
+              {
+                "label": "國際農業發展基金－聖多美和普林西比可可合作社",
+                "url": "https://www.ifad.org/en/w/rural-voices/cacao-how-just-one-crop-has-boosted-an-entire-country-s-exports"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "國際農業發展基金協助合作社接觸歐洲巧克力製造商，讓產地的可可銷售方可以直接洽談供應合約。",
+            "sources": [
+              {
+                "label": "國際農業發展基金－聖多美和普林西比可可合作社",
+                "url": "https://www.ifad.org/en/w/rural-voices/cacao-how-just-one-crop-has-boosted-an-entire-country-s-exports"
+              }
+            ]
           }
         ]
       }
@@ -1802,6 +2884,29 @@
             "label": "Royal Eswatini Sugar－公司資料",
             "url": "https://www.res.co.sz/about-us/company-profile.php"
           }
+        ],
+        "id": "royal-eswatini-sugar",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司在東北部低地的兩個自營莊園種植甘蔗，並在 Mhlume 生產精製糖。集團也有獨立的乙醇生產設施。",
+            "sources": [
+              {
+                "label": "Royal Eswatini Sugar－公司資料",
+                "url": "https://www.res.co.sz/about-us/company-profile.php"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "除了管理自家甘蔗田，公司也受第三方委託代管部分農場，使當地獨立種植戶的農場也可接上公司的管理體系。",
+            "sources": [
+              {
+                "label": "Royal Eswatini Sugar－公司資料",
+                "url": "https://www.res.co.sz/about-us/company-profile.php"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1836,6 +2941,30 @@
           {
             "label": "塞舌爾航空－公司及航線網絡",
             "url": "https://fly.airseychelles.com/en/about-us"
+          }
+        ],
+        "id": "air-seychelles",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "航空公司的國內網絡以馬埃島至普拉蘭島的定期航班為主，並提供群島內包機服務。",
+            "sources": [
+              {
+                "label": "塞舌爾航空：公司及航網",
+                "url": "https://fly.airseychelles.com/en/about-us"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "航空公司於 1977 年註冊成立，翌年正式採用 Air Seychelles 名稱。",
+            "period": "1978 年",
+            "sources": [
+              {
+                "label": "塞舌爾航空：公司及航網",
+                "url": "https://fly.airseychelles.com/en/about-us"
+              }
+            ]
           }
         ]
       }
@@ -1872,6 +3001,31 @@
             "label": "乍得 EITI 2022 年報告－國有油氣公司",
             "url": "https://eiti.org/sites/default/files/Rapport%20ITIE%20Tchad%202022%20%20%28Version%20finale16-06-2025%29%20pour%20publication..pdf#page=74"
           }
+        ],
+        "id": "sht",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "按當年披露，SHT 在參與開採許可後，按持有比例承擔項目費用，再從分配予公司的部分產量中回收成本。",
+            "period": "2022 年 EITI 報告",
+            "sources": [
+              {
+                "label": "乍得 EITI 2022 年報告：參與及費用安排",
+                "url": "https://eiti.org/sites/default/files/Rapport%20ITIE%20Tchad%202022%20%20%28Version%20finale16-06-2025%29%20pour%20publication..pdf#page=71"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "EITI 報告引述石油登記冊，乍得政府原先直接持有的 OPIC 及 PetroChad Mangara（Krim）聯營項目權益，在這一年轉為經 SHT 持有。",
+            "period": "2022 年",
+            "sources": [
+              {
+                "label": "乍得 EITI 2022 年報告：政府權益轉移",
+                "url": "https://eiti.org/sites/default/files/Rapport%20ITIE%20Tchad%202022%20%20%28Version%20finale16-06-2025%29%20pour%20publication..pdf#page=71"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1907,6 +3061,31 @@
             "label": "採掘業透明度倡議（EITI）－多哥國別資料",
             "url": "https://eiti.org/countries/togo"
           }
+        ],
+        "id": "snpt",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "EITI 在市鎮收款項目中，另列出 SNPT 的強制性供款。這個項目反映企業對地方的款項，與公司銷售磷礦所得的收入屬不同口徑。",
+            "period": "2021 年 EITI 報告",
+            "sources": [
+              {
+                "label": "採掘業透明度倡議（EITI）－多哥國別資料",
+                "url": "https://eiti.org/countries/togo"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "EITI 指出，當時採礦登記冊把 SNPT 兩張生產許可標為「續期中」，經審計的財務報表也未公開。該評估可用來理解當時的披露範圍，若要確認許可其後的狀態，須另查最新登記。",
+            "period": "EITI 對 2021 年報告的評估",
+            "sources": [
+              {
+                "label": "採掘業透明度倡議（EITI）－多哥國別資料",
+                "url": "https://eiti.org/countries/togo"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1941,6 +3120,29 @@
           {
             "label": "LEONI－非洲業務地點",
             "url": "https://www.leoni.com/about-us/locations/africa"
+          }
+        ],
+        "id": "leoni-wiring-systems-tunisia",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司名錄在突尼斯列出莫納斯提爾的 Menzel Hayet、馬特爾南北工業區、蘇塞及宰格萬等據點，並為部分廠址附上汽車行業品質管理證書。",
+            "sources": [
+              {
+                "label": "LEONI－非洲業務地點",
+                "url": "https://www.leoni.com/about-us/locations/africa"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "線束把車內不同部件連起來，分配電力和傳送訊號。集團產品資料介紹低壓線束如何按車身區域連接控制裝置，這是突尼斯附屬公司所屬線束業務的用途。",
+            "sources": [
+              {
+                "label": "LEONI：低壓車用線束",
+                "url": "https://www.leoni.com/markets-solutions/wiring-systems/products-solutions/low-voltage-wiring-harness"
+              }
+            ]
           }
         ]
       }
@@ -2003,6 +3205,31 @@
               "url": "https://www.barrick.com/English/news/news-details/2026/q4-2025-results/default.aspx"
             }
           }
+        ],
+        "id": "barrick-mining",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "Barrick 與政府經 Twiga Minerals 共同營運 North Mara 和 Bulyanhulu。公司稱政府在兩座礦各有 16% 權益，合營雙方另按相同比例分享經濟利益。",
+            "period": "按 2026 年公司披露",
+            "sources": [
+              {
+                "label": "Barrick－坦桑尼亞合營及 North Mara",
+                "url": "https://www.barrick.com/English/news/news-details/2026/tanzania-renews-barrick-north-mara-mining-licenses-for-15-years/default.aspx"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Barrick 於 10 月 5 日公布，坦桑尼亞把 North Mara 礦場的採礦許可續期 15 年。",
+            "period": "2026 年 10 月",
+            "sources": [
+              {
+                "label": "Barrick－坦桑尼亞合營及 North Mara",
+                "url": "https://www.barrick.com/English/news/news-details/2026/tanzania-renews-barrick-north-mara-mining-licenses-for-15-years/default.aspx"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -2037,6 +3264,29 @@
           {
             "label": "烏干達咖啡發展局－咖啡加工商名錄",
             "url": "https://ugandacoffee.go.ug/sites/default/files/2024-07/Uganda%20Coffee%20Roasters%20Company%20Profile%20Catalogue%20July%202024.pdf#page=17"
+          }
+        ],
+        "id": "kyagalanyi-coffee",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司設有濕式和乾式加工廠、乾燥站及杯測品質實驗室，供應水洗處理或日曬處理的阿拉比卡和羅布斯塔咖啡。",
+            "sources": [
+              {
+                "label": "Volcafe：烏干達營運",
+                "url": "https://www.volcafe.com/network/uganda"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "公司在埃爾貢山、大魯文佐里和大馬薩卡產區直接與農戶合作，提供關於品質、生產及應對氣候變化的技術支援。",
+            "sources": [
+              {
+                "label": "Volcafe：烏干達營運",
+                "url": "https://www.volcafe.com/network/uganda"
+              }
+            ]
           }
         ]
       }
@@ -2090,6 +3340,31 @@
               "label": "豐田截至 2026 年 3 月 31 日 Form 20-F",
               "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=88"
             }
+          }
+        ],
+        "id": "toyota-south-africa-motors",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "德班 Prospecton 廠同時生產 Corolla Cross、Hilux、Fortuner 等型號，亦組裝 Hino 商用車，因此廠內涵蓋乘用車和商用車的製造業務。",
+            "period": "2022 年公司披露",
+            "sources": [
+              {
+                "label": "Toyota South Africa：Prospecton 廠生產線",
+                "url": "https://www.toyota.co.za/discover/news/toyota-remains-top-seller-in-sa"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "南非政府記錄，豐田在德班廠推出本地生產的 Corolla Cross，包括混合動力版本。",
+            "period": "2021 年 10 月",
+            "sources": [
+              {
+                "label": "南非貿易、工業及競爭部：產業進度報告",
+                "url": "https://www.thedtic.gov.za/wp-content/uploads/the-dtic-Annual-Report-Presentation.pdf#page=16"
+              }
+            ]
           }
         ]
       }
@@ -2152,6 +3427,34 @@
               "url": "https://www.first-quantum.com/wp-content/uploads/2026/03/First-Quantum-2025-AR-Final-Web.pdf#page=31"
             }
           }
+        ],
+        "id": "first-quantum-kansanshi",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "索盧韋齊附近的 Kansanshi 礦區包括三個露天礦坑，也設有銅冶煉廠。開採及冶煉並列，使部分加工工序可以在贊比亞完成。",
+            "sources": [
+              {
+                "label": "First Quantum：Kansanshi 礦山與冶煉",
+                "url": "https://www.first-quantum.com/operations/kansanshi/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Kansanshi 的 S3 擴建生產線在 12 月 1 日達到商業生產。這次擴建增加可處理的礦石量。",
+            "period": "2025 年 12 月",
+            "sources": [
+              {
+                "label": "First Quantum：2026 年第二季業績及投產日期",
+                "url": "https://www.first-quantum.com/news/first-quantum-minerals-reports-second-quarter-2026-results/"
+              },
+              {
+                "label": "First Quantum：Kansanshi 礦山與冶煉",
+                "url": "https://www.first-quantum.com/operations/kansanshi/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -2186,6 +3489,34 @@
           {
             "label": "TIMB－法定職能",
             "url": "https://www.timb.co.zw/index.html"
+          }
+        ],
+        "id": "tobacco-industry-marketing-board",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "委員會為煙葉買家、拍賣場及商業分級員發牌，亦監管種植者與商戶之間的交易。",
+            "sources": [
+              {
+                "label": "TIMB：委員會職能",
+                "url": "https://timb.co.zw/functions.html"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "委員會分別公布拍賣與合約種植的合規框架。拍賣規則適用於拍賣場和商戶，合約框架則訂明承包商向種植戶供應種子等責任。",
+            "period": "2026 年",
+            "sources": [
+              {
+                "label": "TIMB：拍賣合規框架",
+                "url": "https://www.timb.co.zw/down/AUCTION%20SYSTEM%20COMPLIANCE%20FRAMEWORK.pdf#page=1"
+              },
+              {
+                "label": "TIMB：合約種植合規框架",
+                "url": "https://www.timb.co.zw/down/CONTRACTORS%20COMPLIANCE%20FRAMEWORK.pdf#page=13"
+              }
+            ]
           }
         ]
       }

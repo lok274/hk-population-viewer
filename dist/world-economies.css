@@ -95,6 +95,20 @@
 .world-profile-metrics dt { font-weight: 700; }
 .world-profile-metrics dd { margin: .15rem 0 .65rem; }
 .world-industry-profile a { text-underline-offset: .15em; }
+.world-industry-profile > .state-grid { align-items: start; }
+.world-company-card { scroll-margin-top: 90px; }
+.world-company-card:target { border-color: var(--us-primary); }
+.world-company-card :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 3px; }
+.world-company-link { display: inline-flex; min-height: 44px; align-items: center; }
+.world-company-details { border-top: 1px solid var(--world-border); }
+.world-company-details summary { min-height: 44px; }
+.world-company-details h4 { margin: 1rem 0 .3rem; }
+.world-company-details > p { margin-block: .3rem .65rem; }
+.world-company-details > .world-wdi-source { font-size: .9rem; }
+
+@media (max-width: 700px) {
+  .world-company-card { scroll-margin-top: 135px; }
+}
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-land,
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-land { stroke: #203d32; }
