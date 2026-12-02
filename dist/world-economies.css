@@ -101,6 +101,7 @@
 .world-company-card :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 3px; }
 .world-company-link { display: inline-flex; min-height: 44px; align-items: center; }
 .world-company-details { border-top: 1px solid var(--world-border); }
+.world-data-page .world-company-details > :is(summary, h4) { color: var(--world-copy); }
 .world-company-details summary { min-height: 44px; }
 .world-company-details h4 { margin: 1rem 0 .3rem; }
 .world-company-details > p { margin-block: .3rem .65rem; }
