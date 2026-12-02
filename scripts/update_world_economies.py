@@ -10,7 +10,7 @@ import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from update_southeast_asia import SPECS
+from update_southeast_asia import SPECS as SOUTHEAST_ASIA_SPECS
 
 ROOT = Path(__file__).resolve().parents[1]
 API = 'https://api.worldbank.org/v2/'
@@ -26,6 +26,12 @@ HISTORY_YEARS = 12
 WINDOW_YEARS = 10
 MAX_INDICATORS_PER_REQUEST = 5
 KNOWN_CONTINENTS = {'africa', 'asia', 'europe', 'north-america', 'south-america', 'oceania', 'antarctica'}
+GEOGRAPHY_SPECS = [
+    ('land-area', 'geography', '土地面積', 'AG.LND.TOTL.K2', '平方公里', '土地面積扣除內陸水域。測量或統計範圍修訂也可令數字有變。'),
+    ('population-density', 'geography', '人口密度', 'EN.POP.DNST', '每平方公里土地人口', '以年中人口除以土地面積。數字是整個經濟體的平均密度。'),
+    ('agricultural-land', 'geography', '農業用地比例', 'AG.LND.AGRI.ZS', '佔土地面積 %', '包括耕地、永久作物用地及永久牧地。'),
+]
+SPECS = [*SOUTHEAST_ASIA_SPECS, *GEOGRAPHY_SPECS]
 
 
 def request_json(path, params):
@@ -175,6 +181,16 @@ def read_wdi_metadata():
     series = snapshot.get('series')
     if not isinstance(series, dict):
         raise ValueError('Southeast Asia WDI metadata snapshot is unavailable')
+    for key, _, _, indicator, _, _ in GEOGRAPHY_SPECS:
+        _, rows = api_records('indicator/' + indicator, {'source': 2})
+        if len(rows) != 1 or rows[0].get('id') != indicator or str((rows[0].get('source') or {}).get('id')) != '2':
+            raise ValueError(f'{indicator}: unexpected WDI indicator metadata')
+        series[key] = {
+            'indicator': indicator,
+            'source': f'https://data.worldbank.org/indicator/{indicator}',
+            'sourceNote': rows[0].get('sourceNote'),
+            'sourceOrganization': rows[0].get('sourceOrganization'),
+        }
     result = {}
     for key, topic, label, indicator, unit, description in SPECS:
         item = series.get(key)

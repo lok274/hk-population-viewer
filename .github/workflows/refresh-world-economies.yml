@@ -9,6 +9,8 @@ on:
       - 'scripts/generate_world_economy_pages.py'
       - 'scripts/world_industry_profiles.py'
       - 'scripts/world-industry-profiles/**'
+      - 'scripts/world_geography_profiles.py'
+      - 'scripts/world-geography-profiles/**'
       - 'scripts/world-economy-continents.json'
       - 'dist/southeast-asia-snapshot.js'
       - 'dist/world-economies-catalog.js'
@@ -55,7 +57,7 @@ jobs:
         shell: bash
         run: |
           python scripts/generate_world_economy_pages.py --write | tee "$RUNNER_TEMP/world-economy-pages.log"
-          grep '^profiles_missing=' "$RUNNER_TEMP/world-economy-pages.log" >> "$GITHUB_OUTPUT"
+          grep -E '^(profiles_missing|geography_missing)=' "$RUNNER_TEMP/world-economy-pages.log" >> "$GITHUB_OUTPUT"
       - name: Detect candidate changes
         id: candidate
         run: |
@@ -78,6 +80,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
+          GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
@@ -99,6 +102,9 @@ jobs:
           body='更新候選來自世界銀行 WDI。請核對來源版本、指標定義、首末期、缺值及狀態後再合併。'
           if [[ -n "$PROFILES_MISSING" ]]; then
             body=$(printf '%s\n\n尚待核對特色產業介紹的經濟體：%s。' "$body" "$PROFILES_MISSING")
+          fi
+          if [[ -n "$GEOGRAPHY_MISSING" ]]; then
+            body=$(printf '%s\n\n尚待核對地理解說的經濟體：%s。' "$body" "$GEOGRAPHY_MISSING")
           fi
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title '核對全球經濟體數據更新' \

@@ -32,6 +32,12 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 執行 `python scripts/generate_world_economy_pages.py --require-profiles --write` 檢查全目錄覆蓋並重建頁面。一般 WDI 排程會讀取現有介紹，新加入但尚未核對的經濟體保留 WDI 頁，候選 PR 會列出待補介紹的代碼。
 
+## 地理與發展
+
+`scripts/world-geography-profiles/` 以三位經濟體代碼保存地理解說、段落標題及第一手來源。解說連接可核實的地理條件與交通、土地、產業或基建，標明只涉及部分地區的例子及仍在規劃中的項目。發布完整地理專題前，以 `python scripts/generate_world_economy_pages.py --require-profiles --require-geography --write` 核對覆蓋。地理解說有修訂時須人工對照原文。
+
+土地面積、人口密度及農業用地比例是全球快照的專用 WDI 指標，由全球更新器從 World Bank API 核對定義及更新。城市人口及森林面積比例沿用現有全球系列。土地面積扣除內陸水域。人口密度是全經濟體平均值。農業用地涵蓋耕地、永久作物用地及永久牧地。各指標按自身統計年份顯示。
+
 官方參考：
 
 - [World Bank Indicators API 基本查詢及批次指標限制](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581)

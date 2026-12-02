@@ -1,0 +1,946 @@
+{
+  "ABW": {
+    "title": "乾燥海島與化淡",
+    "text": "阿魯巴缺乏可供公共供水的天然淡水水源。當地公用事業以海水化淡生產飲用水，公共供水依賴化淡設備。",
+    "sources": [
+      {
+        "label": "阿魯巴水務及能源公司｜化淡技術",
+        "url": "https://webaruba.com/water-production/technologies-used"
+      }
+    ]
+  },
+  "ALB": {
+    "title": "亞得里亞海與旅遊",
+    "text": "阿爾巴尼亞沿岸面向亞得里亞海及愛奧尼亞海。世界銀行指出，海岸生態支援漁業及旅遊，近年旅遊服務仍集中於少數沿海地區。",
+    "sources": [
+      {
+        "label": "世界銀行｜阿爾巴尼亞國別經濟報告",
+        "url": "https://documents1.worldbank.org/curated/en/099659008052217301/pdf/IDU02235bcb30f375041850bc960174e301a0024.pdf#page=3"
+      }
+    ]
+  },
+  "AND": {
+    "title": "山地與季節旅遊",
+    "text": "安道爾位於法國與西班牙之間的東比利牛斯山區。旅遊局列出的運作例子包括冬季滑雪、山區纜車和夏季山地單車，讓同一山地設施服務不同季節。",
+    "sources": [
+      {
+        "label": "安道爾旅遊局｜各區地貌及旅遊活動",
+        "url": "https://visitandorra.com/en/explore-andorra/"
+      }
+    ]
+  },
+  "ATG": {
+    "title": "低窪海島與風暴潮",
+    "text": "巴布達是地勢較低的石灰岩島。世界銀行在安提瓜和巴布達項目文件指出，風暴潮及海浪是巴布達面對的重要風險，風暴亦可打擊沿海經濟設施。",
+    "sources": [
+      {
+        "label": "世界銀行｜安提瓜及巴布達環境與社會評估",
+        "url": "https://documents1.worldbank.org/curated/en/099020124172541831/pdf/P171256178621c003180671e6ece62ae41f.pdf#page=23"
+      }
+    ]
+  },
+  "AUT": {
+    "title": "阿爾卑斯山貨運通道",
+    "text": "奧地利與意大利相接的布倫納山口是跨阿爾卑斯山的貨運通道。歐盟將布倫納鐵路走廊列為跨境改善項目，以減輕現有山區交通瓶頸。",
+    "sources": [
+      {
+        "label": "歐盟委員會｜斯堪的納維亞－地中海運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/scandinavian-mediterranean-corridor_en"
+      }
+    ]
+  },
+  "BEL": {
+    "title": "斯海爾德河與物流",
+    "text": "安特衞普港位於斯海爾德河的內陸一段，澤布呂赫港則直接面向海岸。港務機構指出，內河航運是兩港連接歐洲腹地的主要運輸方式之一，公路和鐵路亦支援貨物轉運。",
+    "sources": [
+      {
+        "label": "安特衞普－布魯日港｜水路與腹地物流",
+        "url": "https://www.portofantwerpbruges.com/en/business/transport"
+      }
+    ]
+  },
+  "BGR": {
+    "title": "黑海沿岸旅遊",
+    "text": "布爾加斯位於保加利亞黑海沿岸。歐盟統計局的區域資料顯示，布爾加斯是當地居民和國際旅客最常住宿的國內旅遊地區，呈現旅遊住宿集中於沿海的情況。",
+    "sources": [
+      {
+        "label": "歐盟統計局｜區域旅遊統計",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_at_regional_level"
+      }
+    ]
+  },
+  "BHS": {
+    "title": "群島與沿海重建",
+    "text": "巴哈馬由多個島嶼組成。2019 年颶風多里安令阿巴科島和大巴哈馬島的沿海房屋及商戶受損，部分重建支援用於恢復旅遊、餐飲和建築業務。",
+    "sources": [
+      {
+        "label": "聯合國開發計劃署｜颶風後重建紀錄",
+        "url": "https://stories.undp.org/recovering-paradise"
+      }
+    ]
+  },
+  "BIH": {
+    "title": "山地河流與水災",
+    "text": "波斯尼亞和黑塞哥維那的山地與薩瓦河沿岸低地面對不同氣候條件。世界銀行在國別報告列出洪水等風險，並建議將抗災措施納入基建投資。",
+    "sources": [
+      {
+        "label": "世界銀行｜波斯尼亞和黑塞哥維那氣候概況",
+        "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/2021-07/15914-WB_Bosnia%20Country%20Profile-WEB%20%281%29.pdf#page=8"
+      },
+      {
+        "label": "世界銀行｜氣候與發展報告",
+        "url": "https://www.worldbank.org/en/country/bosniaandherzegovina/publication/bosnia-and-herzegovina-country-climate-and-development-report"
+      }
+    ]
+  },
+  "BLR": {
+    "title": "內陸位置與陸路轉運",
+    "text": "白俄羅斯位於東歐內陸。世界銀行曾記錄布列斯特至明斯克一帶如何經跨境公路接通鄰國市場，這屬歷史走廊資料，現時跨境流量仍待核實。",
+    "sources": [
+      {
+        "label": "世界銀行｜內陸國家貿易及白俄羅斯物流案例",
+        "url": "https://www.worldbank.org/content/dam/Worldbank/document/Trade/Landlocked_Countries.pdf#page=36"
+      }
+    ]
+  },
+  "BLZ": {
+    "title": "堡礁與沿岸生計",
+    "text": "伯利茲加勒比海岸外有堡礁，沿岸亦有紅樹林。世界銀行指出，這些生境支援漁業、旅遊及海岸保護，生境退化會影響相關生計。",
+    "sources": [
+      {
+        "label": "世界銀行｜伯利茲海洋經濟項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2025/02/01/belize-advances-investments-in-the-blue-economy"
+      }
+    ]
+  },
+  "BMU": {
+    "title": "石灰岩島嶼與雨水",
+    "text": "百慕達位於北大西洋，島上缺乏常流河流和淡水湖。當地建築長期使用帶石灰岩導水槽的屋頂收集雨水，再存入水箱以供使用。",
+    "sources": [
+      {
+        "label": "百慕達政府｜雨水收集歷史",
+        "url": "https://www2.gov.bm/media/019f37c8-c523-700b-a49a-57f701540cab#page=7"
+      }
+    ]
+  },
+  "BRB": {
+    "title": "地下水與供水規劃",
+    "text": "巴巴多斯的淡水供應用到島上的地下水。水務局在 2026 年錄得部分含水層水位下降和鹽度上升，供水管理因而要監測水量及鹽度。",
+    "sources": [
+      {
+        "label": "巴巴多斯政府資訊處｜水務局乾旱及地下水通告",
+        "url": "https://gisbarbados.gov.bb/blog/616010/"
+      },
+      {
+        "label": "世界銀行｜巴巴多斯水資源安全計劃",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/05/20/barbados-to-strengthen-water-security-with-world-bank-support"
+      }
+    ]
+  },
+  "CAN": {
+    "title": "大湖與大西洋貨運",
+    "text": "加拿大與美國共享五大湖。聖羅倫斯海道用船閘接駁湖泊與下游河道，讓加拿大大草原部分穀物經雷灣港和魁北克轉運到海外。",
+    "sources": [
+      {
+        "label": "加拿大交通部｜2024 年度交通網絡報告",
+        "url": "https://tc.canada.ca/en/corporate-services/transparency/corporate-management-reporting/transportation-canada-annual-reports/transportation-canada-2024/role-canada-s-transportation-network"
+      }
+    ]
+  },
+  "CHE": {
+    "title": "跨阿爾卑斯山鐵路",
+    "text": "瑞士位於內陸，阿爾卑斯山分隔部分南北通道。聖哥達基線隧道等基建讓貨運列車穿過山脈，配合瑞士將跨山貨運轉往鐵路的政策。",
+    "sources": [
+      {
+        "label": "瑞士聯邦交通局｜跨山貨運由公路轉往鐵路",
+        "url": "https://www.bav.admin.ch/en/transfer-of-transalpine-freight-traffic-from-road-to-rail"
+      }
+    ]
+  },
+  "CHI": {
+    "title": "澤西島渡輪與供應",
+    "text": "以海峽群島的澤西島為例，離島供應和客運有賴海上連接。澤西政府在 2025 年以特許協議規定客貨渡輪服務，這項安排只涵蓋澤西島。",
+    "sources": [
+      {
+        "label": "澤西政府｜2025 年渡輪特許協議說明",
+        "url": "https://www.gov.je/SiteCollectionDocuments/Travel%20and%20transport/Ferry%20Concession%20Agreement%20Explanatory%20Note%20October%202025.pdf#page=2"
+      }
+    ]
+  },
+  "CRI": {
+    "title": "山脈降雨與水力發電",
+    "text": "哥斯達黎加的火山山脈和兩側海洋形成不同降雨區。國家電力機構曾因乾季水量變化調整電力設備及水力發電站的維修安排。",
+    "sources": [
+      {
+        "label": "世界銀行｜哥斯達黎加氣候概況",
+        "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/country-profiles/15989-WB_Costa%20Rica%20Country%20Profile-WEB.pdf#page=9"
+      },
+      {
+        "label": "哥斯達黎加電力局｜應對聖嬰現象的電力安排",
+        "url": "https://www.grupoice.com/wps/portal/ICE/quienessomos/comunicacion/sala-de-prensa/noticias/pais%20aumenta%20capacidad%20de%20plantas%20electricas%20en%2011%20por%20ciento%20con%20400%20megavatios%20adicionales%20para%20enfrentar%20impacto%20de%20el%20ninio/%21ut/p/z0/fc7bCsIwDAbgV8kLSFp1grceEATFw83sjYSum8EtLV31-c1ewLsk5P_40WGNTujLHRWOQr3uD7d6Hi52ZTfGXkxV7cx1vb-fz4fbwlQGj-j-P6gwz6ftqUOXqLxmLG3EWmJhzzRinYhHoM8QpBB4SuS5oQaaAKknvY0Q-uBLZj-NAtZCihk8ayCCjwJLY2AIHX2n0mo1Kk_lwwiJMmmozZOegQflNaV46EFYOGJ6u8cPEPMFZg%21%21/"
+      }
+    ]
+  },
+  "CUB": {
+    "title": "海岸生境與漁旅生計",
+    "text": "古巴沿岸有海灣、低地濕地、紅樹林和珊瑚礁。聯合國開發計劃署的海岸評估指出，這些生境為漁業和旅遊提供條件，也可保護部分沿岸地區。",
+    "sources": [
+      {
+        "label": "聯合國開發計劃署｜古巴海岸環境評估",
+        "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-12/pnud-cuba-esar-mi-costa.pdf#page=160"
+      }
+    ]
+  },
+  "CUW": {
+    "title": "內灣與港口物流",
+    "text": "庫拉索威廉斯塔德港的聖安娜灣航道通往內灣。港務局指出，貨櫃碼頭及修船設施集中在內灣，灣口另設郵輪泊位以配合不同船舶。",
+    "sources": [
+      {
+        "label": "庫拉索港務局｜威廉斯塔德港",
+        "url": "https://curports.com/our-ports/the-ports/willemstad/"
+      }
+    ]
+  },
+  "CYM": {
+    "title": "低窪島嶼與海岸用地",
+    "text": "開曼群島部分海岸地勢低，沿海房屋及商戶面對水浸和侵蝕風險。2024 至 2050 年氣候政策提出按三個島嶼的海岸特徵檢討建築物與海岸之間的退縮距離。",
+    "sources": [
+      {
+        "label": "開曼群島政府｜氣候政策及海岸用地",
+        "url": "https://gov.ky/documents/35692/0/Climate%2BChange%2BPolicy%2B2024-2050-compressed.pdf/3a3a1475-d0f6-c10e-4658-30141dd1386c?t=1765512826118#page=39"
+      },
+      {
+        "label": "開曼群島政府｜氣候政策概述",
+        "url": "https://gov.ky/documents/35692/0/Climate%2BChange%2BPolicy%2B2024-2050-compressed.pdf/3a3a1475-d0f6-c10e-4658-30141dd1386c?t=1765512826118#page=8"
+      }
+    ]
+  },
+  "CZE": {
+    "title": "內陸與跨境航道",
+    "text": "捷克位於歐洲內陸，境內易北河和伏爾塔瓦河是萊茵－多瑙運輸走廊的一部分。歐盟把內河、公路和鐵路連接納入同一跨境走廊，提供不同運輸選擇。",
+    "sources": [
+      {
+        "label": "歐盟委員會｜萊茵－多瑙河運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/rhine-danube-corridor_en?prefLang=mt"
+      },
+      {
+        "label": "歐盟統計局｜貨運運輸方式",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?redirect=no&stable=0&title=Freight_transport_statistics_-_modal_split"
+      }
+    ]
+  },
+  "DEU": {
+    "title": "萊茵河與內陸物流",
+    "text": "萊茵河及相連運河把德國內陸工業地區與周邊港口連接。歐盟以萊茵－多瑙河走廊統籌內河航運、鐵路、公路和轉運設施。",
+    "sources": [
+      {
+        "label": "歐盟委員會｜萊茵－多瑙河運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/rhine-danube-corridor_en?prefLang=mt"
+      }
+    ]
+  },
+  "DMA": {
+    "title": "陡坡與道路防災",
+    "text": "多米尼克屬東加勒比山地島嶼，坡度較陡。世界銀行記錄，2022 年暴雨引起的山泥傾瀉曾切斷部分交通，道路復修因而包括穩固斜坡和保護橋樑。",
+    "sources": [
+      {
+        "label": "世界銀行｜多米尼克道路抗災案例",
+        "url": "https://www.worldbank.org/en/news/feature/2023/09/26/dominica-s-journey-to-become-the-world-s-first-climate-resilient-country"
+      }
+    ]
+  },
+  "DNK": {
+    "title": "海峽與跨海連接",
+    "text": "費馬恩海峽把丹麥洛蘭島與德國費馬恩島分隔。兩地的跨海公路鐵路隧道工程在 2024 年完成首段隧道構件，項目目標是改善北歐與歐洲大陸之間的交通。",
+    "sources": [
+      {
+        "label": "歐盟委員會｜斯堪的納維亞－地中海運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/scandinavian-mediterranean-corridor_en"
+      },
+      {
+        "label": "歐盟氣候基建署｜費馬恩隧道項目",
+        "url": "https://cinea.ec.europa.eu/news-events/news/linking-germany-denmark-and-beyond-2024-07-30_en"
+      }
+    ]
+  },
+  "DOM": {
+    "title": "加勒比海岸與風暴風險",
+    "text": "多米尼加共和國的沿海地區面對熱帶風暴和海平面上升。世界銀行的國別氣候報告把海岸損害和旅遊需求變化列為可能影響經濟的途徑，估算結果視乎未來氣候情景。",
+    "sources": [
+      {
+        "label": "世界銀行｜多米尼加共和國氣候及發展報告",
+        "url": "https://www.worldbank.org/en/programs/lac-green-growth-leading-the-change-we-need/dominican-republic"
+      }
+    ]
+  },
+  "ESP": {
+    "title": "島嶼氣候與旅遊時段",
+    "text": "巴利阿里群島位於西班牙地中海岸外。歐盟統計局以馬略卡和伊比薩為例，指出春季氣候讓部分旅客在暑假旺季前入住。",
+    "sources": [
+      {
+        "label": "歐盟統計局｜區域旅遊統計",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_at_regional_level"
+      }
+    ]
+  },
+  "EST": {
+    "title": "波羅的海渡輪與港口",
+    "text": "塔林的舊城港位於市中心岸邊，乘客可由碼頭直接前往舊城區。塔林港務機構在其他碼頭處理貨物，反映港口位置如何配合客運和貨運的不同需要。",
+    "sources": [
+      {
+        "label": "塔林港務局｜舊城港",
+        "url": "https://www.ts.ee/en/old-city-harbour/"
+      },
+      {
+        "label": "塔林港務局｜客貨港口",
+        "url": "https://www.ts.ee/en/our-ports/"
+      }
+    ]
+  },
+  "FIN": {
+    "title": "北方森林與木材加工",
+    "text": "芬蘭大部分森林屬北方針葉林，森林資源為木材和紙漿等加工行業提供原料。芬蘭官方資料記錄，2021 年採伐的大部分原木用於森林工業。",
+    "sources": [
+      {
+        "label": "芬蘭官方國家資訊｜芬蘭自然環境",
+        "url": "https://finland.fi/life-society/nature-in-finland/"
+      },
+      {
+        "label": "芬蘭外交部｜森林及林業資料",
+        "url": "https://toolbox.finland.fi/wp-content/uploads/sites/2/2023/06/suomi-finland-narrative-packages-finnish-forests.pdf#page=10"
+      }
+    ]
+  },
+  "FRA": {
+    "title": "阿爾卑斯山跨境鐵路",
+    "text": "法國東南部的阿爾卑斯山與意大利相接。里昂至都靈的跨境鐵路規劃透過山底隧道改善貨運連接，是歐盟跨阿爾卑斯山運輸走廊的一部分。",
+    "sources": [
+      {
+        "label": "歐盟委員會｜斯堪的納維亞－地中海運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/scandinavian-mediterranean-corridor_en"
+      },
+      {
+        "label": "阿爾卑斯公約｜山區交通",
+        "url": "https://www.alpconv.org/en/home/topics/transport/"
+      }
+    ]
+  },
+  "FRO": {
+    "title": "北大西洋與漁業",
+    "text": "法羅群島在蘇格蘭與冰島之間的北大西洋。當地政府指出，群島附近魚群和水流為捕撈及三文魚養殖提供條件，漁業亦依賴區域漁獲管理及捕撈協議。",
+    "sources": [
+      {
+        "label": "法羅政府｜海洋、漁業及海事",
+        "url": "https://www.government.fo/en/foreign-relations/oceans-fisheries-and-maritime-affairs/"
+      },
+      {
+        "label": "法羅政府｜群島概況",
+        "url": "https://www.government.fo/en/foreign-relations/about-the-faroe-islands/"
+      }
+    ]
+  },
+  "GBR": {
+    "title": "泰晤士河口與防洪",
+    "text": "大倫敦及鄰近地區部分位於泰晤士河河口的潮汐影響範圍。防洪閘及河堤減低潮汐水浸風險，英國環境署亦按水位等變化更新沿河規劃。",
+    "sources": [
+      {
+        "label": "英國環境署｜泰晤士河口防洪計劃",
+        "url": "https://www.gov.uk/guidance/managing-future-flood-risk-and-thames-barrier-thames-estuary-2100"
+      }
+    ]
+  },
+  "GIB": {
+    "title": "海峽與船舶服務",
+    "text": "直布羅陀位於直布羅陀海峽一側，靠近地中海與大西洋之間的航道。港務機構在當地提供泊岸、引航和其他船舶服務。",
+    "sources": [
+      {
+        "label": "直布羅陀政府｜海事及港口資料",
+        "url": "https://www.gibraltar.gov.gi/maritime"
+      }
+    ]
+  },
+  "GRC": {
+    "title": "島嶼地貌與水陸交通",
+    "text": "希臘多個聚落建於愛琴海及愛奧尼亞海島嶼。以萊夫卡斯島為例，浮橋使車輛可由陸路抵達，部分鄰近島嶼則由渡輪連接。",
+    "sources": [
+      {
+        "label": "希臘國家旅遊局｜萊夫卡斯島及水陸交通",
+        "url": "https://www.visitgreece.gr/en/mainland/islands/lefkada"
+      }
+    ]
+  },
+  "GRD": {
+    "title": "外島與風暴損害",
+    "text": "格林納達包括卡里亞庫島及小馬提尼克島等外島。世界銀行評估記錄，2024 年颶風貝麗爾引起強烈風雨及風暴潮，兩島的房屋和基建受損。",
+    "sources": [
+      {
+        "label": "世界銀行｜貝麗爾風災損失評估",
+        "url": "https://documents1.worldbank.org/curated/en/099090824215034092/pdf/P16705718ef98806a1b4281944d69636404.pdf#page=19"
+      }
+    ]
+  },
+  "GRL": {
+    "title": "地貌與海空交通",
+    "text": "格陵蘭地形崎嶇，大部分城鎮及聚落之間無公路相連。格陵蘭統計局記錄，跨城鎮客貨交通主要依靠海運和航空，包括來往小型聚落的路線。",
+    "sources": [
+      {
+        "label": "格陵蘭統計局｜2024 年統計概要交通章",
+        "url": "https://stat.gl/publ/en/GF/2024/pdf/Greenland%20in%20Figures%202024.pdf#page=27"
+      },
+      {
+        "label": "格陵蘭旅遊局｜聚落間交通",
+        "url": "https://visitgreenland.com/plan-your-trip/travelling-around-greenland/"
+      }
+    ]
+  },
+  "GTM": {
+    "title": "高地道路與農村接駁",
+    "text": "危地馬拉的高地及乾旱走廊有農村社區，部分道路在極端天氣下易受損。世界銀行在 2025 年批准改善道路的項目，目標是讓農戶較易到達市場，居民較易取得基本服務。",
+    "sources": [
+      {
+        "label": "世界銀行｜危地馬拉農村道路項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2025/06/26/banco-mundial-respalda-mejoras-viales-conectividad-rural-guatemala"
+      }
+    ]
+  },
+  "HND": {
+    "title": "南部乾旱走廊農業",
+    "text": "洪都拉斯南部的部分地區位於中美洲乾旱走廊。聯合國糧農組織的 2026 年評估指出，聖嬰帶來土壤水分不足，限制播種並令當地部分小農失收。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織｜洪都拉斯農情簡報",
+        "url": "https://cb.apps.fao.org/country/HND/pdf/HND.pdf#page=1"
+      }
+    ]
+  },
+  "HRV": {
+    "title": "亞得里亞海與旅遊季",
+    "text": "克羅地亞的亞得里亞海沿岸有多個島嶼和海濱旅遊區。歐盟統計局記錄亞得里亞沿岸行政區 2025 年多於一半的住宿晚數集中在七、八月，顯示當地旅遊的季節性。",
+    "sources": [
+      {
+        "label": "歐盟統計局｜區域旅遊統計",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_at_regional_level"
+      }
+    ]
+  },
+  "HTI": {
+    "title": "山區道路與服務可達性",
+    "text": "海地有山地及陡坡。暴雨可引發河水氾濫和山泥傾瀉，切斷部分鄉郊通往主要道路的連接，限制居民到市場和使用公共服務。",
+    "sources": [
+      {
+        "label": "世界銀行｜海地地形與道路災害",
+        "url": "https://documents1.worldbank.org/curated/en/099439105092242185/pdf/IDU0ccefd1a201a7204dc50968c0709c4347da84.pdf#page=26"
+      },
+      {
+        "label": "世界銀行｜鄉郊交通及服務項目",
+        "url": "https://www.worldbank.org/en/news/feature/2025/03/31/connecting-haiti-for-increased-access-to-social-and-economic-services"
+      }
+    ]
+  },
+  "HUN": {
+    "title": "內陸位置與多瑙河",
+    "text": "匈牙利位於中歐內陸，多瑙河流經布達佩斯。這條跨境水路可接駁歐洲其他河港，貨船仍受航段水深和港口轉運能力影響。",
+    "sources": [
+      {
+        "label": "多瑙河委員會｜航道及航運瓶頸",
+        "url": "https://www.danubecommission.org/uploads/doc/2019/64th_Conf_Dir_Danube_ShipCo_23-26.10.19_MS.pdf#page=22"
+      },
+      {
+        "label": "歐盟委員會｜萊茵－多瑙河運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/rhine-danube-corridor_en?prefLang=mt"
+      }
+    ]
+  },
+  "IMN": {
+    "title": "港口與離島運輸",
+    "text": "馬恩島的道格拉斯港是主要客貨港。馬恩島政府把渡輪連接視為島上交通的一環，並曾就客貨航線和服務安排作公眾諮詢。",
+    "sources": [
+      {
+        "label": "馬恩島政府｜道格拉斯港",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/harbours/douglas"
+      },
+      {
+        "label": "馬恩島政府｜渡輪服務諮詢",
+        "url": "https://consult.gov.im/infrastructure/ferry-services/"
+      }
+    ]
+  },
+  "IRL": {
+    "title": "南岸海域與風電規劃",
+    "text": "愛爾蘭南面是凱爾特海。政府在南岸指定海域劃出不同範圍作離岸風電規劃，後續項目須通過海域使用和環境審批。",
+    "sources": [
+      {
+        "label": "愛爾蘭政府｜南岸離岸風電指定海域計劃",
+        "url": "https://www.gov.ie/en/department-of-climate-energy-and-the-environment/publications/the-south-coast-designated-maritime-area-plan-for-offshore-renewable-energy-sc-dmap/"
+      }
+    ]
+  },
+  "ISL": {
+    "title": "火山地熱與供暖",
+    "text": "冰島地下水遇上高溫岩層，形成可利用的地熱資源。國家能源局記錄當地利用地熱為住宅供暖，為進口燃料以外提供另一個熱能來源。",
+    "sources": [
+      {
+        "label": "冰島國家能源局｜地熱資源與供暖",
+        "url": "https://orkustofnun.is/en/natural_resources/geothermal_energy"
+      }
+    ]
+  },
+  "ITA": {
+    "title": "山口與南北鐵路",
+    "text": "意大利北面以阿爾卑斯山與奧地利相接。歐盟的布倫納鐵路項目計劃以山底隧道改善跨山運輸，支援貨物以鐵路接通中歐。",
+    "sources": [
+      {
+        "label": "歐盟委員會｜斯堪的納維亞－地中海運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/scandinavian-mediterranean-corridor_en"
+      }
+    ]
+  },
+  "JAM": {
+    "title": "沿海聚落與風災",
+    "text": "牙買加主要聚落及部分旅遊設施位於沿海。聯合國開發計劃署記錄，風暴潮和水浸威脅這些沿岸地區，2025 年颶風梅利莎重創南岸部分漁業社區。",
+    "sources": [
+      {
+        "label": "聯合國開發計劃署｜牙買加颶風後實地紀錄",
+        "url": "https://feature.undp.org/anatomy-of-a-crisis/aftermath.html"
+      },
+      {
+        "label": "世界銀行及美洲開發銀行｜梅利莎損害估算",
+        "url": "https://www.worldbank.org/en/news/press-release/2025/11/19/world-bank-idb-estimate-hurricane-melissa-damage-to-jamaica-totals-all-time-high-of-us-8-8-billion"
+      }
+    ]
+  },
+  "KNA": {
+    "title": "島嶼水源與化淡",
+    "text": "聖基茨和尼維斯的供水有賴天然降雨補充地下水及泉水。聖基茨島巴斯特爾的海水化淡廠在 2026 年投入運作，以增加當地供水來源。",
+    "sources": [
+      {
+        "label": "聖基茨和尼維斯政府｜供水概況",
+        "url": "https://sisa.gov.kn/pillars/water-security/"
+      },
+      {
+        "label": "政府新聞處｜巴斯特爾化淡廠啟用",
+        "url": "https://www.sknis.gov.kn/2026/02/25/government-of-saint-kitts-and-nevis-commissions-historic-basseterre-desalination-plant-delivering-water-security-to-nearly-70-of-the-population/"
+      }
+    ]
+  },
+  "LCA": {
+    "title": "火山山地與沿岸防災",
+    "text": "聖盧西亞由火山形成，內陸陡峭，人口較集中於沿岸。世界銀行指出，強降雨可令河水上升及山泥傾瀉，當地的減災項目着重保護易受浸社區和基建。",
+    "sources": [
+      {
+        "label": "世界銀行｜聖盧西亞防洪項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2025/10/07/world-bank-support-to-reduce-flooding-in-saint-lucia"
+      },
+      {
+        "label": "世界銀行｜山地地形及洪水風險評估",
+        "url": "https://documents1.worldbank.org/curated/en/099091025163517044/pdf/BOSIB-d4d15f96-c74d-46a6-a8c5-ecaff467dad7.pdf#page=11"
+      }
+    ]
+  },
+  "LIE": {
+    "title": "萊茵河谷與土地用途",
+    "text": "列支敦士登位於瑞士與奧地利之間，萊茵河谷平地狹窄。歐洲環境署指出，山谷地形限制可用空間，土地及交通規劃同時要考慮跨境通勤。",
+    "sources": [
+      {
+        "label": "歐洲環境署｜列支敦士登環境概況",
+        "url": "https://www.eea.europa.eu/en/europe-environment-2025/countries/liechtenstein"
+      }
+    ]
+  },
+  "LTU": {
+    "title": "波羅的海深水港",
+    "text": "克萊佩達港位於立陶宛波羅的海沿岸。港務局指出，深水港可讓船舶靠岸，鐵路和陸路把港口接通內陸貨運網絡。",
+    "sources": [
+      {
+        "label": "克萊佩達港務局｜港口概況",
+        "url": "https://portofklaipeda.lt/en/port/about-the-port-of-klaipeda/"
+      }
+    ]
+  },
+  "LUX": {
+    "title": "摩澤爾河轉運",
+    "text": "盧森堡位於內陸，梅爾泰爾港設於摩澤爾河左岸。政府運輸資料指出，這個河港接駁水路、鐵路和公路，方便貨物在不同運輸方式之間轉運。",
+    "sources": [
+      {
+        "label": "盧森堡政府｜梅爾泰爾內河港",
+        "url": "https://transports.public.lu/en/transporter/transports-fluviaux/infrastructures/port-mertert.html"
+      }
+    ]
+  },
+  "LVA": {
+    "title": "道加瓦河口物流",
+    "text": "里加港位於道加瓦河流入里加灣的河口。港口接通波羅的海航運及內陸鐵路、公路，為貨物提供海陸轉運。",
+    "sources": [
+      {
+        "label": "里加港務局｜港口地理與交通",
+        "url": "https://rop.lv/en/port-location"
+      }
+    ]
+  },
+  "MAF": {
+    "title": "海岸風險與重建規劃",
+    "text": "法屬聖馬丁位於加勒比海聖馬丁島北部。法國當地政府的 2021 年防災規則按風暴潮及海浪衝擊劃定地區，為建築及災後重建設定要求。",
+    "sources": [
+      {
+        "label": "法國駐聖馬丁行政當局｜天然災害風險規劃",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/Actions-de-l-Etat/Environnement-risques-naturels-et-technologiques/Plans-de-Prevention-des-Risques-naturels-PPRN"
+      },
+      {
+        "label": "法國駐聖馬丁行政當局｜2021 年風災規則",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/contenu/telechargement/1260/10672/file/20211103_Reglement_PPRN21_approuv%C3%A9.pdf#page=20"
+      }
+    ]
+  },
+  "MCO": {
+    "title": "有限土地與海上擴展",
+    "text": "摩納哥地處地中海岸。馬雷泰拉在沿岸填海增出土地，2024 年啟用，為住宅及海濱公共空間提供用地。",
+    "sources": [
+      {
+        "label": "馬雷泰拉項目方｜2024 年啟用公告",
+        "url": "https://mareterra.com/en/inauguration-of-mareterra-by-h-s-h-prince-albert-ii-of-monaco/"
+      },
+      {
+        "label": "摩納哥商會｜馬雷泰拉海上擴展",
+        "url": "https://www.mcc.mc/en/mareterra-the-final-frontier"
+      }
+    ]
+  },
+  "MDA": {
+    "title": "短河岸連接黑海",
+    "text": "摩爾多瓦位於內陸，南端的久爾久列什蒂港靠近普魯特河與多瑙河交匯處。較深河段容許海船直接抵達，讓貨物可在河運與海運之間轉運。",
+    "sources": [
+      {
+        "label": "摩爾多瓦政府｜久爾久列什蒂國際自由港",
+        "url": "https://old.mded.gov.md/en/content/free-international-port-giurgiulesti"
+      },
+      {
+        "label": "歐洲復興開發銀行｜多瑙河港口案例",
+        "url": "https://www.ebrd.com/home/news-and-events/news/2022/moldovas-strategic-danube-port-offers-a-lifeline-for-ukraine.html"
+      }
+    ]
+  },
+  "MEX": {
+    "title": "美墨邊界與製造供應",
+    "text": "墨西哥北部與美國接壤。世界銀行指出，接近美國市場為就近供應的製造業帶來機會，實際投資和物流效率亦視乎口岸、能源及交通基建。",
+    "sources": [
+      {
+        "label": "世界銀行｜墨西哥與就近供應分析",
+        "url": "https://documents1.worldbank.org/curated/en/099537312102490068/pdf/IDU1484dd6fb127f2140761912619f97768c1f5b.pdf#page=47"
+      },
+      {
+        "label": "世界銀行｜墨西哥北部發展條件",
+        "url": "https://documents1.worldbank.org/curated/en/099062424183013554/pdf/P177279168a33101a1acb81a927495b9b5c.pdf#page=7"
+      }
+    ]
+  },
+  "MKD": {
+    "title": "內陸走廊與港口連接",
+    "text": "北馬其頓位於巴爾幹半島內陸。第八號運輸走廊經該地連接阿爾巴尼亞亞得里亞海岸及保加利亞黑海岸，改善部分道路亦讓當地貨車有較直接的跨境路線。",
+    "sources": [
+      {
+        "label": "世界銀行｜北馬其頓公路與市場連接",
+        "url": "https://www.worldbank.org/en/news/feature/2025/12/17/road-to-growth-north-macedonia-s-new-expressway-boosts-trade-and-connectivity"
+      }
+    ]
+  },
+  "MLT": {
+    "title": "島嶼淡水與海水化淡",
+    "text": "馬耳他島嶼地方細小且屬半乾旱地中海氣候，可利用的地表淡水有限。能源及水務局指出，海水化淡補充地下水，支援居民及經濟活動的用水。",
+    "sources": [
+      {
+        "label": "馬耳他能源及水務局｜水資源",
+        "url": "https://energywateragency.gov.mt/water/"
+      }
+    ]
+  },
+  "MNE": {
+    "title": "亞得里亞海岸與旅遊",
+    "text": "黑山有亞得里亞海岸及多山內陸。世界銀行在 2023 年發表的報告記錄旅客多在夏季及沿海地區逗留，沿海景點擠迫及內陸旅遊設施不足均限制收益的地域分布。",
+    "sources": [
+      {
+        "label": "世界銀行｜黑山旅遊經濟分析",
+        "url": "https://documents1.worldbank.org/curated/en/099051523104045312/pdf/P177373-29881da3-bb1b-44e8-a1ed-fdcd8ae8fbca.pdf#page=3"
+      }
+    ]
+  },
+  "NIC": {
+    "title": "太平洋乾旱走廊農作",
+    "text": "尼加拉瓜的乾旱走廊沿太平洋一側延伸。世界銀行指出，當地短雨季的降水量不穩定，河流流量亦有季節變化，供水及灌溉不足因而限制部分小農產量。",
+    "sources": [
+      {
+        "label": "世界銀行｜尼加拉瓜乾旱走廊地理",
+        "url": "https://documents1.worldbank.org/curated/en/488021521338533719/pdf/Nicaragua-AF-PP-02262018.pdf#page=12"
+      },
+      {
+        "label": "世界銀行｜乾旱走廊農業項目",
+        "url": "https://documents1.worldbank.org/curated/en/570801522159320414/pdf/Project-Information-Document-Integrated-Safeguards-Data-Sheet-Nicaragua-Dry-Corridor-Climate-Resilient-Agriculture-Project-P162982.pdf#page=4"
+      }
+    ]
+  },
+  "NLD": {
+    "title": "低窪地勢與防洪",
+    "text": "荷蘭不少地方地勢低窪，河水和暴雨可為地面低處帶來水浸風險。三角洲計劃把防洪及排水要求納入新增屋苑、商業園區和基建的規劃。",
+    "sources": [
+      {
+        "label": "荷蘭政府｜三角洲計劃空間適應決策",
+        "url": "https://english.deltaprogramma.nl/three-topics/spatial-adaptation/delta-decision"
+      }
+    ]
+  },
+  "NOR": {
+    "title": "大陸架油氣與出口",
+    "text": "挪威在北海、挪威海及巴倫支海的大陸架開發油氣。天然氣經海底管道送往歐洲接收點，出口能力同時取決於海上產量和管網。",
+    "sources": [
+      {
+        "label": "挪威政府｜石油業歷史",
+        "url": "https://www.norskpetroleum.no/en/framework/norways-petroleum-history"
+      },
+      {
+        "label": "挪威離岸管理局｜油氣出口",
+        "url": "https://www.norskpetroleum.no/en/production-and-exports/exports-of-oil-and-gas/"
+      }
+    ]
+  },
+  "PAN": {
+    "title": "地峽運河與淡水",
+    "text": "巴拿馬運河橫越地峽，連接太平洋和大西洋。運河集水區儲存雨水，既供運河運作亦支援公共供水，因此水量管理同時關係到航運及居民。",
+    "sources": [
+      {
+        "label": "巴拿馬運河管理局｜水資源與運河",
+        "url": "https://pancanal.com/agua/"
+      },
+      {
+        "label": "巴拿馬運河管理局｜水庫及船閘",
+        "url": "https://pancanal.com/5-preguntas-y-respuestas-sobre-los-vertidos-preventivos-del-canal-en-epoca-de-lluvia/"
+      }
+    ]
+  },
+  "POL": {
+    "title": "波羅的海港口與海運",
+    "text": "格但斯克位於波蘭北部的波羅的海岸。港務局的外港貨櫃碼頭接駁遠洋船運，為貨櫃進出波蘭提供海上通道。",
+    "sources": [
+      {
+        "label": "格但斯克港務局｜外港及貨運",
+        "url": "https://www.portgdansk.pl/en/business/"
+      }
+    ]
+  },
+  "PRI": {
+    "title": "陡峭河谷與山洪",
+    "text": "波多黎各中央山地的部分河谷狹窄而陡，強降雨能令河水迅速上升。美國地質調查局在當地設置實時監測，支援低地聚落的洪水預警。",
+    "sources": [
+      {
+        "label": "美國地質調查局｜波多黎各實時洪水預警",
+        "url": "https://pubs.usgs.gov/fs/2010/3029/pdf/fs2010-3029opt.pdf#page=2"
+      }
+    ]
+  },
+  "PRT": {
+    "title": "大西洋沿岸旅遊",
+    "text": "葡萄牙南部阿爾加維面向大西洋。歐盟統計局的區域資料顯示，阿爾加維是當地居民及海外遊客最常住宿的葡萄牙地區，反映沿海旅遊集中。",
+    "sources": [
+      {
+        "label": "歐盟統計局｜區域旅遊統計",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_at_regional_level"
+      }
+    ]
+  },
+  "ROU": {
+    "title": "黑海港口與多瑙河",
+    "text": "康斯坦察港位於羅馬尼亞黑海岸，透過多瑙河至黑海運河接上內河航運。港務局指出，這項連接方便中歐及東南歐內陸貨物轉運。",
+    "sources": [
+      {
+        "label": "康斯坦察港務局｜港口年度報告",
+        "url": "https://www.portofconstantza.com/pn/portal/static.do?package_id=np_rapoarte_studii&resource=AR2023.pdf&x=get#page=8"
+      }
+    ]
+  },
+  "RUS": {
+    "title": "西伯利亞氣田與輸送",
+    "text": "俄羅斯部分天然氣資源集中在西伯利亞。美國能源資訊署記錄，東西伯利亞氣田的天然氣可經西伯利亞力量一號管道輸往中國，顯示產地與市場之間的管網如何影響供應路線。",
+    "sources": [
+      {
+        "label": "美國能源資訊署｜俄羅斯能源國別分析",
+        "url": "https://www.eia.gov/international/analysis/country/RUS"
+      }
+    ]
+  },
+  "SLV": {
+    "title": "乾旱走廊與小農",
+    "text": "薩爾瓦多一部分位於中美洲乾旱走廊。聯合國糧農組織指出，長時間乾旱及隨後的強降雨會擾亂區內小農生產，也影響靠自耕維持的家庭。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織｜薩爾瓦多等乾旱走廊農戶",
+        "url": "https://www.fao.org/emergencies/resources-repository/news/detail/Anticipatory-actions-to-safeguard-the-food-security-and-livelihoods-of-vulnerable-farmers-and-herders-in-the-Dry-Corridor-of-El-Salvador-Honduras-and-Guatemala/en"
+      }
+    ]
+  },
+  "SMR": {
+    "title": "山脊與歷史城鎮",
+    "text": "聖馬力諾歷史城區坐落在蒂塔諾山。世界遺產評估記錄，城牆及市鎮布局如何配合山脊和山坡，至今仍是保育的歷史地貌。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織｜聖馬力諾歷史城及蒂塔諾山",
+        "url": "https://whc.unesco.org/en/list/1245"
+      },
+      {
+        "label": "國際古蹟遺址理事會｜山地城鎮評估",
+        "url": "https://whc.unesco.org/archive/advisory_body_evaluation/1245.pdf#page=3"
+      }
+    ]
+  },
+  "SRB": {
+    "title": "多瑙河與南北轉運",
+    "text": "塞爾維亞位於巴爾幹半島內陸，多瑙河流經境內並通往黑海。萊茵－多瑙運輸走廊把這段水路與內陸公路、鐵路和港口轉運系統相連。",
+    "sources": [
+      {
+        "label": "多瑙河委員會｜航道及航運瓶頸",
+        "url": "https://www.danubecommission.org/uploads/doc/2019/64th_Conf_Dir_Danube_ShipCo_23-26.10.19_MS.pdf#page=22"
+      },
+      {
+        "label": "歐盟委員會｜萊茵－多瑙河運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/rhine-danube-corridor_en?prefLang=mt"
+      }
+    ]
+  },
+  "SVK": {
+    "title": "多瑙河連接歐洲市場",
+    "text": "斯洛伐克位於中歐內陸，多瑙河經過南部和首都布拉迪斯拉發。歐盟運輸走廊把河港、鐵路及公路納入同一貨運網絡。",
+    "sources": [
+      {
+        "label": "多瑙河委員會｜航道及航運瓶頸",
+        "url": "https://www.danubecommission.org/uploads/doc/2019/64th_Conf_Dir_Danube_ShipCo_23-26.10.19_MS.pdf#page=22"
+      },
+      {
+        "label": "歐盟委員會｜萊茵－多瑙河運輸走廊",
+        "url": "https://transport.ec.europa.eu/transport-themes/infrastructure-and-investment/trans-european-transport-network-ten-t/rhine-danube-corridor_en?prefLang=mt"
+      }
+    ]
+  },
+  "SVN": {
+    "title": "亞得里亞海與內陸市場",
+    "text": "斯洛文尼亞的科佩爾港位於亞得里亞海北部。港口透過鐵路等方式把到港貨物運往中歐及東歐市場，海岸位置和腹地運輸共同支援轉運服務。",
+    "sources": [
+      {
+        "label": "科佩爾港｜港口資料指南",
+        "url": "https://www.luka-kp.si/wp-content/uploads/2024/09/2024-Port-Information-Guide-Koper-Slovenia.pdf#page=32"
+      },
+      {
+        "label": "科佩爾港｜腹地鐵路運輸",
+        "url": "https://www.luka-kp.si/en/news/ambassadors-of-the-slovenian-economy-visit-the-port/"
+      }
+    ]
+  },
+  "SWE": {
+    "title": "森林資源與木材用途",
+    "text": "瑞典的森林是鋸材、紙漿及燃料的木材來源。瑞典森林局按年追蹤採伐供應及工業用途，顯示資源如何進入加工和能源生產。",
+    "sources": [
+      {
+        "label": "瑞典森林局｜森林採伐量與用途",
+        "url": "https://www.skogsstyrelsen.se/en/statistics/felling/fellings/"
+      }
+    ]
+  },
+  "SXM": {
+    "title": "海島位置與機場運作",
+    "text": "荷屬聖馬丁佔同一島嶼的南部，位處加勒比颶風帶。2017 年颶風伊爾瑪破壞基建，朱莉安娜公主國際機場的重建是恢復旅客進出的其中一環。",
+    "sources": [
+      {
+        "label": "世界銀行｜荷屬聖馬丁概況",
+        "url": "https://www.worldbank.org/ext/en/country/sintmaarten"
+      },
+      {
+        "label": "世界銀行｜重建及抗災基金年度報告",
+        "url": "https://thedocs.worldbank.org/en/doc/12a7b8e498a550e0d196b1cbada3f8ab-0370012023/sint-maarten-recovery-reconstruction-and-resilience-trust-fund-annual-report-2022"
+      }
+    ]
+  },
+  "TCA": {
+    "title": "低窪海岸與公共設施",
+    "text": "特克斯和凱科斯群島部分海岸低窪。政府計劃以大特克島、南凱科斯島及鹽島的沿岸設施為例，評估洪水及風暴潮如何影響公共服務。",
+    "sources": [
+      {
+        "label": "特克斯和凱科斯群島政府｜廢物管理項目沿岸風險",
+        "url": "https://www.gov.tc/planning/images/docs/ISWMP.pdf#page=166"
+      }
+    ]
+  },
+  "TTO": {
+    "title": "近海氣田與加工",
+    "text": "特立尼達和多巴哥的天然氣資源包括特立尼達島以東和北面的近海氣田。政府能源資料記錄，天然氣可經海底管道輸往工業設施，用於液化及石化生產。",
+    "sources": [
+      {
+        "label": "特立尼達和多巴哥能源部｜供氣管網",
+        "url": "https://www.energy.gov.tt/wp-content/uploads/2020/01/Trinidad-and-Tobago-gas-master-plan-2015.pdf#page=17"
+      },
+      {
+        "label": "特立尼達和多巴哥能源部｜天然氣加工用途",
+        "url": "https://www.energy.gov.tt/our-business/lng-petrochemicals/"
+      }
+    ]
+  },
+  "UKR": {
+    "title": "黑海港口與替代路線",
+    "text": "烏克蘭的黑海港口是農產品出口通道。2022 年海運中斷後，歐盟與烏克蘭建立經鄰國鐵路、公路及多瑙河運輸的替代路線，降低對單一海路的依賴。",
+    "sources": [
+      {
+        "label": "歐盟理事會｜烏克蘭貿易及替代路線",
+        "url": "https://www.consilium.europa.eu/en/policies/ukraine-solidarity-supporting-ukraine-trade/"
+      }
+    ]
+  },
+  "USA": {
+    "title": "五大湖與內陸航運",
+    "text": "美國中北部的五大湖經聖羅倫斯海道通往大西洋。美國海事署的航運網絡涵蓋芝加哥等湖港，讓內陸商業港口接上遠洋航運及陸路轉運。",
+    "sources": [
+      {
+        "label": "美國海事署｜五大湖通道及商業港口",
+        "url": "https://www.maritime.dot.gov/about-us/gateway-offices/great-lakes-gateway-office-chicago"
+      }
+    ]
+  },
+  "VCT": {
+    "title": "主島火山與生計",
+    "text": "聖文森特和格林納丁斯的主島有拉蘇弗里耶爾火山。2021 年火山爆發迫使部分居民撤離，世界銀行的重建紀錄亦記下農漁業、供水和交通設施受到損害。",
+    "sources": [
+      {
+        "label": "世界銀行｜聖文森特火山災後重建",
+        "url": "https://www.worldbank.org/en/news/feature/2026/01/20/rising-from-the-ashes-how-saint-vincent-is-rebuilding-after-a-volcanic-eruption"
+      }
+    ]
+  },
+  "VGB": {
+    "title": "群島港口與風暴重建",
+    "text": "英屬維爾京群島由多個島嶼組成。2017 年颶風伊爾瑪損毀部分港口、道路及公用設施，災後恢復除了重建房屋，亦要恢復連接各島的基建。",
+    "sources": [
+      {
+        "label": "英屬維爾京群島災害管理部門｜伊爾瑪災情",
+        "url": "https://pressroom.oecs.int/department-of-disaster-management-of-the-british-virgin-islands-situation-report-001"
+      },
+      {
+        "label": "聯合國開發計劃署｜復修及重建項目",
+        "url": "https://www.undp.org/barbados/projects/rehabilitation-and-reconstruction-british-virgin-islands-bvi"
+      }
+    ]
+  },
+  "VIR": {
+    "title": "珊瑚礁與沿岸防護",
+    "text": "美屬維爾京群島部分社區面向近岸珊瑚礁。美國地質調查局以島嶼沿岸作模型分析，評估修復珊瑚礁可在甚麼位置降低海浪引起的水浸風險。",
+    "sources": [
+      {
+        "label": "美國地質調查局｜珊瑚礁復修與海岸洪水風險研究",
+        "url": "https://www.usgs.gov/publications/quantifying-coastal-hazard-risk-reduction-benefits-coral-reef-restoration-us-virgin"
+      }
+    ]
+  },
+  "XKX": {
+    "title": "山地聚落與網絡",
+    "text": "科索沃部分鄉郊地形崎嶇、人口稀疏，世界銀行記錄有地區因成本難以獲得商業寬頻服務。公共投資以共建網絡方式把高速網絡延伸至偏遠村落。",
+    "sources": [
+      {
+        "label": "世界銀行｜科索沃鄉郊數碼基建紀錄",
+        "url": "https://www.worldbank.org/en/results/2022/04/11/digital-infrastructure-boosts-resilience-and-improves-lives-in-rural-kosovo"
+      }
+    ]
+  }
+}

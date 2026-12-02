@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
   <link rel="stylesheet" href="./dark-mode.css?v=20261127">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261202-company-contrast">
+  <link rel="stylesheet" href="./world-economies.css?v=20261202-geography">
   <script defer src="./site-navigation.js?v=20261202-world"></script>
   <script defer src="./theme.js?v=20261127"></script>
-  <script type="module" src="./world-economy.js?v=20261202-world"></script>
+  <script type="module" src="./world-economy.js?v=20261202-geography"></script>
 </head>
 <body class="us-economy-page world-data-page" data-region="world" data-economy-code="{{CODE}}" data-economy-name="{{NAME}}">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -33,7 +33,8 @@
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；請參閱各項官方來源。</p>
     <p><a href="./world-economies.html#comparison">與其他經濟體同年比較</a> · <a href="./world-economies.html#continents">返回七大洲目錄</a></p>
     <p id="regional-detail-link" hidden></p>
-    <nav class="page-chapters" id="country-chapters" aria-label="經濟體頁面章節"><span>L3 主題</span>{{PROFILE_LINK}}</nav>
+    <nav class="page-chapters" id="country-chapters" aria-label="經濟體頁面章節"><span>L3 主題</span>{{GEOGRAPHY_LINK}}{{PROFILE_LINK}}</nav>
+    {{GEOGRAPHY}}
     {{PROFILE}}
     <div id="country-topics"></div>
     <noscript><p class="us-notice">圖表需要 JavaScript。請參閱世界銀行 <a href="https://databank.worldbank.org/source/world-development-indicators">WDI 官方資料庫</a>及 <a href="./world-economies.html">全球經濟體目錄</a>。</p></noscript>
