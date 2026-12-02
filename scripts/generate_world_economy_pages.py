@@ -8,6 +8,7 @@ import re
 from world_industry_profiles import read_profiles, render_profile
 from world_geography_profiles import read_geography_profiles, render_geography
 from world_industry_studies import history, read_studies, render_study
+from world_development_context import read_sections, render_culture, render_events, validate_culture, validate_events
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'dist/world-economies-catalog.js'
@@ -34,7 +35,7 @@ def read_catalog():
     return economies
 
 
-def render(template, economy, profile, geography, histories, studies):
+def render(template, economy, profile, geography, histories, studies, events, culture):
     page = (template
             .replace('{{CODE}}', escape(economy['code'], quote=True))
             .replace('{{NAME}}', escape(economy['name'], quote=True))
@@ -42,8 +43,11 @@ def render(template, economy, profile, geography, histories, studies):
             .replace('{{GEOGRAPHY}}', render_geography(geography, studies) if geography else '')
             .replace('{{PROFILE_LINK}}', '<a href="#industry-profile">特色產業與企業</a>' if profile else '')
             .replace('{{PROFILE}}', render_profile(economy, profile, histories) if profile else '')
-            .replace('{{HISTORY_SCRIPT}}', '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if histories else '')
-            )
+            .replace('{{EVENTS_LINK}}', '<a href="#major-events">近期事件與政策</a>' if events else '')
+            .replace('{{EVENTS}}', render_events(events) if events else '')
+            .replace('{{CULTURE_LINK}}', '<a href="#culture-development">文化與創意產業</a>' if culture else '')
+            .replace('{{CULTURE}}', render_culture(culture) if culture else '')
+            .replace('{{HISTORY_SCRIPT}}', '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if histories or culture else ''))
     return re.sub(r'(?m)^[ \t]+$', '', page)
 
 
@@ -52,12 +56,15 @@ def main():
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--require-profiles', action='store_true', help='Require one verified industry profile for every current economy')
     parser.add_argument('--require-geography', action='store_true', help='Require one sourced geography profile for every current economy')
+    parser.add_argument('--require-events', action='store_true', help='Require one sourced development event for every current economy')
     args = parser.parse_args()
     template = TEMPLATE.read_text(encoding='utf-8')
     if any(template.count(field) == 0 for field in ('{{CODE}}', '{{NAME}}')):
         raise ValueError('Economy page template is missing placeholders')
-    if any(template.count(field) != 1 for field in ('{{PROFILE_LINK}}', '{{PROFILE}}', '{{GEOGRAPHY_LINK}}', '{{GEOGRAPHY}}', '{{HISTORY_SCRIPT}}')):
-        raise ValueError('Economy page template must include each profile placeholder once')
+    sections = ('PROFILE', 'GEOGRAPHY', 'EVENTS', 'CULTURE')
+    tokens = ['{{' + name + suffix + '}}' for name in sections for suffix in ('', '_LINK')]
+    if any(template.count(token) != 1 for token in [*tokens, '{{HISTORY_SCRIPT}}']):
+        raise ValueError('Economy page template must include each section placeholder once')
     economies = read_catalog()
     profiles = read_profiles(ROOT / 'scripts/world-industry-profiles')
     geographies = read_geography_profiles(ROOT / 'scripts/world-geography-profiles')
@@ -76,6 +83,12 @@ def main():
     print(f'geography_missing={",".join(missing_geography)}')
     if args.require_geography and (missing_geography or extra_geography):
         parser.error('Geography dataset does not match the current economy catalogue')
+    all_events = read_sections(ROOT / 'scripts/world-development-events', codes, validate_events)
+    cultures = read_sections(ROOT / 'scripts/world-culture-profiles', codes, validate_culture)
+    missing_events = sorted(codes - all_events.keys())
+    print(f'events_missing={",".join(missing_events)}')
+    if args.require_events and missing_events:
+        parser.error('Event dataset does not cover the current economy catalogue')
     studies = read_studies(ROOT / 'scripts/world-industry-studies', codes, profiles)
     histories = {}
     related_studies = {}
@@ -90,7 +103,8 @@ def main():
         path = ROOT / 'dist' / f"world-economy-{economy['code'].lower()}.html"
         code = economy['code']
         content = render(template, economy, profiles.get(code), geographies.get(code),
-                         histories.get(code, {}), related_studies.get(code, {}).values())
+                         histories.get(code, {}), related_studies.get(code, {}).values(),
+                         all_events.get(code), cultures.get(code))
         if not path.exists() or path.read_text(encoding='utf-8') != content:
             changed.append(path)
             if args.write:
@@ -103,7 +117,7 @@ def main():
             changed.append(STUDY_PAGE)
             if args.write:
                 STUDY_PAGE.write_text(content, encoding='utf-8')
-    print(f'economies={len(economies)}; profiles={len(codes & profiles.keys())}; pages_changed={len(changed)}; written={bool(changed and args.write)}')
+    print(f'economies={len(economies)}; profiles={len(codes & profiles.keys())}; events={len(all_events)}; cultures={len(cultures)}; pages_changed={len(changed)}; written={bool(changed and args.write)}')
 
 
 if __name__ == '__main__':

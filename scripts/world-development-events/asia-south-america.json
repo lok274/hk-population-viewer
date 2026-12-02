@@ -1,0 +1,1072 @@
+{
+  "CHN": [
+    {
+      "date": "2022-01-01",
+      "title": "RCEP 對中國生效",
+      "category": "經濟與貿易",
+      "text": "《區域全面經濟夥伴關係協定》在中國及首批成員生效。",
+      "impact": "協定列明各成員的關稅承諾及原產地規則，符合條件的區內貨物可按相關減讓安排申請優惠關稅。",
+      "sources": [
+        {
+          "label": "中國商務部 · 協定文本及關稅承諾",
+          "url": "https://fta.mofcom.gov.cn/topic/enrecp.shtml"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-28",
+      "title": "公布全國育兒補貼制度",
+      "category": "公共政策",
+      "text": "中國公布育兒補貼制度，從 2025 年 1 月起按規定向符合條件的三歲以下嬰幼兒發放補貼。",
+      "impact": "方案列明全國基礎標準為每孩每年 3,600 元人民幣，由父母或監護人向戶籍地申領。出生人數的後續變化要用人口統計另行觀察。",
+      "sources": [
+        {
+          "label": "中國政府網文件 · 育兒補貼制度實施方案",
+          "url": "https://www.mee.gov.cn/zcwj/zyygwj/202507/t20250730_1124557.shtml"
+        }
+      ]
+    }
+  ],
+  "HKG": [
+    {
+      "date": "2024-11-28",
+      "title": "香港機場啟用三跑道系統",
+      "category": "基建",
+      "text": "香港國際機場正式啟用三跑道系統，原有中跑道完成改建後，三條跑道可一同運作。",
+      "impact": "跑道擴建提高機場的設計容量。政府列出的每年 1.2 億人次及 1,000 萬公噸貨物是處理能力。",
+      "sources": [
+        {
+          "label": "香港政府 · 三跑道啟用",
+          "url": "https://www.info.gov.hk/gia/general/202411/28/P2024112800431.htm"
+        },
+        {
+          "label": "香港政府 · 機場處理能力",
+          "url": "https://www.info.gov.hk/gia/general/202610/28/P2026102800417.htm"
+        }
+      ]
+    },
+    {
+      "date": "2022-12-28",
+      "title": "推出高端人才通行證計劃",
+      "category": "公共政策",
+      "text": "香港入境事務處實施新簽證計劃，面向合資格的高收入人士和指定大學畢業生。",
+      "impact": "計劃推出時，合資格者可在未獲本地僱主聘用前申請來港。政府向立法會報告，截至 2024 年 2 月底約 4.4 萬名獲批人士已來港。",
+      "sources": [
+        {
+          "label": "入境事務處 · 計劃推出",
+          "url": "https://www.info.gov.hk/gia/general/202301/17/P2023011700693p.htm"
+        },
+        {
+          "label": "立法會 · 申請條件及來港人數",
+          "url": "https://www.info.gov.hk/gia/general/202403/13/P2024031300169p.htm"
+        }
+      ]
+    }
+  ],
+  "MAC": [
+    {
+      "date": "2024-12-02",
+      "title": "澳門輕軌橫琴線通車",
+      "category": "基建",
+      "text": "澳門輕軌橫琴線正式通車，輕軌網絡延伸至橫琴口岸。",
+      "impact": "居民與旅客新增一條往返氹仔與橫琴口岸的鐵路選擇。",
+      "sources": [
+        {
+          "label": "澳門輕軌 · 橫琴線通車公告",
+          "url": "https://www.gov.mo/en/news/348509/"
+        }
+      ]
+    }
+  ],
+  "JPN": [
+    {
+      "date": "2024-03-16",
+      "title": "北陸新幹線延伸至敦賀",
+      "category": "基建",
+      "text": "北陸新幹線由石川縣金澤延伸至福井縣敦賀，新增路段投入服務。",
+      "impact": "日本政府公布，東京到敦賀最快需時 3 小時 8 分鐘，較延伸前最多縮短 50 分鐘。",
+      "sources": [
+        {
+          "label": "日本政府 · 北陸新幹線延伸段",
+          "url": "https://www.japan.go.jp/kizuna/2024/04/extended_hokuriku_shinkansen.html"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-24",
+      "title": "公布娛樂與創意產業五年行動計劃",
+      "category": "公共政策",
+      "text": "日本經濟產業省提出動漫、遊戲、漫畫等內容產業的海外拓展措施。",
+      "impact": "措施涵蓋翻譯和在地化、海外推廣及國際合製。2033 年海外市場達 20 兆日圓是整體日本內容產業的政策目標。",
+      "sources": [
+        {
+          "label": "日本經濟產業省 · 娛樂與創意產業策略",
+          "url": "https://www.meti.go.jp/shingikai/mono_info_service/entertainment_creative/20250624_report.html"
+        },
+        {
+          "label": "日本經濟產業省 · 通商白書",
+          "url": "https://www.meti.go.jp/report/tsuhaku2025/2025honbun/i2340000.html"
+        }
+      ]
+    }
+  ],
+  "KOR": [
+    {
+      "date": "2024-03-30",
+      "title": "首都圈 GTX-A 首段通車",
+      "category": "基建",
+      "text": "首都圈廣域急行鐵路 GTX-A 水西至東灘段開始載客。",
+      "impact": "首段為首爾水西與京畿道東灘之間增加直達鐵路服務。",
+      "sources": [
+        {
+          "label": "韓國國土交通部 · GTX-A 開通",
+          "url": "https://www.molit.go.kr/english/USR/cyberPhoto/m_36864/lst.jsp?master_seq=4220"
+        }
+      ]
+    },
+    {
+      "date": "2024-08-01",
+      "title": "公布上市企業價值提升指引",
+      "category": "公共政策",
+      "text": "韓國金融委員會公布企業價值提升計劃指引，供上市公司自願採用。",
+      "impact": "指引提出公司可自行設定目標並向投資者解釋資本配置。市場估值與融資成本仍按實際變化衡量。",
+      "sources": [
+        {
+          "label": "韓國金融委員會 · 企業價值提升指引",
+          "url": "https://www.fsc.go.kr/eng/po110101/82795"
+        }
+      ]
+    }
+  ],
+  "PRK": [
+    {
+      "date": "2024-09-02",
+      "title": "展開全國補種疫苗行動",
+      "category": "公共服務",
+      "text": "朝鮮政府在聯合國兒童基金會協助下，啟動全國補種疫苗行動。",
+      "impact": "行動目標是為逾 80 萬名兒童及 12 萬名孕婦補種疫苗，逐步恢復因疫情受阻的常規免疫服務。",
+      "sources": [
+        {
+          "label": "聯合國兒童基金會 · 補種行動",
+          "url": "https://www.unicef.org/dprk/press-releases/nearly-one-million-children-and-pregnant-women-democratic-peoples-republic-korea"
+        }
+      ]
+    }
+  ],
+  "MNG": [
+    {
+      "date": "2024",
+      "title": "嚴冬造成大規模牲畜損失",
+      "category": "災害及復原",
+      "text": "蒙古出現當地稱為「白災」的嚴寒及大雪。世界銀行 2024 年 5 月公布，當時累計牲畜損失為 2010 年以來最多。",
+      "impact": "牲畜死亡直接減少牧戶可出售的牲畜及相關產品，當年農業產出承受壓力。",
+      "sources": [
+        {
+          "label": "世界銀行 · 2024 年蒙古經濟報告",
+          "url": "https://www.worldbank.org/en/news/press-release/2024/05/10/mongolia-s-economy-recovering-risks-remain-world-bank-report"
+        }
+      ]
+    }
+  ],
+  "IND": [
+    {
+      "date": "2025-06-06",
+      "title": "克什米爾河谷接通印度鐵路網",
+      "category": "基建",
+      "text": "烏德漢普爾至斯利那加及巴拉穆拉鐵路項目啟用，包括傑納布河鐵路橋及安吉橋。",
+      "impact": "項目使克什米爾河谷接入印度鐵路網，新增卡特拉至斯利那加的鐵路客運服務。",
+      "sources": [
+        {
+          "label": "印度新聞資訊局 · 鐵路啟用",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134513&lang=2&reg=48"
+        }
+      ]
+    }
+  ],
+  "BGD": [
+    {
+      "date": "2022-12-29",
+      "title": "達卡首條地鐵分段營運",
+      "category": "基建",
+      "text": "達卡地鐵 6 號線先開通 Uttara North 至 Agargaon 段，2023 年 11 月再延伸至 Motijheel。",
+      "impact": "居民新增由達卡北部前往市中心的公共交通選擇。",
+      "sources": [
+        {
+          "label": "日本國際協力機構 · 達卡地鐵營運報告",
+          "url": "https://openjicareport.jica.go.jp/pdf/12390829.pdf#page=45"
+        },
+        {
+          "label": "日本國際協力機構 · 載客日期和初期營運",
+          "url": "https://openjicareport.jica.go.jp/pdf/12390142_01.pdf#page=271"
+        }
+      ]
+    }
+  ],
+  "BTN": [
+    {
+      "date": "2023-12-13",
+      "title": "不丹退出最不發達國家類別",
+      "category": "制度及政局",
+      "text": "聯合國最不發達國家分類中的不丹正式畢業。",
+      "impact": "聯合國大會請發展及貿易夥伴把相關支援措施，尤其是貿易措施，延續至 2028 年 12 月 13 日，以協助過渡。",
+      "sources": [
+        {
+          "label": "聯合國大會 · 第 78/125 號決議",
+          "url": "https://mandates.un.org/mandate/A/RES/78/125?subject=Bhutan"
+        },
+        {
+          "label": "聯合國經社部 · 不丹畢業日期",
+          "url": "https://www.un.org/ldcportal/en/news/undesacdp-secretariat-bhutan-graduates-ldc-status"
+        }
+      ]
+    }
+  ],
+  "MDV": [
+    {
+      "date": "2025-07-26",
+      "title": "維拉納機場新客運大樓啟用",
+      "category": "基建",
+      "text": "馬爾代夫維拉納國際機場啟用新客運大樓，設有 47 個登機服務櫃位及 12 條登機橋。",
+      "impact": "新大樓的設計年處理量為 700 萬人次，為旅客出入境和登機增加處理空間。",
+      "sources": [
+        {
+          "label": "馬爾代夫總統府 · 新大樓啟用",
+          "url": "https://presidency.gov.mv/Press/Article/34426"
+        }
+      ]
+    }
+  ],
+  "LKA": [
+    {
+      "date": "2023-03-20",
+      "title": "IMF 批准斯里蘭卡延伸基金安排",
+      "category": "經濟與貿易",
+      "text": "國際貨幣基金組織批准 48 個月、約 30 億美元的延伸基金安排。",
+      "impact": "首筆約 3.3 億美元可即時發放，整項安排以恢復宏觀經濟穩定及債務可持續性為目標。",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織 · 延伸基金安排",
+          "url": "https://www.imf.org/en/news/articles/2023/03/20/pr2379-imf-executive-board-approves-under-the-new-eff-arrangement-for-sri-lanka"
+        }
+      ]
+    }
+  ],
+  "PAK": [
+    {
+      "date": "2022-12-19",
+      "title": "信德省水災重建獲批融資",
+      "category": "災害及復原",
+      "text": "世界銀行批准合共 16.92 億美元，支持巴基斯坦信德省五項計劃。",
+      "impact": "已批准資金用於修復受損基建、重建房屋與恢復農作，以及支援母嬰健康服務。",
+      "sources": [
+        {
+          "label": "世界銀行 · 信德省水災支援",
+          "url": "https://www.worldbank.org/en/news/press-release/2022/12/19/pakistan-world-bank-approves-1-692-billion-for-5-projects-to-support-the-people-of-sindh-in-the-flood-affected-areas"
+        }
+      ]
+    }
+  ],
+  "AFG": [
+    {
+      "date": "2024-12",
+      "title": "阿富汗段跨境輸電工程復工",
+      "category": "基建",
+      "text": "世界銀行確認，CASA-1000 輸電工程在阿富汗段於 2024 年 12 月恢復施工。",
+      "impact": "工程連接中亞與南亞的電力市場，目標是把吉爾吉斯及塔吉克的夏季餘電輸往巴基斯坦及阿富汗。",
+      "sources": [
+        {
+          "label": "世界銀行 · 阿富汗段復工與項目安排",
+          "url": "https://www.worldbank.org/en/brief/2026/01/15/updated-q-a-on-casa-1000-resumption-in-afghanistan"
+        }
+      ]
+    }
+  ],
+  "NPL": [
+    {
+      "date": "2023-08-30",
+      "title": "尼泊爾交通及電力協定生效",
+      "category": "公共政策",
+      "text": "尼泊爾與美國千禧年挑戰公司的合作協定生效，實施期由此開始。",
+      "impact": "資助範圍包括輸電線、變電站及道路保養，目標之一是便利尼泊爾與印度的電力交易。",
+      "sources": [
+        {
+          "label": "千禧年挑戰公司 · 2025 財年年報",
+          "url": "https://www.mcc.gov/resources/doc/annual-report-2025/"
+        }
+      ]
+    }
+  ],
+  "BRN": [
+    {
+      "date": "2023-07-12",
+      "title": "CPTPP 對汶萊生效",
+      "category": "經濟與貿易",
+      "text": "《全面與進步跨太平洋夥伴關係協定》開始適用於汶萊。",
+      "impact": "協定啟動對合資格貨物的優惠安排。紐西蘭外交貿易部指出，汶萊對符合條件的紐西蘭貨物直接採用協定第六年稅率表。",
+      "sources": [
+        {
+          "label": "紐西蘭外交貿易部 · CPTPP 生效日期",
+          "url": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/common-questions"
+        },
+        {
+          "label": "紐西蘭外交貿易部 · 出口商資料",
+          "url": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters"
+        }
+      ]
+    }
+  ],
+  "IDN": [
+    {
+      "date": "2023-10-17",
+      "title": "雅加達至萬隆高鐵開始商業營運",
+      "category": "基建",
+      "text": "印尼 Whoosh 高速鐵路開始商業營運，連接雅加達及萬隆一帶。",
+      "impact": "為兩個都市新增跨城鐵路服務。印尼交通部在 2023 年 12 月公布，營運約兩個月錄得累計 100 萬人次。",
+      "sources": [
+        {
+          "label": "印尼交通部 · 營運日期及累計乘客",
+          "url": "https://dephub.go.id/index.php/post/read/dua-bulan-kereta-cepat-whoosh-hadir,-telah-tembus-1-juta-penumpang"
+        }
+      ]
+    }
+  ],
+  "KHM": [
+    {
+      "date": "2025-09-09",
+      "title": "德崇國際機場開始營運",
+      "category": "基建",
+      "text": "柬埔寨德崇國際機場在金邊以南開始營運，10 月舉行正式啟用儀式。",
+      "impact": "機場按 4F 級標準興建，可接待包括 A380 及波音 747 的大型客機。",
+      "sources": [
+        {
+          "label": "柬埔寨通訊社 · 開始運作日期及機場規格",
+          "url": "https://www.akp.gov.kh/post/detail/348117"
+        }
+      ]
+    }
+  ],
+  "LAO": [
+    {
+      "date": "2022-06-23",
+      "title": "老撾水電經區域電網輸往新加坡",
+      "category": "經濟與貿易",
+      "text": "老撾、泰國、馬來西亞及新加坡的電力整合項目開始，利用原有跨境電網接駁。",
+      "impact": "老撾經泰國及馬來西亞向新加坡出售水電，首期輸電安排上限為 100 兆瓦。",
+      "sources": [
+        {
+          "label": "新加坡能源市場管理局 · 跨境電力交易啟動",
+          "url": "https://www.ema.gov.sg/news-events/news/media-releases/2022/singapore-commences-first-renewable-energy-electricity-import-via-regional-multilateral-power-trade"
+        }
+      ]
+    }
+  ],
+  "MMR": [
+    {
+      "date": "2025-03-28",
+      "title": "緬甸中部發生 7.7 級地震",
+      "category": "災害及復原",
+      "text": "緬甸中部地震損毀住宅、其他樓宇和基礎設施。",
+      "impact": "世界銀行快速評估估計直接實物資產損失約 109.7 億美元。工廠停產、供應鏈受阻和基建損壞影響生產。",
+      "sources": [
+        {
+          "label": "世界銀行 · 地震直接資產損失評估",
+          "url": "https://documents1.worldbank.org/curated/en/099050525010539325/pdf/P507337-f483c42a-89b3-42c3-939e-d7e93126d55b.pdf#page=28"
+        },
+        {
+          "label": "世界銀行 · 2025 年 6 月經濟報告",
+          "url": "https://www.worldbank.org/en/news/press-release/2025/06/12/earthquake-compounds-myanmar-s-economic-challenges"
+        }
+      ]
+    }
+  ],
+  "MYS": [
+    {
+      "date": "2024-05-28",
+      "title": "公布國家半導體策略",
+      "category": "公共政策",
+      "text": "馬來西亞在 SEMICON Southeast Asia 公布國家半導體策略。",
+      "impact": "第一階段設定吸引至少 5,000 億令吉投資的目標，涵蓋半導體價值鏈各環節。",
+      "sources": [
+        {
+          "label": "馬來西亞投資發展局 · 半導體策略",
+          "url": "https://www.mida.gov.my/mida-news/malaysia-aims-to-woo-rm500-bln-investments-in-phase-1-of-nss-pm-anwar/"
+        }
+      ]
+    }
+  ],
+  "PHL": [
+    {
+      "date": "2023-12-23",
+      "title": "菲律賓公私營合作法生效",
+      "category": "制度及政局",
+      "text": "菲律賓《公私營合作法》生效，建立國家及地方公私營合作項目的統一法律框架。",
+      "impact": "合作項目的制定、審批、採購及執行納入同一套法律。",
+      "sources": [
+        {
+          "label": "菲律賓公私營合作中心 · 法例生效公告",
+          "url": "https://ppp.gov.ph/press_releases/ppp-code-takes-effect-pppgb-publishes-interim-guidelines/"
+        }
+      ]
+    }
+  ],
+  "SGP": [
+    {
+      "date": "2022-09-01",
+      "title": "新加坡大士港正式啟用",
+      "category": "基建",
+      "text": "大士港正式啟用，貨櫃業務按階段轉移。",
+      "impact": "新碼頭採用電動自動化設備，在堆場與碼頭之間搬運貨櫃。",
+      "sources": [
+        {
+          "label": "新加坡海事及港務管理局 · 大士港",
+          "url": "https://www.mpa.gov.sg/maritime-singapore/port-of-the-future"
+        }
+      ]
+    }
+  ],
+  "THA": [
+    {
+      "date": "2025-01-23",
+      "title": "泰國婚姻平權法開始實施",
+      "category": "制度及政局",
+      "text": "泰國婚姻平權法律開始實施，同性伴侶可依法登記結婚。",
+      "impact": "合資格配偶可按婚姻法處理共同財產、繼承和其他家庭權利。",
+      "sources": [
+        {
+          "label": "泰國政府公共關係部 · 生效及首宗登記",
+          "url": "https://thailand.prd.go.th/en/content/category/detail/id/2874/iid/357988"
+        },
+        {
+          "label": "泰國政府公共關係部 · 配偶權利",
+          "url": "https://thailand.prd.go.th/en/content/category/detail/id/48/iid/356609"
+        }
+      ]
+    }
+  ],
+  "TLS": [
+    {
+      "date": "2024-08-30",
+      "title": "東帝汶加入世界貿易組織",
+      "category": "制度及政局",
+      "text": "東帝汶成為世界貿易組織第 166 個成員。",
+      "impact": "加入協定確立了貨物關稅承諾，東帝汶貿易制度納入世貿成員的規則及程序。",
+      "sources": [
+        {
+          "label": "世界貿易組織 · 東帝汶加入公告",
+          "url": "https://www.wto.org/english/news_e/news24_e/acc_30aug24_e.htm"
+        },
+        {
+          "label": "世界貿易組織 · 東帝汶貨物關稅承諾",
+          "url": "https://ttd.wto.org/en/data/cts/timor-leste/part1-section2"
+        }
+      ]
+    }
+  ],
+  "VNM": [
+    {
+      "date": "2024-12-22",
+      "title": "胡志明市首條地鐵投入服務",
+      "category": "基建",
+      "text": "胡志明市地鐵 1 號線正式通車，全線約 19.7 公里，設有 14 個車站。",
+      "impact": "地下段途經人口密集地區及商業區，為市內通勤增加鐵路選擇。",
+      "sources": [
+        {
+          "label": "日本國際協力機構 · 胡志明市地鐵 1 號線",
+          "url": "https://www.jica.go.jp/english/information/press/2024/20241225_21.html"
+        }
+      ]
+    }
+  ],
+  "ARG": [
+    {
+      "date": "2025-04-11",
+      "title": "IMF 批准阿根廷 200 億美元安排",
+      "category": "經濟與貿易",
+      "text": "國際貨幣基金組織批准為期 48 個月、約 200 億美元的延伸基金安排。",
+      "impact": "批准後首筆約 120 億美元可即時發放，安排支持阿根廷向更具彈性的匯率制度過渡。",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織 · 阿根廷延伸基金安排",
+          "url": "https://www.imf.org/en/news/articles/2025/04/12/pr25101-argentina-imf-executive-board-approves-48-month-usd20-billion-extended-arrangement"
+        }
+      ]
+    }
+  ],
+  "BOL": [
+    {
+      "date": "2024-07-08",
+      "title": "玻利維亞交存南方共同市場加入文件",
+      "category": "制度及政局",
+      "text": "玻利維亞交存加入南方共同市場議定書的批准文件。",
+      "impact": "議定書規定交存後 30 日生效，並給予玻利維亞最多四年納入共同市場的現行規範。",
+      "sources": [
+        {
+          "label": "南方共同市場 · 批准文件交存公告",
+          "url": "https://www.mercosur.int/bolivia-deposito-el-instrumento-de-ratificacion-del-protocolo-de-adhesion-al-mercosur"
+        }
+      ]
+    }
+  ],
+  "BRA": [
+    {
+      "date": "2023-12-20",
+      "title": "巴西公布消費稅改革憲法修正案",
+      "category": "制度及政局",
+      "text": "巴西公布第 132 號憲法修正案，建立新的貨物和服務稅制度。",
+      "impact": "聯邦、州及市級的多項消費稅按法定時間表逐步由新制度取代。財政部列出的過渡期為 2026 至 2033 年。",
+      "sources": [
+        {
+          "label": "巴西總統府 · 第 132 號憲法修正案",
+          "url": "https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "label": "巴西財政部 · 稅制過渡安排",
+          "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/perguntas-e-respostas/como-sera-a-transicao-para"
+        }
+      ]
+    }
+  ],
+  "CHL": [
+    {
+      "date": "2024-04-26",
+      "title": "智利縮短法定每週標準工時",
+      "category": "公共政策",
+      "text": "第 21.561 號法律首階段實施，適用的每週標準工時上限從 45 小時降至 44 小時。",
+      "impact": "標準每周工時上限於 2024 年先降至 44 小時，2026 年 4 月再降至 42 小時，按法定時間表於 2028 年降至 40 小時。",
+      "sources": [
+        {
+          "label": "智利勞工局 · 40 小時法例實施",
+          "url": "https://www.dt.gob.cl/portal/1626/w3-article-127092.html"
+        },
+        {
+          "label": "智利勞工局 · 2026 年實施 42 小時上限",
+          "url": "https://dt.gob.cl/portal/1626/w3-article-129222.html"
+        }
+      ]
+    }
+  ],
+  "COL": [
+    {
+      "date": "2022-12-13",
+      "title": "哥倫比亞頒布第 2277 號稅改法",
+      "category": "制度及政局",
+      "text": "哥倫比亞頒布稅務改革，調整入息稅等規則並訂立財富稅條款。",
+      "impact": "法例界定財富稅的納稅對象及計稅基礎。改革其中一項目標是增加公共財政收入以支持社會開支。",
+      "sources": [
+        {
+          "label": "哥倫比亞公共行政部 · 第 2277 號法例",
+          "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=199883"
+        }
+      ]
+    }
+  ],
+  "ECU": [
+    {
+      "date": "2024-05-01",
+      "title": "厄瓜多爾與中國自由貿易協定生效",
+      "category": "經濟與貿易",
+      "text": "厄瓜多爾與中國的自由貿易協定開始生效。",
+      "impact": "厄瓜多爾海關公布減讓表及產地證明做法，符合條件的貨物可按協定申請關稅優惠。",
+      "sources": [
+        {
+          "label": "厄瓜多爾海關 · 自貿協定實施公告",
+          "url": "https://www.aduana.gob.ec/gaceta-boletin/aplicacion-del-tratado-de-libre-comercio-ecuador---china/"
+        }
+      ]
+    }
+  ],
+  "GUY": [
+    {
+      "date": "2025-08-08",
+      "title": "圭亞那 Yellowtail 海上油田投產",
+      "category": "經濟與貿易",
+      "text": "營運商埃克森美孚公布，Yellowtail 開始產油，是圭亞那第四個海上石油開發項目。",
+      "impact": "新增浮式生產儲卸油船的初始年平均設計產能為每日 25 萬桶。",
+      "sources": [
+        {
+          "label": "埃克森美孚 · Yellowtail 投產公告",
+          "url": "https://corporate.exxonmobil.com/news/news-releases/2025/0808_exxonmobil-guyana-begins-production-at-fourth-offshore-guyana-project"
+        }
+      ]
+    }
+  ],
+  "PER": [
+    {
+      "date": "2024-11-14",
+      "title": "錢凱港啟用並展開試運作",
+      "category": "基建",
+      "text": "秘魯錢凱港第一階段啟用，於 2024 年 11 月展開試運作。",
+      "impact": "港口為秘魯增加太平洋航運通道。秘魯交通及通訊部其後記錄試運期有約 90 次國際船舶進出港。",
+      "sources": [
+        {
+          "label": "秘魯總統府 · 錢凱港啟用",
+          "url": "https://www.gob.pe/institucion/presidencia/noticias/1057896-chancay-es-el-nuevo-camino-inca-maritimo"
+        },
+        {
+          "label": "秘魯交通及通訊部 · 試運紀錄及正式營運牌照",
+          "url": "https://www.gob.pe/institucion/mtc/noticias/1182446-mtc-otorga-al-terminal-portuario-de-chancay-la-licencia-para-el-inicio-oficial-de-sus-operaciones"
+        },
+        {
+          "label": "秘魯官方公報 · 試運及船舶艘次",
+          "url": "https://elperuano.pe/noticia/272549-navieras-activaron-transitos-regulares-con-puerto-de-chancay"
+        }
+      ]
+    }
+  ],
+  "PRY": [
+    {
+      "date": "2024-05-09",
+      "title": "公布伊泰普水電站計價安排",
+      "category": "經濟與貿易",
+      "text": "巴拉圭與巴西達成伊泰普水電站電力計價協議，伊泰普營運方於 5 月 9 日公布細節。",
+      "impact": "訂明 2024 至 2026 年向兩國買電機構供應電力的服務單價為每千瓦每月 19.28 美元。",
+      "sources": [
+        {
+          "label": "伊泰普雙邊機構 · 水電計價公告",
+          "url": "https://www.itaipu.gov.py/noticias/institucional/itaipu-define-la-tarifa-que-regira-hasta-el-2026-y-asegura-unos-usd-1-250-millones-ano-al-paraguay"
+        }
+      ]
+    }
+  ],
+  "SUR": [
+    {
+      "date": "2024-10-01",
+      "title": "蘇里南 GranMorgu 油田獲正式投資決定",
+      "category": "經濟與貿易",
+      "text": "營運方道達爾能源與合作夥伴公布 GranMorgu 海上石油開發的最終投資決定。",
+      "impact": "決定推進兩個海上油藏開發及浮式生產平台建設。公布時估算投資約 105 億美元，預計 2028 年首次產油。",
+      "sources": [
+        {
+          "label": "道達爾能源 · GranMorgu 投資決定",
+          "url": "https://totalenergies.com/newsroom/suriname-totalenergies-announces-final-investment-decision-granmorgu/?lang=eng"
+        }
+      ]
+    }
+  ],
+  "URY": [
+    {
+      "date": "2023-04",
+      "title": "烏拉圭帕索德洛斯托羅斯紙漿廠投產",
+      "category": "經濟與貿易",
+      "text": "UPM 位於烏拉圭中部的新廠獲營運批准，於 2023 年 4 月啟動。",
+      "impact": "新廠年設計產能為 210 萬公噸尤加利紙漿。UPM 報告 5 月首次向客戶送貨。",
+      "sources": [
+        {
+          "label": "UPM · 紙漿廠投產",
+          "url": "https://www.upm.com/news-and-stories/releases/2023/04/upm-paso-de-los-toros-pulp-mill-begins-operations/"
+        },
+        {
+          "label": "UPM · 紙漿廠啟用及首次送貨",
+          "url": "https://www.upm.com/news-and-stories/releases/2023/06/upm-inaugurates-its-paso-de-los-toros-pulp-mill-in-uruguay/"
+        }
+      ]
+    }
+  ],
+  "VEN": [
+    {
+      "date": "2023-10-18",
+      "title": "美國短期放寬委內瑞拉油氣交易限制",
+      "category": "制度及政局",
+      "text": "委內瑞拉選舉路線圖公布後，美國財政部發出第 44 號一般許可，暫時准許若干油氣交易。",
+      "impact": "許可為相關交易提供六個月安排。美方於 2024 年 4 月改發第 44A 號許可，讓原有交易在限期內結束。",
+      "sources": [
+        {
+          "label": "美國財政部 · 第 44 號許可發布",
+          "url": "https://home.treasury.gov/news/press-releases/jy1822"
+        },
+        {
+          "label": "美國海外資產控制辦公室 · 第 44A 號許可",
+          "url": "https://ofac.treasury.gov/recent-actions/20240417"
+        }
+      ]
+    }
+  ],
+  "ARE": [
+    {
+      "date": "2023-06-01",
+      "title": "阿聯酋聯邦企業稅開始適用",
+      "category": "公共政策",
+      "text": "阿聯酋聯邦企業稅適用於在 2023 年 6 月 1 日或以後開始的財政年度。",
+      "impact": "標準制度下，應課稅所得不超過 37.5 萬迪拉姆的部分稅率為 0%，超出部分為 9%。",
+      "sources": [
+        {
+          "label": "阿聯酋聯邦稅務局 · 生效安排",
+          "url": "https://tax.gov.ae/en/taxes/corporate.tax/faqs.aspx"
+        },
+        {
+          "label": "阿聯酋內閣 · 企業稅門檻決議",
+          "url": "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/Cabinet%20Decision%20No.%20116%20of%202022%20-%20for%20publishing.pdf#page=3"
+        }
+      ]
+    }
+  ],
+  "ARM": [
+    {
+      "date": "2025-06-24",
+      "title": "Masrik-1 太陽能電站啟用",
+      "category": "基建",
+      "text": "營運商 FRV 公布亞美尼亞 Masrik-1 太陽能電站啟用，交流側額定容量為 55 兆瓦。",
+      "impact": "電站與亞美尼亞電網公司簽署購電協議，所發電力接入全國電網。",
+      "sources": [
+        {
+          "label": "FRV · 太陽能電站啟用公告",
+          "url": "https://frv.com/en/frv-puts-into-operation-the-masrik-1-55mwac-pv-plant-the-largest-in-armenia/"
+        }
+      ]
+    }
+  ],
+  "AZE": [
+    {
+      "date": "2022-07-18",
+      "title": "阿塞拜疆與歐盟簽署能源備忘錄",
+      "category": "經濟與貿易",
+      "text": "阿塞拜疆與歐盟簽署能源戰略合作備忘錄。",
+      "impact": "備忘錄提出擴大南部天然氣走廊，當時目標是到 2027 年向歐盟每年輸送至少 200 億立方米。",
+      "sources": [
+        {
+          "label": "歐盟委員會 · 能源合作公告",
+          "url": "https://enlargement.ec.europa.eu/news/eu-and-azerbaijan-enhance-bilateral-relations-including-energy-cooperation-2022-07-18_en"
+        }
+      ]
+    }
+  ],
+  "CYP": [
+    {
+      "date": "2023-07-25",
+      "title": "塞浦路斯接入申根資訊系統",
+      "category": "制度及政局",
+      "text": "塞浦路斯接入歐洲的申根資訊系統，並設立協調通報的專責辦事處。",
+      "impact": "執法機構可與系統其他參與者即時交換失蹤人士、失竊物品及出入境相關通報。",
+      "sources": [
+        {
+          "label": "歐盟委員會駐塞浦路斯代表處 · 系統接入",
+          "url": "https://cyprus.representation.ec.europa.eu/news/schengen-area-cyprus-joins-schengen-information-system-2023-07-25_en"
+        }
+      ]
+    }
+  ],
+  "GEO": [
+    {
+      "date": "2023-12",
+      "title": "格魯吉亞獲歐盟候選資格",
+      "category": "制度及政局",
+      "text": "歐洲理事會在 2023 年 12 月授予格魯吉亞候選國資格。",
+      "impact": "格魯吉亞由申請進入候選階段。歐盟理事會記錄，入盟程序於 2024 年實際擱置。",
+      "sources": [
+        {
+          "label": "歐盟理事會 · 格魯吉亞入盟程序",
+          "url": "https://www.consilium.europa.eu/en/policies/georgia/"
+        }
+      ]
+    }
+  ],
+  "IRN": [
+    {
+      "date": "2025-05-15",
+      "title": "伊朗與歐亞經濟聯盟自貿協定生效",
+      "category": "經濟與貿易",
+      "text": "伊朗與歐亞經濟聯盟及其成員國之間的自由貿易協定生效。",
+      "impact": "交易方可按協定的關稅表及原產地規則，為符合條件的貨物申請優惠待遇。",
+      "sources": [
+        {
+          "label": "歐亞經濟聯盟 · 協定正文及生效日期",
+          "url": "https://docs.eaeunion.org/en/documents/238/7903/"
+        },
+        {
+          "label": "世界貿易組織 · 區域貿易協定登記",
+          "url": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=1316"
+        }
+      ]
+    }
+  ],
+  "ISR": [
+    {
+      "date": "2023-08",
+      "title": "特拉維夫首條輕鐵投入服務",
+      "category": "基建",
+      "text": "特拉維夫都會區首條輕鐵路線紅線於 2023 年 8 月開放予乘客。",
+      "impact": "首條路線為都會區日常出行新增公共鐵路服務。",
+      "sources": [
+        {
+          "label": "特拉維夫－雅法市政府 · 輕鐵紅線",
+          "url": "https://www.tel-aviv.gov.il/en/Live/Transportation/Pages/lightrail.aspx"
+        }
+      ]
+    }
+  ],
+  "JOR": [
+    {
+      "date": "2024-01-10",
+      "title": "IMF 批准約旦新延伸基金安排",
+      "category": "經濟與貿易",
+      "text": "國際貨幣基金組織批准為期四年、當時折合約 12 億美元的延伸基金安排。",
+      "impact": "方案支持約旦的財政和經濟改革，包括計劃擴大社會援助並把援助更集中投放予有需要的住戶。",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織 · 約旦延伸基金安排",
+          "url": "https://www.imf.org/en/news/articles/2024/01/10/pr24004-jordan-imf-exec-board-approves-us1b-extended-arrangement-under-eff"
+        }
+      ]
+    }
+  ],
+  "KAZ": [
+    {
+      "date": "2023-11-15",
+      "title": "哈薩克試行數碼堅戈",
+      "category": "公共政策",
+      "text": "哈薩克國家銀行啟動數碼堅戈試點，參與銀行及客戶完成首筆實際零售交易。",
+      "impact": "參與者可開設數碼帳戶進行支付及轉帳。試點亦與阿拉木圖市合作測試社會援助電子券。",
+      "sources": [
+        {
+          "label": "哈薩克國家銀行 · 數碼堅戈試點",
+          "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/16081"
+        }
+      ]
+    }
+  ],
+  "KGZ": [
+    {
+      "date": "2024-12-27",
+      "title": "中吉烏鐵路項目舉行開工儀式",
+      "category": "基建",
+      "text": "中國、吉爾吉斯與烏茲別克的鐵路項目在吉爾吉斯賈拉拉巴德舉行開工儀式。",
+      "impact": "路線規劃途經吉爾吉斯，把中國鐵路與烏茲別克鐵路接通，為日後增加跨境貨運路線。",
+      "sources": [
+        {
+          "label": "吉爾吉斯總統府 · 鐵路工程開工儀式",
+          "url": "https://president.kg/kg/news/21/26343"
+        },
+        {
+          "label": "中國政府網 · 開工儀式及路線",
+          "url": "https://english.www.gov.cn/news/202412/27/content_WS676eabb1c6d0868f4e8ee51f.html"
+        }
+      ]
+    }
+  ],
+  "KWT": [
+    {
+      "date": "2025-03-26",
+      "title": "科威特頒布融資與流動性法令",
+      "category": "制度及政局",
+      "text": "科威特頒布第 60 號融資與流動性法令，訂定公共借貸的法律框架。",
+      "impact": "法令將公共債務上限定為 300 億科威特第納爾或等值可兌換外幣，容許發行年期最長 50 年的金融工具。",
+      "sources": [
+        {
+          "label": "科威特財政部 · 第 60 號法令公告",
+          "url": "https://www.mof.gov.kw/MOFNews/NewsDetails.aspx?NewsId=1568"
+        }
+      ]
+    }
+  ],
+  "LBN": [
+    {
+      "date": "2025-06-24",
+      "title": "黎巴嫩公共基建重建獲批融資",
+      "category": "災害及復原",
+      "text": "世界銀行批准 2.5 億美元緊急援助融資，支持黎巴嫩受衝突影響地區。",
+      "impact": "融資用於修復受損公共基建與必要服務，以及處理瓦礫。",
+      "sources": [
+        {
+          "label": "世界銀行 · 緊急援助計劃",
+          "url": "https://www.worldbank.org/en/news/press-release/2025/06/25/lebanon-new-us-250-million-project-to-kickstart-the-recovery-and-reconstruction-in-conflict-affected-areas"
+        }
+      ]
+    }
+  ],
+  "QAT": [
+    {
+      "date": "2022-12-18",
+      "title": "卡塔爾世界盃完結",
+      "category": "公共服務",
+      "text": "卡塔爾運輸部公布，世界盃交通統計期間為 11 月 18 日至 12 月 18 日。",
+      "impact": "統計期間多哈地鐵錄得逾 1,841 萬乘客人次，反映地鐵承擔了賽事期間大量公共交通出行。",
+      "sources": [
+        {
+          "label": "卡塔爾運輸部 · 世界盃運輸統計",
+          "url": "https://www.mot.gov.qa/en/news/26425-air-movements-public-transit-transports-over-268m-fans-visitors-during-tournament"
+        }
+      ]
+    }
+  ],
+  "SYR": [
+    {
+      "date": "2025-05-28",
+      "title": "歐盟通過解除敘利亞經濟制裁的法律",
+      "category": "制度及政局",
+      "text": "歐盟理事會通過法律，解除對敘利亞的經濟限制措施，保留基於安全理由的措施。",
+      "impact": "相關法律撤銷部分銀行和企業面對的歐盟限制，理事會以支援經濟復甦及重建為目標。",
+      "sources": [
+        {
+          "label": "歐盟理事會 · 解除經濟制裁公告",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2025/05/28/syria-eu-adopts-legal-acts-to-lift-economic-sanctions-on-syria-enacting-recent-political-agreement/"
+        }
+      ]
+    }
+  ],
+  "TJK": [
+    {
+      "date": "2024-12-17",
+      "title": "羅貢水電站第一期資助獲批",
+      "category": "基建",
+      "text": "世界銀行批准 3.5 億美元資助，協助塔吉克斯坦完成羅貢水電站。",
+      "impact": "世界銀行列出的規劃裝機容量為 3,780 兆瓦。工程目標之一是紓緩冬季電力短缺。",
+      "sources": [
+        {
+          "label": "世界銀行 · 羅貢水電站資助",
+          "url": "https://www.worldbank.org/en/news/press-release/2024/12/17/world-bank-support-rogun-hydropower-project-to-improve-access-affordable-reliable-and-sustainable-electricity-tajikistan"
+        }
+      ]
+    }
+  ],
+  "TKM": [
+    {
+      "date": "2022-02-23",
+      "title": "世貿成立土庫曼斯坦加入工作組",
+      "category": "制度及政局",
+      "text": "世貿總理事會同意設立工作組，展開土庫曼斯坦加入程序。",
+      "impact": "當日的決定啟動加入程序，並由工作組審查申請及處理日後談判。",
+      "sources": [
+        {
+          "label": "世界貿易組織 · 加入談判公告",
+          "url": "https://www.wto.org/english/news_e/news22_e/acc_23feb22_e.htm"
+        }
+      ]
+    }
+  ],
+  "TUR": [
+    {
+      "date": "2023-02-06",
+      "title": "土耳其南部兩場大地震",
+      "category": "災害及復原",
+      "text": "土耳其南部兩場大地震造成住宅、商業及公共建築和基建受損。",
+      "impact": "世界銀行 2023 年 2 月的快速評估估計，直接實物損失約 342 億美元。",
+      "sources": [
+        {
+          "label": "世界銀行 · 土耳其地震損失評估",
+          "url": "https://www.worldbank.org/en/news/press-release/2023/02/27/earthquake-damage-in-turkiye-estimated-to-exceed-34-billion-world-bank-disaster-assessment-report"
+        }
+      ]
+    }
+  ],
+  "BHR": [
+    {
+      "date": "2022-01-01",
+      "title": "巴林上調標準增值稅率",
+      "category": "公共政策",
+      "text": "巴林把標準增值稅率由 5% 提高至 10%。",
+      "impact": "按標準稅率徵稅的貨物及服務改用新稅率。稅務機構另發出過渡規則，處理跨越生效日期的供應及合約。",
+      "sources": [
+        {
+          "label": "巴林國家稅收局 · 稅率過渡指南",
+          "url": "https://s3-me-south-1.amazonaws.com/nbrproduserdata-bh/media/CiLPNcPaT2jiOy1e30hpVrhQGwgLKEiXidczSiuY.pdf#page=2"
+        },
+        {
+          "label": "美國貿易代表辦公室 · 巴林增值稅",
+          "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/National%20Trade%20Estimate%20Report%202026.pdf#page=239"
+        }
+      ]
+    }
+  ],
+  "IRQ": [
+    {
+      "date": "2023-06-26",
+      "title": "伊拉克公布首份三年聯邦預算",
+      "category": "制度及政局",
+      "text": "伊拉克官方公報刊登第 13 號法例，公布涵蓋 2023 至 2025 財年的聯邦預算。",
+      "impact": "這是伊拉克首份三年期預算。國際貨幣基金組織指出，公共開支自 2023 年起擴大。",
+      "sources": [
+        {
+          "label": "伊拉克司法部 · 官方公報第 4726 號",
+          "url": "https://www.moj.gov.iq/view.7273/"
+        },
+        {
+          "label": "國際貨幣基金組織 · 2024 年伊拉克報告",
+          "url": "https://www.imf.org/-/media/files/publications/cr/2024/english/1irqea2024001.pdf#page=8"
+        }
+      ]
+    }
+  ],
+  "OMN": [
+    {
+      "date": "2024-02-07",
+      "title": "阿曼杜庫姆煉油廠正式啟用",
+      "category": "基建",
+      "text": "由阿曼 OQ 與科威特石油國際公司合資興建的杜庫姆煉油廠正式啟用。",
+      "impact": "煉油廠為特區加入原油加工設施，配套工程包括供水、供電及拉斯馬爾卡茲的原油儲存。",
+      "sources": [
+        {
+          "label": "杜庫姆經濟特區 · 煉油廠啟用及配套工程",
+          "url": "https://duqm.gov.om/en/sezad/media/news/2024/his-majesty-patronizes-the-official-opening-of-duqm-refinery-in-presence-of-emir-of-kuwait"
+        }
+      ]
+    }
+  ],
+  "PSE": [
+    {
+      "date": "2025-02-18",
+      "title": "公布加沙及西岸重建需要評估",
+      "category": "災害及復原",
+      "text": "聯合國、世界銀行及歐盟公布臨時評估，涵蓋 2023 年 10 月至 2024 年 10 月的衝突影響。",
+      "impact": "評估估計加沙及西岸合共需要 532 億美元作未來十年復原和重建，首三年所需約 200 億美元，包括恢復基本服務及修復基建。",
+      "sources": [
+        {
+          "label": "聯合國 · 加沙及西岸臨時評估",
+          "url": "https://palestine.un.org/en/289429-gaza-and-west-bank-interim-rapid-damage-and-needs-assessment-february-2025"
+        }
+      ]
+    }
+  ],
+  "SAU": [
+    {
+      "date": "2024-12-01",
+      "title": "利雅得地鐵首三條線開始載客",
+      "category": "基建",
+      "text": "利雅得地鐵分階段投入服務，藍、黃及紫線率先開放。",
+      "impact": "居民及旅客新增市區鐵路服務。首批路線之一的黃線服務哈立德國王國際機場走廊。",
+      "sources": [
+        {
+          "label": "沙特通訊社 · 首日載客",
+          "url": "https://spa.gov.sa/N2216717"
+        },
+        {
+          "label": "利雅得市政府 · 地鐵開通時間表",
+          "url": "https://alriyadh.gov.sa/en/new/projects/metro-alriyadh"
+        }
+      ]
+    }
+  ],
+  "UZB": [
+    {
+      "date": "2023-04-30",
+      "title": "烏茲別克舉行憲法公投",
+      "category": "制度及政局",
+      "text": "烏茲別克舉行憲法公投，通過修訂後的憲法。",
+      "impact": "新憲法第 106 條訂明總統每屆任期七年，並規定同一人不得連續出任超過兩屆。",
+      "sources": [
+        {
+          "label": "歐洲安全與合作組織 · 公投觀察報告",
+          "url": "https://odihr.osce.org/odihr/elections/uzbekistan/561158"
+        },
+        {
+          "label": "烏茲別克政府 · 憲法第 106 條",
+          "url": "https://constitution.uz/uploads/constitution_en.pdf#page=20"
+        }
+      ]
+    }
+  ],
+  "YEM": [
+    {
+      "date": "2022-05-16",
+      "title": "薩那機場恢復首班商業航班",
+      "category": "制度及政局",
+      "text": "聯合國斡旋的停火協議下，一班由薩那飛往約旦安曼的商業航班載着 130 名也門乘客起飛。",
+      "impact": "這是薩那機場接近六年以來首班商業航班，恢復了有限的民用國際航空連接。",
+      "sources": [
+        {
+          "label": "聯合國也門問題特使辦公室 · 首班商業航班",
+          "url": "https://osesgy.unmissions.org/en/news/un-special-envoy-welcomes-first-commercial-flight-sanaa-airport-nearly-six-years"
+        }
+      ]
+    }
+  ]
+}
