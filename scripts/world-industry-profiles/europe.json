@@ -1,0 +1,1981 @@
+{
+  "ALB": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Prodyn Albania",
+        "sources": [
+          {
+            "label": "阿爾巴尼亞投資發展局鞋業參展資料",
+            "url": "https://aida.gov.al/wp-content/uploads/2024/09/MOMAD-brochure-finale.pdf#page=9"
+          }
+        ],
+        "summary": "在阿爾巴尼亞營運製鞋工廠，為客戶加工及製造鞋類。"
+      }
+    ],
+    "industry": {
+      "name": "製鞋與鞋面加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 640610）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ALB/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "鞋面及相關部件出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 640610 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 640610）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ALB/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "242211.37"
+      },
+      "summary": "鞋面加工是製鞋的上游工序，裁切和縫合後可交由其他工廠裝配成鞋。鞋面及相關部件在阿爾巴尼亞貨物出口有獨立統計。"
+    }
+  },
+  "AND": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Grandvalira Resorts Andorra",
+        "sources": [
+          {
+            "label": "安道爾旅遊局雪場資料",
+            "url": "https://visitandorra.com/en/ski/grandvalira-resorts-andorra/"
+          }
+        ],
+        "summary": "連接幾個安道爾滑雪區，營運雪道、纜車和旅遊服務。"
+      }
+    ],
+    "industry": {
+      "name": "山地旅遊與滑雪",
+      "sources": [
+        {
+          "label": "IMF 安道爾國別報告",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2025/092/article-A001-en.xml"
+        }
+      ],
+      "summary": "冬季旅遊帶動雪場、住宿、餐飲及零售。IMF 國別報告指出，旅遊活動支持安道爾的服務出口。"
+    }
+  },
+  "AUT": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "持續經營銷售收入",
+            "scope": "集團全球合併；不含列為終止經營的業務。",
+            "source": {
+              "label": "OMV 官方全年披露",
+              "url": "https://reports.omv.com/en/annual-report/2025/notes/notes-to-the-consolidated-financial-statements/sales-revenues.html"
+            },
+            "status": "年度報告",
+            "unit": "百萬歐元",
+            "value": "24308"
+          }
+        ],
+        "name": "OMV",
+        "sources": [
+          {
+            "label": "OMV 官方全年披露",
+            "url": "https://reports.omv.com/en/annual-report/2025/notes/notes-to-the-consolidated-financial-statements/sales-revenues.html"
+          }
+        ],
+        "summary": "能源及化工集團，在奧地利經營成品油、天然氣等能源業務。"
+      }
+    ],
+    "industry": {
+      "name": "石油加工與天然氣供應",
+      "sources": [
+        {
+          "label": "奧地利統計局能源平衡表",
+          "url": "https://www.statistik.at/fileadmin/announcement/2026/10/20261030Energiebilanzen2025EN.pdf#page=1"
+        }
+      ],
+      "stat": {
+        "label": "工業製程供熱使用的天然氣",
+        "period": "2025 年",
+        "scope": "奧地利能源平衡，僅工業製程供熱。",
+        "source": {
+          "label": "奧地利統計局能源平衡表",
+          "url": "https://www.statistik.at/fileadmin/announcement/2026/10/20261030Energiebilanzen2025EN.pdf#page=1"
+        },
+        "unit": "拍焦耳",
+        "value": "93"
+      },
+      "summary": "奧地利能源供應鏈包含石油產品及天然氣。天然氣可供工廠產生製程所需熱能，能源平衡表分列有關用途。"
+    }
+  },
+  "BEL": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "收入",
+            "scope": "集團全球合併收入；公司年度業績公告列示的數值。",
+            "source": {
+              "label": "UCB 官方全年披露",
+              "url": "https://www.ucb.com/newsroom/press-releases/article/strong-execution-fueling-sustained-company-growth"
+            },
+            "status": "年度業績公告",
+            "unit": "百萬歐元",
+            "value": "7741"
+          }
+        ],
+        "name": "UCB",
+        "sources": [
+          {
+            "label": "UCB 官方全年披露",
+            "url": "https://www.ucb.com/newsroom/press-releases/article/strong-execution-fueling-sustained-company-growth"
+          }
+        ],
+        "summary": "比利時總部的藥企，研發及銷售神經學與免疫學領域的藥物。"
+      }
+    ],
+    "industry": {
+      "name": "生物醫藥與疫苗",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300220）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BEL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "人用疫苗出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 300220 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300220）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BEL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "18301309.44"
+      },
+      "summary": "比利時的醫藥出口包括成品藥和人用疫苗，反映製藥及跨境供應規模。"
+    }
+  },
+  "BGR": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Aurubis Bulgaria",
+        "sources": [
+          {
+            "label": "Aurubis Bulgaria 廠房與業務資料",
+            "url": "https://www.aurubis.com/en/bulgaria/about--aurubis-bulgaria/company-profile"
+          }
+        ],
+        "summary": "在皮爾多普把銅精礦加工為陰極銅和銅陽極。"
+      }
+    ],
+    "industry": {
+      "name": "銅冶煉與精煉",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 740311）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BGR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "陰極銅及陰極銅塊出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 740311 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 740311）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BGR/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1614014.52"
+      },
+      "summary": "保加利亞廠房把銅精礦加工成銅陽極及陰極銅。陰極銅是銅線及其他銅材的上游原料。"
+    }
+  },
+  "BIH": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Elektroprivreda Bosne i Hercegovine",
+        "sources": [
+          {
+            "label": "EPBiH 2025 年報",
+            "url": "https://www.epbih.ba/upload/documents/95SD-Izvjestaj_poslovanje_2025-IDIO_Redacted.pdf#page=11"
+          }
+        ],
+        "summary": "以薩拉熱窩為基地，經營發電和供電。"
+      }
+    ],
+    "industry": {
+      "name": "發電與跨境電力交易",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 271600）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BIH/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "電力出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 271600 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 271600）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BIH/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "583834.78"
+      },
+      "summary": "波斯尼亞和黑塞哥維那為本地電網發電，亦向區內市場出口電力。出口貨值會隨電量和價格變動。"
+    }
+  },
+  "BLR": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Savushkin Product",
+        "sources": [
+          {
+            "label": "Savushkin Product 官方公司資料",
+            "url": "https://savushkin.com/en/"
+          }
+        ],
+        "summary": "白俄羅斯乳品企業，把生乳加工成芝士、乳酪及其他產品。"
+      }
+    ],
+    "industry": {
+      "name": "乳品加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2021，HS 040690）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BLR/Year/2021/Summary"
+        },
+        {
+          "label": "世界銀行白俄羅斯農食出口研究",
+          "url": "https://documents1.worldbank.org/curated/en/099113102032229369/pdf/P1667640c611500f09fd202c6033dd74f6.pdf#page=19"
+        }
+      ],
+      "stat": {
+        "label": "其他芝士出口額",
+        "period": "2021 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 040690 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2021，HS 040690）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BLR/Year/2021/Summary"
+        },
+        "unit": "千美元",
+        "value": "906421.10"
+      },
+      "summary": "白俄羅斯把生乳加工成芝士、牛油等耐儲存乳品。世界銀行研究指出，乳品是其農食品出口的一部分。"
+    }
+  },
+  "CHE": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨銷售額",
+            "scope": "集團全球合併淨銷售額。",
+            "source": {
+              "label": "Novartis 2025 年報",
+              "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=49"
+            },
+            "status": "已審計年報",
+            "unit": "百萬美元",
+            "value": "54532"
+          }
+        ],
+        "name": "Novartis",
+        "sources": [
+          {
+            "label": "Novartis 2025 年報",
+            "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=49"
+          }
+        ],
+        "summary": "以瑞士為基地研發和銷售創新藥物。"
+      }
+    ],
+    "industry": {
+      "name": "製藥與生物科技",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300490）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CHE/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他配製藥品出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 300490 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300490）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CHE/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "40612496.60"
+      },
+      "summary": "瑞士企業研發及供應藥品。已配製成劑量或零售包裝的藥品，是其貨物貿易可追蹤的出口類別。"
+    }
+  },
+  "CHI": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Jersey Finance",
+        "sources": [
+          {
+            "label": "Jersey Finance 機構介紹",
+            "url": "https://www.jerseyfinance.com/about/"
+          }
+        ],
+        "summary": "澤西的金融服務業會員組織，聯絡當地企業與國際市場，並支援產業推廣。"
+      }
+    ],
+    "industry": {
+      "name": "跨境金融與基金行政",
+      "sources": [
+        {
+          "label": "澤西政府金融服務統計",
+          "url": "https://www.gov.je/Industry/Finance/pages/financialservices.aspx"
+        },
+        {
+          "label": "根西金融服務委員會基金統計",
+          "url": "https://www.gfsc.gg/industry-sectors/investment/investment-statistics-summary-second-quarter-2026"
+        }
+      ],
+      "stat": {
+        "label": "根西基金淨資產",
+        "period": "2026 年第二季末",
+        "scope": "根西基金淨資產；地域只涵蓋根西。",
+        "source": {
+          "label": "根西金融服務委員會基金統計",
+          "url": "https://www.gfsc.gg/industry-sectors/investment/investment-statistics-summary-second-quarter-2026"
+        },
+        "unit": "十億英鎊",
+        "value": "270.0"
+      },
+      "summary": "澤西有銀行、信託及基金行政服務，根西監管機構亦公布當地的基金資產。兩地分別編製監管與經濟統計。"
+    }
+  },
+  "CZE": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "收入",
+            "scope": "集團全年，官方公告約數。",
+            "source": {
+              "label": "Škoda Auto 2025 全年業績",
+              "url": "https://www.skoda-storyboard.com/en/press-releases/skoda-auto-hit-another-record-year-in-2025-will-double-its-all-electric-portfolio-in-2026/"
+            },
+            "status": "年度業績公告",
+            "unit": "十億歐元",
+            "value": "30.1"
+          },
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業利潤",
+            "scope": "Škoda Auto 集團，官方公告約數。",
+            "source": {
+              "label": "Škoda Auto 2025 全年業績",
+              "url": "https://www.skoda-storyboard.com/en/press-releases/skoda-auto-hit-another-record-year-in-2025-will-double-its-all-electric-portfolio-in-2026/"
+            },
+            "status": "年度業績公告",
+            "unit": "十億歐元",
+            "value": "2.5"
+          }
+        ],
+        "name": "Škoda Auto",
+        "sources": [
+          {
+            "label": "Škoda Auto 2025 全年業績",
+            "url": "https://www.skoda-storyboard.com/en/press-releases/skoda-auto-hit-another-record-year-in-2025-will-double-its-all-electric-portfolio-in-2026/"
+          }
+        ],
+        "summary": "在捷克設計及製造乘用車，並跨國經營。"
+      }
+    ],
+    "industry": {
+      "name": "整車及車身零件",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870829）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CZE/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他汽車車身零件及配件出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 870829 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870829）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CZE/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "5711233.09"
+      },
+      "summary": "捷克的汽車業包括整車組裝及供應車身零件，零件也可跨境交付其他整車廠。"
+    }
+  },
+  "DEU": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "銷售收入",
+            "scope": "集團全球合併，年報此段以十億為單位。",
+            "source": {
+              "label": "Volkswagen Group 2025 年報",
+              "url": "https://annualreport2025.volkswagen-group.com/group-management-report/results-of-operations-financial-position-and-net-assets/results-of-operations.html"
+            },
+            "status": "年度報告",
+            "unit": "十億歐元",
+            "value": "321.9"
+          }
+        ],
+        "name": "Volkswagen Group",
+        "sources": [
+          {
+            "label": "Volkswagen Group 2025 年報",
+            "url": "https://annualreport2025.volkswagen-group.com/group-management-report/results-of-operations-financial-position-and-net-assets/results-of-operations.html"
+          }
+        ],
+        "summary": "德國汽車集團，旗下品牌開發與組裝乘用車和商用車。"
+      }
+    ],
+    "industry": {
+      "name": "汽車製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870390）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/DEU/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他類別汽車出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 870390 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870390）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/DEU/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "76374135.53"
+      },
+      "summary": "德國汽車供應鏈涵蓋組裝、引擎、零部件與工程服務。完成車在貨物出口中有多個類別。"
+    }
+  },
+  "DNK": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "收入",
+            "scope": "集團全球合併收入；公司業績公告以十億美元呈列。",
+            "source": {
+              "label": "A.P. Møller - Mærsk 官方全年披露",
+              "url": "https://www.maersk.com/ja-jp/news/articles/2026/02/05/maersk-strong-performance-2025-business-progress"
+            },
+            "status": "年度業績公告",
+            "unit": "十億美元",
+            "value": "54.0"
+          }
+        ],
+        "name": "A.P. Møller - Mærsk",
+        "sources": [
+          {
+            "label": "A.P. Møller - Mærsk 官方全年披露",
+            "url": "https://www.maersk.com/ja-jp/news/articles/2026/02/05/maersk-strong-performance-2025-business-progress"
+          }
+        ],
+        "summary": "以丹麥為基地，營運全球貨櫃航線、碼頭和物流服務。"
+      }
+    ],
+    "industry": {
+      "name": "海運與物流",
+      "sources": [
+        {
+          "label": "丹麥統計局進出口統計",
+          "url": "https://www.dst.dk/en/Statistik/emner/oekonomi/betalingsbalance-og-udenrigshandel/import-og-eksport-af-varer-og-tjenester"
+        }
+      ],
+      "summary": "丹麥船公司及物流企業經營國際航線和港口物流。丹麥統計局把海運列為主要貨物與服務出口之一。"
+    }
+  },
+  "ESP": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "銷售收入",
+            "scope": "福士集團年報的 SEAT／CUPRA 業務組合，採年報約數。",
+            "source": {
+              "label": "Volkswagen Group 2025 年報 SEAT／CUPRA 業務表",
+              "url": "https://annualreport2025.volkswagen-group.com/divisions/brand-groups-and-business-fields.html"
+            },
+            "status": "年度報告",
+            "unit": "十億歐元",
+            "value": "15.3"
+          }
+        ],
+        "name": "SEAT S.A.",
+        "sources": [
+          {
+            "label": "Volkswagen Group 2025 年報 SEAT／CUPRA 業務表",
+            "url": "https://annualreport2025.volkswagen-group.com/divisions/brand-groups-and-business-fields.html"
+          }
+        ],
+        "summary": "在西班牙馬托雷利為 SEAT 和 CUPRA 品牌組裝乘用車。"
+      }
+    ],
+    "industry": {
+      "name": "乘用車生產",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870322）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ESP/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "指定排量的汽油乘用車出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 870322 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870322）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ESP/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "12554287.49"
+      },
+      "summary": "西班牙的車廠向境外市場供應整車，並帶動零件、組裝與物流。貿易表按車種和引擎規格分類。"
+    }
+  },
+  "EST": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "收入",
+            "scope": "集團合併收入，包括所有營運地區。",
+            "source": {
+              "label": "Tallink Grupp 官方全年披露",
+              "url": "https://image.tallink.com/image/upload/grupp/documents/presentations/AGM/agm-presentation-2026-eng.pdf#page=7"
+            },
+            "status": "股東會業績資料",
+            "unit": "百萬歐元",
+            "value": "765.3"
+          }
+        ],
+        "name": "Tallink Grupp",
+        "sources": [
+          {
+            "label": "Tallink Grupp 官方全年披露",
+            "url": "https://image.tallink.com/image/upload/grupp/documents/presentations/AGM/agm-presentation-2026-eng.pdf#page=7"
+          }
+        ],
+        "summary": "以愛沙尼亞為基地，經營波羅的海渡輪及旅客服務。"
+      }
+    ],
+    "industry": {
+      "name": "波羅的海渡輪",
+      "sources": [
+        {
+          "label": "愛沙尼亞統計局海運統計",
+          "url": "https://stat.ee/en/metadata/22031"
+        }
+      ],
+      "summary": "愛沙尼亞渡輪連接波羅的海港口，運載旅客、車輛及貨物。官方統計分列港口客流及海上客運。"
+    }
+  },
+  "FIN": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "銷售收入",
+            "scope": "集團全球合併，涵蓋木漿以外的業務。",
+            "source": {
+              "label": "UPM 2025 年報",
+              "url": "https://www.upm.com/siteassets/investors/reports-and-presentations/2025/upm-annual-report-2025.pdf#page=138"
+            },
+            "status": "已審計年報",
+            "unit": "百萬歐元",
+            "value": "9656"
+          }
+        ],
+        "name": "UPM",
+        "sources": [
+          {
+            "label": "UPM 2025 年報",
+            "url": "https://www.upm.com/siteassets/investors/reports-and-presentations/2025/upm-annual-report-2025.pdf#page=138"
+          }
+        ],
+        "summary": "芬蘭林產集團，經營木漿、紙材及板材。"
+      }
+    ],
+    "industry": {
+      "name": "林業與木漿",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 470321）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/FIN/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "半漂白或漂白針葉木化學漿出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 470321 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 470321）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/FIN/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "2542314.15"
+      },
+      "summary": "芬蘭把木材加工成木漿、紙張和鋸木。化學木漿是造紙原料，供應本地及國際市場。"
+    }
+  },
+  "FRA": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "總收入",
+            "scope": "Airbus SE 集團合併，涵蓋商用飛機、直升機及國防航天。",
+            "source": {
+              "label": "Airbus 2025 年合併財報",
+              "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=22"
+            },
+            "status": "已審計財報",
+            "unit": "百萬歐元",
+            "value": "74954"
+          }
+        ],
+        "name": "Airbus",
+        "sources": [
+          {
+            "label": "Airbus 2025 年合併財報",
+            "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=22"
+          }
+        ],
+        "summary": "跨國航空集團在法國圖盧茲有商用飛機製造業務，亦在其他國家營運。"
+      }
+    ],
+    "industry": {
+      "name": "民用航空製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 880240）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/FRA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "空重超過 15 噸的飛機出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 880240 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 880240）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/FRA/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "25355480.76"
+      },
+      "summary": "法國航空業涵蓋大型飛機總裝、發動機和零件。完成的飛機由多國零件組裝，貿易表可查大型飛機出口。"
+    }
+  },
+  "FRO": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業收入",
+            "scope": "集團全球合併，包括法羅群島和蘇格蘭業務；公告約數。",
+            "source": {
+              "label": "Bakkafrost 2025 年報發布",
+              "url": "https://www.bakkafrost.com/en/about-us/news/bakkafrost-publishes-2025-integrated-annual-report"
+            },
+            "status": "年度報告",
+            "unit": "十億丹麥克朗",
+            "value": "7.0"
+          }
+        ],
+        "name": "Bakkafrost",
+        "sources": [
+          {
+            "label": "Bakkafrost 2025 年報發布",
+            "url": "https://www.bakkafrost.com/en/about-us/news/bakkafrost-publishes-2025-integrated-annual-report"
+          }
+        ],
+        "summary": "在法羅群島養殖和加工三文魚，在蘇格蘭亦有養殖業務。"
+      }
+    ],
+    "industry": {
+      "name": "漁業與三文魚養殖",
+      "sources": [
+        {
+          "label": "法羅群島政府對外貿易說明",
+          "url": "https://www.government.fo/en/foreign-relations/foreign-trade/"
+        }
+      ],
+      "stat": {
+        "label": "養殖三文魚產量",
+        "period": "2022 年",
+        "scope": "法羅群島政府公布的約數。",
+        "source": {
+          "label": "法羅群島政府對外貿易說明",
+          "url": "https://www.government.fo/en/foreign-relations/foreign-trade/"
+        },
+        "unit": "公噸",
+        "value": "90000"
+      },
+      "summary": "法羅群島的水產出口來自捕撈與沿岸養殖，養殖三文魚亦帶動加工和冷鏈。"
+    }
+  },
+  "GBR": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "列報收入",
+            "scope": "集團全球合併收入，涵蓋民用航空以外業務。",
+            "source": {
+              "label": "Rolls-Royce 2025 全年業績",
+              "url": "https://www.rolls-royce.com/media/press-releases/2026/26-02-2026-rr-holdings-plc-2025-full-year-results.aspx"
+            },
+            "status": "年度業績公告",
+            "unit": "百萬英鎊",
+            "value": "21207"
+          }
+        ],
+        "name": "Rolls-Royce Holdings",
+        "sources": [
+          {
+            "label": "Rolls-Royce 2025 全年業績",
+            "url": "https://www.rolls-royce.com/media/press-releases/2026/26-02-2026-rr-holdings-plc-2025-full-year-results.aspx"
+          }
+        ],
+        "summary": "英國工程集團，向飛機製造商及航空公司供應和維修大型引擎。"
+      }
+    ],
+    "industry": {
+      "name": "航空發動機工程",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 841112）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GBR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "推力超過 25 千牛頓的渦輪噴射引擎出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 841112 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 841112）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GBR/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "20686267.30"
+      },
+      "summary": "英國的航空供應鏈涵蓋渦輪發動機的設計、製造及維修。引擎出口按類型及推力分類。"
+    }
+  },
+  "GIB": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "直布羅陀港務局",
+        "sources": [
+          {
+            "label": "直布羅陀政府海運服務資料",
+            "url": "https://www.gibraltar.gov.gi/maritime"
+          }
+        ],
+        "summary": "管理直布羅陀港並協調船舶靠港和服務安排。"
+      }
+    ],
+    "industry": {
+      "name": "船舶加油與港口服務",
+      "sources": [
+        {
+          "label": "直布羅陀政府海運及港口服務",
+          "url": "https://www.gibraltar.gov.gi/maritime"
+        }
+      ],
+      "stat": {
+        "label": "船舶加油服務次數",
+        "period": "2024 年",
+        "scope": "官方海事調查引述港口活動表圖 16。",
+        "source": {
+          "label": "直布羅陀政府海事調查報告",
+          "url": "https://www.gibraltar.gov.gi/uploads/documents/Maritime/Nisyros%20published%20report.pdf#page=27"
+        },
+        "unit": "次",
+        "value": "5084"
+      },
+      "summary": "直布羅陀港為過境船舶提供燃料及其他港口服務。官方港口統計分列加油、維修與郵輪活動。"
+    }
+  },
+  "GRC": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "收入",
+            "scope": "集團合併全年收入。",
+            "source": {
+              "label": "AEGEAN 2025 全年業績",
+              "url": "https://en.about.aegeanair.com/-/media/AboutAegean/IR/IR_Announcements/2026/20260312_FY-25_en.pdf#page=3"
+            },
+            "status": "年度業績公告",
+            "unit": "百萬歐元",
+            "value": "1859.7"
+          }
+        ],
+        "name": "AEGEAN Airlines",
+        "sources": [
+          {
+            "label": "AEGEAN 2025 全年業績",
+            "url": "https://en.about.aegeanair.com/-/media/AboutAegean/IR/IR_Announcements/2026/20260312_FY-25_en.pdf#page=3"
+          }
+        ],
+        "summary": "在希臘營運旅客航線，連接本地島嶼和國際目的地。"
+      }
+    ],
+    "industry": {
+      "name": "旅遊與旅客服務",
+      "sources": [
+        {
+          "label": "希臘央行旅行服務統計",
+          "url": "https://www.bankofgreece.gr/en/statistics/external-sector/balance-of-payments/travel-services"
+        }
+      ],
+      "stat": {
+        "label": "旅行服務收入",
+        "period": "2025 年",
+        "scope": "國際收支旅行收入，非居民來訪支出。",
+        "source": {
+          "label": "希臘央行 2025 年報",
+          "url": "https://www.bankofgreece.gr/Publications/Annrep2025.pdf#page=111"
+        },
+        "unit": "百萬歐元",
+        "value": "23626.8"
+      },
+      "summary": "海外旅客在希臘使用住宿、餐飲及客運服務。希臘央行以邊境調查估算非居民在當地的旅行開支。"
+    }
+  },
+  "HRV": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "營業收入",
+            "scope": "集團合併營業收入，包含其他營業收入；公司公告以百萬歐元約數列示。",
+            "source": {
+              "label": "Valamar Riviera 官方全年披露",
+              "url": "https://valamar-riviera.com/en/news/valamar-records-business-growth-in-2025-and-announces-proposed-strategy-through-2030/"
+            },
+            "status": "年度業績公告",
+            "unit": "百萬歐元",
+            "value": "461"
+          }
+        ],
+        "name": "Valamar Riviera",
+        "sources": [
+          {
+            "label": "Valamar Riviera 官方全年披露",
+            "url": "https://valamar-riviera.com/en/news/valamar-records-business-growth-in-2025-and-announces-proposed-strategy-through-2030/"
+          }
+        ],
+        "summary": "在克羅地亞營運酒店、度假村和露營住宿。"
+      }
+    ],
+    "industry": {
+      "name": "旅遊住宿與旅行社",
+      "sources": [
+        {
+          "label": "克羅地亞統計局旅行社統計",
+          "url": "https://dzs.gov.hr/news/croatian-travel-agencies-brought-2-3-million-foreign-tourists-to-croatia/2556"
+        }
+      ],
+      "stat": {
+        "label": "經克羅地亞旅行社安排的外國旅客留宿",
+        "period": "2025 年",
+        "scope": "只包括該國旅行社安排的行程，官方約數。",
+        "source": {
+          "label": "克羅地亞統計局旅行社統計",
+          "url": "https://dzs.gov.hr/news/croatian-travel-agencies-brought-2-3-million-foreign-tourists-to-croatia/2556"
+        },
+        "unit": "百萬住宿夜",
+        "value": "12.5"
+      },
+      "summary": "克羅地亞的旅遊住宿包括酒店、度假住宿和露營地。旅行社安排的境外旅客行程是其中一項有官方數據的業務。"
+    }
+  },
+  "HUN": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "銷售額",
+            "scope": "Audi Hungaria 公司全年；公告以逗號為小數點。",
+            "source": {
+              "label": "Audi Hungaria 2025 年業績",
+              "url": "https://audi.hu/en/news/media-releases/audi-hungaria--stable-production-volumes-and-efficiency-gains-in.html"
+            },
+            "status": "年度業績公告",
+            "unit": "十億歐元",
+            "value": "9.222"
+          }
+        ],
+        "name": "Audi Hungaria",
+        "sources": [
+          {
+            "label": "Audi Hungaria 2025 年業績",
+            "url": "https://audi.hu/en/news/media-releases/audi-hungaria--stable-production-volumes-and-efficiency-gains-in.html"
+          }
+        ],
+        "summary": "在傑爾營運動力系統廠和車輛工廠，生產驅動系統及整車。"
+      }
+    ],
+    "industry": {
+      "name": "汽車與動力系統",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 840734）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/HUN/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "指定火花點火引擎出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 840734 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 840734）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/HUN/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "3716474.97"
+      },
+      "summary": "匈牙利有乘用車裝配和引擎生產基地。引擎可送往其他工廠裝配，與整車分開申報。"
+    }
+  },
+  "IMN": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "馬恩島博彩監管委員會",
+        "sources": [
+          {
+            "label": "馬恩島政府法規諮詢文件",
+            "url": "https://consult.gov.im/economic-development/whistleblowing-to-prescribed-persons/supporting_documents/List%20of%20prescribed%20persons%20for%20the%20Isle%20of%20Man.pdf#page=6"
+          }
+        ],
+        "summary": "負責對馬恩島的網上及實體博彩業務發牌和監督。"
+      }
+    ],
+    "industry": {
+      "name": "網上博彩服務",
+      "sources": [
+        {
+          "label": "馬恩島政府國民收入報告摘要",
+          "url": "https://www.gov.im/categories/tax-vat-and-your-money/income-tax-and-national-insurance/news/?altTemplate=ViewCategorisedNews&id=164201"
+        }
+      ],
+      "summary": "馬恩島設有本地規管的網上博彩業務，國民收入報告將網上博彩單獨列出，可追蹤它在島內產出的比重。"
+    }
+  },
+  "IRL": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Pfizer 愛爾蘭業務",
+        "sources": [
+          {
+            "label": "Pfizer 愛爾蘭生產基地資料",
+            "url": "https://www.pfizer.ie/careers/life-at-pfizer-in-ireland"
+          }
+        ],
+        "summary": "在都柏林 Grange Castle 等地生產疫苗和治療藥物。"
+      }
+    ],
+    "industry": {
+      "name": "生物製藥",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300490）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IRL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他配製藥品出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 300490 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300490）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IRL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "20447828.54"
+      },
+      "summary": "愛爾蘭設有跨國藥企的疫苗和生物製劑生產基地，配製藥品是其貨物出口單列的一項。"
+    }
+  },
+  "ISL": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Brim",
+        "sources": [
+          {
+            "label": "Brim 2025 年報",
+            "url": "https://www.brim.is/annualreport2025"
+          }
+        ],
+        "summary": "冰島企業，從事捕撈與海產加工。"
+      }
+    ],
+    "industry": {
+      "name": "漁業與魚品加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 030420）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ISL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "冷凍魚片出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 030420 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 030420）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ISL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "530745.48"
+      },
+      "summary": "冰島漁業涵蓋捕撈、魚片加工與冷鏈出口。冷凍魚片的出口反映加工和貿易活動。"
+    }
+  },
+  "ITA": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨營收",
+            "scope": "Ferrari N.V. 集團全球合併，含汽車及其他業務。",
+            "source": {
+              "label": "Ferrari 2025 年報及 20-F 申報",
+              "url": "https://www.sec.gov/Archives/edgar/data/1648416/000164841626000024/race-20251231.htm"
+            },
+            "status": "已審計財報",
+            "unit": "百萬歐元",
+            "value": "7146"
+          }
+        ],
+        "name": "Ferrari",
+        "sources": [
+          {
+            "label": "Ferrari 2025 年報及 20-F 申報",
+            "url": "https://www.sec.gov/Archives/edgar/data/1648416/000164841626000024/race-20251231.htm"
+          }
+        ],
+        "summary": "在意大利馬拉內羅開發和生產高性能汽車，亦經營品牌相關業務。"
+      }
+    ],
+    "industry": {
+      "name": "汽車與高性能車",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870324）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ITA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "指定大排量汽油乘用車出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 870324 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870324）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ITA/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "6922731.96"
+      },
+      "summary": "意大利的汽車業包括高性能車和其他乘用車，涉及設計、引擎、車身及總裝。"
+    }
+  },
+  "LIE": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業業績",
+            "scope": "集團合併營業業績。",
+            "source": {
+              "label": "Hilti 2025 年報",
+              "url": "https://reports.hilti.group/2025/financial-performance"
+            },
+            "status": "年度報告",
+            "unit": "百萬瑞士法郎",
+            "value": "728"
+          }
+        ],
+        "name": "Hilti",
+        "sources": [
+          {
+            "label": "Hilti 2025 年報",
+            "url": "https://reports.hilti.group/2025/financial-performance"
+          }
+        ],
+        "summary": "以列支敦士登為基地開發建築用電動工具與錨栓技術。"
+      }
+    ],
+    "industry": {
+      "name": "精密機械與工業工具",
+      "sources": [
+        {
+          "label": "列支敦士登政府雙年透明度報告",
+          "url": "https://www.llv.li/serviceportal2/amtsstellen/amt-fuer-umwelt/klima/2025/liechtenstein-s-first-btr_february-2025.pdf#page=12"
+        }
+      ],
+      "summary": "列支敦士登的製造業有機械工程、電器和汽車零件。部分企業在當地研發產品，再供應跨國市場。"
+    }
+  },
+  "LTU": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "IKEA Industry Lithuania",
+        "sources": [
+          {
+            "label": "IKEA 立陶宛業務資料",
+            "url": "https://www.ikea.com/global/en/jobs/industry/lithuania/"
+          }
+        ],
+        "summary": "在卡茲盧魯達生產刨花板和家具，為 IKEA 供應木製品。"
+      }
+    ],
+    "industry": {
+      "name": "木製家具",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 940360）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LTU/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他木製家具出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 940360 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 940360）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LTU/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "892191.91"
+      },
+      "summary": "立陶宛的廠房把木材加工為板材及家具，接入跨國零售供應鏈。"
+    }
+  },
+  "LUX": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "銷售額",
+            "scope": "集團全球合併銷售額。",
+            "source": {
+              "label": "ArcelorMittal 官方全年披露",
+              "url": "https://corporate.arcelormittal.com/media/news/regulatory-news/arcelormittal-reports-fourth-quarter-2025-and-full-year-2025-results"
+            },
+            "status": "年度業績公告",
+            "unit": "百萬美元",
+            "value": "61352"
+          }
+        ],
+        "name": "ArcelorMittal",
+        "sources": [
+          {
+            "label": "ArcelorMittal 官方全年披露",
+            "url": "https://corporate.arcelormittal.com/media/news/regulatory-news/arcelormittal-reports-fourth-quarter-2025-and-full-year-2025-results"
+          }
+        ],
+        "summary": "總部設於盧森堡，在多國製造鋼材，當地工廠供應建築用鋼材。"
+      }
+    ],
+    "industry": {
+      "name": "型鋼與鋼材加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 721633）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LUX/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "指定熱加工 H 型鋼出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 721633 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 721633）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LUX/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "895681.85"
+      },
+      "summary": "盧森堡的出口包括 H 型鋼和鋼板樁。這類鋼材常用於建築承重和基建支護。"
+    }
+  },
+  "LVA": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業額",
+            "scope": "集團全年度營業額，取自營運摘要。",
+            "source": {
+              "label": "Latvijas Finieris 2025 ESG 年報",
+              "url": "https://www.finieris.com/wp-content/uploads/2024/04/LF_Sustainability_report_2025_ENG.pdf#page=3"
+            },
+            "status": "企業年度披露",
+            "unit": "百萬歐元",
+            "value": "414"
+          }
+        ],
+        "name": "Latvijas Finieris",
+        "sources": [
+          {
+            "label": "Latvijas Finieris 2025 ESG 年報",
+            "url": "https://www.finieris.com/wp-content/uploads/2024/04/LF_Sustainability_report_2025_ENG.pdf#page=3"
+          }
+        ],
+        "summary": "總部位於里加，以樺木膠合板為核心產品，並在多國經營。"
+      }
+    ],
+    "industry": {
+      "name": "木材和樺木板材",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 440710）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LVA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "指定處理的針葉木出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 440710 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 440710）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LVA/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "661526.90"
+      },
+      "summary": "拉脫維亞的木材加工業涵蓋鋸木和板材。貿易表列有針葉木鋸材，本地亦有把樺木加工為膠合板的企業。"
+    }
+  },
+  "MCO": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2026-03-31",
+            "label": "收入",
+            "scope": "集團合併收入，包含各地業務。",
+            "source": {
+              "label": "Monte-Carlo SBM 2025/26 全年業績",
+              "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/06/20260609-communique-re-sultats-annuels-uk-vdef.pdf#page=2"
+            },
+            "status": "年度業績公告",
+            "unit": "百萬歐元",
+            "value": "861.6"
+          }
+        ],
+        "name": "Monte-Carlo Société des Bains de Mer",
+        "sources": [
+          {
+            "label": "Monte-Carlo SBM 2025/26 全年業績",
+            "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/2026/06/20260609-communique-re-sultats-annuels-uk-vdef.pdf#page=2"
+          }
+        ],
+        "summary": "在摩納哥經營酒店、餐飲及娛樂設施。"
+      }
+    ],
+    "industry": {
+      "name": "酒店與旅遊接待",
+      "sources": [
+        {
+          "label": "摩納哥統計局《Economy Bulletin》",
+          "url": "https://www.monacostatistics.mc/content/download/527314/6052838/file/BTE%204T%202024%20EN.pdf#page=3"
+        }
+      ],
+      "summary": "酒店、餐飲和休閒服務支援摩納哥接待旅客，官方私營就業統計分列住宿及餐飲業。"
+    }
+  },
+  "MDA": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Trans-Oil Group",
+        "sources": [
+          {
+            "label": "Trans-Oil 2024 年永續報告",
+            "url": "https://www.transoilcorp.com/db/media/sust/TOGC_2024_ESG_Report_20062025_1.pdf#page=25"
+          }
+        ],
+        "summary": "集團在摩爾多瓦設有油籽壓榨設施，供應葵花籽油。"
+      }
+    ],
+    "industry": {
+      "name": "葵花籽油加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 151211）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MDA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "粗製葵花籽油及紅花籽油出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 151211 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 151211）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MDA/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "236706.94"
+      },
+      "summary": "摩爾多瓦的油籽產業鏈涵蓋種植、壓榨及精煉，粗製油可再精煉或裝瓶。"
+    }
+  },
+  "MKD": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Johnson Matthey",
+        "sources": [
+          {
+            "label": "Johnson Matthey 2026 上半年業績簡報",
+            "url": "https://matthey.com/documents/d/guest/presentation-for-the-half-year-ended-30th-september-2026#page=19"
+          }
+        ],
+        "summary": "英國集團在北馬其頓營運汽車排放控制相關的 Clean Air 工廠。"
+      }
+    ],
+    "industry": {
+      "name": "汽車排放催化部件",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 381512）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MKD/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "貴金屬載體催化劑出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 381512 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 381512）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MKD/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "2163903.74"
+      },
+      "summary": "北馬其頓製造汽車排放控制部件及車用線束。貴金屬載體催化劑的海關分類亦可涵蓋其他用途。"
+    }
+  },
+  "MLT": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "意法半導體（STMicroelectronics）",
+        "sources": [
+          {
+            "label": "意法半導體 Kirkop 廠資料",
+            "url": "https://www.st.com/content/st_com/en/campaigns/join-st-kirkop.html"
+          }
+        ],
+        "summary": "在 Kirkop 營運晶片封裝及測試基地，支援汽車、工業和電子產品。"
+      }
+    ],
+    "industry": {
+      "name": "半導體封裝與測試",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 854211）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MLT/Year/2023/Summary"
+        },
+        {
+          "label": "意法半導體 Kirkop 廠",
+          "url": "https://www.st.com/content/st_com/en/campaigns/join-st-kirkop.html"
+        }
+      ],
+      "stat": {
+        "label": "數碼單片積體電路出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 854211 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 854211）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MLT/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "963630.22"
+      },
+      "summary": "馬耳他的晶片製造業務包括封裝及出貨測試，支援汽車、電子和工業設備供應鏈。"
+    }
+  },
+  "MNE": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Budvanska Rivijera",
+        "sources": [
+          {
+            "label": "黑山旅遊局 Aleksandar 酒店資料",
+            "url": "https://www.montenegro.travel/en/poi/2505-aleksandar"
+          }
+        ],
+        "summary": "在黑山海岸營運旅遊酒店，包括布德瓦的 Aleksandar 酒店。"
+      }
+    ],
+    "industry": {
+      "name": "旅遊住宿",
+      "sources": [
+        {
+          "label": "黑山統計局 2025 年旅客抵達與留宿統計",
+          "url": "https://www.monstat.org/uploads/files/TURIZAM/ukupno/2025k/Arrivals%20and%20overnights%20of%20tourists%20total%202025.pdf#page=1"
+        }
+      ],
+      "stat": {
+        "label": "旅客住宿夜數",
+        "period": "2025 年",
+        "scope": "集體及個人住宿總計。",
+        "source": {
+          "label": "黑山統計局 2025 年旅客抵達與留宿統計",
+          "url": "https://www.monstat.org/uploads/files/TURIZAM/ukupno/2025k/Arrivals%20and%20overnights%20of%20tourists%20total%202025.pdf#page=1"
+        },
+        "unit": "住宿夜",
+        "value": "15367166"
+      },
+      "summary": "黑山的住宿市場包括酒店等集體住宿及個人住宿。統計局分列旅客來源及住宿類別。"
+    }
+  },
+  "NLD": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "淨銷售額",
+            "scope": "集團全球合併淨銷售額，採 EU-IFRS。",
+            "source": {
+              "label": "ASML 官方全年披露",
+              "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+            },
+            "status": "已審計年報",
+            "unit": "百萬歐元",
+            "value": "32667.3"
+          }
+        ],
+        "name": "ASML",
+        "sources": [
+          {
+            "label": "ASML 官方全年披露",
+            "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+          }
+        ],
+        "summary": "以荷蘭費爾德霍芬為基地，為晶片廠提供光刻系統與維護服務。"
+      }
+    ],
+    "industry": {
+      "name": "半導體製造設備",
+      "sources": [
+        {
+          "label": "荷蘭政府半導體製造設備出口措施",
+          "url": "https://www.government.nl/latest/news/2024/09/06/the-netherlands-expands-export-control-measure-advanced-semiconductor-manufacturing-equipment"
+        }
+      ],
+      "summary": "荷蘭的設備產業包括光刻系統，幫助晶片製造商把圖案轉到晶圓。特定先進製造設備出口須獲許可。"
+    }
+  },
+  "NOR": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "總收入及其他收益",
+            "scope": "集團全球合併總收入及其他收益。",
+            "source": {
+              "label": "Equinor 2025 年報",
+              "url": "https://www.equinor.com/investors/annual-reports"
+            },
+            "status": "年度報告",
+            "unit": "百萬美元",
+            "value": "106462"
+          }
+        ],
+        "name": "Equinor",
+        "sources": [
+          {
+            "label": "Equinor 2025 年報",
+            "url": "https://www.equinor.com/investors/annual-reports"
+          }
+        ],
+        "summary": "在挪威大陸架營運油氣項目，亦有海外業務。"
+      }
+    ],
+    "industry": {
+      "name": "海上石油與天然氣",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 271121）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NOR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "氣態天然氣出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 271121 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 271121）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NOR/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "57212323.05"
+      },
+      "summary": "挪威的大陸架油氣業涵蓋海上開採和出口，氣態天然氣與原油各自統計。"
+    }
+  },
+  "POL": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "LG Energy Solution Wroclaw",
+        "sources": [
+          {
+            "label": "LG Energy Solution 2025 年合併財報附屬公司表",
+            "url": "https://www.lgensol.com/upload/file/download/2025_LGES_Audit_Report_ConFS_ENG.pdf#page=14"
+          }
+        ],
+        "summary": "韓國集團在波蘭的子公司，從事可充電電池相關製造與銷售。"
+      }
+    ],
+    "industry": {
+      "name": "可充電電池製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 850780）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/POL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他蓄電池出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 850780 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 850780）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/POL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "11446087.99"
+      },
+      "summary": "波蘭設有可充電電池生產基地，向歐洲製造客戶供貨。下列貿易類別可包含多種技術及用途。"
+    }
+  },
+  "PRT": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "fiscalYear": "2025",
+            "label": "商品銷售額",
+            "scope": "集團全球合併商品銷售額；不包括另列的服務收入。",
+            "source": {
+              "label": "Galp 官方全年披露",
+              "url": "https://www.galp.com/corp/Portals/0/Recursos/Investidores/IMR2025/ConsolidatedandIndividualFinancialStatements.pdf#page=46"
+            },
+            "status": "已審計財報",
+            "unit": "百萬歐元",
+            "value": "18978"
+          }
+        ],
+        "name": "Galp",
+        "sources": [
+          {
+            "label": "Galp 官方全年披露",
+            "url": "https://www.galp.com/corp/Portals/0/Recursos/Investidores/IMR2025/ConsolidatedandIndividualFinancialStatements.pdf#page=46"
+          }
+        ],
+        "summary": "經營錫尼什煉油廠，在葡萄牙及其他市場分銷能源產品。"
+      }
+    ],
+    "industry": {
+      "name": "煉油",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 271000）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PRT/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "非原油石油產品出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 271000 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 271000）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PRT/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "4387996.21"
+      },
+      "summary": "葡萄牙的錫尼什煉油廠把原油加工為燃料等產品，供應本地及出口市場。"
+    }
+  },
+  "ROU": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Dacia 米奧韋尼廠",
+        "sources": [
+          {
+            "label": "雷諾集團米奧韋尼工廠資料",
+            "url": "https://www.renaultgroup.com/en/group/locations/mioveni-plant"
+          }
+        ],
+        "summary": "在羅馬尼亞組裝乘用車，也向雷諾集團其他工廠供應零件。"
+      }
+    ],
+    "industry": {
+      "name": "汽車組裝與零件物流",
+      "sources": [
+        {
+          "label": "Dacia 米奧韋尼製造基地",
+          "url": "https://www.dacia.ro/brandul-dacia/platforma-mioveni.html"
+        }
+      ],
+      "summary": "羅馬尼亞米奧韋尼製造基地生產整車及車身零件，亦為其他工廠供應零部件，接入跨國車企的組裝流程。"
+    }
+  },
+  "RUS": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "油氣、石油產品及石化產品銷售額",
+            "scope": "集團合併財報中的特定銷售類別。",
+            "source": {
+              "label": "Rosneft 2025 年報財務報表",
+              "url": "https://www.rosneft.com/upload/site2/document_file/a_report_2025_eng.pdf#page=46"
+            },
+            "status": "年度報告",
+            "unit": "十億俄羅斯盧布",
+            "value": "8164"
+          }
+        ],
+        "name": "Rosneft",
+        "sources": [
+          {
+            "label": "Rosneft 2025 年報財務報表",
+            "url": "https://www.rosneft.com/upload/site2/document_file/a_report_2025_eng.pdf#page=46"
+          }
+        ],
+        "summary": "俄羅斯油氣企業，業務由勘探和開採延伸至煉製及銷售。"
+      }
+    ],
+    "industry": {
+      "name": "原油開採與出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2021，HS 270900）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/RUS/Year/2021/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "period": "2021 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 270900 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2021，HS 270900）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/RUS/Year/2021/Summary"
+        },
+        "unit": "千美元",
+        "value": "110968246.74"
+      },
+      "summary": "俄羅斯的油業由開採、運輸延伸至煉製，以下採用該來源可查的 2021 年原油出口截面。"
+    }
+  },
+  "SMR": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Ceramica Faetano",
+        "sources": [
+          {
+            "label": "Ceramica Faetano 公司資料",
+            "url": "https://www.delconca.com/en/del-conca/chi-siamo/faetano/"
+          }
+        ],
+        "summary": "在聖馬力諾法埃塔諾製造陶瓷地磚及牆磚，是當地製造業的一個例子。"
+      }
+    ],
+    "industry": {
+      "name": "出口製造",
+      "sources": [
+        {
+          "label": "IMF 聖馬力諾 2025 年國別報告",
+          "url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1smrea2025001-source-pdf.pdf#page=11"
+        }
+      ],
+      "summary": "IMF 將製造業列為聖馬力諾實體經濟的重要組成部分，並追蹤製造業就業、訂單及對外部需求的反應。"
+    }
+  },
+  "SRB": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Stellantis 克拉古耶瓦茨工廠",
+        "sources": [
+          {
+            "label": "Stellantis 工廠公告",
+            "url": "https://www.media.stellantis.com/em-en/citroen/press/citroen-starts-a-new-production-line-for-the-new-c3-in-serbia"
+          }
+        ],
+        "summary": "在塞爾維亞中部組裝汽車，於 2025 年展開 Citroën C3 生產。"
+      }
+    ],
+    "industry": {
+      "name": "汽車組裝與出口",
+      "sources": [
+        {
+          "label": "塞爾維亞統計局按活動及產品分類貿易統計",
+          "url": "https://publikacije.stat.gov.rs/G2026/pdf/G20265733.pdf#page=23"
+        }
+      ],
+      "stat": {
+        "label": "汽車、拖車及半拖車出口額",
+        "period": "2025 年",
+        "scope": "CPA 2.1 產品分類，不按出口商行業劃分。",
+        "source": {
+          "label": "塞爾維亞統計局按活動及產品分類貿易統計",
+          "url": "https://publikacije.stat.gov.rs/G2026/pdf/G20265733.pdf#page=23"
+        },
+        "unit": "百萬歐元",
+        "value": "4055.1"
+      },
+      "summary": "塞爾維亞的汽車業涵蓋整車和零件。2025 年統計局按產品類別列出車輛、拖車及半拖車的出口。"
+    }
+  },
+  "SVK": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Volkswagen Slovakia",
+        "sources": [
+          {
+            "label": "Volkswagen Slovakia 2025 年報",
+            "url": "https://sk.volkswagen.sk/content/dam/companies/sk_vw_slovakia/podnik/vyrocne_spravy/Rok_Jahr_Year_2025.pdf#page=12"
+          }
+        ],
+        "summary": "在布拉迪斯拉發為集團旗下品牌裝配整車，在馬丁生產零件。"
+      }
+    ],
+    "industry": {
+      "name": "乘用車組裝與零件",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870390）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SVK/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他類別汽車出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 870390 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870390）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SVK/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "14524291.24"
+      },
+      "summary": "斯洛伐克有跨國車廠組裝乘用車，零件廠為整車產線供貨。"
+    }
+  },
+  "SVN": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Krka",
+        "sources": [
+          {
+            "label": "Krka 2025 年全年財務報告",
+            "url": "https://www.krka.biz/_assets/2025-Unaudited-consolidated-financial-statements-of-the-Krka-Group-and-unaudited-financial-statements-of-the-Krka-Company.pdf#page=5"
+          }
+        ],
+        "summary": "在斯洛文尼亞經營的藥企，向多國市場供應仿製藥。"
+      }
+    ],
+    "industry": {
+      "name": "藥品與仿製藥",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300490）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SVN/Year/2023/Summary"
+        },
+        {
+          "label": "斯洛文尼亞政府醫藥業資料",
+          "url": "https://www.gov.si/en/news/2025-04-11-minister-han-and-swiss-federal-councillor-parmelin-on-strengthening-economic-cooperation/"
+        }
+      ],
+      "stat": {
+        "label": "其他配製藥品出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 300490 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 300490）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SVN/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "17411454.75"
+      },
+      "summary": "斯洛文尼亞有生產仿製藥和作跨國供應的藥廠，配製藥品的跨境交易可由商品貿易觀察。"
+    }
+  },
+  "SWE": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "收入",
+            "scope": "Volvo Car Group 集團全球收入。",
+            "source": {
+              "label": "Volvo Cars 2025 年度投資者資料",
+              "url": "https://investors.volvocars.com/en/overview/volvo-cars-as-an-investment"
+            },
+            "status": "企業年度披露",
+            "unit": "十億瑞典克朗",
+            "value": "357.3"
+          }
+        ],
+        "name": "Volvo Cars",
+        "sources": [
+          {
+            "label": "Volvo Cars 2025 年度投資者資料",
+            "url": "https://investors.volvocars.com/en/overview/volvo-cars-as-an-investment"
+          }
+        ],
+        "summary": "以哥德堡為基地，從事乘用車研發、製造和銷售。"
+      }
+    ],
+    "industry": {
+      "name": "汽車設計與製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870390）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SWE/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他類別汽車出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 870390 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 870390）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SWE/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "6219912.34"
+      },
+      "summary": "瑞典的汽車業涉及研發、車輛裝配和安全技術，完成車是出口製造的一環。"
+    }
+  },
+  "UKR": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Kernel",
+        "sources": [
+          {
+            "label": "Kernel 2025 財年年報油籽加工",
+            "url": "https://www.kernel.ua/wp-content/uploads/2025/10/FY2025_Kernel_Annual_Report.pdf#page=15"
+          }
+        ],
+        "summary": "在烏克蘭經營糧食收儲、油籽壓榨及出口物流。"
+      }
+    ],
+    "industry": {
+      "name": "穀物與葵花油",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 100590）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/UKR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "非種用玉米出口額",
+        "period": "2023 年",
+        "scope": "全經濟體申報貨物出口，WITS HS 100590 分類。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade（2023，HS 100590）",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/UKR/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "4849819.34"
+      },
+      "summary": "烏克蘭的農產供應鏈涵蓋穀物種植、儲運及油籽加工。出口表分列玉米、小麥和葵花籽油。"
+    }
+  },
+  "XKX": {
+    "cases": [
+      {
+        "financials": [],
+        "name": "Limak Kosovo",
+        "sources": [
+          {
+            "label": "Limak 機場營運項目資料",
+            "url": "https://www.limak.com.tr/sectors/infrastructure-investments/infrastructure-projects/pristina-adem-jashari-international-airport"
+          }
+        ],
+        "summary": "營運普里什蒂納國際機場的客運大樓、地勤及貨運等服務。"
+      }
+    ],
+    "industry": {
+      "name": "旅遊與僑民探親",
+      "sources": [
+        {
+          "label": "IMF 科索沃 2026 年國別報告",
+          "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1kosea2026001-source-pdf.pdf#page=38"
+        }
+      ],
+      "summary": "海外僑民返抵科索沃探親，帶動住宿、餐飲及交通消費。IMF 在近年國際收支分析中列出旅行服務的重要性。"
+    }
+  }
+}

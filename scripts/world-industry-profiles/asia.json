@@ -1,0 +1,2369 @@
+{
+  "AFG": {
+    "industry": {
+      "name": "乾果及香料貿易",
+      "summary": "葡萄乾和無花果是當地較耐存放的農產品，可經陸路出口。世界銀行指出，乾果及藏紅花在傳統過境路線受阻時，仍經由其他市場及路線出口。",
+      "sources": [
+        {
+          "label": "世界銀行《阿富汗發展更新》2026 年 11 月，農產品出口分析",
+          "url": "https://thedocs.worldbank.org/en/doc/f2bc573d321cea645142da37660c6d78-0280012026/original/Fall-ADU-November-2026-Full-Final.pdf#page=44"
+        }
+      ],
+      "stat": {
+        "label": "食品佔商品出口",
+        "value": "83",
+        "unit": "%",
+        "period": "2025 財政年度",
+        "scope": "世界銀行按阿富汗海關資料整理，包括各類食品出口。",
+        "source": {
+          "label": "世界銀行《阿富汗經濟監測》2026 年 3 月",
+          "url": "https://thedocs.worldbank.org/en/doc/0e8fcc8d331f2b21790da93ea0eacfc1-0310012026/original/Afghanistan-Economic-Monitor-March-2026.pdf#page=5"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Kanda Fruit",
+        "summary": "阿富汗水果加工企業。世界銀行記錄其設立食品安全實驗室的合作，實驗室可用於驗測水果酸度和品質。",
+        "sources": [
+          {
+            "label": "世界銀行阿富汗農產加工企業調查",
+            "url": "https://www.worldbank.org/en/news/feature/2026/11/04/when-businesses-invest-markets-grow-lessons-from-afghanistan-s-agricultural-econom"
+          }
+        ]
+      }
+    ]
+  },
+  "ARE": {
+    "industry": {
+      "name": "油氣及煉製",
+      "summary": "油氣供應鏈包括油田開採、天然氣處理和油品煉製。阿聯酋對外商品貿易同時申報大量原油及非原油石油產品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ARE/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "162767463.93",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 270900 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ARE/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "ADNOC Gas",
+        "summary": "以阿布扎比為基地，經營天然氣加工及供應等業務。",
+        "sources": [
+          {
+            "label": "ADNOC Gas 2025 年度業績公告",
+            "url": "https://www.adnocgas.ae/en/news-and-media/press-releases/2025/q4-2025"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "18509",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "合併損益表的 IFRS 收入，採權益法列賬的合營企業收入不按持股比例加回。",
+            "status": "正式披露",
+            "source": {
+              "label": "ADNOC Gas 2025 年管理層報告，合併損益表對照",
+              "url": "https://www.adnocgas.ae/-/media/gas/investor-relation/2025/mda-report-q4-2025--english.ashx#page=7"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ARM": {
+    "industry": {
+      "name": "貴金屬首飾加工及貿易",
+      "summary": "亞美尼亞的貴金屬貿易包括未鍛造黃金和貴金屬首飾。首飾及零件是當地申報的主要商品出口之一，出口額反映貿易規模，亦可包含轉口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ARM/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "相關貴金屬首飾及零件出口額",
+        "value": "492714.93",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 711319 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ARM/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Almandine Jewellery",
+        "summary": "在亞美尼亞首都埃里溫創立的家族首飾製造商，為海外客戶生產首飾。",
+        "sources": [
+          {
+            "label": "亞美尼亞珠寶商協會會員資料",
+            "url": "https://aja.international/membership/directory/almandine-jewellery"
+          }
+        ]
+      }
+    ]
+  },
+  "AZE": {
+    "industry": {
+      "name": "裏海油氣產業",
+      "summary": "原油和天然氣是阿塞拜疆商品出口的主要項目。裏海周邊的油氣供應鏈連接開採、加工及跨境運輸。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/AZE/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "氣態天然氣出口額",
+        "value": "13678344.14",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 271121 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/AZE/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "阿塞拜疆國家石油公司（SOCAR）",
+        "summary": "國營油氣公司，在阿塞拜疆營運油氣及煉化業務，集團亦有境外業務。",
+        "sources": [
+          {
+            "label": "SOCAR 2025 可持續發展報告",
+            "url": "https://www.socar.az/mediafiles/reports/davamli-inkisaf-hesabatlari/az/SOCAR_Sustainability_Report_2025_AZE.pdf#page=23"
+          }
+        ],
+        "financials": [
+          {
+            "label": "總收入",
+            "value": "86309",
+            "unit": "百萬阿塞拜疆馬納特",
+            "fiscalEnd": "2025-12-31",
+            "scope": "SOCAR 集團合併，報告表 2 的百萬元約數。",
+            "status": "正式披露",
+            "source": {
+              "label": "SOCAR 2025 可持續發展報告",
+              "url": "https://www.socar.az/mediafiles/reports/davamli-inkisaf-hesabatlari/az/SOCAR_Sustainability_Report_2025_AZE.pdf#page=23"
+            }
+          },
+          {
+            "label": "全年利潤",
+            "value": "2949",
+            "unit": "百萬阿塞拜疆馬納特",
+            "fiscalEnd": "2025-12-31",
+            "scope": "SOCAR 集團合併，報告表 2 的百萬元約數。",
+            "status": "正式披露",
+            "source": {
+              "label": "SOCAR 2025 可持續發展報告",
+              "url": "https://www.socar.az/mediafiles/reports/davamli-inkisaf-hesabatlari/az/SOCAR_Sustainability_Report_2025_AZE.pdf#page=23"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "BGD": {
+    "industry": {
+      "name": "成衣製造",
+      "summary": "孟加拉成衣出口涵蓋針織棉質上衣、恤衫及梭織褲等產品。布料經裁剪和縫製後成為服裝，供應海外市場。",
+      "sources": [
+        {
+          "label": "孟加拉成衣製造及出口商協會／出口促進局出口資料",
+          "url": "https://www.bgmea.com.bd/page/Export_Performance"
+        },
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BGD/Year/2015/Summary"
+        }
+      ],
+      "stat": {
+        "label": "成衣出口額",
+        "value": "38701.15",
+        "unit": "百萬美元",
+        "period": "2025–2026 財政年度",
+        "scope": "涵蓋針織和梭織成衣，孟加拉出口促進局資料。",
+        "source": {
+          "label": "孟加拉成衣製造及出口商協會／出口促進局出口資料",
+          "url": "https://www.bgmea.com.bd/page/Export_Performance"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "孟加拉成衣製造及出口商協會（BGMEA）",
+        "summary": "匯集孟加拉成衣製造商及出口商，整理出口促進局的成衣貿易統計，分列針織及梭織產品。",
+        "sources": [
+          {
+            "label": "孟加拉成衣製造及出口商協會／出口促進局出口資料",
+            "url": "https://www.bgmea.com.bd/page/Export_Performance"
+          }
+        ]
+      }
+    ]
+  },
+  "BHR": {
+    "industry": {
+      "name": "鋁冶煉及加工",
+      "summary": "巴林出口未鍛造鋁合金及鋁線。冶煉廠將氧化鋁加工成鋁材，供下游製造商再加工。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BHR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未鍛造鋁合金出口額",
+        "value": "2816042.64",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 760120 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BHR/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Aluminium Bahrain（Alba）",
+        "summary": "Alba 在巴林營運鋁冶煉廠，生產鋁材和合金，供製造業繼續加工。",
+        "sources": [
+          {
+            "label": "Aluminium Bahrain 2025 年報",
+            "url": "https://www.albasmelter.com/uploads/Alba_AR_2025_21.05.26.pdf"
+          }
+        ],
+        "financials": [
+          {
+            "label": "客戶合約收入",
+            "value": "1778772",
+            "unit": "千巴林第納爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Alba 及附屬公司合併。",
+            "status": "已審計",
+            "source": {
+              "label": "Aluminium Bahrain 2025 年報合併損益表",
+              "url": "https://www.albasmelter.com/uploads/Alba_AR_2025_21.05.26.pdf"
+            }
+          },
+          {
+            "label": "全年度利潤",
+            "value": "218687",
+            "unit": "千巴林第納爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Alba 及附屬公司合併。",
+            "status": "已審計",
+            "source": {
+              "label": "Aluminium Bahrain 2025 年報合併損益表",
+              "url": "https://www.albasmelter.com/uploads/Alba_AR_2025_21.05.26.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "BRN": {
+    "industry": {
+      "name": "液化天然氣與石油煉製",
+      "summary": "汶萊把天然氣冷卻成液體，以船運外銷，同時出口原油及煉製石油產品。液化天然氣的數字反映商品出口，與煉油產品分開計算。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BRN/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "液化天然氣出口額",
+        "value": "2615520.44",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 271111 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BRN/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Brunei LNG",
+        "summary": "在汶萊盧穆特營運天然氣液化設施，將天然氣冷卻至液態，再裝船送往海外市場。",
+        "sources": [
+          {
+            "label": "Brunei LNG 廠房介紹",
+            "url": "https://bruneilng.com/the-plant/"
+          }
+        ]
+      }
+    ]
+  },
+  "BTN": {
+    "industry": {
+      "name": "水力發電",
+      "summary": "不丹以山區河流水力發電，電力一部分供國內使用，一部分出口。官方環境經濟帳亦記錄枯水季進口電力的情況。",
+      "sources": [
+        {
+          "label": "不丹國家統計局《2025 環境帳統計》電力帳章節",
+          "url": "https://www.nsb.gov.bt/wp-content/uploads/2026/10/Environmental-Accounts-Statistics-20252025-Data.pdf#page=13"
+        },
+        {
+          "label": "不丹國家統計局《2025 環境帳統計》",
+          "url": "https://www.nsb.gov.bt/wp-content/uploads/2026/10/Environmental-Accounts-Statistics-20252025-Data.pdf#page=14"
+        }
+      ],
+      "stat": {
+        "label": "電力供應中用於出口的比例",
+        "value": "45.46",
+        "unit": "%",
+        "period": "2025",
+        "scope": "分母為全年電力總供應，包括進口。",
+        "source": {
+          "label": "不丹國家統計局《2025 環境帳統計》",
+          "url": "https://www.nsb.gov.bt/wp-content/uploads/2026/10/Environmental-Accounts-Statistics-20252025-Data.pdf#page=14"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Druk Green Power Corporation",
+        "summary": "不丹公共能源公司，在當地營運及發展多個水力發電項目，電力可供國內或按雙邊安排出口。",
+        "sources": [
+          {
+            "label": "Druk Green Power Corporation 公司介紹",
+            "url": "https://www.drukgreen.bt/about-us/"
+          }
+        ]
+      }
+    ]
+  },
+  "CHN": {
+    "industry": {
+      "name": "新能源汽車製造",
+      "summary": "中國內地新能源汽車產業涵蓋整車製造、電池和零部件。國家統計局公布規模以上工業企業的新能源汽車產量，反映這類製造活動的規模。",
+      "sources": [
+        {
+          "label": "中國國家統計局 2025 工業生產資料",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962329.html"
+        }
+      ],
+      "stat": {
+        "label": "新能源汽車產量",
+        "value": "1652.4",
+        "unit": "萬輛",
+        "period": "2025",
+        "scope": "國家統計局規模以上工業主要產品口徑。",
+        "source": {
+          "label": "中國國家統計局 2025 工業生產資料",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962329.html"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "比亞迪股份",
+        "summary": "比亞迪在中國內地發展新能源汽車及零部件，亦有手機部件及組裝業務。",
+        "sources": [
+          {
+            "label": "比亞迪股份 2025 年報，管理層討論與分析",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=16"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "803965",
+            "unit": "百萬人民幣元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，包含境內外及汽車以外業務；按年報管理層討論列示的百萬元約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "比亞迪股份 2025 年報，管理層討論與分析",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=16"
+            }
+          },
+          {
+            "label": "歸屬上市公司股東淨利潤",
+            "value": "32619",
+            "unit": "百萬人民幣元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，包含境內外及汽車以外業務；按年報管理層討論列示的百萬元約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "比亞迪股份 2025 年報，管理層討論與分析",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=16"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "CYP": {
+    "industry": {
+      "name": "水泥及建材製造",
+      "summary": "塞浦路斯有水泥熟料和水泥生產設施，支援本地建造。下面的出口額只計一種波特蘭水泥。",
+      "sources": [
+        {
+          "label": "Vassiliko Cement Works 公司介紹",
+          "url": "https://www.vassiliko.com/en/the-company"
+        }
+      ],
+      "stat": {
+        "label": "波特蘭水泥出口額",
+        "value": "241.29",
+        "unit": "千美元",
+        "period": "2025",
+        "scope": "HS 252329，波特蘭水泥（白水泥除外），向全球申報的商品出口。",
+        "source": {
+          "label": "世界銀行 WITS／UN Comtrade 水泥出口",
+          "url": "https://wits.worldbank.org/trade/comtrade/en/country/CYP/year/2025/tradeflow/Exports/partner/ALL/product/252329"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Vassiliko Cement Works",
+        "summary": "在塞浦路斯設廠生產水泥和熟料，並於塞浦路斯證券交易所上市。",
+        "sources": [
+          {
+            "label": "Vassiliko Cement Works 公司介紹",
+            "url": "https://www.vassiliko.com/en/the-company"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "152755",
+            "unit": "千歐元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，涵蓋所有營運地區。",
+            "status": "已審計",
+            "source": {
+              "label": "Vassiliko Cement Works 2025 年報",
+              "url": "https://www.vassiliko.com/images/media/redirectfile/Financial%20Reports/2025/Annual_Report_2025_ENG_WS_VR_compressed.pdf#page=38"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "GEO": {
+    "industry": {
+      "name": "葡萄種植與釀酒",
+      "summary": "格魯吉亞把本地葡萄加工成葡萄酒。官方國產出口統計將葡萄酒列為主要商品，可用來了解本地釀酒業的外銷規模。",
+      "sources": [
+        {
+          "label": "格魯吉亞國家統計局《2025 年國產出口》",
+          "url": "https://www.geostat.ge/media/76330/The-domestic-exports---2025.pdf#page=5"
+        }
+      ],
+      "stat": {
+        "label": "鮮葡萄釀製葡萄酒國產出口額",
+        "value": "266527.8",
+        "unit": "千美元",
+        "period": "2025",
+        "scope": "國產出口初步數字，扣除轉口。",
+        "source": {
+          "label": "格魯吉亞國家統計局《2025 年國產出口》",
+          "url": "https://www.geostat.ge/media/76330/The-domestic-exports---2025.pdf#page=5"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Teliani Valley",
+        "summary": "格魯吉亞釀酒商，參與國家葡萄酒署資助的海外推廣計劃。",
+        "sources": [
+          {
+            "label": "格魯吉亞國家葡萄酒署 2025 年報",
+            "url": "https://www.wine.gov.ge/En/Files/Download/15579#page=25"
+          }
+        ]
+      }
+    ]
+  },
+  "HKG": {
+    "industry": {
+      "name": "金融服務",
+      "summary": "香港金融業包括銀行、保險、資產管理及證券市場服務。金融服務增加價值佔本地生產總值的比例，反映行業對香港本地經濟的直接貢獻。",
+      "sources": [
+        {
+          "label": "政府統計處《香港統計月刊》四個主要行業專題",
+          "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1010002/att/B10100022025MM12B0100.pdf#page=280"
+        }
+      ],
+      "stat": {
+        "label": "金融服務增加價值佔本地生產總值",
+        "value": "26.2",
+        "unit": "%",
+        "period": "2024",
+        "scope": "政府統計處四個主要行業口徑，本地生產總值採基本價格。",
+        "source": {
+          "label": "政府統計處《香港統計月刊》四個主要行業專題",
+          "url": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1010002/att/B10100022025MM12B0100.pdf#page=280"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "香港交易及結算所有限公司（港交所）",
+        "summary": "港交所在香港營運交易市場及結算基礎設施，為證券、期貨等產品提供交易和交收服務。",
+        "sources": [
+          {
+            "label": "港交所 2025 年報合併報表",
+            "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入及其他收益",
+            "value": "29161",
+            "unit": "百萬港元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，亦含香港以外業務。",
+            "status": "已審計",
+            "source": {
+              "label": "港交所 2025 年報合併報表",
+              "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+            }
+          },
+          {
+            "label": "股東應佔溢利",
+            "value": "17754",
+            "unit": "百萬港元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，亦含香港以外業務。",
+            "status": "已審計",
+            "source": {
+              "label": "港交所 2025 年報合併報表",
+              "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "IDN": {
+    "industry": {
+      "name": "棕櫚油加工",
+      "summary": "印尼的棕櫚油供應鏈由油棕種植和榨油延伸到精煉及分提。非原棕櫚油及其分提產品是印尼主要出口商品之一。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IDN/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "非原棕櫚油及其分提產品出口額",
+        "value": "19630050.88",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 151190 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IDN/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Astra Agro Lestari",
+        "summary": "印尼油棕種植及加工企業，生產原棕櫚油、棕櫚仁及衍生產品。",
+        "sources": [
+          {
+            "label": "Astra Agro Lestari 2025 年報，財務摘要",
+            "url": "https://www.astra-agro.co.id/wp-content/uploads/2026/03/AR-2025-AALI-web.pdf"
+          }
+        ],
+        "financials": [
+          {
+            "label": "淨收入",
+            "value": "28655",
+            "unit": "十億印尼盾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，年報財務摘要約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "Astra Agro Lestari 2025 年報，財務摘要",
+              "url": "https://www.astra-agro.co.id/wp-content/uploads/2026/03/AR-2025-AALI-web.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "IND": {
+    "industry": {
+      "name": "藥品製造",
+      "summary": "印度製造及出口已製成劑量或零售包裝的藥品。相關商品出口數字可追蹤藥廠面向海外市場的業務規模。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IND/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他已製成劑量或零售包裝藥物出口額",
+        "value": "16237588.19",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 300490 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IND/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Cipla",
+        "summary": "印度藥廠，開發並製造藥物配方及原料藥，透過不同市場銷售產品。",
+        "sources": [
+          {
+            "label": "Cipla 公司介紹",
+            "url": "https://www.cipla.com/about-us"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "28162.59",
+            "unit": "千萬印度盧比",
+            "fiscalEnd": "2026-03-31",
+            "scope": "集團全球合併，原報表採 crore 印度盧比。",
+            "status": "已審計",
+            "source": {
+              "label": "Cipla 截至 2026 年 3 月年報，董事會報告",
+              "url": "https://www.cipla.com/sites/default/files/Cipla-Annual-Report-FY2025-26.pdf#page=145"
+            }
+          },
+          {
+            "label": "股東應佔稅後利潤",
+            "value": "3879.23",
+            "unit": "千萬印度盧比",
+            "fiscalEnd": "2026-03-31",
+            "scope": "集團全球合併，原報表採 crore 印度盧比。",
+            "status": "已審計",
+            "source": {
+              "label": "Cipla 截至 2026 年 3 月年報，董事會報告",
+              "url": "https://www.cipla.com/sites/default/files/Cipla-Annual-Report-FY2025-26.pdf#page=145"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "IRN": {
+    "industry": {
+      "name": "石油及石化",
+      "summary": "伊朗的對外商品貿易包括原油、石油煉製品及液化丙烷。這些品類涵蓋從原料到加工產品的不同環節。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IRN/Year/2022/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "22485849.68",
+        "unit": "千美元",
+        "period": "2022",
+        "scope": "HS 270900 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/IRN/Year/2022/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "伊朗國家石油公司（NIOC）",
+        "summary": "參與伊朗原油上游開採，向本地能源企業批出油田開發合約。",
+        "sources": [
+          {
+            "label": "美國能源資訊署伊朗能源國別分析",
+            "url": "https://www.eia.gov/international/content/analysis/countries_long/Iran/"
+          }
+        ]
+      }
+    ]
+  },
+  "IRQ": {
+    "industry": {
+      "name": "原油開採及出口",
+      "summary": "伊拉克南部波斯灣出口碼頭承運巴士拉中質和重質原油。能源統計顯示其原油有相當部分銷往亞洲。",
+      "sources": [
+        {
+          "label": "美國能源資訊署伊拉克國別能源分析",
+          "url": "https://www.eia.gov/international/analysis/country/IRQ"
+        }
+      ],
+      "stat": {
+        "label": "原油出口往亞洲的比例",
+        "value": "72",
+        "unit": "%",
+        "period": "2024",
+        "scope": "美國能源資訊署按原油出口目的地整理。",
+        "source": {
+          "label": "美國能源資訊署伊拉克國別能源分析",
+          "url": "https://www.eia.gov/international/analysis/country/IRQ"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "伊拉克石油營銷公司（SOMO）",
+        "summary": "伊拉克公共石油營銷機構，負責油品出口營銷，公布出口量等數據。",
+        "sources": [
+          {
+            "label": "伊拉克石油營銷公司月度出口報告索引",
+            "url": "https://www.somooil.gov.iq/en/researches"
+          }
+        ]
+      }
+    ]
+  },
+  "ISR": {
+    "industry": {
+      "name": "醫療器械",
+      "summary": "以色列有國際銷售的醫療和檢測器械產品。商品貿易表把醫療、外科、牙科及獸醫器具列為獨立分類，可用作觀察部分醫療科技出口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ISR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "醫療等用途器具出口額",
+        "value": "1296392.00",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 901890 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ISR/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "InMode",
+        "summary": "以色列醫療科技企業，製造和銷售醫療美容設備，客戶包括皮膚科及其他醫療服務機構。",
+        "sources": [
+          {
+            "label": "InMode 2025 年度 Form 20-F",
+            "url": "https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/zk2634286.htm"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "370495",
+            "unit": "千美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司及附屬公司全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "InMode 2025 年度 Form 20-F",
+              "url": "https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/zk2634286.htm"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "85387",
+            "unit": "千美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司及附屬公司全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "InMode 2025 年度 Form 20-F",
+              "url": "https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/zk2634286.htm"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "JOR": {
+    "industry": {
+      "name": "磷礦與化肥",
+      "summary": "約旦出口天然磷礦石和磷酸。磷礦可加工成磷酸及磷肥，供應農業所需的肥料原料。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/JOR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未磨天然磷酸鈣等出口額",
+        "value": "849273.24",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 251010 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/JOR/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "約旦磷礦公司（JPMC）",
+        "summary": "在約旦經營磷礦及工業設施，連接磷礦石開採與磷酸、化肥生產。",
+        "sources": [
+          {
+            "label": "約旦磷礦公司業務介紹",
+            "url": "https://www.jpmc.com.jo/en/about-us"
+          }
+        ],
+        "financials": [
+          {
+            "label": "淨銷售額",
+            "value": "1.448",
+            "unit": "十億約旦第納爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團淨銷售額，年度業績公告約數。",
+            "status": "正式披露",
+            "source": {
+              "label": "約旦磷礦公司 2025 年度業績披露",
+              "url": "https://www.jpmc.com.jo/en/news/alfwsfat-601286-mlywn-dynar-safy-alarbah-bd-aldrybt-llam-2025-wbnsbt-zyadt-blght-313-balmyt-mqarnt-balam-2024"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "JPN": {
+    "industry": {
+      "name": "汽車及零部件製造",
+      "summary": "日本的汽車製造業涵蓋整車、發動機和零部件。汽車在日本的商品出口中有多個重要品類，不同動力及汽缸容量分別統計。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/JPN/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其中一類客車出口額",
+        "value": "38582503.77",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 870323 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/JPN/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "豐田汽車（Toyota Motor）",
+        "summary": "豐田汽車總部在日本愛知縣豐田市，在日本及海外生產和銷售汽車，並向車主和經銷商提供金融服務。",
+        "sources": [
+          {
+            "label": "豐田汽車 2026 財年 Form 20-F",
+            "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+          }
+        ],
+        "financials": [
+          {
+            "label": "銷售收入",
+            "value": "50684952",
+            "unit": "百萬日圓",
+            "fiscalEnd": "2026-03-31",
+            "scope": "集團全球合併，涵蓋汽車及金融服務等業務。",
+            "status": "已審計",
+            "source": {
+              "label": "豐田汽車 2026 財年 Form 20-F 合併損益表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/R3.htm"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "3766216",
+            "unit": "百萬日圓",
+            "fiscalEnd": "2026-03-31",
+            "scope": "集團全球合併，涵蓋汽車及金融服務等業務。",
+            "status": "已審計",
+            "source": {
+              "label": "豐田汽車 2026 財年 Form 20-F 合併損益表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/R3.htm"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "KAZ": {
+    "industry": {
+      "name": "鈾礦開採及加工",
+      "summary": "哈薩克開採天然鈾，供應民用核燃料產業的上游環節。商品貿易統計列出天然鈾及其化合物的出口額。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KAZ/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "天然鈾及其化合物出口額",
+        "value": "3428427.13",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 284410 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KAZ/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Kazatomprom",
+        "summary": "哈薩克國家核工業公司。採礦和銷售天然鈾是其核心業務，產品供核燃料供應鏈下游使用。",
+        "sources": [
+          {
+            "label": "Kazatomprom 2025 年綜合年報",
+            "url": "https://www.kazatomprom.kz/storage/cc/integrated_annual_report_2025.pdf#page=26"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "1803049",
+            "unit": "百萬哈薩克堅戈",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "Kazatomprom 2025 年綜合年報",
+              "url": "https://www.kazatomprom.kz/storage/cc/integrated_annual_report_2025.pdf#page=26"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "778978",
+            "unit": "百萬哈薩克堅戈",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "Kazatomprom 2025 年綜合年報",
+              "url": "https://www.kazatomprom.kz/storage/cc/integrated_annual_report_2025.pdf#page=26"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "KGZ": {
+    "industry": {
+      "name": "金礦及金屬出口",
+      "summary": "金礦開採相關產品在吉爾吉斯的商品出口中可見，包括未鍛造黃金及貴金屬礦石。下面的品類只計非貨幣用途未鍛造黃金。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KGZ/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "非貨幣用途未鍛造黃金出口額",
+        "value": "1284332.76",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 710812 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KGZ/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Kumtor Gold Company",
+        "summary": "營運吉爾吉斯的庫姆托爾金礦，負責採礦及黃金生產。",
+        "sources": [
+          {
+            "label": "Kumtor Gold Company 2025 年度業績說明",
+            "url": "https://www.kumtor.kg/en/2026-zhyldyn-13-martyndagy-maalymattyk-bildir%D2%AF%D2%AF/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "1434.6",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Kumtor Gold Company 公司全年數字，按公司公告列示。",
+            "status": "正式披露",
+            "source": {
+              "label": "Kumtor Gold Company 2025 年度業績說明",
+              "url": "https://www.kumtor.kg/en/2026-zhyldyn-13-martyndagy-maalymattyk-bildir%D2%AF%D2%AF/"
+            }
+          },
+          {
+            "label": "淨利潤",
+            "value": "706.081",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Kumtor Gold Company 公司全年數字，按公司公告列示。",
+            "status": "正式披露",
+            "source": {
+              "label": "Kumtor Gold Company 2025 年度業績說明",
+              "url": "https://www.kumtor.kg/en/2026-zhyldyn-13-martyndagy-maalymattyk-bildir%D2%AF%D2%AF/"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "KHM": {
+    "industry": {
+      "name": "成衣、鞋履及旅行用品製造",
+      "summary": "柬埔寨的成衣、鞋履及旅行用品工廠供應出口市場。世界銀行指出，該行業支撐大量正式職位。",
+      "sources": [
+        {
+          "label": "國際勞工組織柬埔寨出口製造業調查",
+          "url": "https://researchrepository.ilo.org/esploro/outputs/encyclopediaEntry/Assessing-the-impact-of-tariff-uncertainty/995691973002676"
+        },
+        {
+          "label": "世界銀行柬埔寨經濟概況",
+          "url": "https://www.worldbank.org/ext/en/country/cambodia"
+        }
+      ],
+      "stat": {
+        "label": "成衣、鞋履及旅行用品業僱員數超過",
+        "value": "1.11",
+        "unit": "百萬人",
+        "period": "2025",
+        "scope": "國際勞工組織報告，涵蓋成衣、鞋履及旅行用品業，為下限約數。",
+        "source": {
+          "label": "國際勞工組織柬埔寨出口製造業調查",
+          "url": "https://researchrepository.ilo.org/esploro/outputs/encyclopediaEntry/Assessing-the-impact-of-tariff-uncertainty/995691973002676"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "柬埔寨紡織、服裝、鞋履及旅行用品協會（TAFTAC）",
+        "summary": "柬埔寨出口製造商行業組織，參與政府及國際勞工組織的工廠計劃。",
+        "sources": [
+          {
+            "label": "國際勞工組織 Better Factories Cambodia 計劃資料",
+            "url": "https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/109154"
+          }
+        ]
+      }
+    ]
+  },
+  "KOR": {
+    "industry": {
+      "name": "半導體與記憶體製造",
+      "summary": "韓國半導體產品包括 DRAM（裝置運作時的記憶體）及 NAND（斷電後仍可保存資料的記憶體）。產業鏈亦涵蓋替其他企業製造晶片的晶圓代工。半導體是韓國 2025 年最大宗商品出口項目。",
+      "sources": [
+        {
+          "label": "韓國貿易產業資源部 2025 全年貿易統計",
+          "url": "https://english.motir.go.kr/eng/article/EATCLdfa319ada/2470/view"
+        },
+        {
+          "label": "韓國投資促進機構 Invest KOREA 半導體產業概況",
+          "url": "https://www.investkorea.org/ik-en/cntnts/i-5021/web.do"
+        }
+      ],
+      "stat": {
+        "label": "半導體出口額",
+        "value": "173.4",
+        "unit": "十億美元",
+        "period": "2025",
+        "scope": "韓國貿易產業資源部全年商品出口統計的半導體類別。",
+        "source": {
+          "label": "韓國貿易產業資源部 2025 全年貿易統計",
+          "url": "https://english.motir.go.kr/eng/article/EATCLdfa319ada/2470/view"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "三星電子（Samsung Electronics）",
+        "summary": "總部位於韓國水原。半導體業務包括記憶體、系統晶片設計及晶圓代工；公司亦經營手機、電視等其他產品。",
+        "sources": [
+          {
+            "label": "三星電子官方業務資料",
+            "url": "https://news.samsung.com/global/fast-facts"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "333605938",
+            "unit": "百萬韓圜",
+            "fiscalEnd": "2025-12-31",
+            "scope": "三星電子及附屬公司全球合併，涵蓋裝置體驗、半導體及其他業務。",
+            "status": "已審計",
+            "source": {
+              "label": "三星電子 2025 年已審計合併損益表",
+              "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "43601051",
+            "unit": "百萬韓圜",
+            "fiscalEnd": "2025-12-31",
+            "scope": "三星電子及附屬公司全球合併，涵蓋裝置體驗、半導體及其他業務。",
+            "status": "已審計",
+            "source": {
+              "label": "三星電子 2025 年已審計合併損益表",
+              "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "name": "SK 海力士（SK hynix）",
+        "summary": "總部位於韓國，生產 DRAM 和 NAND 記憶體。HBM 是一種高頻寬記憶體，可較快速傳送大量資料，用於高效能運算。",
+        "sources": [
+          {
+            "label": "SK 海力士官方業務資料",
+            "url": "https://www.skhynix.com/company/UI-FR-CP02/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "97146675",
+            "unit": "百萬韓圜",
+            "fiscalEnd": "2025-12-31",
+            "scope": "SK 海力士及附屬公司全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "SK 海力士 2025 年已審計合併綜合收益表",
+              "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "47206319",
+            "unit": "百萬韓圜",
+            "fiscalEnd": "2025-12-31",
+            "scope": "SK 海力士及附屬公司全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "SK 海力士 2025 年已審計合併綜合收益表",
+              "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "KWT": {
+    "industry": {
+      "name": "原油及煉油",
+      "summary": "科威特主要商品出口包括原油和煉製石油產品。原油開採、煉製及外運分屬能源產業的不同環節。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KWT/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "49827754.84",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 270900 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KWT/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Kuwait Petroleum Corporation",
+        "summary": "科威特國營石油集團，透過附屬公司參與上游油氣及下游煉製。",
+        "sources": [
+          {
+            "label": "科威特石油公司企業沿革",
+            "url": "https://www.kpc.com.kw/OilHistory"
+          },
+          {
+            "label": "科威特石油公司年報",
+            "url": "https://www.kpc.com.kw/Publications?filter=AnnualReport"
+          }
+        ]
+      }
+    ]
+  },
+  "LAO": {
+    "industry": {
+      "name": "銅礦及礦物出口",
+      "summary": "老撾出口銅礦石及精礦，也有黃金、鐵礦和鉀鹽等不同礦產品。銅精礦是採礦和選礦後供冶煉使用的原料。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LAO/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "銅礦石及精礦出口額",
+        "value": "424725.69",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 260300 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LAO/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Lane Xang Minerals（LXML）",
+        "summary": "在老撾沙灣拿吉省營運 Sepon 礦場，生產銅及黃金。",
+        "sources": [
+          {
+            "label": "LXML Sepon 礦場資料",
+            "url": "https://lxml.la/en/about-sepon/company-overview/?tab=key-facts"
+          }
+        ]
+      }
+    ]
+  },
+  "LBN": {
+    "industry": {
+      "name": "農產食品加工",
+      "summary": "黎巴嫩的農產食品業把農作物加工成可儲運的食品。這項產業連接農村生產、食品工廠及海外市場。",
+      "sources": [
+        {
+          "label": "國際勞工組織黎巴嫩農產食品業研究簡報",
+          "url": "https://www.ilo.org/sites/default/files/2026-10/ILO%20ENABLE-Research%20Brief-%20Agri-food%20261026.pdf#page=1"
+        }
+      ],
+      "stat": {
+        "label": "農產食品出口額",
+        "value": "732",
+        "unit": "百萬美元",
+        "period": "2024",
+        "scope": "國際勞工組織報告定義的農產食品業。",
+        "source": {
+          "label": "國際勞工組織黎巴嫩農產食品業研究簡報",
+          "url": "https://www.ilo.org/sites/default/files/2026-10/ILO%20ENABLE-Research%20Brief-%20Agri-food%20261026.pdf#page=1"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Al Wadi Al Akhdar",
+        "summary": "黎巴嫩食品公司，推出鷹嘴豆、芝麻醬等加工食品，銷往本地及海外。",
+        "sources": [
+          {
+            "label": "Al Wadi Al Akhdar 公司沿革",
+            "url": "https://www.alwadi.com/english/our-story"
+          }
+        ]
+      }
+    ]
+  },
+  "LKA": {
+    "industry": {
+      "name": "茶葉種植與加工",
+      "summary": "斯里蘭卡把採摘的茶葉加工成紅茶並外銷。海關按包裝大小分列，既有供業界再包裝的大包裝產品，也有小包裝產品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LKA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "較大包裝紅茶及部分發酵茶出口額",
+        "value": "619284.29",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 090240 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LKA/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Dilmah Ceylon Tea",
+        "summary": "斯里蘭卡茶葉企業，銷售當地茶葉產品。斯里蘭卡出口發展局表彰其 2024/25 財年的茶葉出口表現。",
+        "sources": [
+          {
+            "label": "斯里蘭卡出口發展局總統出口獎",
+            "url": "https://pea.edb.gov.lk/home/company/162/dilmah-ceylon-tea-company-plc"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "22.1",
+            "unit": "十億斯里蘭卡盧比",
+            "fiscalEnd": "2026-03-31",
+            "scope": "公司及附屬公司合併，年報主席報告約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "Dilmah 2025/26 年報，董事局主席報告",
+              "url": "https://cdn.cse.lk/cmt/upload_report_file/489_1784052647709.pdf#page=33"
+            }
+          },
+          {
+            "label": "稅前利潤",
+            "value": "2.45",
+            "unit": "十億斯里蘭卡盧比",
+            "fiscalEnd": "2026-03-31",
+            "scope": "公司及附屬公司合併，年報主席報告約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "Dilmah 2025/26 年報，董事局主席報告",
+              "url": "https://cdn.cse.lk/cmt/upload_report_file/489_1784052647709.pdf#page=33"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MAC": {
+    "industry": {
+      "name": "博彩與綜合度假村",
+      "summary": "博彩是澳門服務業的重要部分。博彩和旅遊互有客源，綜合度假村也提供住宿和餐飲；政府行業統計另有博彩活動調查及增加價值估計。",
+      "sources": [
+        {
+          "label": "澳門統計暨普查局 2025 年產業結構",
+          "url": "https://www.gcs.gov.mo/news/detail/en/N26KakUeaq"
+        }
+      ],
+      "stat": {
+        "label": "博彩業總收入",
+        "value": "2314.5",
+        "unit": "億澳門元",
+        "period": "2024",
+        "scope": "澳門博彩業調查，包括博彩及其他收入。",
+        "source": {
+          "label": "澳門統計暨普查局 2024 年博彩業調查",
+          "url": "https://www.gov.mo/en/news/368921/"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "永利澳門（Wynn Macau）",
+        "summary": "在澳門營運永利澳門和永利皇宮度假村，提供博彩、住宿、餐飲等服務。",
+        "sources": [
+          {
+            "label": "永利澳門公司資料",
+            "url": "https://www.wynnmacaulimited.com/corporate-profile"
+          }
+        ],
+        "financials": [
+          {
+            "label": "經營收益總額",
+            "value": "28988535",
+            "unit": "千港元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司旗下度假村集團合併，包括博彩及非博彩收益。",
+            "status": "已審計",
+            "source": {
+              "label": "永利澳門 2025 年報，財務報表分部資料",
+              "url": "https://en.wynnmacaulimited.com/static-files/6ed92131-d97d-497c-9e72-deb9c52c811a#page=176"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MDV": {
+    "industry": {
+      "name": "旅遊及海島度假村",
+      "summary": "旅遊住宿和接載旅客服務連接馬爾代夫不同島嶼。旅遊部按到訪旅客類別統計到訪數量，並另行區分遊客、商務旅客及郵輪乘客。",
+      "sources": [
+        {
+          "label": "馬爾代夫旅遊部旅遊統計年報",
+          "url": "https://www.tourism.gov.mv/en/statistics/annual/2025"
+        }
+      ],
+      "stat": {
+        "label": "訪客到訪人次",
+        "value": "2275088",
+        "unit": "人次",
+        "period": "2025",
+        "scope": "旅遊部年終訪客總數，包含遊客、商務旅客及郵輪乘客。",
+        "source": {
+          "label": "馬爾代夫旅遊部 2026 年 11 月 2 日訪客統計附表",
+          "url": "https://www.tourism.gov.mv/dms/document/734d3e84c1edcf56a55acafae5a3b94d.pdf#page=1"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Soneva Jani",
+        "summary": "位於馬爾代夫諾努環礁的度假村，在旅遊部的住宿設施登記冊列為度假村。",
+        "sources": [
+          {
+            "label": "馬爾代夫旅遊部登記設施",
+            "url": "https://www.tourism.gov.mv/en/registered/facilities/filter-t1-a15"
+          }
+        ]
+      }
+    ]
+  },
+  "MMR": {
+    "industry": {
+      "name": "乾豆種植及初加工",
+      "summary": "豆類是緬甸主要農產品出口之一，包括乾製及去殼產品。乾製和分級便於儲運，將農村生產與國外食品市場連接起來。",
+      "sources": [
+        {
+          "label": "緬甸商務部豆類出口資料",
+          "url": "https://commerce.gov.mm/en/export-pulses"
+        },
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MMR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "特定去殼乾豆出口額",
+        "value": "1062425.92",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 071331 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MMR/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "緬甸豆類、粟米及芝麻商協會（MPBMSMA）",
+        "summary": "位於仰光的行業團體，提供豆類產品資料及出口商相關資訊。",
+        "sources": [
+          {
+            "label": "緬甸豆類、粟米及芝麻商協會官方資料",
+            "url": "https://www.mpbmsma.org/products/"
+          }
+        ]
+      }
+    ]
+  },
+  "MNG": {
+    "industry": {
+      "name": "煤礦與煤炭出口",
+      "summary": "蒙古的礦產品出口包括煙煤、銅精礦及黃金。按商品分類，未經壓製的煙煤屬重要出口項目。",
+      "sources": [
+        {
+          "label": "蒙古國家統計局 2026 年首八個月統計速報",
+          "url": "https://www.1212.mn/uploads/1789542626137-Bulletin%202026%20I-VIII%20eng.pdf#page=42"
+        }
+      ],
+      "stat": {
+        "label": "煤炭出口量",
+        "value": "77.8",
+        "unit": "百萬公噸",
+        "period": "2026 年 1–8 月",
+        "scope": "蒙古國家統計局主要出口商品數量，屬期內公報數字。",
+        "source": {
+          "label": "蒙古國家統計局 2026 年首八個月統計速報",
+          "url": "https://www.1212.mn/uploads/1789542626137-Bulletin%202026%20I-VIII%20eng.pdf#page=42"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Erdenes Tavan Tolgoi",
+        "summary": "蒙古國營煤炭生產及出口企業。國際貨幣基金組織在蒙古國別報告討論其煤炭出口業務。",
+        "sources": [
+          {
+            "label": "國際貨幣基金組織蒙古 2025 年第四條磋商報告",
+            "url": "https://www.elibrary.imf.org/view/journals/002/2025/265/article-A001-en.xml"
+          }
+        ]
+      }
+    ]
+  },
+  "MYS": {
+    "industry": {
+      "name": "電子及半導體製造",
+      "summary": "馬來西亞的電子商品出口包括數碼集成電路及其零件。封裝與測試是晶片製成後、交付終端產品廠商前的環節。",
+      "sources": [
+        {
+          "label": "馬來西亞投資發展局電機及電子業介紹",
+          "url": "https://www.mida.gov.my/industries/manufacturing/electrical-electronics/"
+        },
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MYS/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "數碼單片集成電路出口額",
+        "value": "65550590.61",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 854211 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MYS/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Inari Amertron",
+        "summary": "馬來西亞半導體企業，附屬公司提供外判半導體組裝、測試及電子製造服務。",
+        "sources": [
+          {
+            "label": "Inari Amertron 2026 年度報告公告",
+            "url": "https://www.inari-amertron.com/fy2026-annual-report-cg-report/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "1187254",
+            "unit": "千馬來西亞令吉",
+            "fiscalEnd": "2026-06-30",
+            "scope": "Inari 及附屬公司集團合併。",
+            "status": "已審計",
+            "source": {
+              "label": "Inari 2026 年已審計合併財務報表（Insas 公司公告附錄二）",
+              "url": "https://www.insas.net/pdf/Insas%20Circular%2011%20November%202026.pdf#page=55"
+            }
+          },
+          {
+            "label": "全年利潤",
+            "value": "122591",
+            "unit": "千馬來西亞令吉",
+            "fiscalEnd": "2026-06-30",
+            "scope": "Inari 及附屬公司集團合併。",
+            "status": "已審計",
+            "source": {
+              "label": "Inari 2026 年已審計合併財務報表（Insas 公司公告附錄二）",
+              "url": "https://www.insas.net/pdf/Insas%20Circular%2011%20November%202026.pdf#page=55"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "NPL": {
+    "industry": {
+      "name": "羊毛地毯製造",
+      "summary": "尼泊爾出口羊毛地毯和其他地面鋪飾產品。貿易分類可區分以羊毛或其他紡織材料製成的產品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NPL/Year/2022/Summary"
+        }
+      ],
+      "stat": {
+        "label": "羊毛等動物細毛地毯出口額",
+        "value": "84665.89",
+        "unit": "千美元",
+        "period": "2022",
+        "scope": "HS 570110 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NPL/Year/2022/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Nepal Carpet Industries",
+        "summary": "尼泊爾貿易及出口推廣中心將這間企業列為手結羊毛地毯供應商案例。",
+        "sources": [
+          {
+            "label": "尼泊爾貿易及出口推廣中心地毯出口手冊",
+            "url": "https://tepc.gov.np/pages/export-promotion-manual-for-nepalese-missions-abroad-annexe-iv"
+          }
+        ]
+      }
+    ]
+  },
+  "OMN": {
+    "industry": {
+      "name": "石油與液化天然氣",
+      "summary": "阿曼出口原油、煉製石油產品和液化天然氣。天然氣經液化後可以裝船出口。",
+      "sources": [
+        {
+          "label": "阿曼國家統計與資訊中心《2026 統計年鑑》",
+          "url": "https://api.ncsi.gov.om/uploads/pdfs/statistical_year_book_2026___issue_54_1778134524.pdf#page=117"
+        },
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/OMN/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "液化天然氣出口量",
+        "value": "11.3",
+        "unit": "百萬公噸",
+        "period": "2025",
+        "scope": "年鑑按公噸列報的液化天然氣實物出口量。",
+        "source": {
+          "label": "阿曼國家統計與資訊中心《2026 統計年鑑》",
+          "url": "https://api.ncsi.gov.om/uploads/pdfs/statistical_year_book_2026___issue_54_1778134524.pdf#page=117"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Oman LNG",
+        "summary": "阿曼液化天然氣企業，營運把天然氣處理成可供船運的液化天然氣的設施。",
+        "sources": [
+          {
+            "label": "Oman LNG 2025 可持續發展報告",
+            "url": "https://omanlng.co.om/Style%20Library/assets/images/covers/publication/2025%20Sustainability%20Report%20EN.pdf#page=30"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "6249",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Oman LNG 與 Qalhat LNG 合併口徑，為公司報告列示的約數。",
+            "status": "正式披露",
+            "source": {
+              "label": "Oman LNG 2025 可持續發展報告",
+              "url": "https://omanlng.co.om/Style%20Library/assets/images/covers/publication/2025%20Sustainability%20Report%20EN.pdf#page=30"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "PAK": {
+    "industry": {
+      "name": "棉紡織與家用布品",
+      "summary": "巴基斯坦的紡織出口包括服裝、棉質床上用品，以及毛巾布製成的廚房和浴室用品，涵蓋多種下游製成品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PAK/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "特定棉質床上用品出口額",
+        "value": "1148881.54",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 630231 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PAK/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Nishat Mills",
+        "summary": "巴基斯坦紡織企業，經營由紡紗、織布至服裝及家用布品的多個製造環節。",
+        "sources": [
+          {
+            "label": "Nishat Mills 公司介紹",
+            "url": "https://nishatmillsltd.com/about/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "213630",
+            "unit": "百萬巴基斯坦盧比",
+            "fiscalEnd": "2026-06-30",
+            "scope": "集團合併，董事報告約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "Nishat Mills 2026 年報，集團董事報告",
+              "url": "https://nishatmillsltd.com/wp-content/uploads/2026/10/Annual-Report-2026.pdf#page=133"
+            }
+          },
+          {
+            "label": "稅後利潤",
+            "value": "15618",
+            "unit": "百萬巴基斯坦盧比",
+            "fiscalEnd": "2026-06-30",
+            "scope": "集團合併，董事報告約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "Nishat Mills 2026 年報，集團董事報告",
+              "url": "https://nishatmillsltd.com/wp-content/uploads/2026/10/Annual-Report-2026.pdf#page=133"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "PHL": {
+    "industry": {
+      "name": "電子零件及晶片封裝測試",
+      "summary": "菲律賓的電子商品出口包括數碼集成電路和電腦零件。晶片組裝和測試是當地可見的電子製造環節。",
+      "sources": [
+        {
+          "label": "菲律賓投資委員會 2025 半導體及電子產品出口",
+          "url": "https://boi.gov.ph/seipi-credits-create-more-for-record-breaking-philippine-exports/"
+        },
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PHL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "半導體及電子產品出口額",
+        "value": "49.6",
+        "unit": "十億美元",
+        "period": "2025",
+        "scope": "菲律賓投資委員會引述業界數字，涵蓋半導體和其他電子產品。",
+        "source": {
+          "label": "菲律賓投資委員會 2025 半導體及電子產品出口",
+          "url": "https://boi.gov.ph/seipi-credits-create-more-for-record-breaking-philippine-exports/"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "ATEC",
+        "summary": "菲律賓企業，在拉古納省卡布堯為半導體客戶提供組裝及測試服務。",
+        "sources": [
+          {
+            "label": "菲律賓投資委員會：ATEC 生產線",
+            "url": "https://boi.gov.ph/ph-semiconductor-industry-gains-momentum-with-new-manufacturing-lines-supporting-global-automotive-ev-market/"
+          }
+        ]
+      }
+    ]
+  },
+  "PRK": {
+    "industry": {
+      "name": "稻米及粟米種植",
+      "summary": "聯合國糧農組織把稻米和粟米列為朝鮮主作季主要糧食作物。兩類作物的收成影響國內糧食供應。",
+      "sources": [
+        {
+          "label": "聯合國糧農組織朝鮮糧食與作物簡報",
+          "url": "https://cb.apps.fao.org/country.jsp?code=PRK"
+        }
+      ],
+      "stat": {
+        "label": "主作季糧食作物佔全年產量約數",
+        "value": "90",
+        "unit": "%",
+        "period": "2026",
+        "scope": "聯合國糧農組織估計，按全部主作季糧食作物計。",
+        "source": {
+          "label": "聯合國糧農組織朝鮮糧食與作物簡報",
+          "url": "https://cb.apps.fao.org/country.jsp?code=PRK"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "青山合作農場（Chongsan Cooperative Farm）",
+        "summary": "聯合國糧農組織的 2020 年作物報告記錄，南浦市江西區的青山合作農場曾採用改良的稻米栽培方法。",
+        "sources": [
+          {
+            "label": "聯合國糧農組織朝鮮 2020 年作物報告",
+            "url": "https://www.fao.org/uploads/media/Crop_Production_in_2020_in_DPRK_narrative_report_revised_020421_01.pdf#page=9"
+          }
+        ]
+      }
+    ]
+  },
+  "PSE": {
+    "industry": {
+      "name": "建築石材切割與加工",
+      "summary": "巴勒斯坦的商品出口包含已切割或鋸平的建築石材。這類石材經加工後可用於建築和裝飾工程。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PSE/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "特定已切割建築石材出口額",
+        "value": "132114.25",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 680229 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PSE/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Al-Mandoob Stone & Marble",
+        "summary": "在卡巴提亞加工及出口天然石材和大理石。巴勒斯坦貿易中心為這間企業提供出口技術支援。",
+        "sources": [
+          {
+            "label": "巴勒斯坦貿易中心企業支援公告",
+            "url": "https://paltrade.org/single-news/46/en"
+          }
+        ]
+      }
+    ]
+  },
+  "QAT": {
+    "industry": {
+      "name": "天然氣及相關產品",
+      "summary": "卡塔爾在北方氣田開採天然氣，再於拉斯拉凡等設施處理及裝船出口。官方商品貿易把液化天然氣、丙烷和其他氣態碳氫化合物列入同一大類。",
+      "sources": [
+        {
+          "label": "QatarEnergy 產業城市與拉斯拉凡港介紹",
+          "url": "https://www.qatarenergy.qa/en/WhatWeDo/IndustrialCities/Pages/default.aspx?mod=article_inline"
+        },
+        {
+          "label": "卡塔爾國家規劃委員會 2025 年 12 月商品貿易",
+          "url": "https://www.npc.qa/en/statistics/Pages/news/29012026.aspx"
+        }
+      ],
+      "stat": {
+        "label": "石油氣及其他氣態碳氫化合物出口額",
+        "value": "15.5",
+        "unit": "十億卡塔爾里亞爾",
+        "period": "2025 年 12 月",
+        "scope": "單月商品出口大類，包括液化天然氣、凝析油及丙烷等，數字為約數。",
+        "source": {
+          "label": "卡塔爾國家規劃委員會 2025 年 12 月商品貿易",
+          "url": "https://www.npc.qa/en/statistics/Pages/news/29012026.aspx"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "QatarEnergy",
+        "summary": "在卡塔爾開發北方氣田，營運拉斯拉凡港等出口基礎設施。拉斯拉凡處理離岸氣田的天然氣及相關產品。",
+        "sources": [
+          {
+            "label": "QatarEnergy 產業城市與拉斯拉凡港介紹",
+            "url": "https://www.qatarenergy.qa/en/WhatWeDo/IndustrialCities/Pages/default.aspx?mod=article_inline"
+          }
+        ],
+        "financials": [
+          {
+            "label": "持續經營營業收入",
+            "value": "286132518",
+            "unit": "千卡塔爾里亞爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併持續經營業務。",
+            "status": "已審計",
+            "source": {
+              "label": "QatarEnergy 2025 合併財報（倫敦證券交易所披露）",
+              "url": "https://www.rns-pdf.londonstockexchange.com/rns/3364I_1-2026-6-15.pdf#page=11"
+            }
+          },
+          {
+            "label": "持續經營營業淨收益",
+            "value": "72556769",
+            "unit": "千卡塔爾里亞爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併持續經營業務。",
+            "status": "已審計",
+            "source": {
+              "label": "QatarEnergy 2025 合併財報（倫敦證券交易所披露）",
+              "url": "https://www.rns-pdf.londonstockexchange.com/rns/3364I_1-2026-6-15.pdf#page=11"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "SAU": {
+    "industry": {
+      "name": "原油與煉化",
+      "summary": "沙特阿拉伯出口原油、煉製油品和其他石油相關產品。原油屬開採後輸出，煉製品則經過下游加工。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SAU/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "175993253.25",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 270900 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SAU/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "沙特阿美（Saudi Aramco）",
+        "summary": "由沙特阿拉伯營運油氣開採、煉油及石化等業務，亦有境外投資與產銷活動。",
+        "sources": [
+          {
+            "label": "沙特阿美 2025 年合併財報",
+            "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入及銷售相關其他收益",
+            "value": "1671204",
+            "unit": "百萬沙特里亞爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "沙特阿美 2025 年合併財報",
+              "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "706822",
+            "unit": "百萬沙特里亞爾",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團全球合併。",
+            "status": "已審計",
+            "source": {
+              "label": "沙特阿美 2025 年合併財報",
+              "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "SGP": {
+    "industry": {
+      "name": "半導體與電子製造",
+      "summary": "新加坡貨物貿易包括數碼集成電路與其他電子商品。當地半導體供應鏈有晶圓製造、設備及支援服務；貿易總額和本地工廠產量口徑有別。",
+      "sources": [
+        {
+          "label": "新加坡經濟發展局半導體產業資料",
+          "url": "https://www.edb.gov.sg/en/our-industries/semiconductor.html"
+        },
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SGP/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "數碼單片集成電路出口額",
+        "value": "102624779.17",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 854211 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SGP/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "AEM Holdings",
+        "summary": "新加坡上市的半導體測試設備公司，向晶片製造商提供測試系統。",
+        "sources": [
+          {
+            "label": "AEM 2025 年報，管理層討論與分析",
+            "url": "https://links.sgx.com/FileOpen/AEM_Annual%20Report%202025.ashx?App=Announcement&FileID=882962#page=15"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "399.3",
+            "unit": "百萬新加坡元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，為年報管理層討論列示的約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "AEM 2025 年報，管理層討論與分析",
+              "url": "https://links.sgx.com/FileOpen/AEM_Annual%20Report%202025.ashx?App=Announcement&FileID=882962#page=15"
+            }
+          },
+          {
+            "label": "稅前利潤",
+            "value": "21.3",
+            "unit": "百萬新加坡元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，為年報管理層討論列示的約數。",
+            "status": "正式年報",
+            "source": {
+              "label": "AEM 2025 年報，管理層討論與分析",
+              "url": "https://links.sgx.com/FileOpen/AEM_Annual%20Report%202025.ashx?App=Announcement&FileID=882962#page=15"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "SYR": {
+    "industry": {
+      "name": "農業與糧食生產",
+      "summary": "農業依賴降雨及水資源，乾旱會削弱收成。世界銀行指出，敘利亞農業在 2025 年嚴重乾旱後仍處於復原階段。",
+      "sources": [
+        {
+          "label": "世界銀行敘利亞經濟概況",
+          "url": "https://www.worldbank.org/ext/en/country/syria"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "name": "敘利亞種子繁殖機構（GOSM）",
+        "summary": "公共機構，與聯合國糧農組織合作恢復小麥及大麥等主要農作物的育種和種子生產。",
+        "sources": [
+          {
+            "label": "聯合國糧農組織敘利亞農業合作資料",
+            "url": "https://www.fao.org/syria/news/details/fao-and-uk-government-announce-multi-year-food-and-agriculture-partnership-to-support-114-000-farming-households-across-syria/en"
+          }
+        ]
+      }
+    ]
+  },
+  "THA": {
+    "industry": {
+      "name": "汽車與輕型貨車製造",
+      "summary": "泰國的汽車供應鏈包括整車組裝與零件供應。柴油貨車是官方貨物出口可辨識的品類之一。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/THA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "特定輕型柴油貨車出口額",
+        "value": "8021743.60",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 870421 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/THA/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Isuzu 泰國生產業務",
+        "summary": "日本五十鈴汽車在泰國設有輕型貨車生產基地；泰國投資促進委員會公布公司在國內提升生產設施的投資。",
+        "sources": [
+          {
+            "label": "泰國投資促進委員會五十鈴生產投資公告",
+            "url": "https://osos.boi.go.th/EN/news/2376/%E0%B8%9A%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B9%84%E0%B8%AD%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%AD%E0%B8%B5%E0%B8%8B%E0%B8%B9%E0%B8%8B%E0%B8%B8-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-1-5-%E0%B8%AB%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4/"
+          }
+        ]
+      }
+    ]
+  },
+  "TJK": {
+    "industry": {
+      "name": "棉花和紡織原料",
+      "summary": "棉花是塔吉克的重要商品出口之一。未梳棉經後續紡紗及織造，可成為紡織品原料。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TJK/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未梳棉出口額",
+        "value": "198567.46",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 520100 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TJK/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Sarob 合作社",
+        "summary": "塔吉克農業技術合作社，為棉農提供種植及用水管理等技術支援。",
+        "sources": [
+          {
+            "label": "Better Cotton Initiative 塔吉克項目資料",
+            "url": "https://bettercotton.org/where-is-better-cotton-grown/better-cotton-in-tajikistan/"
+          }
+        ]
+      }
+    ]
+  },
+  "TKM": {
+    "industry": {
+      "name": "天然氣與管道出口",
+      "summary": "土庫曼斯坦經中亞跨境管道出口天然氣，中國是其中一個重要市場。天然氣出口量按氣體體積計量。",
+      "sources": [
+        {
+          "label": "美國能源資訊署裏海區域能源報告",
+          "url": "https://www.eia.gov/international/content/analysis/regions_of_interest/Caspian_Sea/pdf/Caspian%20Sea%20Regional%20Analysis%20Brief%202025.pdf#page=23"
+        }
+      ],
+      "stat": {
+        "label": "天然氣出口量",
+        "value": "1.5",
+        "unit": "萬億立方英尺",
+        "period": "2023",
+        "scope": "美國能源資訊署報告列出的國家天然氣出口量。",
+        "source": {
+          "label": "美國能源資訊署裏海區域能源報告",
+          "url": "https://www.eia.gov/international/content/analysis/regions_of_interest/Caspian_Sea/pdf/Caspian%20Sea%20Regional%20Analysis%20Brief%202025.pdf#page=23"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Turkmengaz",
+        "summary": "土庫曼斯坦國有天然氣企業。美國能源資訊署報告列 Turkmengaz 為規劃中的土庫曼斯坦—阿富汗—巴基斯坦—印度管道項目主要股東。",
+        "sources": [
+          {
+            "label": "美國能源資訊署裏海區域能源報告",
+            "url": "https://www.eia.gov/international/content/analysis/regions_of_interest/Caspian_Sea/pdf/Caspian%20Sea%20Regional%20Analysis%20Brief%202025.pdf#page=23"
+          }
+        ]
+      }
+    ]
+  },
+  "TLS": {
+    "industry": {
+      "name": "油氣產業與石油基金",
+      "summary": "東帝汶的油氣生產過往為石油基金帶來收入。Bayu-Undan 的油氣生產在 2025 年結束，此後理解產業影響時，須分清新生產和政府提取歷年收入累積而成的基金。",
+      "sources": [
+        {
+          "label": "世界銀行《東帝汶經濟報告》",
+          "url": "https://www.worldbank.org/en/country/timor-leste/publication/timor-leste-economic-report"
+        },
+        {
+          "label": "國際貨幣基金組織 2025 年東帝汶第四條磋商",
+          "url": "https://www.imf.org/en/publications/cr/issues/2025/09/25/democratic-republic-of-timor-leste-2025-article-iv-consultation-press-release-staff-report-570720"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "name": "TIMOR GAP",
+        "summary": "東帝汶國有油氣企業，參與油氣資產管理及本土油氣相關業務。",
+        "sources": [
+          {
+            "label": "TIMOR GAP 2025 年度合併財務報表",
+            "url": "https://www.timorgap.com/wp-content/uploads/2026/07/FINAL_ENG_ANNUAL-REPORT-ACCOUNTS_2025_U.pdf#page=68"
+          }
+        ],
+        "financials": [
+          {
+            "label": "全年稅後虧損",
+            "value": "-36705881",
+            "unit": "美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併稅後損益，負數表示虧損，財報披露持續經營有重大不明朗因素。",
+            "status": "已審計",
+            "source": {
+              "label": "TIMOR GAP 2025 年度合併財務報表",
+              "url": "https://www.timorgap.com/wp-content/uploads/2026/07/FINAL_ENG_ANNUAL-REPORT-ACCOUNTS_2025_U.pdf#page=68"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "TUR": {
+    "industry": {
+      "name": "汽車與商用車製造",
+      "summary": "土耳其有整車組裝和零件供應鏈，客車與商用貨車皆有對外銷售。按車種分類可查看不同車型的出口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TUR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "其他客車出口額",
+        "value": "4828466.60",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 870390 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TUR/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Ford Otosan",
+        "summary": "在土耳其經營商用車生產和出口，集團亦在羅馬尼亞設廠。",
+        "sources": [
+          {
+            "label": "Ford Otosan 2025 業績報告，企業介紹",
+            "url": "https://www.fordotosan.com.tr/documents/Documents/Finansal_Duyurular/ford-otosan-2025-finansal-sonuc-bulteni.pdf#page=13"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "830827933",
+            "unit": "千土耳其里拉",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，包括羅馬尼亞等業務。按 2025 年末里拉購買力列報。",
+            "status": "已審計",
+            "source": {
+              "label": "土耳其公開披露平台 Ford Otosan 2025 合併財報",
+              "url": "https://kap.org.tr/tr/api/file/download/4028328d9b827481019c4466ab8662b2"
+            }
+          },
+          {
+            "label": "經營活動溢利",
+            "value": "42603202",
+            "unit": "千土耳其里拉",
+            "fiscalEnd": "2025-12-31",
+            "scope": "集團合併，包括羅馬尼亞等業務。按 2025 年末里拉購買力列報。",
+            "status": "已審計",
+            "source": {
+              "label": "土耳其公開披露平台 Ford Otosan 2025 合併財報",
+              "url": "https://kap.org.tr/tr/api/file/download/4028328d9b827481019c4466ab8662b2"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "UZB": {
+    "industry": {
+      "name": "黃金開採及加工",
+      "summary": "烏茲別克的黃金生產由採礦接駁至冶金加工。非貨幣用途的半製成黃金是官方對外商品貿易中突出的品類。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/UZB/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "非貨幣用途半製成黃金出口額",
+        "value": "8153800.00",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 710813 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/UZB/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "納沃伊礦冶公司（NMMC）",
+        "summary": "烏茲別克採礦及冶金企業，營運穆龍套等金礦並加工黃金。",
+        "sources": [
+          {
+            "label": "納沃伊礦冶公司 2025 IFRS 年度業績",
+            "url": "https://www.ngmk.uz/wp-content/uploads/2026/03/NMMC-FY-2025-IFRS-ENG.pdf#page=2"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "10827",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司正式 IFRS 年度業績列示的約數。",
+            "status": "正式披露",
+            "source": {
+              "label": "納沃伊礦冶公司 2025 IFRS 年度業績",
+              "url": "https://www.ngmk.uz/wp-content/uploads/2026/03/NMMC-FY-2025-IFRS-ENG.pdf#page=2"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "6205",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司正式 IFRS 年度業績列示的約數。",
+            "status": "正式披露",
+            "source": {
+              "label": "納沃伊礦冶公司 2025 IFRS 年度業績",
+              "url": "https://www.ngmk.uz/wp-content/uploads/2026/03/NMMC-FY-2025-IFRS-ENG.pdf#page=2"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "VNM": {
+    "industry": {
+      "name": "通訊及電子設備製造",
+      "summary": "越南的電子貨物出口包括帶接收裝置的通訊設備、電腦零件和集成電路。通訊設備的分類範圍比單一品牌或型號廣。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/VNM/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "帶接收裝置的特定通訊發射設備出口額",
+        "value": "63427209.94",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "HS 852520 分類，向全球申報的商品出口額，按離岸價計算。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易表",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/VNM/Year/2023/Summary"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "三星電子越南生產業務",
+        "summary": "三星電子在越南北寧和太原設有手機生產設施，並在河內設有研發中心。",
+        "sources": [
+          {
+            "label": "三星越南公布的當地生產設施資料",
+            "url": "https://news.samsung.com/vn/sev-va-sevt-nhan-bang-khen-tai-le-vinh-danh-doanh-nghiep-tieu-bieu-vi-nguoi-lao-dong-nam-2025"
+          }
+        ]
+      }
+    ]
+  },
+  "YEM": {
+    "industry": {
+      "name": "沿海漁業及魚貨流通",
+      "summary": "也門的沿海漁業為沿岸社群帶來食物及收入。漁獲由上岸、冷藏和運輸環節送到市場，港口及冷鏈設施影響銷售和出口。",
+      "sources": [
+        {
+          "label": "聯合國開發計劃署也門漁業市場及產業鏈研究",
+          "url": "https://www.undp.org/yemen/publications/yemen-fisheries-market-systems-analysis-report"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "name": "Foqum Association（亞丁）",
+        "summary": "亞丁的 Foqum Association 參與小型漁獲加工。聯合國開發計劃署記錄該會的吞拿魚加工設施及培訓。",
+        "sources": [
+          {
+            "label": "聯合國開發計劃署也門漁業合作案例",
+            "url": "https://www.undp.org/yemen/news/sustaining-yemens-fisheries-collaborative-effort"
+          }
+        ]
+      }
+    ]
+  }
+}

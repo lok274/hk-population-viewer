@@ -1,0 +1,139 @@
+.world-data-page {
+  --world-panel: var(--us-paper);
+  --world-border: var(--us-line);
+  --world-copy: var(--us-ink);
+  --world-muted: var(--us-muted);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-data-page,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-data-page {
+  --us-paper: #1a3028;
+  --us-ink: #e3eee8;
+  --us-muted: #bfd3c7;
+  --us-line: #3a594b;
+  --us-mint: #274338;
+  --us-primary: #78d4a2;
+  --world-panel: #1a3028;
+  --world-border: #3a594b;
+  --world-copy: #e3eee8;
+  --world-muted: #bfd3c7;
+}
+
+.world-data-page .world-map-source,
+.world-data-page [data-aggregate-summary],
+.world-data-page [data-comparison-summary],
+.world-data-page [data-directory-summary] { color: var(--world-muted); }
+
+.world-map-source { margin: .6rem 0 0; font-size: .85rem; }
+.world-economy-map { margin-block: 1rem; aspect-ratio: 2 / 1; touch-action: pan-y pinch-zoom; }
+.world-economy-map:focus-visible { outline: 3px solid var(--us-primary); outline-offset: 4px; }
+.world-economy-map .world-country .world-land { fill: #bfd1c7; cursor: pointer; transition: fill .12s ease, stroke-width .12s ease; }
+.world-economy-map .world-country[data-continent="africa"] .world-land { fill: #a9c8b7; }
+.world-economy-map .world-country[data-continent="asia"] .world-land { fill: #a9c3d0; }
+.world-economy-map .world-country[data-continent="europe"] .world-land { fill: #c7bdde; }
+.world-economy-map .world-country[data-continent="north-america"] .world-land { fill: #dfc7a4; }
+.world-economy-map .world-country[data-continent="south-america"] .world-land { fill: #dfb9a9; }
+.world-economy-map .world-country[data-continent="oceania"] .world-land { fill: #d8d59e; }
+.world-economy-map .world-country:hover .world-land,
+.world-economy-map .world-country:focus-visible .world-land { fill: #087354; stroke: #063d30; stroke-width: 2; }
+.world-economy-map .world-country:focus-visible { outline: none; }
+.world-economy-map .world-country[hidden] { display: none; }
+.world-map-source a { color: var(--us-primary); text-underline-offset: 3px; }
+
+.continent-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }
+.continent-links button,
+.world-data-page .sea-controls select,
+.world-directory-controls input,
+.world-directory-controls select {
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid var(--world-border);
+  border-radius: .6rem;
+  background: var(--world-panel);
+  color: var(--world-copy);
+  font: inherit;
+}
+.continent-links button { cursor: pointer; font-weight: 700; }
+.continent-links button[aria-pressed="true"] { background: var(--us-mint); border-color: var(--us-primary); }
+.continent-links button:focus-visible,
+.world-directory-controls :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 3px; }
+
+.world-directory-controls { display: grid; grid-template-columns: minmax(14rem, 2fr) repeat(2, minmax(12rem, 1fr)); gap: .8rem; margin-block: 1rem; }
+.world-directory-controls label { display: grid; gap: .35rem; font-weight: 700; }
+.world-directory-controls input,
+.world-directory-controls select { width: 100%; }
+.world-economy-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .55rem; margin: 1rem 0; padding: 0; list-style: none; }
+.world-economy-list li { min-width: 0; }
+.world-economy-link { display: grid; gap: .15rem; min-height: 3.25rem; align-content: center; padding: .55rem .7rem; border: 1px solid var(--world-border); border-radius: .65rem; background: var(--world-panel); color: var(--world-copy); text-decoration: none; }
+.world-economy-link:hover { border-color: var(--us-primary); background: var(--us-mint); }
+.world-economy-link small { color: var(--world-muted); }
+.world-economy-list a:focus-visible { outline: 3px solid var(--us-primary); outline-offset: 2px; }
+
+.world-table { max-height: 34rem; border: 1px solid var(--world-border); border-radius: .7rem; }
+.world-table table { min-width: 42rem; }
+.world-table thead { z-index: 1; }
+.world-table th[scope="row"] { position: sticky; inset-inline-start: 0; background: var(--world-panel); }
+.world-table td { white-space: nowrap; }
+.world-table td:last-child { white-space: normal; }
+.world-table a { color: var(--us-primary); }
+.world-table :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 2px; }
+
+.aggregate-chart { display: block; width: 100%; max-width: 58rem; height: auto; overflow: visible; margin-block: 1rem; }
+.aggregate-chart path { fill: none; stroke: var(--us-primary); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.aggregate-chart circle { fill: var(--us-primary); }
+.aggregate-chart text { fill: var(--world-muted); font: 12px sans-serif; }
+.aggregate-row-link { display: inline-block; min-height: 44px; padding-block: .6rem; }
+.world-topic-details { margin-block: .8rem; }
+.world-topic-details > summary { min-height: 44px; padding: .75rem; border: 1px solid var(--world-border); border-radius: .7rem; background: var(--world-panel); color: var(--world-copy); cursor: pointer; font-weight: 700; }
+.world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+.world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
+.world-topic-panel > p { color: var(--world-muted); }
+.world-wdi-source { overflow-wrap: anywhere; }
+
+.world-industry-profile .state-card { overflow-wrap: anywhere; }
+.world-industry-profile .world-profile-metrics { margin-block: .75rem; }
+.world-profile-metrics dt { font-weight: 700; }
+.world-profile-metrics dd { margin: .15rem 0 .65rem; }
+.world-industry-profile a { text-underline-offset: .15em; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-land { stroke: #203d32; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="africa"] .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country[data-continent="africa"] .world-land { fill: #496c58; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="asia"] .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country[data-continent="asia"] .world-land { fill: #456576; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="europe"] .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country[data-continent="europe"] .world-land { fill: #665984; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="north-america"] .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country[data-continent="north-america"] .world-land { fill: #806846; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="south-america"] .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country[data-continent="south-america"] .world-land { fill: #825c4d; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="oceania"] .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country[data-continent="oceania"] .world-land { fill: #74713f; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-map-source a,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-map-source a { color: #a4e8c0; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country:hover .world-land,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country:focus-visible .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country:hover .world-land,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-country:focus-visible .world-land { fill: #0b8f69; stroke: #c7ffdc; }
+
+@media (max-width: 760px) {
+  .world-directory-controls { grid-template-columns: minmax(0, 1fr); }
+  .world-economy-map { aspect-ratio: 1.35 / 1; }
+}
+
+@media (pointer: coarse) {
+  .continent-links button,
+  .world-economy-link { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-economy-map .world-country .world-land { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .world-economy-map .world-country:focus-visible .world-land { stroke: Highlight; stroke-width: 3; }
+  .world-economy-link:focus-visible,
+  .continent-links button:focus-visible,
+  .world-directory-controls :focus-visible { outline: 3px solid Highlight; }
+}

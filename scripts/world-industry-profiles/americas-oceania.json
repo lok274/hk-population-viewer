@@ -1,0 +1,2397 @@
+{
+  "ABW": {
+    "cases": [
+      {
+        "name": "Aruba Airport Authority",
+        "sources": [
+          {
+            "label": "阿魯巴機場管理局：2025 年年報",
+            "url": "https://www.airportaruba.com/press-releases/annual-report-2025"
+          }
+        ],
+        "summary": "機場管理公司營運阿魯巴國際機場，負責旅客設施、航空公司接駁和機場服務。"
+      }
+    ],
+    "industry": {
+      "name": "度假旅遊與航空服務",
+      "sources": [
+        {
+          "label": "阿魯巴中央統計局：旅遊統計",
+          "url": "https://cbs.aw/wp/index.php/2026/06/12/tourism-in-aruba-2018/"
+        }
+      ],
+      "stat": {
+        "label": "機場計費旅客",
+        "period": "2025",
+        "scope": "機場可收取旅客服務費或商務航空設施收費的旅客；不是全島過夜旅客人數。",
+        "source": {
+          "label": "阿魯巴機場管理局：2025 年年報，第 32 頁",
+          "url": "https://www.airportaruba.com/storage/app/media/PDF/AAA-ANNUAL-REPORT-2025.pdf#page=32"
+        },
+        "unit": "人次",
+        "value": "1649956"
+      },
+      "summary": "阿魯巴的度假旅遊依靠國際航班接駁。旅客抵達後的住宿、餐飲和本地交通相互連結；機場旅客量和住宿旅客數各有統計口徑。"
+    }
+  },
+  "ARG": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "收入",
+            "scope": "Adecoagro 集團合併",
+            "source": {
+              "label": "美國證交會：Adecoagro 2025 年 20-F 合併報表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm"
+            },
+            "status": "已審計",
+            "unit": "千美元",
+            "value": "1427734"
+          },
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業利潤",
+            "scope": "Adecoagro 集團合併",
+            "source": {
+              "label": "美國證交會：Adecoagro 2025 年 20-F 合併報表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm"
+            },
+            "status": "已審計",
+            "unit": "千美元",
+            "value": "94305"
+          }
+        ],
+        "name": "Adecoagro",
+        "sources": [
+          {
+            "label": "美國證交會：Adecoagro 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm"
+          }
+        ],
+        "summary": "集團在阿根廷種植大豆等作物，也經營其他農業及加工業務；財務報表涵蓋集團在南美多地的業務。"
+      }
+    ],
+    "industry": {
+      "name": "大豆加工與出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ARG/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "豆粕及其他大豆榨油固體殘渣出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 230400，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ARG/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "7379819.24"
+      },
+      "summary": "阿根廷的大豆產業由種植延伸至壓榨。產出的豆油可再精煉，榨油後的豆粕可作飼料原料，兩者均可出口。"
+    }
+  },
+  "ASM": {
+    "cases": [
+      {
+        "name": "StarKist Samoa",
+        "sources": [
+          {
+            "label": "美屬薩摩亞政府：美國漁場與當地加工業",
+            "url": "https://www.americansamoa.gov/reopeningu-s-fishinggrounds"
+          }
+        ],
+        "summary": "StarKist 的美屬薩摩亞工廠把吞拿魚加工成罐頭產品，是當地漁業連接出口加工的一個例子。"
+      }
+    ],
+    "industry": {
+      "name": "吞拿魚罐頭加工",
+      "sources": [
+        {
+          "label": "美國經濟分析局：屬地經濟帳目",
+          "url": "https://apps.bea.gov/scb/issues/2025/01-january/0125-territories.htm"
+        }
+      ],
+      "summary": "美屬薩摩亞的吞拿魚罐頭廠把漁獲加工、裝罐後付運。美國經濟分析局記錄，吞拿魚罐頭出口的變動影響當地商品出口。"
+    }
+  },
+  "ATG": {
+    "cases": [
+      {
+        "name": "Antigua Cruise Port",
+        "sources": [
+          {
+            "label": "Antigua Cruise Port：港口介紹",
+            "url": "https://antiguacruiseport.com/port/"
+          }
+        ],
+        "summary": "公司營運聖約翰港的郵輪泊位和旅客服務，連接郵輪旅客與本地交通和遊覽。"
+      }
+    ],
+    "industry": {
+      "name": "郵輪及度假旅遊",
+      "sources": [
+        {
+          "label": "安提瓜和巴布達統計部：旅遊統計",
+          "url": "https://statistics.gov.ag/subjects/travel-and-tourism/"
+        }
+      ],
+      "summary": "安提瓜和巴布達的旅遊業同時服務郵輪即日旅客和乘飛機抵達的住宿旅客，分別帶動港口、遊覽和酒店需求。"
+    }
+  },
+  "AUS": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2026-06-30",
+            "label": "收入",
+            "scope": "BHP 全球集團合併",
+            "source": {
+              "label": "BHP：2026 年年報，第 19 頁",
+              "url": "https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf#page=19"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "58760"
+          },
+          {
+            "fiscalEnd": "2026-06-30",
+            "label": "營業利潤",
+            "scope": "BHP 全球集團合併",
+            "source": {
+              "label": "BHP：2026 財年業績",
+              "url": "https://www.bhp.com/news/media-centre/releases/2026/08/bhp-results-for-the-full-year-ended-30-june-2026"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "23869"
+          }
+        ],
+        "name": "BHP",
+        "sources": [
+          {
+            "label": "BHP：2026 年年報",
+            "url": "https://www.bhp.com/annualreport"
+          }
+        ],
+        "summary": "公司在西澳營運鐵礦、鐵路及出口港口設施，全球集團亦經營其他礦產。"
+      }
+    ],
+    "industry": {
+      "name": "鐵礦石採掘及出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/AUS/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未燒結鐵礦石及精礦出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 260111，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/AUS/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "89850211.85"
+      },
+      "summary": "澳洲的鐵礦業把礦石從礦區運往港口，供海外鋼廠煉鐵。未燒結鐵礦石和精礦是當地申報的大項商品出口。"
+    }
+  },
+  "BHS": {
+    "cases": [
+      {
+        "name": "Nassau Cruise Port",
+        "sources": [
+          {
+            "label": "Nassau Cruise Port：船期",
+            "url": "https://nassaucruiseport.com/schedule"
+          }
+        ],
+        "summary": "拿騷郵輪港負責泊船和郵輪旅客服務，並發布船期。"
+      }
+    ],
+    "industry": {
+      "name": "郵輪與島嶼旅遊",
+      "sources": [
+        {
+          "label": "巴哈馬政府：2026/27 年度預算報告",
+          "url": "https://bahamasbudget.gov.bs/media/filer_public/81/9d/819d8c82-6e4c-471e-bf84-2e0965620327/final_budget_communication_fiscal_year_20262027-_a_budget_that_build_on_progress_.pdf#page=24"
+        }
+      ],
+      "stat": {
+        "label": "旅客到訪（約數）",
+        "period": "2025",
+        "scope": "政府引述旅遊部統計，包括郵輪和航空旅客。",
+        "source": {
+          "label": "巴哈馬政府：2026/27 年度預算報告",
+          "url": "https://bahamasbudget.gov.bs/media/filer_public/81/9d/819d8c82-6e4c-471e-bf84-2e0965620327/final_budget_communication_fiscal_year_20262027-_a_budget_that_build_on_progress_.pdf#page=24"
+        },
+        "unit": "百萬人次",
+        "value": "12.5"
+      },
+      "summary": "巴哈馬由多個島嶼組成，郵輪及住宿旅遊為港口、交通、餐飲和遊覽服務帶來客源。官方到訪數包括乘海路和空路抵達的旅客。"
+    }
+  },
+  "BLZ": {
+    "cases": [
+      {
+        "name": "Belize Sugar Industries",
+        "sources": [
+          {
+            "label": "ASR Group：伯利茲製糖業務",
+            "url": "https://asr-group.com/index.php/belize-sugar-industries"
+          }
+        ],
+        "summary": "在伯利茲塔山營運糖廠，向當地蔗農收購甘蔗，負責製糖和裝運。"
+      }
+    ],
+    "industry": {
+      "name": "甘蔗與原糖加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BLZ/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "固體原蔗糖出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 170111，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BLZ/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "78974.86"
+      },
+      "summary": "伯利茲的蔗農種植甘蔗，糖廠把蔗汁加工成原糖。原糖是當地申報的大項商品出口，亦可運往外地精煉。"
+    }
+  },
+  "BMU": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨已賺保費",
+            "scope": "集團合併，按保障期間確認的保費",
+            "source": {
+              "label": "RenaissanceRe：2025 年 10-K 合併損益表",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+            },
+            "status": "已審計",
+            "unit": "千美元",
+            "value": "9901182"
+          }
+        ],
+        "name": "RenaissanceRe Holdings",
+        "sources": [
+          {
+            "label": "美國證交會：RenaissanceRe 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+          }
+        ],
+        "summary": "集團總部在百慕達，經營財產、意外和特種保險相關再保險及承保業務。"
+      }
+    ],
+    "industry": {
+      "name": "國際再保險",
+      "sources": [
+        {
+          "label": "百慕達金融管理局：2025 年宏觀審慎報告",
+          "url": "https://www.bma.bm/viewPDF/documents/2025-12-19-16-34-35-2025-Macroprudential-Report.pdf#page=2"
+        }
+      ],
+      "stat": {
+        "label": "國際保險及再保險淨承保保費增長",
+        "period": "2024",
+        "scope": "監管機構涵蓋的國際保險及再保險市場，按年變動。",
+        "source": {
+          "label": "百慕達金融管理局：2025 年宏觀審慎報告",
+          "url": "https://www.bma.bm/viewPDF/documents/2025-12-19-16-34-35-2025-Macroprudential-Report.pdf#page=2"
+        },
+        "unit": "%",
+        "value": "5.4"
+      },
+      "summary": "百慕達聚集跨境再保險機構。再保險讓保險公司把部分承保風險轉移給其他機構，分攤大型損失。金融管理局按年整理該行業保費和承保表現。"
+    }
+  },
+  "BOL": {
+    "cases": [
+      {
+        "name": "Minera San Cristóbal",
+        "sources": [
+          {
+            "label": "Minera San Cristóbal：選礦廠",
+            "url": "https://www.minerasancristobal.com/v3/es/inicio/operaciones/planta-de-concentracion/"
+          }
+        ],
+        "summary": "礦商在玻利維亞以露天方式開採多金屬礦石，就地研磨和選礦，產出鋅、鉛等精礦。"
+      }
+    ],
+    "industry": {
+      "name": "鋅礦採掘",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BOL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "鋅礦及精礦出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 260800，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BOL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1326273.33"
+      },
+      "summary": "玻利維亞的金屬礦業包括鋅礦。原礦經選礦成為含鋅較高的精礦，可再運往冶煉廠。"
+    }
+  },
+  "BRA": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "經營淨收入",
+            "scope": "Vale 全球集團合併，以美元呈列的年度 20-F",
+            "source": {
+              "label": "Vale：2025 年 20-F 分部報告列示集團總額",
+              "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "38403"
+          }
+        ],
+        "name": "Vale",
+        "sources": [
+          {
+            "label": "美國證交會：Vale 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm"
+          }
+        ],
+        "summary": "巴西礦商開採鐵礦石，也以鐵路和港口網絡把礦石付運至國際客戶。財務數字為全球集團口徑。"
+      }
+    ],
+    "industry": {
+      "name": "鐵礦石與採礦物流",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BRA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未燒結鐵礦石及精礦出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 260111，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BRA/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "27298053.22"
+      },
+      "summary": "巴西的大型鐵礦把礦石採掘、分選後，經鐵路和港口付運，供鋼廠煉鐵。未燒結鐵礦石和其他鐵礦產品分開申報。"
+    }
+  },
+  "BRB": {
+    "cases": [
+      {
+        "name": "Mount Gay",
+        "sources": [
+          {
+            "label": "Mount Gay：巴巴多斯訪客中心",
+            "url": "https://www.mountgayrum.com/visitor-centre/"
+          }
+        ],
+        "summary": "公司在巴巴多斯釀製蘭姆酒，並設有訪客中心介紹調配及酒廠工藝。"
+      }
+    ],
+    "industry": {
+      "name": "蘭姆酒釀製",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BRB/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "蘭姆酒及同類蔗酒出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 220840，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BRB/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "46594.17"
+      },
+      "summary": "巴巴多斯的蘭姆酒製造使用甘蔗原料發酵及蒸餾，再按酒款陳釀和調配。蘭姆酒有獨立的出口商品分類。"
+    }
+  },
+  "CAN": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨利潤",
+            "scope": "Suncor 集團合併",
+            "source": {
+              "label": "Suncor：2025 年合併財務報表",
+              "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926020411/su-20251231xex99d2.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬加元",
+            "value": "5918"
+          }
+        ],
+        "name": "Suncor Energy",
+        "sources": [
+          {
+            "label": "Suncor：2025 年年報",
+            "url": "https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-annual-report-en.pdf"
+          }
+        ],
+        "summary": "加拿大能源公司，經營艾伯塔油砂開採、提取和升級設施，集團亦有煉油等下游業務。"
+      }
+    ],
+    "industry": {
+      "name": "油砂與原油供應",
+      "sources": [
+        {
+          "label": "加拿大統計局：2025 年原油供應",
+          "url": "https://www.statcan.gc.ca/o1/en/plus/9188-canadian-crude-oil-reaches-new-heights-2025?wbdisable=true"
+        }
+      ],
+      "summary": "加拿大的原油生產包括艾伯塔油砂。油砂中的瀝青經分離後可以重質原油出售，亦可先升級成合成原油。統計局分開記錄原油產量及進出口。"
+    }
+  },
+  "CHL": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業收入",
+            "scope": "Codelco 集團合併",
+            "source": {
+              "label": "Codelco：2025 年合併綜合收益表",
+              "url": "https://www.codelco.com/prontus_codelco/site/docs/20250329/20250329200619/estados_financieros_61704000_202512.pdf#page=18"
+            },
+            "status": "已審計",
+            "unit": "千美元",
+            "value": "19608414"
+          }
+        ],
+        "name": "Codelco",
+        "sources": [
+          {
+            "label": "Codelco：合併財務報表",
+            "url": "https://www.codelco.com/transparencia/estados-financieros-y-memorias/estados-financieros-consolidados"
+          }
+        ],
+        "summary": "智利國營銅公司，業務包括礦山、選礦和冶煉。公司在合併報表列出各業務所產生的財務結果。"
+      }
+    ],
+    "industry": {
+      "name": "銅礦採掘與冶煉",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CHL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "銅礦及精礦出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 260300，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CHL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "24322170.24"
+      },
+      "summary": "智利的銅產業涵蓋採礦、選礦、冶煉及精煉。銅精礦和精煉銅都是出口產品，分別代表不同加工環節。"
+    }
+  },
+  "COL": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "銷售收入",
+            "scope": "Ecopetrol 全球集團合併",
+            "source": {
+              "label": "Ecopetrol：2025 年全年業績，SEC 申報附件",
+              "url": "https://www.sec.gov/Archives/edgar/data/1444406/000129281426000670/ex99-1.htm"
+            },
+            "status": "正式全年業績",
+            "unit": "十億哥倫比亞比索",
+            "value": "119694"
+          }
+        ],
+        "name": "Ecopetrol",
+        "sources": [
+          {
+            "label": "美國證交會：Ecopetrol 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/1444406/000110465926053172/ec-20251231x20f.htm"
+          }
+        ],
+        "summary": "哥倫比亞能源集團，經營石油勘探、生產、運輸和煉油。集團財務涵蓋當地與海外活動。"
+      }
+    ],
+    "industry": {
+      "name": "原油開採與出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/COL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 270900，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/COL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "12659153.73"
+      },
+      "summary": "哥倫比亞的石油業把油田生產的原油供煉油或外銷。原油和煉製後的石油產品在出口統計分開。"
+    }
+  },
+  "CRI": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨銷售額",
+            "scope": "Boston Scientific 全球集團合併",
+            "source": {
+              "label": "Boston Scientific：2025 年合併損益表",
+              "url": "https://investors.bostonscientific.com/~/media/Files/B/Boston-Scientific-IR-V3/2025-annual-report.pdf#page=71"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "20074"
+          }
+        ],
+        "name": "Boston Scientific",
+        "sources": [
+          {
+            "label": "Boston Scientific：2025 年年報",
+            "url": "https://investors.bostonscientific.com/~/media/Files/B/Boston-Scientific-IR-V3/2025-annual-report.pdf#page=40"
+          }
+        ],
+        "summary": "公司在哥斯達黎加有製造據點，生產醫療器材。集團的財務報表涵蓋該公司全球業務。"
+      }
+    ],
+    "industry": {
+      "name": "醫療器材製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CRI/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "針管、導管及同類器具出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 901839，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CRI/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "2752234.34"
+      },
+      "summary": "哥斯達黎加出口針管、導管、手術和醫療用具等精密製成品。個別商品分類可反映其中一類工廠付運規模。"
+    }
+  },
+  "CUB": {
+    "cases": [
+      {
+        "name": "Habanos, S.A.",
+        "sources": [
+          {
+            "label": "Habanos：官方經銷網絡",
+            "url": "https://www.habanos.com/en/distributors/?type=151"
+          }
+        ],
+        "summary": "公司負責古巴雪茄的國際品牌和銷售網絡，連接當地製成品與海外經銷商。"
+      }
+    ],
+    "industry": {
+      "name": "雪茄製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CUB/Year/2022/Summary"
+        }
+      ],
+      "stat": {
+        "label": "含煙草雪茄、短雪茄及小雪茄出口",
+        "period": "2022",
+        "scope": "申報商品出口，HS 240210，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CUB/Year/2022/Summary"
+        },
+        "unit": "千美元",
+        "value": "218694.39"
+      },
+      "summary": "古巴雪茄連接煙葉處理、捲製和銷售。古巴向國際資料庫申報的含煙草雪茄類出口與香煙分開列項。"
+    }
+  },
+  "CUW": {
+    "cases": [
+      {
+        "name": "Curaçao Tourist Board",
+        "sources": [
+          {
+            "label": "庫拉索旅遊局：旅遊接待能力研究",
+            "url": "https://www.curacao.com/nl/article/curacao-sustainable-tourism-growth"
+          }
+        ],
+        "summary": "庫拉索旅遊局負責目的地推廣，並利用旅客和住宿資料研究當地接待能力。"
+      }
+    ],
+    "industry": {
+      "name": "度假旅遊與住宿",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：庫拉索及荷屬聖馬丁經濟報告",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2025/254/article-A001-en.xml"
+        }
+      ],
+      "summary": "庫拉索的旅遊服務涵蓋住宿、餐飲和觀光。旅遊局的旅客調查和統計局的國民帳戶可用於估算住宿旅客對本地活動的影響。"
+    }
+  },
+  "CYM": {
+    "cases": [
+      {
+        "name": "Maples Group",
+        "sources": [
+          {
+            "label": "Maples Group：開曼群島辦事處",
+            "url": "https://maples.com/locations/cayman-islands"
+          }
+        ],
+        "summary": "集團在開曼群島提供基金及信託相關服務，是當地基金專業服務的一個例子。"
+      }
+    ],
+    "industry": {
+      "name": "投資基金行政服務",
+      "sources": [
+        {
+          "label": "開曼群島金融管理局：投資基金統計",
+          "url": "https://www.cima.ky/investment-statistics"
+        }
+      ],
+      "summary": "開曼群島的投資基金業包括註冊、估值、合規和持牌行政管理。金融管理局按基金類別和行政管理人公布登記數量。"
+    }
+  },
+  "DMA": {
+    "cases": [
+      {
+        "name": "Dominica Export Import Agency",
+        "sources": [
+          {
+            "label": "多米尼克總理辦公室：向美國付運大蕉",
+            "url": "https://pressroomopm.gov.dm/a-trade-milestone-for-dominica-as-dexia-begins-shipment-of-plantains-to-us-market/"
+          }
+        ],
+        "summary": "多米尼克進出口機構從農戶收購農產，曾組織大蕉出口美國，協助小型農戶接觸外銷市場。"
+      }
+    ],
+    "industry": {
+      "name": "香蕉種植與外銷",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/DMA/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "鮮或乾香蕉及大蕉出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 080300，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/DMA/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "2739.78"
+      },
+      "summary": "多米尼克生產和外銷香蕉及大蕉。這類商品由果園採收、分級及包裝後付運，是當地農業外貿的一環。"
+    }
+  },
+  "DOM": {
+    "cases": [
+      {
+        "name": "Tabacalera de García",
+        "sources": [
+          {
+            "label": "多明尼加雪茄製造商協會：Tabacalera de García",
+            "url": "https://procigar.org/members/tabacalera-de-garcia"
+          }
+        ],
+        "summary": "工廠在多明尼加的拉羅馬納製造雪茄，連接當地捲製工序和海外銷售。"
+      }
+    ],
+    "industry": {
+      "name": "雪茄與煙草加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/DOM/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "含煙草雪茄、短雪茄及小雪茄出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 240210，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/DOM/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1032611.23"
+      },
+      "summary": "多明尼加共和國的雪茄製造涉及煙葉處理、捲製和包裝。含煙草雪茄類有單獨統計，是當地有代表性的出口產品。"
+    }
+  },
+  "ECU": {
+    "cases": [
+      {
+        "name": "Industrial Pesquera Santa Priscila",
+        "sources": [
+          {
+            "label": "Santa Priscila：公司與業務介紹",
+            "url": "https://santa-priscila.com/quienes-somos/"
+          }
+        ],
+        "summary": "厄瓜多爾的養蝦和食品加工商，業務由養殖延伸至加工和出口。"
+      }
+    ],
+    "industry": {
+      "name": "蝦類養殖與冷鏈",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ECU/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "冷凍蝦及對蝦出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 030613，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ECU/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "7205228.24"
+      },
+      "summary": "厄瓜多爾的對蝦養殖連接育苗、養殖、加工、急凍和外銷。冷凍蝦是其中一項有代表性的出口商品。"
+    }
+  },
+  "FJI": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-05-31",
+            "label": "銷售額",
+            "scope": "斐濟製糖公司報表",
+            "source": {
+              "label": "Fiji Sugar Corporation：2025 年財務報表",
+              "url": "https://fsc.com.fj/wp-content/uploads/2025/11/FSC-Annual-Inserts-2025_compressed.pdf#page=39"
+            },
+            "status": "已審計",
+            "unit": "千斐濟元",
+            "value": "168609"
+          },
+          {
+            "fiscalEnd": "2025-05-31",
+            "label": "營業虧損",
+            "scope": "斐濟製糖公司報表，負號表示虧損",
+            "source": {
+              "label": "Fiji Sugar Corporation：2025 年財務報表",
+              "url": "https://fsc.com.fj/wp-content/uploads/2025/11/FSC-Annual-Inserts-2025_compressed.pdf#page=39"
+            },
+            "status": "已審計",
+            "unit": "千斐濟元",
+            "value": "-19794"
+          }
+        ],
+        "name": "Fiji Sugar Corporation",
+        "sources": [
+          {
+            "label": "Fiji Sugar Corporation：正式年報列表",
+            "url": "https://fsc.com.fj/annualreports/"
+          }
+        ],
+        "summary": "斐濟製糖公司向蔗農收購甘蔗並營運糖廠，在正式年報披露營運及財務。"
+      }
+    ],
+    "industry": {
+      "name": "甘蔗與製糖",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/FJI/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "固體原蔗糖出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 170111，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/FJI/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "64562.38"
+      },
+      "summary": "斐濟蔗農向本地糖廠供應甘蔗，糖廠壓榨蔗汁並製成原糖。蔗糖在外貿統計按加工和商品種類分開。"
+    }
+  },
+  "FSM": {
+    "cases": [
+      {
+        "name": "National Oceanic Resource Management Authority",
+        "sources": [
+          {
+            "label": "密克羅尼西亞聯邦國會：海洋資源管理法規",
+            "url": "https://www.cfsm.gov.fm/wp-content/uploads/2024/07/CB_20-264.pdf#page=2"
+          }
+        ],
+        "summary": "密克羅尼西亞聯邦的遠洋資源管理機構，和各州合作管理漁業。"
+      }
+    ],
+    "industry": {
+      "name": "商業漁業及捕魚許可",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：密克羅尼西亞聯邦 2026 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/090/article-A001-en.xml"
+        }
+      ],
+      "stat": {
+        "label": "捕魚牌照費佔政府總收入",
+        "period": "2024 財年",
+        "scope": "國際貨幣基金組織報告的政府收入佔比。",
+        "source": {
+          "label": "國際貨幣基金組織：密克羅尼西亞聯邦 2026 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/090/article-A001-en.xml"
+        },
+        "unit": "%",
+        "value": "23"
+      },
+      "summary": "密克羅尼西亞聯邦向船隊發出在其海域捕魚的許可。遠洋漁獲和政府許可費屬兩類資料；許可費是政府收入的重要來源。"
+    }
+  },
+  "GRD": {
+    "cases": [
+      {
+        "name": "Grenada Cooperative Nutmeg Association",
+        "sources": [
+          {
+            "label": "Grenada Cooperative Nutmeg Association：機構介紹",
+            "url": "https://www.grenadanutmeg.com/about.html"
+          }
+        ],
+        "summary": "合作組織接收各地農戶的肉豆蔻及肉豆蔻衣，負責加工和銷售。"
+      }
+    ],
+    "industry": {
+      "name": "肉豆蔻及肉豆蔻衣",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GRD/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "肉豆蔻衣出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 090820，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GRD/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "4496.33"
+      },
+      "summary": "格林納達的香料出口包括肉豆蔻衣，即包住種子的外層。它可以分離後乾燥，作香料出售。"
+    }
+  },
+  "GRL": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業收入淨額",
+            "scope": "Royal Greenland 集團合併",
+            "source": {
+              "label": "Royal Greenland：2025 年年報摘要",
+              "url": "https://www.royalgreenland.com/frontpage/a/royal-greenland-releases-its-2025-annual-report-1"
+            },
+            "status": "官方年報摘要",
+            "unit": "百萬丹麥克朗",
+            "value": "5677"
+          },
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "息稅前營業利潤",
+            "scope": "Royal Greenland 集團合併，按公司正式結果口徑",
+            "source": {
+              "label": "Royal Greenland：2025 年年報摘要",
+              "url": "https://www.royalgreenland.com/frontpage/a/royal-greenland-releases-its-2025-annual-report-1"
+            },
+            "status": "官方年報摘要",
+            "unit": "百萬丹麥克朗",
+            "value": "299"
+          }
+        ],
+        "name": "Royal Greenland",
+        "sources": [
+          {
+            "label": "Royal Greenland：2025 年年報摘要",
+            "url": "https://www.royalgreenland.com/frontpage/a/royal-greenland-releases-its-2025-annual-report-1"
+          }
+        ],
+        "summary": "格陵蘭的海產公司經營捕撈、採購和加工，並把海產銷往外地。"
+      }
+    ],
+    "industry": {
+      "name": "漁業與海產加工",
+      "sources": [
+        {
+          "label": "格陵蘭統計局：2025 年產品出口表",
+          "url": "https://stat.gl/publ/da/IE/202605/tabeller/Tabeller.htm"
+        },
+        {
+          "label": "格陵蘭統計局：捕魚和捕獲量",
+          "url": "https://stat.gl/publ/en/gf/Theme/tables/Fisheries%20and%20catch.html"
+        }
+      ],
+      "summary": "格陵蘭沿岸及外海船隊捕撈格陵蘭比目魚、蝦等海產，岸上工場負責處理及冷凍。魚和貝類佔商品出口的大部分。"
+    }
+  },
+  "GTM": {
+    "cases": [
+      {
+        "name": "Anacafé",
+        "sources": [
+          {
+            "label": "Anacafé：2025–2026 年咖啡收成",
+            "url": "https://www.anacafe.org/caf%C3%A9-de-guatemala-resultados-de-la-cosecha-2025-2026/"
+          }
+        ],
+        "summary": "危地馬拉全國咖啡協會由生產者參與，提供行業資訊及技術支援，並整理各咖啡年度的出口表現。"
+      }
+    ],
+    "industry": {
+      "name": "咖啡種植與處理",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GTM/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "咖啡出口收入",
+        "period": "2025–2026 咖啡年度",
+        "scope": "咖啡年度由 2025 年 10 月 1 日至 2026 年 9 月 30 日。",
+        "source": {
+          "label": "Anacafé：2025–2026 年咖啡收成",
+          "url": "https://www.anacafe.org/caf%C3%A9-de-guatemala-resultados-de-la-cosecha-2025-2026/"
+        },
+        "unit": "百萬美元",
+        "value": "1440.6"
+      },
+      "summary": "危地馬拉出口未烘焙咖啡豆，供外地烘焙及調配。本地生產環節包括採收、去果皮、乾燥與分級。"
+    }
+  },
+  "GUM": {
+    "cases": [
+      {
+        "name": "Guam Visitors Bureau",
+        "sources": [
+          {
+            "label": "關島旅遊局：抵達旅客統計",
+            "url": "https://www.guamvisitorsbureau.com/research/visitor-arrivals"
+          }
+        ],
+        "summary": "關島旅遊局負責目的地推廣，亦發布旅客來源和抵達調查。"
+      }
+    ],
+    "industry": {
+      "name": "太平洋島嶼旅遊",
+      "sources": [
+        {
+          "label": "關島旅遊局：2025 年旅遊經濟報告",
+          "url": "https://www.guamvisitorsbureau.com/tourism-economy-generated-16b-guam-2025"
+        }
+      ],
+      "stat": {
+        "label": "旅客抵達",
+        "period": "2025",
+        "scope": "關島旅遊局全年口徑；部分軍方海路抵達未必納入。",
+        "source": {
+          "label": "關島旅遊局：2025 年 12 月抵達摘要",
+          "url": "https://www.guamvisitorsbureau.com/sites/default/files/december_2025_preliminary_arrival_summary.pdf#page=2"
+        },
+        "unit": "人次",
+        "value": "782840"
+      },
+      "summary": "關島的旅遊與航空、住宿、購物和餐飲相連。旅遊局按來源市場追蹤旅客，另外估算旅客消費對本地經濟的影響。"
+    }
+  },
+  "GUY": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "銷售及其他營業收入",
+            "scope": "埃克森美孚全球集團合併，包含全球各地營業活動",
+            "source": {
+              "label": "美國證交會：Exxon Mobil 2025 年 10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "323905"
+          }
+        ],
+        "name": "ExxonMobil Guyana",
+        "sources": [
+          {
+            "label": "ExxonMobil：圭亞那業務",
+            "url": "https://corporate.exxonmobil.com/Locations/Guyana"
+          }
+        ],
+        "summary": "埃克森美孚透過當地公司營運 Stabroek 離岸油田項目。母公司財務數字為全球業務合計。"
+      }
+    ],
+    "industry": {
+      "name": "離岸石油",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GUY/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "原油出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 270900，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GUY/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "7170113.16"
+      },
+      "summary": "圭亞那的石油出口與離岸油田開發密切相關。原油從海上油田裝船外運，貨物出口金額與政府從石油取得的收入屬不同統計。"
+    }
+  },
+  "HND": {
+    "cases": [
+      {
+        "name": "Instituto Hondureño del Café",
+        "sources": [
+          {
+            "label": "IHCAFE：出口商名錄",
+            "url": "https://ihcafe.hn/listado-de-exportadores/"
+          }
+        ],
+        "summary": "洪都拉斯咖啡機構提供生產及銷售資訊，並維護出口商名錄。"
+      }
+    ],
+    "industry": {
+      "name": "咖啡出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/HND/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未烘焙、未去咖啡因咖啡出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 090111，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/HND/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1477445.64"
+      },
+      "summary": "洪都拉斯的咖啡業連接農戶、收購商及出口商。生豆是當地申報的大項商品出口，與烘焙咖啡分開列項。"
+    }
+  },
+  "HTI": {
+    "cases": [
+      {
+        "name": "Global Sae-A（卡拉科爾工業園案例）",
+        "sources": [
+          {
+            "label": "美洲開發銀行：卡拉科爾工業園案例",
+            "url": "https://publications.iadb.org/publications/english/document/T%C3%A8t-dwat-pou-peyim-vanse-Stories-of-How-Haiti-is-Moving-Forward.pdf#page=54"
+          }
+        ],
+        "summary": "韓國紡織集團在海地卡拉科爾工業園設廠的案例，反映海地把成衣組裝接入出口供應鏈的方式。"
+      }
+    ],
+    "industry": {
+      "name": "服裝及紡織加工",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：海地 2026 年經濟報告",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/107/article-A001-en.xml"
+        }
+      ],
+      "stat": {
+        "label": "紡織及成衣佔商品出口（約數）",
+        "period": "2023–2025",
+        "scope": "國際貨幣基金組織報告所述期間佔比。",
+        "source": {
+          "label": "國際貨幣基金組織：海地 2026 年經濟報告",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/107/article-A001-en.xml"
+        },
+        "unit": "%",
+        "value": "90"
+      },
+      "summary": "海地的服裝工廠把布料裁剪、縫製及裝配成成衣。國際貨幣基金組織指，2023 至 2025 年紡織及服裝約佔海地商品出口九成。"
+    }
+  },
+  "JAM": {
+    "cases": [
+      {
+        "name": "Jamalco",
+        "sources": [
+          {
+            "label": "Jamalco：公司業務",
+            "url": "https://www.jamalco.com/about/"
+          }
+        ],
+        "summary": "在牙買加開採鋁土礦及加工氧化鋁，將本地原礦接駁到氧化鋁精煉及外銷。"
+      }
+    ],
+    "industry": {
+      "name": "鋁土礦與氧化鋁",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/JAM/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "氧化鋁出口（人造剛玉除外）",
+        "period": "2023",
+        "scope": "申報商品出口，HS 281820，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/JAM/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "472552.62"
+      },
+      "summary": "牙買加的鋁土礦經化學處理可製成氧化鋁，再運往煉鋁廠。出口統計分開記錄原礦和加工後的氧化鋁。"
+    }
+  },
+  "KIR": {
+    "cases": [
+      {
+        "name": "基里巴斯漁業及海洋資源部遠洋漁業組",
+        "sources": [
+          {
+            "label": "基里巴斯漁業及海洋資源部：遠洋漁業組",
+            "url": "https://website.mfor.gov.ki/index.php/division/oceanic-fisheries"
+          }
+        ],
+        "summary": "遠洋漁業組負責跟進基里巴斯海域的商業遠洋作業和漁業管理。"
+      }
+    ],
+    "industry": {
+      "name": "遠洋捕魚許可",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：基里巴斯 2026 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/099/article-A001-en.xml"
+        },
+        {
+          "label": "基里巴斯政府：漁業及海洋資源",
+          "url": "https://kiribati.gov.ki/information/fisheries-and-marine-resources"
+        }
+      ],
+      "summary": "基里巴斯管理遠洋漁業，向船隊發放海域捕魚許可。許可費會隨船隊活動和魚群分布變化，是政府收入來源之一。"
+    }
+  },
+  "KNA": {
+    "cases": [
+      {
+        "name": "旅遊、勞工、民航及城市發展部",
+        "sources": [
+          {
+            "label": "聖基茨和尼維斯政府：主管部門",
+            "url": "https://www.gov.kn/ministry-of-tourism-labour-civil-aviation-and-urban-development/"
+          }
+        ],
+        "summary": "公共部門負責旅遊政策，協調旅遊接待及民用航空業務。"
+      }
+    ],
+    "industry": {
+      "name": "住宿及郵輪旅遊",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：聖基茨和尼維斯 2026 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/093/article-A001-en.xml"
+        }
+      ],
+      "summary": "聖基茨和尼維斯的旅遊涵蓋酒店、郵輪靠港和本地遊覽。官方宏觀報告分開看過夜和郵輪旅客，兩者的本地消費方式有別。"
+    }
+  },
+  "LCA": {
+    "cases": [
+      {
+        "name": "Saint Lucia Hospitality and Tourism Association",
+        "sources": [
+          {
+            "label": "SLHTA：機構及會員",
+            "url": "https://slhta.com/about/"
+          }
+        ],
+        "summary": "聖盧西亞的酒店及旅遊業協會，代表酒店和其他旅遊經營者，提供會員支援。"
+      }
+    ],
+    "industry": {
+      "name": "過夜度假與郵輪旅遊",
+      "sources": [
+        {
+          "label": "聖盧西亞中央統計局：按類型劃分的旅客到訪",
+          "url": "https://stats.gov.lc/subjects/economy/tourism/total-number-of-visitor-arrivals-by-type-1992-to-2025/"
+        }
+      ],
+      "summary": "聖盧西亞的旅遊服務包括度假酒店、遊覽和郵輪接待。中央統計局按到訪類型編製年度統計，反映住宿及短暫停留的需求。"
+    }
+  },
+  "MAF": {
+    "cases": [
+      {
+        "name": "Office de Tourisme de Saint-Martin",
+        "sources": [
+          {
+            "label": "法屬聖馬丁政府：旅遊管理",
+            "url": "https://www.com-saint-martin.fr/thematiques/economie-et-entrepreneuriat/economie-touristique/la-gouvernance-du-tourisme-a-saint-martin"
+          }
+        ],
+        "summary": "法屬聖馬丁旅遊局負責目的地推廣和旅客接待資訊，服務法屬一側的旅遊業。"
+      }
+    ],
+    "industry": {
+      "name": "酒店住宿與海濱旅遊",
+      "sources": [
+        {
+          "label": "法屬海外省發鈔機構：聖馬丁兩側經濟對照",
+          "url": "https://www.iedom.fr/EXPERTISE-Regards-croises-sur-Saint-Martin-et-Sint-Maarten-par-l-IEDOM?lang=en"
+        }
+      ],
+      "summary": "法屬聖馬丁的酒店和餐飲服務接待海濱旅客。部分旅客經同一島南部的國際機場或郵輪港入境，再轉到法屬一側住宿。"
+    }
+  },
+  "MEX": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨銷售及其他收入",
+            "scope": "通用汽車全球集團合併",
+            "source": {
+              "label": "美國證交會：General Motors 2025 年 10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "185019"
+          }
+        ],
+        "name": "通用汽車（General Motors）",
+        "sources": [
+          {
+            "label": "通用汽車墨西哥：Ramos Arizpe 工廠",
+            "url": "https://news.gm.com.mx/newsroom.detail.html/Pages/news/mx/es/2026/may/AniversarioRamos.html"
+          }
+        ],
+        "summary": "通用汽車集團在墨西哥的 Ramos Arizpe 等地營運汽車組裝廠。財報為全球母公司及附屬公司的合併數字。"
+      }
+    ],
+    "industry": {
+      "name": "汽車與輕型貨車製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MEX/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "汽油貨車出口（總重不超過五公噸的申報類別）",
+        "period": "2023",
+        "scope": "申報商品出口，HS 870431，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MEX/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "25353987.13"
+      },
+      "summary": "墨西哥的車輛出口包括整車和輕型貨車。工廠把零件和車身組裝成整車，成品按車型、引擎及重量申報。"
+    }
+  },
+  "MHL": {
+    "cases": [
+      {
+        "name": "Marshall Islands Marine Resources Authority",
+        "sources": [
+          {
+            "label": "馬紹爾群島海洋資源管理局",
+            "url": "https://www.mimra.com/"
+          }
+        ],
+        "summary": "公共漁業機構管理馬紹爾群島的海洋資源、商業漁業及相關牌照。"
+      }
+    ],
+    "industry": {
+      "name": "漁業許可與港口服務",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：馬紹爾群島 2025 年第 IV 條磋商",
+          "url": "https://www.imf.org/en/news/articles/2025/12/04/pr-25406-republic-of-the-marshall-islands-imf-concludes-2025-article-iv-consultation"
+        }
+      ],
+      "summary": "馬紹爾群島的遠洋漁業涉及捕魚許可、漁獲登陸及港口服務。政府從捕魚准入取得收入，與漁船售出漁獲所得分開計算。"
+    }
+  },
+  "MNP": {
+    "cases": [
+      {
+        "name": "Marianas Visitors Authority",
+        "sources": [
+          {
+            "label": "馬里亞納旅遊局：年度公共報告",
+            "url": "https://mva.mymarianas.com/wp-content/uploads/2024/11/MVA-Citizen-Centric-Report-2024-FINAL.pdf"
+          }
+        ],
+        "summary": "政府旅遊推廣機構，追蹤塞班、天寧及羅塔等北馬里亞納群島地區的旅遊活動。"
+      }
+    ],
+    "industry": {
+      "name": "塞班島旅遊與住宿",
+      "sources": [
+        {
+          "label": "美國經濟分析局：北馬里亞納群島 2021 及 2022 年地區生產總值",
+          "url": "https://www.bea.gov/news/2024/gross-domestic-product-commonwealth-northern-mariana-islands-2021-and-2022"
+        }
+      ],
+      "summary": "北馬里亞納群島的旅遊包括塞班島酒店、餐飲與本地遊覽。美國經濟分析局記錄 2022 年旅遊的復甦帶動服務出口增加。"
+    }
+  },
+  "NCL": {
+    "cases": [
+      {
+        "name": "Prony Resources",
+        "sources": [
+          {
+            "label": "Prony Resources：採礦業務",
+            "url": "https://www.pronyresources.com/fr/carriere/travailler-chez-prony-resources/nos-metiers/la-mine"
+          }
+        ],
+        "summary": "公司在新喀里多尼亞南部開採鎳礦和營運加工設施，是當地鎳礦加工鏈的一個例子。"
+      }
+    ],
+    "industry": {
+      "name": "鎳礦與鎳加工",
+      "sources": [
+        {
+          "label": "新喀里多尼亞統計局：2025 年外貿概覽",
+          "url": "https://isee.nc/commerce-exterieur-synthese-annuelle-2025-0"
+        }
+      ],
+      "summary": "新喀里多尼亞開採鎳礦，並把礦石加工成工業原料。統計局追蹤鎳產品外銷，以及停產和復產對外貿的影響。"
+    }
+  },
+  "NIC": {
+    "cases": [
+      {
+        "name": "Sae-A Technotex",
+        "sources": [
+          {
+            "label": "尼加拉瓜全國自由區委員會：企業名錄",
+            "url": "https://cnzf.gob.ni/wp-content/uploads/2025/07/DirZF020725.pdf"
+          }
+        ],
+        "summary": "尼加拉瓜自由區的紡織及服裝製造商，列於政府發布的自由區企業名錄。"
+      }
+    ],
+    "industry": {
+      "name": "針織服裝出口加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NIC/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "棉製針織或鈎織 T 恤及同類上衣出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 610910，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NIC/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "705114.95"
+      },
+      "summary": "尼加拉瓜的服裝加工包括針織棉質上衣的剪裁、縫製和付運。棉質針織上衣與其他纖維製成的衣服分開列項。"
+    }
+  },
+  "NRU": {
+    "cases": [
+      {
+        "name": "Republic of Nauru Phosphate Corporation",
+        "sources": [
+          {
+            "label": "國際貨幣基金組織：瑙魯國家報告",
+            "url": "https://www.elibrary.imf.org/view/journals/002/2025/275/article-A001-en.xml"
+          }
+        ],
+        "summary": "瑙魯政府的磷礦企業，國際貨幣基金組織將其營運納入國營企業的財政風險分析。"
+      }
+    ],
+    "industry": {
+      "name": "磷礦與國營採掘",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：瑙魯 2025 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2025/275/article-A001-en.xml"
+        }
+      ],
+      "summary": "瑙魯的磷礦曾是重要出口活動，政府經國營企業參與開採。國際貨幣基金組織將國營磷礦公司的營運納入當地財政風險分析。"
+    }
+  },
+  "NZL": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2026-07-31",
+            "label": "商品銷售收入",
+            "scope": "Fonterra 合併綜合收益表的商品銷售",
+            "source": {
+              "label": "新加坡交易所：Fonterra 2026 年年報，第 113 頁",
+              "url": "https://links.sgx.com/FileOpen/Annual%20Report%202026.ashx?App=Announcement&FileID=904870#page=113"
+            },
+            "status": "已審計",
+            "unit": "百萬紐西蘭元",
+            "value": "25398"
+          }
+        ],
+        "name": "Fonterra Co-operative Group",
+        "sources": [
+          {
+            "label": "紐西蘭交易所：Fonterra 2026 財年業績",
+            "url": "https://beta.nzx.com/announcements/480426"
+          }
+        ],
+        "summary": "紐西蘭酪農合作社向會員收集生乳，製成奶粉和其他乳品供國內外市場。"
+      }
+    ],
+    "industry": {
+      "name": "奶品加工與出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NZL/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "指定類別未加糖乳粉及忌廉出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 040221，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NZL/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "4519639.34"
+      },
+      "summary": "紐西蘭的乳業把生乳加工成奶粉、牛油等乳製品。奶粉比生乳易於儲存與海運，按形態及成分在貿易表列項。"
+    }
+  },
+  "PAN": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-09-30",
+            "label": "年度利潤",
+            "scope": "巴拿馬運河管理局年度財務報表",
+            "source": {
+              "label": "巴拿馬運河管理局：2025 年綜合收益表",
+              "url": "https://pancanal.com/wp-content/uploads/2026/02/Informe-2025Eng.pdf#page=72"
+            },
+            "status": "已審計",
+            "unit": "千巴波亞",
+            "value": "4093087"
+          }
+        ],
+        "name": "巴拿馬運河管理局（ACP）",
+        "sources": [
+          {
+            "label": "巴拿馬運河管理局：年度報告",
+            "url": "https://pancanal.com/informes-anuales/"
+          }
+        ],
+        "summary": "巴拿馬法定機構，負責營運及維護運河船閘和引航等通航服務，並公布經審計的年度財務報表。"
+      }
+    ],
+    "industry": {
+      "name": "運河航運服務",
+      "sources": [
+        {
+          "label": "巴拿馬運河管理局：2025 年年報",
+          "url": "https://pancanal.com/wp-content/uploads/2026/02/Informe-2025Eng.pdf"
+        }
+      ],
+      "summary": "巴拿馬運河連接大西洋與太平洋。通航服務包括安排船舶過閘、引航、拖船和通航時段，收入包含通行費和其他服務收入。"
+    }
+  },
+  "PER": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "淨銷售額",
+            "scope": "Southern Copper 集團合併，包括秘魯和墨西哥業務",
+            "source": {
+              "label": "Southern Copper：2025 年度合併報表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "13420.0"
+          },
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業利潤",
+            "scope": "Southern Copper 集團合併，包括秘魯和墨西哥業務",
+            "source": {
+              "label": "Southern Copper：2025 年度合併報表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "7001.7"
+          }
+        ],
+        "name": "Southern Copper",
+        "sources": [
+          {
+            "label": "美國證交會：Southern Copper 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
+          }
+        ],
+        "summary": "公司在秘魯南部營運 Cuajone 和 Toquepala 銅礦，亦在墨西哥營運。財務數字涵蓋整個公司。"
+      }
+    ],
+    "industry": {
+      "name": "銅礦及銅加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PER/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "銅礦及精礦出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 260300，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PER/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "19991449.25"
+      },
+      "summary": "秘魯把採出的銅礦選礦成精礦再出口或冶煉。出口表同時可見銅精礦和經進一步精煉的陰極銅。"
+    }
+  },
+  "PLW": {
+    "cases": [
+      {
+        "name": "Palau Visitors Authority",
+        "sources": [
+          {
+            "label": "帛琉旅遊局：官方旅遊網站",
+            "url": "https://pristineparadisepalau.com/"
+          }
+        ],
+        "summary": "帛琉旅遊局營運官方旅遊資訊平台，介紹當地潛水、住宿和遊覽服務。"
+      }
+    ],
+    "industry": {
+      "name": "潛水與生態旅遊",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：帛琉 2025 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/022/article-A001-en.xml"
+        }
+      ],
+      "summary": "帛琉以海洋生態、潛水和島嶼遊覽吸引旅客。觀光支出流向酒店、船艇和地接服務，官方政策亦關注旅遊價值和海洋保育。"
+    }
+  },
+  "PNG": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "產品銷售收入",
+            "scope": "Santos 全球集團合併，客戶合約的產品銷售收入",
+            "source": {
+              "label": "Santos：2025 年年報及財務附表",
+              "url": "https://www.santos.com/wp-content/uploads/2026/02/Appendix-4E-and-2025-Annual-Report.pdf#page=192"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "4939"
+          }
+        ],
+        "name": "Santos（PNG LNG 權益）",
+        "sources": [
+          {
+            "label": "Santos：2025 年報及財務附表",
+            "url": "https://www.santos.com/wp-content/uploads/2026/02/Appendix-4E-and-2025-Annual-Report.pdf"
+          }
+        ],
+        "summary": "Santos 持有巴布亞新畿內亞液化天然氣項目權益。公司財務資料涵蓋該集團的所有油氣項目。"
+      }
+    ],
+    "industry": {
+      "name": "液化天然氣外銷",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PNG/Year/2021/Summary"
+        }
+      ],
+      "stat": {
+        "label": "液化天然氣出口",
+        "period": "2021",
+        "scope": "申報商品出口，HS 271111，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PNG/Year/2021/Summary"
+        },
+        "unit": "千美元",
+        "value": "3353870.71"
+      },
+      "summary": "巴布亞新畿內亞把天然氣降溫液化後以專用船出口。液化天然氣和原油為兩種不同貨品，各有出口分類。"
+    }
+  },
+  "PRI": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "總收入",
+            "scope": "Amgen 全球集團合併",
+            "source": {
+              "label": "美國證交會：Amgen 2025 年 10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "36751"
+          }
+        ],
+        "name": "Amgen",
+        "sources": [
+          {
+            "label": "美國證交會：Amgen 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm"
+          }
+        ],
+        "summary": "公司在波多黎各的洪科斯設有製造設施。財報列出的是全球集團財務，與單一工廠的產出範圍不同。"
+      }
+    ],
+    "industry": {
+      "name": "製藥與生物製劑製造",
+      "sources": [
+        {
+          "label": "美國經濟分析局：知識產權密集產品出口",
+          "url": "https://apps.bea.gov/scb/issues/2024/07-july/0724-puerto-rico-gdp.htm"
+        }
+      ],
+      "summary": "波多黎各有跨國藥企的生產設施。美國經濟分析局指出，製藥、醫療器材和電腦服務等知識產權密集業務影響當地出口和 GDP。"
+    }
+  },
+  "PRY": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "營業總收入",
+            "scope": "巴拉圭及巴西共營的跨境機構整體",
+            "source": {
+              "label": "Itaipu：2025 年損益表",
+              "url": "https://www.itaipu.gov.py/wp-content/uploads/2026/03/Estados-Contables-y-Anexo-2025.pdf#page=5"
+            },
+            "status": "已審計",
+            "unit": "千美元",
+            "value": "3016802"
+          }
+        ],
+        "name": "Itaipu Binacional",
+        "sources": [
+          {
+            "label": "Itaipu Binacional：2025 年財報",
+            "url": "https://www.itaipu.gov.py/wp-content/uploads/2026/03/Estados-Contables-y-Anexo-2025.pdf#page=5"
+          }
+        ],
+        "summary": "巴拉圭與巴西共營的水電機構，負責伊泰普電站運作。財報收入屬跨境機構整體，包括兩國相關業務。"
+      }
+    ],
+    "industry": {
+      "name": "水力發電及跨境供電",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PRY/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "電能出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 271600，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/PRY/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1572058.26"
+      },
+      "summary": "巴拉圭和鄰國共同開發水力發電。電力可供本地使用或跨境交付，貿易表有電能出口的獨立分類。"
+    }
+  },
+  "PYF": {
+    "cases": [
+      {
+        "name": "Robert Wan",
+        "sources": [
+          {
+            "label": "Robert Wan：業務介紹",
+            "url": "https://www.robertwan.com/the-emperor-of-tahitian-pearls"
+          }
+        ],
+        "summary": "法屬波利尼西亞的珍珠品牌，由當地養珠業延伸至珍珠挑選、設計及珠寶銷售。"
+      }
+    ],
+    "industry": {
+      "name": "養殖珍珠",
+      "sources": [
+        {
+          "label": "法屬波利尼西亞統計局：2025 年第四季外貿",
+          "url": "https://www.ispf.pf/content/uploads/1525_PC_Comext_2025_T4_0dacf89023.pdf"
+        }
+      ],
+      "summary": "法屬波利尼西亞的養殖戶在潟湖養殖珍珠貝。政府按季整理原珠和珍珠製品的外銷情況，可看出珠寶加工前後的分類。"
+    }
+  },
+  "SLB": {
+    "cases": [
+      {
+        "name": "SolTuna",
+        "sources": [
+          {
+            "label": "世界銀行集團 IFC：SolTuna 加工個案",
+            "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/162941511510972653"
+          }
+        ],
+        "summary": "在所羅門群島加工吞拿魚，把鮮魚處理、罐裝成供本地和出口市場出售的食品。"
+      }
+    ],
+    "industry": {
+      "name": "吞拿魚加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SLB/Year/2018/Summary"
+        }
+      ],
+      "stat": {
+        "label": "加工或保藏吞拿魚、鰹魚及狐鰹出口（歷史值）",
+        "period": "2018",
+        "scope": "申報商品出口，HS 160414，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SLB/Year/2018/Summary"
+        },
+        "unit": "千美元",
+        "value": "39893.17"
+      },
+      "summary": "所羅門群島的吞拿魚業包括把漁獲加工成罐頭等較耐儲存的食品。加工製品與原條漁獲在外貿表分開列項。"
+    }
+  },
+  "SLV": {
+    "cases": [
+      {
+        "name": "Sae-A Trading（Swisstex）",
+        "sources": [
+          {
+            "label": "Sae-A Trading：薩爾瓦多生產據點公告",
+            "url": "https://www.sae-a.com/sae-a-trading-announces-acquisition-of-swisstex-el-salvador-plants-to-expand-global-manufacturing-network/?lang=en"
+          }
+        ],
+        "summary": "紡織集團在薩爾瓦多收購 Swisstex 工廠，從當地製造供應鏈擴充成衣所需的布料生產。"
+      }
+    ],
+    "industry": {
+      "name": "針織成衣製造",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SLV/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "棉製針織或鈎織 T 恤及同類上衣出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 610910，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SLV/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "469678.37"
+      },
+      "summary": "薩爾瓦多的成衣出口包括棉質上衣和針織套頭衣。工廠把織物做成衣物，質料和式樣不同的產品分開申報。"
+    }
+  },
+  "SUR": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "Merian 礦山銷售額",
+            "scope": "Newmont 合併報表附註所列 Merian 礦山分部",
+            "source": {
+              "label": "美國證交會：Newmont 2025 年報分部報表",
+              "url": "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/R15.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "846"
+          }
+        ],
+        "name": "Newmont（Merian 礦山）",
+        "sources": [
+          {
+            "label": "Newmont：Merian 礦山",
+            "url": "https://operations.newmont.com/latin-america/merian-suriname/"
+          }
+        ],
+        "summary": "Newmont 在蘇里南營運 Merian 金礦，年報有列出該礦山的分部銷售額，可直接查看當地項目的業績。"
+      }
+    ],
+    "industry": {
+      "name": "金礦開採與金屬出口",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SUR/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "未加工非貨幣黃金出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 710812，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SUR/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1167321.20"
+      },
+      "summary": "蘇里南的黃金產業包括開採礦石、處理和外運。未加工非貨幣黃金是當地的大項商品出口。"
+    }
+  },
+  "SXM": {
+    "cases": [
+      {
+        "name": "Princess Juliana International Airport Operating Company",
+        "sources": [
+          {
+            "label": "SXM Airport：航班及機場服務",
+            "url": "https://www.sxmairport.com/flight-information"
+          }
+        ],
+        "summary": "公司營運荷屬聖馬丁國際機場，提供接駁島嶼旅遊市場的航空設施。"
+      }
+    ],
+    "industry": {
+      "name": "郵輪港及國際旅遊",
+      "sources": [
+        {
+          "label": "法屬海外省發鈔機構：聖馬丁兩側經濟對照",
+          "url": "https://www.iedom.fr/EXPERTISE-Regards-croises-sur-Saint-Martin-et-Sint-Maarten-par-l-IEDOM?lang=en"
+        }
+      ],
+      "stat": {
+        "label": "機場抵達旅客",
+        "period": "2025",
+        "scope": "荷屬聖馬丁機場抵達旅客，包括可往島上其他地區的旅客。",
+        "source": {
+          "label": "法屬海外省發鈔機構：聖馬丁兩側經濟對照",
+          "url": "https://www.iedom.fr/EXPERTISE-Regards-croises-sur-Saint-Martin-et-Sint-Maarten-par-l-IEDOM?lang=en"
+        },
+        "unit": "人次",
+        "value": "855994"
+      },
+      "summary": "荷屬聖馬丁的機場和郵輪港是島上旅客的主要入口，也服務前往法屬一側和鄰近島嶼的旅客。"
+    }
+  },
+  "TCA": {
+    "cases": [
+      {
+        "name": "Experience Turks and Caicos",
+        "sources": [
+          {
+            "label": "特克斯和凱科斯群島政府：旅遊部門及機構",
+            "url": "https://www.gov.tc/tourism/agencies"
+          }
+        ],
+        "summary": "旅遊推廣機構經營遊客資訊，亦安排本地旅遊業者參與目的地推廣。"
+      }
+    ],
+    "industry": {
+      "name": "海濱度假旅遊",
+      "sources": [
+        {
+          "label": "特克斯和凱科斯群島統計部：宏觀表現",
+          "url": "https://www.gov.tc/stats/statistics/macro"
+        }
+      ],
+      "summary": "特克斯和凱科斯群島的旅遊涵蓋度假住宿、海上遊覽和郵輪。政府分開統計過夜及郵輪旅客，反映不同類型的旅遊需求。"
+    }
+  },
+  "TON": {
+    "cases": [
+      {
+        "name": "湯加農業、食物及森林部",
+        "sources": [
+          {
+            "label": "湯加農業部：技術推廣事務",
+            "url": "https://maff.gov.to/extension/"
+          }
+        ],
+        "summary": "政府部門提供農作物種植和技術推廣服務，支援包括根莖類農產在內的生產者。"
+      }
+    ],
+    "industry": {
+      "name": "根莖作物與南瓜",
+      "sources": [
+        {
+          "label": "世界銀行：湯加韌性發展政策融資報告，經濟指標附表",
+          "url": "https://documents1.worldbank.org/curated/en/529241654609629236/pdf/Tonga-Second-Resilience-Development-Policy-Financing-Supplemental-Financing.pdf#page=34"
+        },
+        {
+          "label": "湯加統計部：2025 年商品貿易",
+          "url": "https://tongastats.gov.to/download/206/media-releases/13041/media-release-international-merchandise-trade-annual-report-2025-eng#page=1"
+        }
+      ],
+      "summary": "湯加的農業外銷包括根莖作物及南瓜。這些生鮮產品由種植、分級包裝到船運，需要不同本地環節配合。"
+    }
+  },
+  "TTO": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-31",
+            "label": "收入（約數）",
+            "scope": "Methanex 全球集團合併，依年報管理層報告精度",
+            "source": {
+              "label": "Methanex：2025 年年報管理層討論",
+              "url": "https://www.methanex.com/wp-content/uploads/2025-Annual-Report-MDA-Only.pdf#page=10"
+            },
+            "status": "官方年報",
+            "unit": "十億美元",
+            "value": "3.6"
+          }
+        ],
+        "name": "Methanex",
+        "sources": [
+          {
+            "label": "Methanex：千里達和多巴哥業務",
+            "url": "https://www.methanex.com/about-us/global-locations/trinidad-and-tobago/"
+          }
+        ],
+        "summary": "集團在千里達和多巴哥有以天然氣生產甲醇的設施，當地是其跨國供應網絡中的一個生產地。"
+      }
+    ],
+    "industry": {
+      "name": "天然氣化工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TTO/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "甲醇出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 290511，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TTO/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "1545105.09"
+      },
+      "summary": "千里達和多巴哥的化工廠以天然氣作原料，生產甲醇和氨等商品出口。這條產業鏈把氣田供應連到工廠和海運市場。"
+    }
+  },
+  "TUV": {
+    "cases": [
+      {
+        "name": "Tuvalu Fisheries Authority",
+        "sources": [
+          {
+            "label": "圖瓦盧漁業主管機構：捕魚許可申請",
+            "url": "https://tuvalufisheries.tv/2021/11/04/guidelines-to-get-a-tuvalu-fishing-permit/"
+          }
+        ],
+        "summary": "當地漁業主管機構負責遠洋捕魚管理，並公開申請捕魚許可的程序。"
+      }
+    ],
+    "industry": {
+      "name": "捕魚許可與海洋資源",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：圖瓦盧 2025 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2025/257/article-A001-en.xml"
+        }
+      ],
+      "summary": "圖瓦盧讓獲准的商業漁船在其海域作業，並收取牌照費。國際貨幣基金組織指，牌照費和贈款波動會直接影響政府財政。"
+    }
+  },
+  "URY": {
+    "cases": [
+      {
+        "name": "Frigorífico Tacuarembó",
+        "sources": [
+          {
+            "label": "Uruguay XXI：出口商名錄",
+            "url": "https://herramientas.uruguayxxi.gub.uy/directorio_de_exportadores/ficha_empresa.php?i=210220860017"
+          }
+        ],
+        "summary": "烏拉圭牛肉加工和出口企業，官方出口商名錄列出其貨品種類。"
+      }
+    ],
+    "industry": {
+      "name": "牛肉加工與出口",
+      "sources": [
+        {
+          "label": "Uruguay XXI：2025 年外貿年報，第 8 頁",
+          "url": "https://www.uruguayxxi.gub.uy/uploads/informacion/4b17f9c98f2577be889e8cd3c77b080910deeaad.pdf#page=8"
+        }
+      ],
+      "stat": {
+        "label": "牛肉出口（約數）",
+        "period": "2025",
+        "scope": "官方外貿年報的牛肉出口類別。",
+        "source": {
+          "label": "Uruguay XXI：2025 年外貿年報，第 8 頁",
+          "url": "https://www.uruguayxxi.gub.uy/uploads/informacion/4b17f9c98f2577be889e8cd3c77b080910deeaad.pdf#page=8"
+        },
+        "unit": "百萬美元",
+        "value": "2680"
+      },
+      "summary": "烏拉圭的牛肉供應鏈從畜牧延伸至屠宰、冷鏈及出口。官方貿易報告將牛肉列為 2025 年最大的出口商品。"
+    }
+  },
+  "USA": {
+    "cases": [
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2026-01-25",
+            "label": "收入",
+            "scope": "NVIDIA 全球集團合併",
+            "source": {
+              "label": "美國證交會：NVIDIA 2026 財年 10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "215938"
+          },
+          {
+            "fiscalEnd": "2026-01-25",
+            "label": "營業利潤",
+            "scope": "NVIDIA 全球集團合併",
+            "source": {
+              "label": "美國證交會：NVIDIA 2026 財年 10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "130387"
+          }
+        ],
+        "name": "NVIDIA",
+        "sources": [
+          {
+            "label": "美國證交會：NVIDIA 2026 財年 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          }
+        ],
+        "summary": "美國晶片設計公司，開發用於圖像及資料中心運算的加速器，並委託供應商生產和封裝。"
+      },
+      {
+        "financials": [
+          {
+            "fiscalEnd": "2025-12-27",
+            "label": "營業收入淨額",
+            "scope": "AMD 全球集團合併",
+            "source": {
+              "label": "美國證交會：AMD 2025 年 10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm"
+            },
+            "status": "已審計",
+            "unit": "百萬美元",
+            "value": "34639"
+          }
+        ],
+        "name": "AMD",
+        "sources": [
+          {
+            "label": "美國證交會：AMD 2025 年報",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm"
+          }
+        ],
+        "summary": "美國晶片設計公司，開發中央處理器和資料中心加速器，由外部晶圓代工等夥伴支援生產。"
+      }
+    ],
+    "industry": {
+      "name": "半導體設計與製造",
+      "sources": [
+        {
+          "label": "美國國家標準與技術研究院：商用晶圓製造設施",
+          "url": "https://www.nist.gov/chips/vision-success-commercial-fabrication-facilities"
+        }
+      ],
+      "summary": "美國的半導體產業涵蓋晶片設計、製造、封裝和測試。設計公司可以委託外部晶圓廠生產，而本地晶圓製造另有設廠投資項目。"
+    }
+  },
+  "VCT": {
+    "cases": [
+      {
+        "name": "East Caribbean Flour Mills",
+        "sources": [
+          {
+            "label": "加勒比磨粉業協會：會員名錄",
+            "url": "https://caribmillers.com/members/"
+          }
+        ],
+        "summary": "聖文森特和格林納丁斯的麵粉製造商，參與加勒比區域磨粉業協會。"
+      }
+    ],
+    "industry": {
+      "name": "麵粉加工",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/VCT/Year/2023/Summary"
+        }
+      ],
+      "stat": {
+        "label": "小麥或混合麥麵粉出口",
+        "period": "2023",
+        "scope": "申報商品出口，HS 110100，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/VCT/Year/2023/Summary"
+        },
+        "unit": "千美元",
+        "value": "10915.93"
+      },
+      "summary": "聖文森特和格林納丁斯的製粉業把小麥磨成麵粉，供食品生產和對外付運。小麥粉是當地出口表所列的大項商品。"
+    }
+  },
+  "VEN": {
+    "cases": [
+      {
+        "name": "Petróleos de Venezuela（PDVSA）",
+        "sources": [
+          {
+            "label": "美國能源資訊署：委內瑞拉能源分析",
+            "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/"
+          }
+        ],
+        "summary": "委內瑞拉國營石油公司參與原油開採、煉製和國內油品供應。"
+      }
+    ],
+    "industry": {
+      "name": "原油與煉油",
+      "sources": [
+        {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/VEN/Year/2013/Summary"
+        },
+        {
+          "label": "美國能源資訊署：委內瑞拉能源分析",
+          "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/"
+        }
+      ],
+      "stat": {
+        "label": "原油出口（歷史值）",
+        "period": "2013",
+        "scope": "申報商品出口，HS 270900，離岸價；可能包括轉口。",
+        "source": {
+          "label": "世界銀行 WITS／聯合國 Comtrade 商品貿易",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/VEN/Year/2013/Summary"
+        },
+        "unit": "千美元",
+        "value": "74850619.35"
+      },
+      "summary": "委內瑞拉長期從事原油開採及煉製。世界銀行整理的貿易表將原油與煉製品分開，其中列出的 2013 年數字可作歷史參考。"
+    }
+  },
+  "VGB": {
+    "cases": [
+      {
+        "name": "Registry of Corporate Affairs",
+        "sources": [
+          {
+            "label": "英屬處女群島金融服務委員會：2024 年年報",
+            "url": "https://www.bvifsc.vg/sites/default/files/annual_report_2024.pdf#page=14"
+          }
+        ],
+        "summary": "金融服務委員會旗下的公司註冊處，負責公司與有限合夥等實體的註冊。"
+      }
+    ],
+    "industry": {
+      "name": "跨境公司與信託服務",
+      "sources": [
+        {
+          "label": "英屬處女群島金融服務委員會：2025 年第四季統計公報",
+          "url": "https://www.bvifsc.vg/sites/default/files/q4_2025_statistical_bulletin_kp.pdf#page=2"
+        }
+      ],
+      "summary": "英屬處女群島的金融服務包括跨境公司註冊、註冊代理、信託及基金管理。金融監管委員會公布新增及存續實體的數量。"
+    }
+  },
+  "VIR": {
+    "cases": [
+      {
+        "name": "U.S. Virgin Islands Department of Tourism",
+        "sources": [
+          {
+            "label": "美屬處女群島旅遊部：2025 年旅遊回顧",
+            "url": "https://www.visitusvi.com/press-release/us-virgin-islands-closes-2025-with-strong-tourism-performance-and-momentum-into-2026/"
+          }
+        ],
+        "summary": "當地旅遊部門推廣三個主要島嶼的旅遊服務，並公布郵輪及航空客流等數字。"
+      }
+    ],
+    "industry": {
+      "name": "郵輪及旅客消費",
+      "sources": [
+        {
+          "label": "美國經濟分析局：美屬處女群島地區生產總值",
+          "url": "https://www.bea.gov/data/gdp/gdp-us-virgin-islands-usvi"
+        }
+      ],
+      "summary": "美屬處女群島的旅遊消費包括經海路和空路抵達的旅客在當地的開支。美國經濟分析局將這些消費納入屬地的服務出口估計。"
+    }
+  },
+  "VUT": {
+    "cases": [
+      {
+        "name": "Vanuatu Tourism Office",
+        "sources": [
+          {
+            "label": "瓦努阿圖旅遊局：機構介紹",
+            "url": "https://www.vanuatu.travel/en/about-us"
+          }
+        ],
+        "summary": "瓦努阿圖旅遊推廣機構向訪客提供住宿和遊覽資訊，並支援當地旅遊業者的市場推廣。"
+      }
+    ],
+    "industry": {
+      "name": "海島旅遊與本地服務",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：瓦努阿圖 2025 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/abstract/journals/002/2025/277/article-A001-en.xml"
+        }
+      ],
+      "summary": "瓦努阿圖的旅遊消費與住宿、餐飲和島際交通相關。國際貨幣基金組織記錄，航空供應受擾時旅遊相關服務業亦受影響。"
+    }
+  },
+  "WSM": {
+    "cases": [
+      {
+        "name": "Samoa Tourism Authority",
+        "sources": [
+          {
+            "label": "薩摩亞旅遊局：官方旅遊平台",
+            "url": "https://www.samoa.travel/"
+          }
+        ],
+        "summary": "薩摩亞旅遊局提供目的地資訊和旅遊產品名錄，協助本地業者接觸海外訪客。"
+      }
+    ],
+    "industry": {
+      "name": "旅遊及島際接待",
+      "sources": [
+        {
+          "label": "國際貨幣基金組織：薩摩亞 2026 年第 IV 條磋商",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/250/article-A001-en.xml"
+        }
+      ],
+      "summary": "薩摩亞的旅客消費支援住宿、餐廳、出遊和交通。國際貨幣基金組織指出，旅遊活動已大致回復至疫情前水平，英聯邦政府首腦會議亦支持了復甦。"
+    }
+  }
+}

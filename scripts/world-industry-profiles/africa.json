@@ -1,0 +1,2194 @@
+{
+  "AGO": {
+    "industry": {
+      "name": "原油與液化天然氣",
+      "summary": "安哥拉的油氣業把原油及液化天然氣輸往海外。兩者是報告所列的大額出口貨品，原油尤其是取得外匯的重要一環。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/AGO/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "32047478.61",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/AGO/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Sonangol",
+        "summary": "安哥拉國營油氣公司，業務涵蓋油氣勘探、生產及其他相關環節。財務欄為集團合併口徑。",
+        "sources": [
+          {
+            "label": "Sonangol 2025 年報發布公告",
+            "url": "https://www.sonangol.co.ao/sonangol-disponibiliza-relatorio-e-contas-2025/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業額",
+            "value": "8347472813401",
+            "unit": "安哥拉寬扎",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Sonangol 集團合併全年業務，涵蓋銷售、服務及其他營業收益。",
+            "status": "已審計",
+            "source": {
+              "label": "Sonangol 2025 年報－合併損益表",
+              "url": "https://www.sonangol.co.ao/wp-content/uploads/2026/05/Relatorio-Anual-e-Contas-2025.pdf"
+            }
+          },
+          {
+            "label": "淨利潤",
+            "value": "862387982473",
+            "unit": "安哥拉寬扎",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Sonangol 集團合併全年淨利潤。",
+            "status": "已審計",
+            "source": {
+              "label": "Sonangol 2025 年報－合併損益表",
+              "url": "https://www.sonangol.co.ao/wp-content/uploads/2026/05/Relatorio-Anual-e-Contas-2025.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "BDI": {
+    "industry": {
+      "name": "咖啡與茶葉",
+      "summary": "咖啡和茶葉把布隆迪的農業連到國際市場。綠咖啡豆和紅茶均列入主要出口品，可由農戶生產再經分級或初加工出口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BDI/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未烘焙、未脫咖啡因咖啡出口額",
+        "value": "41090.59",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BDI/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "布隆迪咖啡發展辦事處（ODECA）",
+        "summary": "公共機構管理部分咖啡清洗站，為農戶提供技術支援，並參與咖啡市場規管。",
+        "sources": [
+          {
+            "label": "世界銀行《布隆迪景觀復修項目》咖啡機構附錄",
+            "url": "https://documents1.worldbank.org/curated/en/281481621991064974/pdf/Burundi-Landscape-Restoration-and-Resilience-Project-Additional-Financing.pdf#page=92"
+          }
+        ]
+      }
+    ]
+  },
+  "BEN": {
+    "industry": {
+      "name": "棉花與初級加工",
+      "summary": "貝寧的棉花供應鏈由農戶種植連到軋棉、打包及出口。未梳棉花是報告所列出口值最高的商品，提供紡織業上游原料。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BEN/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未梳棉花出口額",
+        "value": "504688.93",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BEN/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Benin Textile S.A.（B-Tex）",
+        "summary": "在貝寧的 Glo-Djigbé 工業區加工本地棉花，生產紗線和家用紡織品。",
+        "sources": [
+          {
+            "label": "Glo-Djigbé 工業區－Benin Textile S.A.",
+            "url": "https://gdiz-benin.com/official-launch-of-susu-a-collective-achievement-by-benin-textile-s-a-btex/"
+          }
+        ]
+      }
+    ]
+  },
+  "BFA": {
+    "industry": {
+      "name": "金礦開採",
+      "summary": "黃金在布基納法索的商品出口中佔重要位置。礦石經開採和初步處理後出售，半製成非貨幣黃金是報告所列最大的出口貨品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BFA/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "其他半製成非貨幣黃金出口額",
+        "value": "3511226.92",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BFA/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Endeavour Mining",
+        "summary": "旗下 Houndé 金礦位於布基納法索，為公司在西非營運的礦場之一。",
+        "sources": [
+          {
+            "label": "Endeavour Mining－Houndé 金礦",
+            "url": "https://www.endeavourmining.com/our-portfolio/hounde-mine/"
+          }
+        ]
+      }
+    ]
+  },
+  "BWA": {
+    "industry": {
+      "name": "天然鑽石開採與交易",
+      "summary": "博茨瓦納的鑽石供應鏈涵蓋採礦、分類和交易。未加工或簡單加工的非工業鑽石在報告的商品出口中金額最高。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BWA/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未加工或簡單加工非工業鑽石出口額",
+        "value": "3174419.93",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/BWA/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Debswana",
+        "summary": "博茨瓦納政府與戴比爾斯的合營公司，在當地營運 Jwaneng 及 Orapa 等鑽石礦。",
+        "sources": [
+          {
+            "label": "Debswana－鑽石礦場",
+            "url": "https://www.debswana.com/operations/"
+          }
+        ]
+      },
+      {
+        "name": "戴比爾斯（De Beers Group）",
+        "summary": "透過 Debswana 參與博茨瓦納採礦，亦參與當地所產毛鑽的銷售。",
+        "sources": [
+          {
+            "label": "戴比爾斯－與博茨瓦納的合作",
+            "url": "https://www.debeersgroup.com/about-us/case-studies/2025/strengthening-our-partnership-with-botswana"
+          }
+        ]
+      }
+    ]
+  },
+  "CAF": {
+    "industry": {
+      "name": "黃金與鑽石",
+      "summary": "中非共和國的礦產出口涵蓋黃金和鑽石。兩種貨品在同一貿易報告均列主要出口，其中未鍛造非貨幣黃金的申報值較高。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CAF/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未鍛造非貨幣黃金出口額",
+        "value": "72350.64",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CAF/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "非洲黃金採礦合作社（Coopérative Minière AFRICA GOLD）",
+        "summary": "該合作社列於中非共和國 EITI 公布的歷史礦業登記，所列礦種包括黃金及鑽石。",
+        "sources": [
+          {
+            "label": "中非共和國 EITI 2021 年報告－礦業登記",
+            "url": "https://eiti.org/sites/default/files/2024-03/Raport%20ITIE%20RCA%202021_Annexes%201.pdf#page=3"
+          }
+        ]
+      }
+    ]
+  },
+  "CIV": {
+    "industry": {
+      "name": "可可種植與加工",
+      "summary": "科特迪瓦向全球朱古力供應鏈提供可可豆。貿易報告顯示，可可豆在其出口貨品中排首位，本地可可初加工亦可把豆磨成可可漿。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CIV/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "可可豆出口額",
+        "value": "3327971.86",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CIV/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Barry Callebaut",
+        "summary": "集團透過 Société Africaine de Cacao（SACO）在阿比讓加工可可。財務數字涵蓋集團全球業務。",
+        "sources": [
+          {
+            "label": "Barry Callebaut－阿比讓可可加工廠",
+            "url": "https://www.barry-callebaut.com/en-IL/about-us/media/news-stories/barry-callebaut-expands-its-cocoa-processing-capacities-cote-divoire"
+          }
+        ],
+        "financials": [
+          {
+            "label": "銷售收入",
+            "value": "12189572",
+            "unit": "千瑞士法郎",
+            "fiscalEnd": "2026-08-31",
+            "scope": "集團全球合併；上年同期銷售收入曾重列。",
+            "status": "已審計",
+            "source": {
+              "label": "Barry Callebaut 2025／26 年報",
+              "url": "https://www.barry-callebaut.com/system/files/2026-11/Barry-Callebaut-Group-Full-Year-Results-Fiscal-Year%202025-26_Report_2.pdf"
+            }
+          },
+          {
+            "label": "營業利潤",
+            "value": "541015",
+            "unit": "千瑞士法郎",
+            "fiscalEnd": "2026-08-31",
+            "scope": "集團全球合併 EBIT。",
+            "status": "已審計",
+            "source": {
+              "label": "Barry Callebaut 2025／26 年報",
+              "url": "https://www.barry-callebaut.com/system/files/2026-11/Barry-Callebaut-Group-Full-Year-Results-Fiscal-Year%202025-26_Report_2.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "name": "科特迪瓦咖啡及可可委員會",
+        "summary": "該公共機構協助監管及協調咖啡與可可供應鏈，工作包括改善生產及包裝品質。",
+        "sources": [
+          {
+            "label": "咖啡及可可委員會－法定職能",
+            "url": "https://conseilcafecacao.ci/index.php?id=111&option=com_content&view=article"
+          }
+        ]
+      }
+    ]
+  },
+  "CMR": {
+    "industry": {
+      "name": "石油與天然氣",
+      "summary": "喀麥隆的能源出口既有原油，也有液化天然氣。兩者均列報告的主要貨品，反映該國油氣供應鏈涵蓋不同出口產品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/CMR/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "全國原油產量",
+        "value": "19.374",
+        "unit": "百萬桶",
+        "period": "2025",
+        "scope": "喀麥隆國家油氣公司所列全國原油產量。",
+        "source": {
+          "label": "SNH－2025 年油氣主要數字",
+          "url": "https://www.snh.cm/en/key-figures-from-1st-january-to-31st-december-2025/"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "喀麥隆國家油氣公司（SNH）",
+        "summary": "喀麥隆國營油氣公司參與當地油氣產業，並公布全國原油產量等行業數據。",
+        "sources": [
+          {
+            "label": "SNH－2025 年油氣主要數字",
+            "url": "https://www.snh.cm/en/key-figures-from-1st-january-to-31st-december-2025/"
+          }
+        ]
+      }
+    ]
+  },
+  "COD": {
+    "industry": {
+      "name": "銅與鈷開採",
+      "summary": "剛果民主共和國的礦業出口與銅、鈷供應密切相關。銅用於電力設備和電線，鈷則是部分鋰電池所用的金屬。採掘業透明度報告分列兩種礦產的生產量。",
+      "sources": [
+        {
+          "label": "剛果民主共和國 EITI《2023 年報告》表 10",
+          "url": "https://eiti.org/sites/default/files/Rapport%20final%20ITIE%20RDC%202023%20-%2031-12-2025%20%28Signe%CC%81%29.pdf#page=18"
+        }
+      ],
+      "stat": {
+        "label": "鈷產量",
+        "value": "139838",
+        "unit": "公噸",
+        "period": "2023",
+        "scope": "EITI 採用剛果中央銀行發布的全國產量。",
+        "source": {
+          "label": "剛果民主共和國 EITI《2023 年報告》表 10",
+          "url": "https://eiti.org/sites/default/files/Rapport%20final%20ITIE%20RDC%202023%20-%2031-12-2025%20%28Signe%CC%81%29.pdf#page=18"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "洛陽鉬業（CMOC）",
+        "summary": "透過 Tenke Fungurume Mining 和 Kisanfu Mining 在剛果民主共和國營運銅鈷礦。",
+        "sources": [
+          {
+            "label": "洛陽鉬業－剛果民主共和國銅鈷業務",
+            "url": "https://www.cmoc.com/html/Business/Congo-Cu-Co/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "剛果銅鈷業務收入",
+            "value": "61.3",
+            "unit": "十億人民幣",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司業務頁所列當地業務收入約數，範圍為其剛果銅鈷業務。",
+            "status": "公司披露",
+            "source": {
+              "label": "CMOC－剛果銅鈷業務",
+              "url": "https://en.cmoc.com/html/Business/Congo-Cu-Co//"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "COG": {
+    "industry": {
+      "name": "原油開採",
+      "summary": "剛果共和國的油氣業主要透過原油銷售連到全球市場。原油在報告所列的貨品出口當中金額最大，因此油價會影響出口收入。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/COG/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "7967679.15",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/COG/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "TotalEnergies EP Congo",
+        "summary": "TotalEnergies 在剛果共和國的附屬公司參與當地的石油生產，營運包括海上 Moho 油田。",
+        "sources": [
+          {
+            "label": "TotalEnergies 2025 年登記文件－剛果共和國業務",
+            "url": "https://prd-backoffice.totalenergies.com/sites/g/files/nytnzq121/files/mini-site/totalenergies_document-enregistrement-universel-2025_2026_fr.zip-extract/index.html"
+          }
+        ]
+      }
+    ]
+  },
+  "COM": {
+    "industry": {
+      "name": "丁香與依蘭香料",
+      "summary": "科摩羅的香料供應鏈包括丁香、香草和依蘭精油。世界銀行根據當地中央銀行資料整理的報告把丁香列為三者中金額最大的貨品出口。",
+      "sources": [
+        {
+          "label": "世界銀行《科摩羅經濟更新 2025》圖 1.17",
+          "url": "https://documents1.worldbank.org/curated/en/099061925155528245/pdf/P509150-e806e3da-7c7d-46e7-afb8-6709c5695f98.pdf#page=26"
+        }
+      ],
+      "stat": {
+        "label": "丁香佔貨品出口額比例",
+        "value": "61.4",
+        "unit": "%",
+        "period": "2024",
+        "scope": "按世界銀行引用的科摩羅中央銀行資料及其估算。",
+        "source": {
+          "label": "世界銀行《科摩羅經濟更新 2025》圖 1.17",
+          "url": "https://documents1.worldbank.org/curated/en/099061925155528245/pdf/P509150-e806e3da-7c7d-46e7-afb8-6709c5695f98.pdf#page=26"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Biolandes HEC",
+        "summary": "在科摩羅蒸餾依蘭花並出售精油，連接種植端與香料原料市場。",
+        "sources": [
+          {
+            "label": "Biolandes－科摩羅依蘭精油業務",
+            "url": "https://biolandes.com/biolandes-hec-aux-comores/"
+          }
+        ]
+      }
+    ]
+  },
+  "CPV": {
+    "industry": {
+      "name": "海島旅遊與接待服務",
+      "summary": "佛得角的國際旅遊帶動住宿、餐飲與運輸。世界銀行指出，旅遊活動集中於薩爾島及博阿維斯塔島，改善島際交通有助更多地方接觸遊客市場。",
+      "sources": [
+        {
+          "label": "世界銀行《佛得角經濟更新 2026》",
+          "url": "https://www.worldbank.org/en/country/caboverde/publication/cabo-verde-2026-economic-update-inter-island-connectivity-for-inclusive-growth"
+        }
+      ],
+      "stat": {
+        "label": "服務出口佔 GDP",
+        "value": "30.5",
+        "unit": "%",
+        "period": "2025",
+        "scope": "所有服務出口比重，當中包括旅遊及其他服務。",
+        "source": {
+          "label": "世界銀行《佛得角經濟更新 2026》",
+          "url": "https://www.worldbank.org/en/country/caboverde/publication/cabo-verde-2026-economic-update-inter-island-connectivity-for-inclusive-growth"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "VINCI Airports",
+        "summary": "參與佛得角機場營運，包括遊客經常使用的薩爾島及博阿維斯塔島機場。",
+        "sources": [
+          {
+            "label": "VINCI Airports－佛得角機場網絡",
+            "url": "https://vinci-airports.com/en/our-airports/cabo-verde/"
+          }
+        ]
+      }
+    ]
+  },
+  "DJI": {
+    "industry": {
+      "name": "港口物流與轉運",
+      "summary": "吉布提港口為鄰國埃塞俄比亞提供海運出入口。多用途港口與吉布提至阿迪斯阿貝巴鐵路把海運和內陸運輸接起來，形成港口物流產業。",
+      "sources": [
+        {
+          "label": "IMF《吉布提 2025 年第四條磋商》債務可持續性分析",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2025/276/article-A003-en.xml"
+        }
+      ],
+      "stat": {
+        "label": "兩個港口的糧食筒倉容量",
+        "value": "315000",
+        "unit": "公噸",
+        "period": "2025 年 7 月",
+        "scope": "多哈雷多用途港及吉布提舊港 10 個筒倉的合計儲存容量。",
+        "source": {
+          "label": "吉布提港口與自貿區管理局－港口糧食運輸及儲存",
+          "url": "https://dpfza.gov.dj/clarification-regarding-world-bank-report-transport-connectivity-food-security-africa"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "吉布提港口與自貿區管理局（DPFZA）",
+        "summary": "公共機構管理吉布提的港口及自貿區發展。多哈雷多用途港可直接接駁吉布提至阿迪斯阿貝巴鐵路。",
+        "sources": [
+          {
+            "label": "DPFZA－多哈雷多用途港",
+            "url": "https://www.dpfza.gov.dj/facilities/DMP"
+          }
+        ]
+      }
+    ]
+  },
+  "DZA": {
+    "industry": {
+      "name": "天然氣管道及液化出口",
+      "summary": "阿爾及利亞開採天然氣供本地使用及出口，對外可經管道或把天然氣液化後海運。阿爾澤和斯基克達的液化設施是出口設備的一部分。",
+      "sources": [
+        {
+          "label": "美國能源資訊署《阿爾及利亞能源分析》",
+          "url": "https://www.eia.gov/international/analysis/country/DZA/"
+        }
+      ],
+      "stat": {
+        "label": "天然氣出口量",
+        "value": "1.9",
+        "unit": "萬億立方呎",
+        "period": "2023",
+        "scope": "能源資訊署引用能源研究所的約數，含各出口方式。",
+        "source": {
+          "label": "美國能源資訊署《阿爾及利亞能源分析》",
+          "url": "https://www.eia.gov/international/analysis/country/DZA/"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Sonatrach",
+        "summary": "國營能源集團參與天然氣生產、加工和出口。阿爾及利亞的阿爾澤、斯基克達液化設施由該公司營運。",
+        "sources": [
+          {
+            "label": "美國能源資訊署－Sonatrach 液化設施",
+            "url": "https://www.eia.gov/international/analysis/country/DZA/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業額",
+            "value": "8641700",
+            "unit": "百萬阿爾及利亞第納爾",
+            "fiscalEnd": "2024-12-31",
+            "scope": "Sonatrach 集團合併全年營業額。",
+            "status": "年報披露",
+            "source": {
+              "label": "Sonatrach《2024 年報》合併結果分析",
+              "url": "https://sonatrach.com/wp-content/uploads/2025/12/RAPPORT-ANNUEL-2024.pdf#page=89"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "EGY": {
+    "industry": {
+      "name": "蘇伊士運河通航及服務",
+      "summary": "蘇伊士運河連接地中海與紅海。船舶通航繳付的費用為埃及帶來外匯，紅海航線改道亦可透過船流量影響運河收入。",
+      "sources": [
+        {
+          "label": "世界銀行《埃及宏觀監察》運河航運及外匯分析",
+          "url": "https://documents1.worldbank.org/curated/en/099512010212511652/pdf/IDU-c7ecb32a-739c-470a-a12c-717fa5470600.pdf#page=36"
+        }
+      ],
+      "stat": {
+        "label": "運河通航船舶數量",
+        "value": "12758",
+        "unit": "艘次",
+        "period": "2025",
+        "scope": "管理局統計全年通過運河的船舶次數。",
+        "source": {
+          "label": "蘇伊士運河管理局《通航統計年報 2025》",
+          "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2025.pdf#page=3"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "蘇伊士運河管理局",
+        "summary": "公共機構負責運河通航管理，並發布來往船舶、淨噸位和貨運量的統計。",
+        "sources": [
+          {
+            "label": "蘇伊士運河管理局《通航統計年報 2025》",
+            "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2025.pdf#page=3"
+          }
+        ]
+      }
+    ]
+  },
+  "ERI": {
+    "industry": {
+      "name": "金屬採礦",
+      "summary": "厄立特里亞依賴鋅、銅和黃金出口取得外匯。世界銀行的國別展望指出，礦產品集中使出口收益容易受全球金屬價格波動影響。",
+      "sources": [
+        {
+          "label": "世界銀行《厄立特里亞宏觀貧窮展望》2026 年 4 月",
+          "url": "https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-eri.pdf#page=1"
+        }
+      ],
+      "stat": {
+        "label": "Bisha 礦場鋅產量",
+        "value": "83077",
+        "unit": "公噸",
+        "period": "2025",
+        "scope": "紫金礦業公布的單一礦場產量，按整個礦場計，未按公司持股比例調整。",
+        "source": {
+          "label": "紫金礦業 2025 年業績－主要鉛鋅礦山",
+          "url": "https://www.zijinmining.com/investor/2025-newyeji.htm"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "紫金礦業（Bisha 鋅銅礦）",
+        "summary": "在厄立特里亞參與營運 Bisha 鋅銅礦。以下財務數字涵蓋集團全球業務。",
+        "sources": [
+          {
+            "label": "紫金礦業－Bisha 鋅銅礦",
+            "url": "https://www.zijinmining.com/global/program-detail-71760.htm"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業收入",
+            "value": "349.079",
+            "unit": "十億人民幣",
+            "fiscalEnd": "2025-12-31",
+            "scope": "紫金礦業全球合併口徑，含厄立特里亞及其他市場。",
+            "status": "全年業績披露",
+            "source": {
+              "label": "紫金礦業 2025 年度業績公告",
+              "url": "https://www.zijinmining.com/upload/file/2026/03/22/1e8efd3e90ea41cea078a8051f901277.pdf#page=1"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ETH": {
+    "industry": {
+      "name": "咖啡種植與出口",
+      "summary": "埃塞俄比亞以未烘焙咖啡豆接入國際烘焙及零售市場。這類咖啡豆在報告所列出口貨品中金額最高，反映農產初加工及出口的重要性。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ETH/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未烘焙、未脫咖啡因咖啡出口額",
+        "value": "1218808.32",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ETH/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "埃塞俄比亞咖啡及茶葉管理局（ECTA）",
+        "summary": "公共機構監管咖啡和茶葉出口，參與生產商、合作社及出口商的協調。",
+        "sources": [
+          {
+            "label": "埃塞俄比亞政府－貿易及出口聯絡",
+            "url": "https://ethiopia.gov.et/pathways/trade"
+          }
+        ]
+      }
+    ]
+  },
+  "GAB": {
+    "industry": {
+      "name": "錳礦開採",
+      "summary": "加蓬把錳礦石及精礦供應給海外市場。錳是煉鋼及製造某些合金所用的原料，相關礦產在報告所列出口額中僅次於原油。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GAB/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "指定錳礦及精礦類別出口額",
+        "value": "2952879.57",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GAB/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Eramet（Comilog 及 Setrag）",
+        "summary": "法國集團透過 Comilog 在莫安達開採錳礦，並透過 Setrag 參與運輸。",
+        "sources": [
+          {
+            "label": "Eramet－錳業務",
+            "url": "https://www.eramet.com/en/activities/products/manganese/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "錳礦業務營業額",
+            "value": "1009",
+            "unit": "百萬歐元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Eramet 錳礦業務的對外銷售，含 72 百萬歐元其他 Setrag 運輸營業額；屬企業分部。",
+            "status": "年報披露",
+            "source": {
+              "label": "Eramet 2025 登記文件－錳業務財務",
+              "url": "https://www.eramet.com/wp-content/uploads/2026/04/2026-Eramet-URD-2025-EN.pdf#page=50"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "GHA": {
+    "industry": {
+      "name": "可可豆與可可加工",
+      "summary": "加納同時輸出可可豆和可可漿。由豆到漿的加工把本地供應鏈由農場延伸至食品原料製造，也令可可貿易有不同產品形態。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GHA/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "可可豆出口額",
+        "value": "1107355.82",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/GHA/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "加納可可委員會（COCOBOD）",
+        "summary": "公共機構參與加納可可的品質管制、收購、市場推廣及出口。",
+        "sources": [
+          {
+            "label": "COCOBOD－法定職能",
+            "url": "https://cocobod.gh/objectives-of-board"
+          }
+        ]
+      }
+    ]
+  },
+  "GIN": {
+    "industry": {
+      "name": "鋁土礦開採",
+      "summary": "幾內亞為全球鋁供應鏈提供上游鋁土礦。世界銀行指，鋁土礦增產是該國經濟增長的推動力之一，礦產投資也帶動對運輸和基建的需求。",
+      "sources": [
+        {
+          "label": "世界銀行《幾內亞經濟更新 2026》",
+          "url": "https://www.worldbank.org/en/country/guinea/publication/guinea-economic-update-2026-beyond-mining-turning-resource-wealth-into-private-sector-growth-and-job-creation"
+        }
+      ],
+      "stat": {
+        "label": "鋁土礦出口量按年變動",
+        "value": "31",
+        "unit": "%",
+        "period": "2025 年上半年",
+        "scope": "世界銀行列出的幾內亞全國鋁土礦出口量同比增幅。",
+        "source": {
+          "label": "世界銀行《幾內亞經濟概況》",
+          "url": "https://www.worldbank.org/ext/en/country/guinea"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "幾內亞鋁土礦公司（CBG）",
+        "summary": "在幾內亞西北部桑加雷迪開採鋁土礦，經鐵路把礦石運往卡姆薩爾港口。",
+        "sources": [
+          {
+            "label": "Rio Tinto－桑加雷迪鋁土礦",
+            "url": "https://www.riotinto.com/en/operations/africa/cbg"
+          },
+          {
+            "label": "Rio Tinto 2024 年報－礦場連接及港口",
+            "url": "https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2024-annual-report.pdf?rev=af45e9c438764f07ab7944c263ca3615#page=316"
+          }
+        ]
+      }
+    ]
+  },
+  "GMB": {
+    "industry": {
+      "name": "海岸旅遊",
+      "summary": "岡比亞的旅遊活動集中在班珠爾附近海岸，為住宿、餐飲和相關服務帶來需求。世界銀行的報告指出，讓旅遊業向本地採購，可增加農戶和其他供應商參與。",
+      "sources": [
+        {
+          "label": "世界銀行《岡比亞循環經濟診斷》",
+          "url": "https://www.worldbank.org/en/country/gambia/publication/the-gambia-circular-economy-diagnostic"
+        }
+      ],
+      "stat": {
+        "label": "旅客抵境人次",
+        "value": "233113",
+        "unit": "人次",
+        "period": "2025",
+        "scope": "世界銀行經濟更新列出的訪客抵境人次。",
+        "source": {
+          "label": "世界銀行《岡比亞經濟更新 2026》",
+          "url": "https://thedocs.worldbank.org/en/doc/44da8681b95e45877a410fd5c6b80212-0360012026/the-gambia-economic-update-learning-without-earning-women-s-educational-gains-and-labor-market-constraints-in-the-gambia"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "岡比亞旅遊局",
+        "summary": "按當地法律負責協調、管理及推廣旅遊，是旅客市場及服務供應商的公共機構。",
+        "sources": [
+          {
+            "label": "岡比亞《旅遊局法》",
+            "url": "https://visitthegambia.com/wp-content/uploads/2017/08/Gambia-Tourism-Board-Act.pdf#page=4"
+          }
+        ]
+      }
+    ]
+  },
+  "GNB": {
+    "industry": {
+      "name": "原腰果種植與出口",
+      "summary": "畿內亞比紹的農戶種植腰果，再經收購和港口外銷。經濟仍集中於原腰果出口，收成、農場收購價和外銷物流都會影響農村收入。",
+      "sources": [
+        {
+          "label": "世界銀行《畿內亞比紹經濟更新 2026》",
+          "url": "https://www.worldbank.org/en/news/feature/2026/06/24/guinea-bissau-2026-economic-update-pathways-for-unlocking-productivity-led-private-sector-growth"
+        }
+      ],
+      "stat": {
+        "label": "腰果出口量",
+        "value": "167500",
+        "unit": "公噸",
+        "period": "2024",
+        "scope": "世界銀行 2025 年更新所列實際出口量。",
+        "source": {
+          "label": "世界銀行《畿內亞比紹經濟更新 2025》",
+          "url": "https://documents1.worldbank.org/curated/en/099060525185042700/pdf/P507238-8180ac89-cbea-4130-907f-3c6c0cb675f6.pdf#page=12"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "畿內亞比紹國家腰果局（ANCA）",
+        "summary": "公共機構參與規管腰果產業。世界貿易組織貿易政策審議記載該局為腰果出口提供品質認證。",
+        "sources": [
+          {
+            "label": "世界貿易組織－畿內亞比紹貿易政策審議",
+            "url": "https://www.wto.org/french/tratop_f/tpr_f/s362-04_f.pdf#page=24"
+          }
+        ]
+      }
+    ]
+  },
+  "GNQ": {
+    "industry": {
+      "name": "油氣開採與天然氣液化",
+      "summary": "赤道幾內亞的油氣供應鏈包含原油及液化天然氣等產品。國際貨幣基金組織指出，產量和價格波動會影響政府收入及外貿，氣體相關產品的產量亦會因年份而異。",
+      "sources": [
+        {
+          "label": "IMF《赤道幾內亞 2026 年第三次監察報告》",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2026/028/article-A001-en.xml"
+        }
+      ],
+      "stat": {
+        "label": "油氣產量按年變動",
+        "value": "-14",
+        "unit": "%",
+        "period": "2025 年首三季",
+        "scope": "以油當量比較上年同期產量。",
+        "source": {
+          "label": "IMF 國別報告 26/028，第 3 段",
+          "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1gnqea2026001-source-pdf.pdf#page=8"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "ConocoPhillips",
+        "summary": "參與赤道幾內亞海上 Alba 氣田，並持有當地的液化天然氣項目股權。",
+        "sources": [
+          {
+            "label": "ConocoPhillips－赤道幾內亞液化天然氣業務",
+            "url": "https://globallng.conocophillips.com/equatorial-guinealng/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "銷售及其他營業收入",
+            "value": "58944",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "ConocoPhillips 全球合併數字，涵蓋其他國家業務。",
+            "status": "已審計",
+            "source": {
+              "label": "ConocoPhillips 2025 年報－按產品分類銷售及其他營業收入",
+              "url": "https://static.conocophillips.com/files/resources/2025-conocophillips-annual-report.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "KEN": {
+    "industry": {
+      "name": "茶葉種植與加工",
+      "summary": "肯尼亞的茶業將鮮葉加工成可長途運輸的成品茶。紅茶及部分發酵茶是貿易報告所列出口額最高的貨品，也與咖啡和切花同屬其農產出口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KEN/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "紅茶及部分發酵茶出口額",
+        "value": "1300348.98",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/KEN/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "肯尼亞茶葉發展機構（KTDA）",
+        "summary": "為供應鮮葉的小農提供支援，並管理茶葉加工廠，連接種植與加工。",
+        "sources": [
+          {
+            "label": "KTDA－職能及小農與加工廠",
+            "url": "https://ktdateas.com/faqs/"
+          }
+        ]
+      }
+    ]
+  },
+  "LBR": {
+    "industry": {
+      "name": "天然橡膠",
+      "summary": "利比里亞出口天然橡膠初級製品。不同規格的橡膠均見於主要出口貨品，可供輪胎等下游工業使用。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LBR/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "初級形態技術分類天然橡膠出口額",
+        "value": "61058.68",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/LBR/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Firestone Liberia",
+        "summary": "普利司通屬下公司在利比里亞種植及加工天然橡膠，原料可用於製造輪胎。",
+        "sources": [
+          {
+            "label": "普利司通美洲－業務組合",
+            "url": "https://www.bridgestoneamericas.com/content/bscorpcomm-sites/americas/en/brands-and-products/businesses.html"
+          }
+        ]
+      }
+    ]
+  },
+  "LBY": {
+    "industry": {
+      "name": "原油與天然氣",
+      "summary": "利比亞的原油與天然氣出口收入是政府收入和對外交易的重要來源。美國能源資訊署指出，原油產量過往曾因停產、維修及其他供應中斷而大幅波動。",
+      "sources": [
+        {
+          "label": "美國能源資訊署《利比亞能源分析》",
+          "url": "https://www.eia.gov/international/analysis/country/LBY"
+        }
+      ],
+      "stat": {
+        "label": "原油與天然氣出口收入佔商品出口總值",
+        "value": "93",
+        "unit": "%",
+        "period": "2023",
+        "scope": "能源資訊署估算。",
+        "source": {
+          "label": "美國能源資訊署《利比亞能源分析》",
+          "url": "https://www.eia.gov/international/analysis/country/LBY"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "利比亞國家石油公司（NOC）",
+        "summary": "國有石油公司，透過附屬公司和合資項目參與油氣生產及開發。",
+        "sources": [
+          {
+            "label": "美國能源資訊署－利比亞能源分析",
+            "url": "https://www.eia.gov/international/analysis/country/LBY"
+          }
+        ]
+      }
+    ]
+  },
+  "LSO": {
+    "industry": {
+      "name": "紡織及服裝製造",
+      "summary": "萊索托的出口服裝工廠提供裁剪、縫製和整理服務，為本地製造業帶來職位。世界銀行的行業研究指出，主要客戶市場包括美國和南非。",
+      "sources": [
+        {
+          "label": "世界銀行《萊索托紡織及服裝市場》",
+          "url": "https://documents1.worldbank.org/curated/en/099060723024025328/pdf/P17185506ad3cd0a0a2cb08cb9a95e6833.pdf#page=36"
+        }
+      ],
+      "stat": {
+        "label": "針織或鉤織服裝及配件出口額",
+        "value": "171375.99",
+        "unit": "千美元",
+        "period": "2024",
+        "scope": "HS 61 章分類，只涵蓋針織或鉤織產品。",
+        "source": {
+          "label": "世界銀行 WITS《萊索托 HS 61 出口》",
+          "url": "https://wits.worldbank.org/trade/comtrade/en/country/LSO/year/2024/tradeflow/Exports/partner/ALL/product/61"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "年興紡織（Nien Hsing）",
+        "summary": "世界銀行的項目報告將年興列為萊索托服裝供應鏈參與者之一。較早的貿易研究亦記錄其在當地製造牛仔服裝。",
+        "sources": [
+          {
+            "label": "世界銀行－萊索托紡織業項目報告",
+            "url": "https://documents1.worldbank.org/curated/en/099062524162010071/pdf/P175783-54e3a477-e84a-4f63-8006-b422c17a4a86.pdf#page=13"
+          },
+          {
+            "label": "世界銀行－南部非洲貿易及服裝供應鏈研究",
+            "url": "https://documents1.worldbank.org/curated/en/336441468010496938/pdf/399940AFR0Text1ver0P09838301PUBLIC1.pdf#page=72"
+          }
+        ]
+      }
+    ]
+  },
+  "MAR": {
+    "industry": {
+      "name": "汽車裝嵌與零部件",
+      "summary": "摩洛哥的汽車業出口整車，也加工和出口車用線束。兩類貨品在貿易報告中均居前列，呈現裝嵌與零部件並存的供應鏈。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MAR/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "指定活塞引擎汽車類別出口額",
+        "value": "4255391.56",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MAR/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "雷諾集團（Renault Group）",
+        "summary": "透過丹吉爾及卡薩布蘭卡 SOMACA 工廠在摩洛哥裝嵌整車，供本地及出口市場。",
+        "sources": [
+          {
+            "label": "雷諾集團－丹吉爾工廠及供應鏈",
+            "url": "https://www.renaultgroup.com/en/magazine/our-group-news/tangier-factory-the-industrial-and-logistics-hub-where-everything-comes-together/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業額",
+            "value": "57922",
+            "unit": "百萬歐元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "雷諾集團全球合併，涵蓋摩洛哥及其他市場。",
+            "status": "正式財務報告",
+            "source": {
+              "label": "雷諾 2025 全年業績報告－合併損益表",
+              "url": "https://events.renaultgroup.com/app/uploads/sites/7/2026/02/RG_2025_FY_Results_Financial-Report_FR.pdf#page=20"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MDG": {
+    "industry": {
+      "name": "香草與丁香",
+      "summary": "馬達加斯加把香草及丁香供應給烘焙、食品和香料市場。兩種香料均列報告的主要出口貨品，提供礦產品以外的農業出口來源。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MDG/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "香草出口額",
+        "value": "271656.52",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MDG/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Symrise",
+        "summary": "在馬達加斯加向本地農戶採購香草，並加工為食品及香料業使用的萃取物。",
+        "sources": [
+          {
+            "label": "Symrise－馬達加斯加香草供應鏈",
+            "url": "https://www.symrise.com/our-stories/as-holistically-as-possible/"
+          }
+        ],
+        "financials": [
+          {
+            "label": "銷售額",
+            "value": "4929",
+            "unit": "百萬歐元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Symrise 集團全球合併；年報摘要四捨五入值。",
+            "status": "年報披露",
+            "source": {
+              "label": "Symrise 2025 年報－集團主要數字",
+              "url": "https://www.symrise.com/corporatereport/2025/downloads/Symrise_Unternehmensbericht_25_EN_interaktiv_geschuetzt.pdf#page=2"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MLI": {
+    "industry": {
+      "name": "金礦開採",
+      "summary": "馬里的出口仍以黃金為主，礦業產量會影響整體經濟表現。世界銀行指出，2025 年金產量較上年下降。",
+      "sources": [
+        {
+          "label": "世界銀行《馬里宏觀貧窮展望》2026 年 4 月",
+          "url": "https://thedocs.worldbank.org/en/doc/77351105a334213c64122e44c2efe523-0500072021/related/mpo-sm26.pdf#page=264"
+        }
+      ],
+      "stat": {
+        "label": "黃金產量",
+        "value": "47",
+        "unit": "公噸",
+        "period": "2025",
+        "scope": "世界銀行國別展望列出的約數。",
+        "source": {
+          "label": "世界銀行《馬里宏觀貧窮展望》2026 年 4 月",
+          "url": "https://thedocs.worldbank.org/en/doc/77351105a334213c64122e44c2efe523-0500072021/related/mpo-sm26.pdf#page=264"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Resolute Mining（Syama 金礦）",
+        "summary": "公司在馬里營運 Syama 金礦，並在合併年報附註中分列該業務的損益。",
+        "sources": [
+          {
+            "label": "Resolute Mining 2025 年報－Syama",
+            "url": "https://www.rml.com.au/wp-content/uploads/2026/03/Resolute-2025-Annual-Report.pdf#page=7"
+          }
+        ],
+        "financials": [
+          {
+            "label": "Syama 金銀銷售收入",
+            "value": "539.1",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "年報附註 A.1 的 Syama 業務分部。",
+            "status": "已審計",
+            "source": {
+              "label": "Resolute Mining 2025 年報－附註 A.1",
+              "url": "https://www.rml.com.au/wp-content/uploads/2026/03/Resolute-2025-Annual-Report.pdf"
+            }
+          },
+          {
+            "label": "Syama 業務營運毛利",
+            "value": "154.9",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "年報附註 A.1 的 Syama 分部營運毛利，計入折舊、攤銷及權利金。",
+            "status": "已審計",
+            "source": {
+              "label": "Resolute Mining 2025 年報－附註 A.1",
+              "url": "https://www.rml.com.au/wp-content/uploads/2026/03/Resolute-2025-Annual-Report.pdf"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MOZ": {
+    "industry": {
+      "name": "天然氣液化與出口",
+      "summary": "莫桑比克的能源出口包括液化天然氣。把天然氣冷卻成液體有助海運，液化天然氣與煤均見於主要出口貨品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MOZ/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "液化天然氣出口額",
+        "value": "1657942.00",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MOZ/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Eni",
+        "summary": "在莫桑比克海上 Coral South 項目擔任獲委託營運方，採用浮動平台把天然氣液化並出口。",
+        "sources": [
+          {
+            "label": "Eni－Coral South 項目",
+            "url": "https://www.eni.com/en-IT/actions/global-activities/mozambique/coral-south.html"
+          }
+        ]
+      }
+    ]
+  },
+  "MRT": {
+    "industry": {
+      "name": "鐵礦採掘與出口",
+      "summary": "毛里塔尼亞向鋼鐵供應鏈出口鐵礦石及精礦。非燒結鐵礦產品在貿易報告中是金額最高的單項出口貨品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MRT/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "非燒結鐵礦石及精礦出口額",
+        "value": "1409814.91",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MRT/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "國家工業及礦業公司（SNIM）",
+        "summary": "毛里塔尼亞公司，由採掘和選礦延伸到鐵路運輸和出口，連接內陸礦區與港口。",
+        "sources": [
+          {
+            "label": "SNIM－公司業務",
+            "url": "https://snim.com/index.php/en/qui-sommes-nous"
+          }
+        ],
+        "financials": [
+          {
+            "label": "營業額",
+            "value": "1.17",
+            "unit": "十億美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "SNIM 集團合併口徑，官方以美元公布的約數。",
+            "status": "公司披露",
+            "source": {
+              "label": "SNIM－2025 年當地經濟貢獻",
+              "url": "https://snim.com/en/contribution-economic-and-social-development-mauritania"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MUS": {
+    "industry": {
+      "name": "吞拿魚加工",
+      "summary": "毛里求斯的食品加工業出口已製備或保存的吞拿魚產品。相應貨品是報告中出口額最高的單項，反映漁業原料可透過加工延伸至食品貿易。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MUS/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "製備或保存的吞拿魚、鰹魚及相關魚種出口額",
+        "value": "255509.98",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MUS/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Princes Tuna（Mauritius）",
+        "summary": "在毛里求斯路易港有吞拿魚加工廠，其中 Marine Road 廠主要處理鰹魚。",
+        "sources": [
+          {
+            "label": "Princes Group－Marine Road 加工廠",
+            "url": "https://www.princesgroup.com/location/princes-tuna-mauritius-marine-road/"
+          }
+        ]
+      }
+    ]
+  },
+  "MWI": {
+    "industry": {
+      "name": "煙葉種植及初加工",
+      "summary": "馬拉維出口經除梗等處理的煙葉，由農業生產連到海外製造商。這類未製成香煙的產品在貿易報告中是出口額最高的貨品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MWI/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "部分或完全除梗煙葉出口額",
+        "value": "426921.34",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/MWI/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "馬拉維煙草委員會",
+        "summary": "公共機構負責規管馬拉維煙葉生產、分級、加工和銷售分銷，包括出口。",
+        "sources": [
+          {
+            "label": "馬拉維煙草委員會－職能",
+            "url": "https://tc.mw/about-us/"
+          }
+        ]
+      }
+    ]
+  },
+  "NAM": {
+    "industry": {
+      "name": "鈾礦開採",
+      "summary": "納米比亞的礦業出口包括鈾礦石及精礦，為核燃料供應鏈提供上游原料。鈾礦與鑽石均在報告所列主要出口貨品之中。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NAM/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "鈾礦石及精礦出口額",
+        "value": "777741.00",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NAM/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Rössing Uranium",
+        "summary": "在納米比亞埃龍戈地區營運 Rössing 鈾礦。",
+        "sources": [
+          {
+            "label": "美國地質調查局《2024 納米比亞礦業年鑑》",
+            "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-namibia.pdf#page=8"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "5.93",
+            "unit": "十億納米比亞元",
+            "fiscalEnd": "2024-12-31",
+            "scope": "Rössing Uranium 全年業績，公司董事總經理報告所列約數。",
+            "status": "年報披露",
+            "source": {
+              "label": "Rössing 2024 表現與可持續發展報告",
+              "url": "https://www.rossing.com/wp-content/uploads/2025/06/RUL-SUSTAINABILITY-AND-PERFORMANCE-REPORT-2024.pdf#page=45"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "NER": {
+    "industry": {
+      "name": "原油開採與跨境輸送",
+      "summary": "尼日爾透過尼日爾至貝寧的輸油管，於 2024 年開始大規模出口原油。管道讓內陸產區可接駁沿海出貨，也改變了過往由鈾等礦品構成的出口結構。",
+      "sources": [
+        {
+          "label": "世界銀行《尼日爾經濟更新 2025》",
+          "url": "https://documents1.worldbank.org/curated/en/099061125094521580/pdf/P507242-544e3271-96ea-4c10-a14e-c656cfe31228.pdf#page=15"
+        }
+      ],
+      "stat": {
+        "label": "原油產量",
+        "value": "15.5",
+        "unit": "百萬桶",
+        "period": "2024",
+        "scope": "尼日爾全國原油生產量，世界銀行經濟更新列出的約數。",
+        "source": {
+          "label": "世界銀行《尼日爾經濟更新 2025》",
+          "url": "https://documents1.worldbank.org/curated/en/099061125094521580/pdf/P507242-544e3271-96ea-4c10-a14e-c656cfe31228.pdf#page=12"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "中國石油天然氣集團（CNPC）",
+        "summary": "參與尼日爾油田及輸油項目，透過尼日爾至貝寧管道將原油輸往出海設施。",
+        "sources": [
+          {
+            "label": "中國石油－尼日爾項目首批原油出海",
+            "url": "https://trxf.cnpc.com.cn/content/h/content_36438.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  "NGA": {
+    "industry": {
+      "name": "原油與液化天然氣",
+      "summary": "尼日利亞出口原油和液化天然氣。兩類產品在貿易報告中的出口額居前，反映國際能源需求與該國商品貿易的關係。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NGA/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "原油出口額",
+        "value": "52520992.08",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/NGA/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Nigeria LNG（NLNG）",
+        "summary": "在博尼島營運天然氣液化廠，將天然氣加工為適合海運的液體，銜接海外市場。",
+        "sources": [
+          {
+            "label": "Nigeria LNG－博尼島生產廠",
+            "url": "https://www.nlng.com/operations/production-plant"
+          }
+        ]
+      }
+    ]
+  },
+  "RWA": {
+    "industry": {
+      "name": "茶葉及咖啡加工",
+      "summary": "盧旺達出口紅茶及未烘焙咖啡豆，讓山區農產品接入國際市場。兩項貨品均列報告的主要出口，屬於礦產以外的出口來源。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2022 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/RWA/Year/2022/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "咖啡出口收入",
+        "value": "150",
+        "unit": "百萬美元",
+        "period": "2025",
+        "scope": "NAEB 公布的全年全國收入約數。",
+        "source": {
+          "label": "NAEB－2025 年咖啡出口收入",
+          "url": "https://www.naeb.gov.rw/publications/news/rwanda-coffee-export-revenues-hit-record-150m-in-2025"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "盧旺達農產品出口發展委員會（NAEB）",
+        "summary": "公共機構透過展銷、品質及市場推廣，協助當地茶葉及咖啡接觸國際買家。",
+        "sources": [
+          {
+            "label": "NAEB－盧旺達茶葉產業策略",
+            "url": "https://www.naeb.gov.rw/1/updates/news-detail/fostering-rwanda-tea-brand-to-the-world-stage-new-sector-strategy-in-the-making"
+          }
+        ]
+      }
+    ]
+  },
+  "SDN": {
+    "industry": {
+      "name": "黃金開採及出口",
+      "summary": "蘇丹在 2025 年的主要出口商品是黃金。世界銀行指出，金價、礦區生產及出口渠道會影響外匯收入，正式申報貿易亦只反映所記錄的出口。",
+      "sources": [
+        {
+          "label": "世界銀行《蘇丹宏觀貧窮展望》2026 年 10 月",
+          "url": "https://documents1.worldbank.org/curated/en/099647210162618742/pdf/Bulk-49351a37-9a26-40a7-ab56-63c6006bec53.pdf#page=1"
+        }
+      ],
+      "stat": {
+        "label": "黃金佔申報出口總值",
+        "value": "53",
+        "unit": "%",
+        "period": "2026 年第一季",
+        "scope": "世界銀行報告列出口比例。",
+        "source": {
+          "label": "世界銀行《蘇丹宏觀貧窮展望》2026 年 10 月",
+          "url": "https://documents1.worldbank.org/curated/en/099647210162618742/pdf/Bulk-49351a37-9a26-40a7-ab56-63c6006bec53.pdf#page=1"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Ariab Mining Company",
+        "summary": "在蘇丹的 Hassai 礦區從事黃金開採。",
+        "sources": [
+          {
+            "label": "Ariab Mining－公司歷史及 Hassai 金礦",
+            "url": "https://ariabmining.net/our-history/"
+          }
+        ]
+      }
+    ]
+  },
+  "SEN": {
+    "industry": {
+      "name": "磷酸鹽與肥料原料",
+      "summary": "塞內加爾的磷酸鹽產業把礦物原料加工成磷酸等化工產品。磷酸及多磷酸在報告的主要出口之列，可用於下游肥料製造。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SEN/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "磷酸及多磷酸出口額",
+        "value": "436518.88",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SEN/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Industries Chimiques du Sénégal（ICS）",
+        "summary": "在塞內加爾生產磷酸鹽相關化工產品和肥料，連接當地礦產與肥料供應。",
+        "sources": [
+          {
+            "label": "Indorama－關聯公司及當地業務",
+            "url": "https://www.indorama.com/affiliated-companies"
+          }
+        ]
+      }
+    ]
+  },
+  "SLE": {
+    "industry": {
+      "name": "鐵礦開採",
+      "summary": "塞拉利昂輸出用於鋼鐵製造的鐵礦。世界銀行指出，2025 年鐵礦和鋁土礦產量相對穩定，其他礦品活動較弱，反映不同礦種的表現可以分化。",
+      "sources": [
+        {
+          "label": "世界銀行《塞拉利昂宏觀貧窮展望》2026 年 4 月",
+          "url": "https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-ssa.pdf#page=80"
+        }
+      ],
+      "stat": {
+        "label": "Leone Rock 鐵礦出口量",
+        "value": "8.6",
+        "unit": "百萬乾公噸",
+        "period": "2024",
+        "scope": "礦業部資料列示該公司出口數量，屬單一企業而非全國總量。",
+        "source": {
+          "label": "塞拉利昂礦產部《2024 年礦業資料》",
+          "url": "https://mommr.gov.sl/wp-content/uploads/2025/02/2024_mining_sector_highlight.pdf#page=1"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Leone Rock Metal Group",
+        "summary": "在塞拉利昂 Tonkolili 礦區採掘鐵礦，並經附屬公司參與鐵路及港口運輸。",
+        "sources": [
+          {
+            "label": "塞拉利昂本地參與局－鐵礦及運輸業務",
+            "url": "https://www.localcontent.gov.sl/index.php/2025/04/"
+          }
+        ]
+      }
+    ]
+  },
+  "SOM": {
+    "industry": {
+      "name": "畜牧與牲口出口",
+      "summary": "牧戶飼養牲口供本地市場和外銷，畜牧支撐索馬里不少家庭收入。降雨、牧草、動物健康和飼料供應都會影響牲畜生產。",
+      "sources": [
+        {
+          "label": "聯合國糧農組織《索馬里與馬里牧民生計》",
+          "url": "https://www.fao.org/africa/news-stories/news-detail/strengthening-pastoralist-resilience--lessons-from-somalia-and-mali/"
+        }
+      ],
+      "stat": {
+        "label": "牲畜出口額",
+        "value": "970",
+        "unit": "百萬美元",
+        "period": "2024",
+        "scope": "糧農組織公布的牲畜出口金額。",
+        "source": {
+          "label": "聯合國糧農組織《索馬里與馬里牧民生計》",
+          "url": "https://www.fao.org/africa/news-stories/news-detail/strengthening-pastoralist-resilience--lessons-from-somalia-and-mali/"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "西南畜牧專業人員協會（SOWELPA）",
+        "summary": "索馬里本地畜牧團體，曾與聯合國糧農組織在基斯馬尤進行採購及處理牲畜的項目，支援受旱牧戶。",
+        "sources": [
+          {
+            "label": "聯合國糧農組織－基斯馬尤畜牧項目",
+            "url": "https://www.fao.org/africa/news-stories/news-detail/FAO-and-partners-carry-out-slaughter-destocking-in-Kismayo-to-increase-drought-affected-communities-immediate-access-to-food-and-income/en"
+          }
+        ]
+      }
+    ]
+  },
+  "SSD": {
+    "industry": {
+      "name": "原油生產與管輸",
+      "summary": "南蘇丹在內陸開採原油，出口仰賴經蘇丹的管道和出海設施。世界銀行指出，管線中斷曾令石油產量急跌，擴大外匯和公共財政壓力。",
+      "sources": [
+        {
+          "label": "世界銀行《南蘇丹經濟概況》",
+          "url": "https://www.worldbank.org/ext/en/country/southsudan"
+        }
+      ],
+      "stat": {
+        "label": "原油日產量",
+        "value": "157000",
+        "unit": "桶／日",
+        "period": "2025／26 財年初",
+        "scope": "世界銀行描述在輸油基建恢復運作後的產量。",
+        "source": {
+          "label": "世界銀行《南蘇丹經濟概況》",
+          "url": "https://www.worldbank.org/ext/en/country/southsudan"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "南蘇丹國家石油公司（NILEPET）",
+        "summary": "國營公司參與南蘇丹油氣生產合營機構，包括由多家公司組成的 Dar Petroleum。",
+        "sources": [
+          {
+            "label": "南蘇丹石油部－勘探及生產",
+            "url": "https://mop.gov.ss/exploration_and_production"
+          }
+        ]
+      }
+    ]
+  },
+  "STP": {
+    "industry": {
+      "name": "可可種植與出口",
+      "summary": "聖多美和普林西比的可可供應鏈以可可豆出口為重要一環。可可豆在該年貿易報告中是出口額最高的貨品，另外亦有小量朱古力產品出口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/STP/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "可可豆出口額",
+        "value": "10050.76",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/STP/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "有機可可出口合作社（CECAB）",
+        "summary": "本地可可種植合作社，讓農戶參與有機可可供應和加工培訓。",
+        "sources": [
+          {
+            "label": "國際農業發展基金－聖多美和普林西比可可合作社",
+            "url": "https://www.ifad.org/en/w/rural-voices/cacao-how-just-one-crop-has-boosted-an-entire-country-s-exports"
+          }
+        ]
+      }
+    ]
+  },
+  "SWZ": {
+    "industry": {
+      "name": "甘蔗與製糖",
+      "summary": "斯威士蘭的製糖業把甘蔗加工為原蔗糖。貿易報告將原蔗糖列為主要出口貨品，反映種植和加工都參與這條供應鏈。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SWZ/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "固體原蔗糖出口額",
+        "value": "368948.66",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/SWZ/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Royal Eswatini Sugar Corporation",
+        "summary": "在斯威士蘭東北低地種植甘蔗及營運製糖設施，將農產品加工成糖及其他產品。",
+        "sources": [
+          {
+            "label": "Royal Eswatini Sugar－公司資料",
+            "url": "https://www.res.co.sz/about-us/company-profile.php"
+          }
+        ]
+      }
+    ]
+  },
+  "SYC": {
+    "industry": {
+      "name": "海島旅遊和接待服務",
+      "summary": "塞舌爾依靠海島自然環境吸引旅客，並透過住宿、餐飲和本地交通創造服務收入。世界銀行指出，航空連接和客源地的變動會影響到訪量。",
+      "sources": [
+        {
+          "label": "世界銀行《塞舌爾經濟概況》",
+          "url": "https://www.worldbank.org/ext/en/country/seychelles"
+        }
+      ],
+      "stat": {
+        "label": "旅客抵境人次按年變動",
+        "value": "13",
+        "unit": "%",
+        "period": "2025",
+        "scope": "世界銀行報告所列訪客抵境增幅。",
+        "source": {
+          "label": "世界銀行《塞舌爾經濟概況》",
+          "url": "https://www.worldbank.org/ext/en/country/seychelles"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "塞舌爾航空（Air Seychelles）",
+        "summary": "營運國際航班及主要島嶼之間的航班，支援旅客往返和島際接駁。",
+        "sources": [
+          {
+            "label": "塞舌爾航空－公司及航線網絡",
+            "url": "https://fly.airseychelles.com/en/about-us"
+          }
+        ]
+      }
+    ]
+  },
+  "TCD": {
+    "industry": {
+      "name": "原油開採",
+      "summary": "石油是乍得經濟和出口的重要來源。世界銀行指出，油井產量與全球油價變動可影響該國出口收入、經濟增長和公共財政。",
+      "sources": [
+        {
+          "label": "世界銀行《乍得經濟概況》",
+          "url": "https://www.worldbank.org/ext/en/country/chad"
+        }
+      ],
+      "stat": {
+        "label": "原油產量",
+        "value": "55.48",
+        "unit": "百萬桶",
+        "period": "2023",
+        "scope": "EITI 報告所列乍得當年全國原油產量。",
+        "source": {
+          "label": "乍得 EITI《2023 年報告》採掘業產量",
+          "url": "https://eiti.org/sites/default/files/Rapport-ITIE-Tchad-2023-version-finale-301225.pdf#page=19"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "乍得油氣公司（SHT）",
+        "summary": "乍得國有油氣公司，透過自身及附屬公司參與油氣上游。",
+        "sources": [
+          {
+            "label": "乍得 EITI 2022 年報告－國有油氣公司",
+            "url": "https://eiti.org/sites/default/files/Rapport%20ITIE%20Tchad%202022%20%20%28Version%20finale16-06-2025%29%20pour%20publication..pdf#page=74"
+          }
+        ]
+      }
+    ]
+  },
+  "TGO": {
+    "industry": {
+      "name": "磷礦開採",
+      "summary": "多哥出口可以用於製造磷肥的天然磷酸鹽。未磨碎天然磷酸鹽在該年貿易報告中是金額最大的單項出口商品。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TGO/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "指定未磨碎天然磷酸鹽類別出口額",
+        "value": "280124.15",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TGO/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "多哥磷礦公司（SNPT）",
+        "summary": "多哥國有企業，是當地磷礦採掘的主要營運者。",
+        "sources": [
+          {
+            "label": "採掘業透明度倡議（EITI）－多哥國別資料",
+            "url": "https://eiti.org/countries/togo"
+          }
+        ]
+      }
+    ]
+  },
+  "TUN": {
+    "industry": {
+      "name": "電線及車用線束製造",
+      "summary": "突尼斯出口電線等電導體與用於車輛的接線組件。車用線束會把車內不同電氣零件接起來，相關貨品和其他電導體同列報告的主要出口。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TUN/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "車用類點火線組及其他線束出口額",
+        "value": "922164.75",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TUN/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "LEONI Wiring Systems Tunisia",
+        "summary": "在突尼斯設有車用線束業務的附屬公司，為整車供應鏈提供接線組件。",
+        "sources": [
+          {
+            "label": "LEONI－非洲業務地點",
+            "url": "https://www.leoni.com/about-us/locations/africa"
+          }
+        ]
+      }
+    ]
+  },
+  "TZA": {
+    "industry": {
+      "name": "金礦開採",
+      "summary": "坦桑尼亞的金礦供應鏈把黃金採出和加工後銷往海外。未鍛造非貨幣黃金的出口額在報告所列商品中最高。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TZA/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未鍛造非貨幣黃金出口額",
+        "value": "2967543.17",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/TZA/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Barrick Mining",
+        "summary": "與坦桑尼亞政府設立 Twiga Minerals 合營機構，營運 North Mara 和 Bulyanhulu 金礦。",
+        "sources": [
+          {
+            "label": "Barrick－坦桑尼亞合營及 North Mara",
+            "url": "https://www.barrick.com/English/news/news-details/2026/tanzania-renews-barrick-north-mara-mining-licenses-for-15-years/default.aspx"
+          }
+        ],
+        "financials": [
+          {
+            "label": "收入",
+            "value": "16956",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Barrick 集團全球合併收入。",
+            "status": "全年業績披露",
+            "source": {
+              "label": "Barrick 2025 全年業績",
+              "url": "https://www.barrick.com/English/news/news-details/2026/q4-2025-results/default.aspx"
+            }
+          },
+          {
+            "label": "股東應佔淨利潤",
+            "value": "4993",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "Barrick 集團全球合併，歸屬公司股東。",
+            "status": "全年業績披露",
+            "source": {
+              "label": "Barrick 2025 全年業績",
+              "url": "https://www.barrick.com/English/news/news-details/2026/q4-2025-results/default.aspx"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "UGA": {
+    "industry": {
+      "name": "咖啡種植與出口",
+      "summary": "烏干達向海外出口未烘焙咖啡豆。這類商品在貿易報告中與黃金並列主要出口，將種植、初加工和出口商連成一條供應鏈。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/UGA/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "咖啡出口額",
+        "value": "2.4",
+        "unit": "十億美元",
+        "period": "2024 年 11 月至 2025 年 10 月",
+        "scope": "官方月報公布的 12 個月出口約數，涵蓋整體咖啡。",
+        "source": {
+          "label": "烏干達咖啡月報，2025 年 10 月",
+          "url": "https://ugandacoffee.go.ug/sites/default/files/2025-12/October%202025%20Report.pdf#page=1"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Kyagalanyi Coffee",
+        "summary": "Volcafe 在烏干達的公司，收購、加工及出口當地咖啡，其中加工設施設於 Namanve 工業園。",
+        "sources": [
+          {
+            "label": "烏干達咖啡發展局－咖啡加工商名錄",
+            "url": "https://ugandacoffee.go.ug/sites/default/files/2024-07/Uganda%20Coffee%20Roasters%20Company%20Profile%20Catalogue%20July%202024.pdf#page=17"
+          }
+        ]
+      }
+    ]
+  },
+  "ZAF": {
+    "industry": {
+      "name": "汽車及商用車製造",
+      "summary": "南非的汽車製造把零件裝配成整車銷往海外。特定重量級別的柴油貨車列入主要出口，顯示製造業在煤和金等礦產之外亦有出口角色。",
+      "sources": [
+        {
+          "label": "南非 InvestSA－汽車及零部件產業",
+          "url": "https://www.investsa.gov.za/key-sectors/automotive-and-components/"
+        },
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ZAF/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "汽車及零部件出口額",
+        "value": "291.0",
+        "unit": "十億南非蘭特",
+        "period": "2025",
+        "scope": "南非汽車業議會按 Automotive Production Development Programme 統計的整車及零部件出口合計。",
+        "source": {
+          "label": "南非汽車業議會《汽車貿易手冊 2026》",
+          "url": "https://naamsa.net/wp-content/uploads/2026/05/20260515-naamsa-Automotive-Trade-Manual-2026-Media-Release-1.pdf#page=1"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "Toyota South Africa Motors",
+        "summary": "豐田在德班 Prospecton 廠裝嵌 Hilux 等車款。下列數字是日本母公司全球合併報表口徑。",
+        "sources": [
+          {
+            "label": "Toyota South Africa－Prospecton 工廠",
+            "url": "https://www.toyota.co.za/connect/article/story-of-toyota"
+          }
+        ],
+        "financials": [
+          {
+            "label": "銷售收入",
+            "value": "50684952",
+            "unit": "百萬日圓",
+            "fiscalEnd": "2026-03-31",
+            "scope": "豐田汽車全球合併外部客戶收入，含南非及其他市場。",
+            "status": "正式財務報告",
+            "source": {
+              "label": "豐田截至 2026 年 3 月 31 日 Form 20-F",
+              "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=88"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ZMB": {
+    "industry": {
+      "name": "銅礦採掘與冶煉",
+      "summary": "贊比亞的銅產業由礦場延伸至冶煉及精煉。未精煉銅、電解精煉用陽極及精煉陰極銅是重要出口貨品，代表供應鏈的不同加工階段。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ZMB/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "未精煉銅及電解精煉用陽極出口額",
+        "value": "5030931.52",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ZMB/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "First Quantum Minerals",
+        "summary": "公司在贊比亞經營包括 Kansanshi 在內的銅礦業務。Kansanshi 的採礦、加工及冶煉是當地供應鏈的案例。",
+        "sources": [
+          {
+            "label": "First Quantum Minerals 2025 年報－Kansanshi",
+            "url": "https://www.first-quantum.com/wp-content/uploads/2026/03/First-Quantum-2025-AR-Final-Web.pdf#page=31"
+          }
+        ],
+        "financials": [
+          {
+            "label": "Kansanshi 業務銷售收入",
+            "value": "2375",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司年報管理層分析所列 Kansanshi 業務。",
+            "status": "年報披露",
+            "source": {
+              "label": "First Quantum Minerals 2025 年報－Kansanshi",
+              "url": "https://www.first-quantum.com/wp-content/uploads/2026/03/First-Quantum-2025-AR-Final-Web.pdf#page=31"
+            }
+          },
+          {
+            "label": "Kansanshi 業務毛利",
+            "value": "796",
+            "unit": "百萬美元",
+            "fiscalEnd": "2025-12-31",
+            "scope": "公司年報管理層分析所列 Kansanshi 業務。",
+            "status": "年報披露",
+            "source": {
+              "label": "First Quantum Minerals 2025 年報－Kansanshi",
+              "url": "https://www.first-quantum.com/wp-content/uploads/2026/03/First-Quantum-2025-AR-Final-Web.pdf#page=31"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ZWE": {
+    "industry": {
+      "name": "煙葉種植及初加工",
+      "summary": "津巴布韋的煙草業把煙葉加工和分級後出口。除梗煙葉與黃金等礦產同列大額出口，有關貨值屬原料貿易。",
+      "sources": [
+        {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ZWE/Year/2023/Summarytext"
+        }
+      ],
+      "stat": {
+        "label": "部分或完全除梗煙葉出口額",
+        "value": "1174266.87",
+        "unit": "千美元",
+        "period": "2023",
+        "scope": "按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。",
+        "source": {
+          "label": "世界銀行 WITS《2023 年商品貿易摘要》",
+          "url": "https://wits.worldbank.org/CountryProfile/en/Country/ZWE/Year/2023/Summarytext"
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "煙草業及營銷委員會（TIMB）",
+        "summary": "津巴布韋法定機構登記煙葉種植者，規管煙葉買賣和出口，並公布業界報告。",
+        "sources": [
+          {
+            "label": "TIMB－法定職能",
+            "url": "https://www.timb.co.zw/index.html"
+          }
+        ]
+      }
+    ]
+  }
+}

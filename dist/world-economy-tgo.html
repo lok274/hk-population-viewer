@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Togo 的全球可比人口、經濟及社會指標。">
+  <title>Togo｜全球經濟體數據</title>
+  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./us-states.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <link rel="stylesheet" href="./southeast-asia.css">
+  <link rel="stylesheet" href="./world-economies.css?v=20261202-industry-profile">
+  <script defer src="./site-navigation.js?v=20261202-world"></script>
+  <script defer src="./theme.js?v=20261127"></script>
+  <script type="module" src="./world-economy.js?v=20261202-world"></script>
+</head>
+<body class="us-economy-page world-data-page" data-region="world" data-economy-code="TGO" data-economy-name="Togo">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <nav class="hk-module-nav" aria-label="全球主題"><span>L2 主題</span><a href="./world-economies.html">全球總覽</a><a href="./world-economies.html#comparison">同年比較</a><a href="./world-economies.html#continents">七大洲目錄</a></nav>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">GLOBAL ECONOMIES · 世界銀行 WDI</p><h1 id="page-title">Togo數據</h1><p>按共同指標查看人口、經濟及社會發展；每項數據按自己的實際期間顯示。</p><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
+    <p class="sea-intro">全球共同比較系列來自世界銀行 WDI，可能引用各國統計、國際機構資料或模型估計。缺數不當作零；數值、期間、原始定義和上游來源會在每個主題展開後列出。</p>
+    <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；請參閱各項官方來源。</p>
+    <p><a href="./world-economies.html#comparison">與其他經濟體同年比較</a> · <a href="./world-economies.html#continents">返回七大洲目錄</a></p>
+    <p id="regional-detail-link" hidden></p>
+    <nav class="page-chapters" id="country-chapters" aria-label="經濟體頁面章節"><span>L3 主題</span><a href="#industry-profile">特色產業與企業</a></nav>
+    <section class="us-topic world-industry-profile" id="industry-profile">
+    <h2>特色產業與企業</h2>
+    <h3>磷礦開採</h3>
+    <p>多哥出口可以用於製造磷肥的天然磷酸鹽。未磨碎天然磷酸鹽在該年貿易報告中是金額最大的單項出口商品。</p>
+    <p class="world-wdi-source">來源：<a href="https://wits.worldbank.org/CountryProfile/en/Country/TGO/Year/2023/Summarytext">世界銀行 WITS《2023 年商品貿易摘要》</a></p>
+    <dl class="world-profile-metrics"><dt>指定未磨碎天然磷酸鹽類別出口額</dt><dd><strong>280,124.15 千美元</strong><br><small>2023 · 按申報的指定 HS 六位商品類別向全球出口，以當年美元計值。 · <a href="https://wits.worldbank.org/CountryProfile/en/Country/TGO/Year/2023/Summarytext">世界銀行 WITS《2023 年商品貿易摘要》</a></small></dd></dl>
+    <div class="state-grid">
+    <article class="state-card">
+    <h3>多哥磷礦公司（SNPT）</h3>
+    <p>多哥國有企業，是當地磷礦採掘的主要營運者。</p>
+    <p class="world-wdi-source">來源：<a href="https://eiti.org/countries/togo">採掘業透明度倡議（EITI）－多哥國別資料</a></p>
+    <p>未有可核實的全年財務數字。</p>
+    </article>
+    </div>
+    </section>
+    <div id="country-topics"></div>
+    <noscript><p class="us-notice">圖表需要 JavaScript。請參閱世界銀行 <a href="https://databank.worldbank.org/source/world-development-indicators">WDI 官方資料庫</a>及 <a href="./world-economies.html">全球經濟體目錄</a>。</p></noscript>
+    <section class="us-topic"><h2>來源及閱讀說明</h2><p>WDI 是國際彙編資料庫，可能採用官方統計、跨國調整或模型估算。各國口徑、覆蓋和發布時間仍有差異，不能把這些系列當成各國統計表的一對一替代。請查看每項系列的單位、定義、來源狀態和腳註。</p><p><a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 World Development Indicators ↗</a> · <a href="./world-economies.html">返回全球總覽</a></p></section>
+  </main>
+</body>
+</html>

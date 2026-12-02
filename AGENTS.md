@@ -124,6 +124,12 @@
 - 維護馬來西亞或新加坡的購買力與住戶開支前先讀 [民生數據更新說明](scripts/README-southeast-asia-living.md)，保留各自調查對象、發布狀態及調查年份。
 - 維護東南亞外資、中小微企及金融可及性前，分別讀取 [東盟外資](scripts/README-southeast-asia-fdi.md)、[中小微企](scripts/README-southeast-asia.md#中小微企)及 [Global Findex](scripts/README-southeast-asia-findex.md)。保留各國統計範圍、缺數和實際調查年份。
 
+## 全球經濟體
+
+- 維護全球經濟體快照、七大洲瀏覽分類或世界銀行匯總資料前，先讀 [全球資料與更新規則](scripts/README-world-economies.md)。洲別只用於地理瀏覽，不自行加總出洲別經濟數字；世界、世銀區域及收入組別須直接採用 WDI 官方匯總系列。
+- 全球共同指標採用 WDI，保留指標定義、來源機構、期間、單位、狀態和腳註。缺值保持空白，不補零或插值；不同經濟體按實際可用期間呈現。
+- 網站讀取按主題分檔的本地快照，不在瀏覽器即時呼叫 API。自動更新須先驗證名單、洲別對照、來源版本及觀測結構，再建立待審 PR；來源異常時沿用現有快照。
+
 ## GitHub Pages 發佈
 
 - 公開來源庫係 `lok274/hk-population-viewer`，網站係 `https://lok274.github.io/hk-population-viewer/`。來源改動合併到 `main` 後，由 GitHub 上現有的 Pages 工作流程發佈。
