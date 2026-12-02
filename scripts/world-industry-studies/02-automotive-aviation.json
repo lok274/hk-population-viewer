@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "automotive",
+    "title": "汽車",
+    "summary": "汽車企業由開發車型、供應零件到組裝和銷售。各集團的全球收入採財報口徑，日本的產量只計日本境內出廠車輛。",
+    "background": {
+      "label": "日本國內四輪車產量",
+      "unit": "輛",
+      "scope": "日本國內生產的乘用車、貨車及巴士合計，按曆年計算。",
+      "observations": [
+        {
+          "year": "2021",
+          "value": "7846915",
+          "source": {
+            "label": "日本汽車工業會《日本的汽車工業 2026》 · 四輪車生產台數",
+            "url": "https://www.jama.or.jp/library/publish/mioj/ebook/2026/MIoJ2026_j.pdf#page=5"
+          }
+        },
+        {
+          "year": "2022",
+          "value": "7835482",
+          "source": {
+            "label": "日本汽車工業會《日本的汽車工業 2026》 · 四輪車生產台數",
+            "url": "https://www.jama.or.jp/library/publish/mioj/ebook/2026/MIoJ2026_j.pdf#page=5"
+          }
+        },
+        {
+          "year": "2023",
+          "value": "8999888",
+          "source": {
+            "label": "日本汽車工業會《日本的汽車工業 2026》 · 四輪車生產台數",
+            "url": "https://www.jama.or.jp/library/publish/mioj/ebook/2026/MIoJ2026_j.pdf#page=5"
+          }
+        },
+        {
+          "year": "2024",
+          "value": "8234645",
+          "source": {
+            "label": "日本汽車工業會《日本的汽車工業 2026》 · 四輪車生產台數",
+            "url": "https://www.jama.or.jp/library/publish/mioj/ebook/2026/MIoJ2026_j.pdf#page=5"
+          }
+        },
+        {
+          "year": "2025",
+          "value": "8410334",
+          "source": {
+            "label": "日本汽車工業會《日本的汽車工業 2026》 · 四輪車生產台數",
+            "url": "https://www.jama.or.jp/library/publish/mioj/ebook/2026/MIoJ2026_j.pdf#page=5"
+          }
+        }
+      ]
+    },
+    "companies": [
+      {
+        "id": "toyota-motor",
+        "economy": "JPN",
+        "name": "豐田汽車",
+        "unit": "百萬日圓",
+        "framework": "國際財務報告準則（IFRS）",
+        "scope": "豐田汽車及其綜合附屬公司",
+        "note": "財年於每年 3 月 31 日結束。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-03-31",
+                "value": "31379507",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=156"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-03-31",
+                "value": "37154298",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=156"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-03-31",
+                "value": "45095325",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=164"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-03-31",
+                "value": "48036704",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=164"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-03-31",
+                "value": "50684952",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=164"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-03-31",
+                "value": "2995697",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=156"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-03-31",
+                "value": "2725025",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=156"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-03-31",
+                "value": "5352934",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=164"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-03-31",
+                "value": "4795586",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=164"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-03-31",
+                "value": "3766216",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併損益表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=164"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "列入損益的研發費用",
+            "note": "採用財務附註的研發成本合計，扣除本期資本化金額並加上過往資本化開發成本的本期攤銷。",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-03-31",
+                "value": "1091675",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 研發成本附註",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=232"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-03-31",
+                "value": "1224564",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 研發成本附註",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=232"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-03-31",
+                "value": "1238271",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 研發成本附註",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=238"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-03-31",
+                "value": "1377018",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 研發成本附註",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=238"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-03-31",
+                "value": "1567910",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 研發成本附註",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=238"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置固定資產的現金支出",
+            "note": "以合併現金流量表的兩筆投資活動現金流出相加，涵蓋購入供出租設備和其他固定資產。無形資產購置另列。",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-03-31",
+                "value": "3484159",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 合併現金流量表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=160"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-03-31",
+                "value": "3357552",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2023 財年 20-F · 合併現金流量表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202303_final.pdf#page=160"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-03-31",
+                "value": "4714107",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併現金流量表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=168"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-03-31",
+                "value": "4903731",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併現金流量表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=168"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-03-31",
+                "value": "4914544",
+                "status": "已審計",
+                "source": {
+                  "label": "豐田 2026 財年 20-F · 合併現金流量表",
+                  "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf#page=168"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "汽車開發與裝配",
+        "description": "豐田開發及生產乘用車和商用車，並透過金融服務支援經銷和客戶。表內合併報表包括這些業務。",
+        "sources": [
+          {
+            "label": "豐田汽車 2026 財年 Form 20-F",
+            "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+          }
+        ]
+      },
+      {
+        "id": "byd",
+        "economy": "CHN",
+        "name": "比亞迪",
+        "unit": "人民幣千元",
+        "framework": "中國企業會計準則（PRC ASBEs）",
+        "scope": "比亞迪股份有限公司及其合併子公司",
+        "note": "2023 和 2024 財年採用翌年年報列為重述的比較數字。現金流量表合併披露購建固定資產、無形資產和其他長期資產的現金，無法從該列單獨取出固定資產購置金額。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "216142395",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2022 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf#page=104"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "424060635",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2023 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf#page=117"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "602315354",
+                "status": "已審計重列",
+                "source": {
+                  "label": "比亞迪 2024 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf#page=127"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "777102455",
+                "status": "已審計重列",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=144"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "803964958",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=144"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤",
+            "note": "採用合併損益表列出的營業利潤。依企業會計準則，計算涵蓋投資收益、公允價值變動等項目。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "4631992",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2022 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf#page=104"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "21541819",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2023 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf#page=117"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "38103095",
+                "status": "已審計重列",
+                "source": {
+                  "label": "比亞迪 2024 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf#page=127"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "50486047",
+                "status": "已審計重列",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=144"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "40184709",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=144"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "列入損益的研發費用",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "7990974",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2022 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf#page=104"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "18654453",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2023 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf#page=117"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "39574945",
+                "status": "已審計重列",
+                "source": {
+                  "label": "比亞迪 2024 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf#page=127"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "53194745",
+                "status": "已審計重列",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=144"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "57978105",
+                "status": "已審計",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併利潤表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=144"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置固定資產的現金支出",
+            "note": "現金流量表將固定資產、無形資產和其他長期資產合計披露。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "比亞迪 2022 年報 · 合併現金流量表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf#page=109"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "比亞迪 2023 年報 · 合併現金流量表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf#page=122"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "比亞迪 2024 年報 · 合併現金流量表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf#page=132"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併現金流量表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=149"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "比亞迪 2025 年報 · 合併現金流量表",
+                  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf#page=149"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "電動車及電池",
+        "description": "比亞迪製造新能源汽車，業務亦涵蓋電池與手機部件等產品。財務表採整個上市集團口徑。",
+        "sources": [
+          {
+            "label": "比亞迪股份 2025 年報，管理層討論與分析",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=16"
+          }
+        ]
+      },
+      {
+        "id": "volkswagen-group",
+        "economy": "DEU",
+        "name": "Volkswagen 集團",
+        "unit": "百萬歐元",
+        "framework": "歐盟採納的國際財務報告準則（IFRS）",
+        "scope": "Volkswagen AG 及其合併附屬公司",
+        "note": "2022 財年採用按 IFRS 17 調整的比較數字，2021 財年採用原有口徑。2023 財年採用 2024 年報按 IAS 8 更正後的比較數字。集團合併財務附註可核對的研發費用涵蓋 2024 和 2025 財年。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "250200",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2022 年報 · 合併損益表",
+                  "url": "https://annualreport2022.volkswagenag.com/consolidated-financial-statements/income-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "279050",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Volkswagen 2023 年報 · 合併損益表",
+                  "url": "https://annualreport2023.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "322284",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Volkswagen 2024 年報 · 合併損益表",
+                  "url": "https://annualreport2024.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "324656",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 合併損益表",
+                  "url": "https://annualreport2025.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "321913",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 合併損益表",
+                  "url": "https://annualreport2025.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "19275",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2022 年報 · 合併損益表",
+                  "url": "https://annualreport2022.volkswagenag.com/consolidated-financial-statements/income-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "22109",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Volkswagen 2023 年報 · 合併損益表",
+                  "url": "https://annualreport2023.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "22528",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Volkswagen 2024 年報 · 合併損益表",
+                  "url": "https://annualreport2024.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "19060",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 合併損益表",
+                  "url": "https://annualreport2025.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "8868",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 合併損益表",
+                  "url": "https://annualreport2025.volkswagen-group.com/consolidated-financial-statements/income-statement.html"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "列入損益的研發費用",
+            "note": "2024 和 2025 財年採用 2025 年報內集團合併財務附註的研發成本。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": null,
+                "status": "未核實"
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": null,
+                "status": "未核實"
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": null,
+                "status": "未核實"
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "17963",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 銷售成本附註",
+                  "url": "https://annualreport2025.volkswagen-group.com/notes/income-statement-disclosures/cost-of-sales.html"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "18396",
+                "status": "已審計",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 銷售成本附註",
+                  "url": "https://annualreport2025.volkswagen-group.com/notes/income-statement-disclosures/cost-of-sales.html"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置固定資產的現金支出",
+            "note": "現金流量表將物業、廠房及設備與其他無形資產和投資物業的支出合計披露。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "Volkswagen 2022 年報 · 合併現金流量表",
+                  "url": "https://annualreport2022.volkswagenag.com/consolidated-financial-statements/cash-flow-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "Volkswagen 2023 年報 · 合併現金流量表",
+                  "url": "https://annualreport2023.volkswagen-group.com/consolidated-financial-statements/cash-flow-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "Volkswagen 2024 年報 · 合併現金流量表",
+                  "url": "https://annualreport2024.volkswagen-group.com/consolidated-financial-statements/cash-flow-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 合併現金流量表",
+                  "url": "https://annualreport2025.volkswagen-group.com/consolidated-financial-statements/cash-flow-statement.html"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": null,
+                "status": "未獨立披露",
+                "source": {
+                  "label": "Volkswagen 2025 年報 · 合併現金流量表",
+                  "url": "https://annualreport2025.volkswagen-group.com/consolidated-financial-statements/cash-flow-statement.html"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "多品牌製造及銷售",
+        "description": "福士集團透過旗下品牌生產及銷售車輛，業務亦包括金融服務。財務表按集團合併數字顯示。",
+        "sources": [
+          {
+            "label": "Volkswagen Group 2025 年報",
+            "url": "https://annualreport2025.volkswagen-group.com/group-management-report/results-of-operations-financial-position-and-net-assets/results-of-operations.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "civil-aviation",
+    "title": "民用航空",
+    "summary": "客機製造商整合機體、引擎及其他系統，引擎供應商亦可在交付後提供長期維修服務。專題用 Airbus 的民用飛機交付量描述一項實物活動。",
+    "background": {
+      "label": "Airbus 商用飛機交付",
+      "unit": "架",
+      "scope": "Airbus 全球商用飛機交付量，按曆年計。2021 年沿用公司公布的 611 架。2022 年的 661 架已扣除兩架於 2021 年入帳後因制裁無法移交的飛機。",
+      "observations": [
+        {
+          "year": "2021",
+          "value": "611",
+          "source": {
+            "label": "Airbus 2022 年商用飛機訂單及交付公告",
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2023-01/EN-PR_Full-Year-2022-Airbus-Commercial-Order-Deliveries.pdf#page=1"
+          }
+        },
+        {
+          "year": "2022",
+          "value": "661",
+          "source": {
+            "label": "Airbus 2022 年商用飛機訂單及交付公告",
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2023-01/EN-PR_Full-Year-2022-Airbus-Commercial-Order-Deliveries.pdf#page=1"
+          }
+        },
+        {
+          "year": "2023",
+          "value": "735",
+          "source": {
+            "label": "Airbus 2025 年商用飛機訂單及交付公告",
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2026-01/airbus-reports-793-commercial-aircraft-deliveries-in-2025-12012026.pdf#page=1"
+          }
+        },
+        {
+          "year": "2024",
+          "value": "766",
+          "source": {
+            "label": "Airbus 2025 年商用飛機訂單及交付公告",
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2026-01/airbus-reports-793-commercial-aircraft-deliveries-in-2025-12012026.pdf#page=1"
+          }
+        },
+        {
+          "year": "2025",
+          "value": "793",
+          "source": {
+            "label": "Airbus 2025 年商用飛機訂單及交付公告",
+            "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2026-01/airbus-reports-793-commercial-aircraft-deliveries-in-2025-12012026.pdf#page=1"
+          }
+        }
+      ]
+    },
+    "companies": [
+      {
+        "id": "airbus",
+        "economy": "FRA",
+        "name": "Airbus",
+        "unit": "百萬歐元",
+        "framework": "IFRS（經歐盟採納）",
+        "scope": "Airbus SE 及其附屬公司全球合併，涵蓋商用飛機、直升機及國防與太空業務。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "收入",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "52149",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2022 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2023-05/Airbus_Financial_Statements_FY_2022.pdf#page=6"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "58763",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2023 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2024-03/Airbus-Financial-Statements-FY2023.pdf#page=6"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "65446",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2024 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf#page=4"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "69230",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=4"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "73420",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=4"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤（合併 EBIT）",
+            "note": "採用合併損益表的財務結果及所得稅前利潤。2025 年收購 Spirit AeroSystems 部分業務，相關減值及虧損合約撥備影響該年業績。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "5342",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2022 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2023-05/Airbus_Financial_Statements_FY_2022.pdf#page=6"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "5325",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2023 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2024-03/Airbus-Financial-Statements-FY2023.pdf#page=6"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "4603",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2024 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf#page=4"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "5304",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=4"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "6082",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=4"
+                },
+                "breakBefore": true
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "2746",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2022 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2023-05/Airbus_Financial_Statements_FY_2022.pdf#page=6"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "3079",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2023 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2024-03/Airbus-Financial-Statements-FY2023.pdf#page=6"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "3257",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2024 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2025-02/airbus_financial_statements_fy_2024.pdf#page=4"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "3250",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=4"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "3153",
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併損益表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=4"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置物業、廠房及設備的現金支出",
+            "note": "合併現金流量表將購置無形資產、物業、廠房及設備和投資物業合併列報。固定資產單獨支付的現金額留空。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2022 年財務報表 · 合併現金流量表",
+                  "url": "https://www.airbus.com/sites/default/files/2023-05/Airbus_Financial_Statements_FY_2022.pdf#page=10"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2023 年財務報表 · 合併現金流量表",
+                  "url": "https://www.airbus.com/sites/default/files/2024-03/Airbus-Financial-Statements-FY2023.pdf#page=10"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2023 年財務報表 · 合併現金流量表",
+                  "url": "https://www.airbus.com/sites/default/files/2024-03/Airbus-Financial-Statements-FY2023.pdf#page=10"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併現金流量表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=8"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Airbus 2025 年財務報表 · 合併現金流量表",
+                  "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=8"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "客機整合與交付",
+        "description": "Airbus 設計及交付民用飛機。五年企業表採集團合併報表，也包括直升機及防務與太空等業務。",
+        "sources": [
+          {
+            "label": "Airbus 2025 年合併財報",
+            "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements.pdf#page=22"
+          }
+        ]
+      },
+      {
+        "id": "rolls-royce",
+        "economy": "GBR",
+        "name": "Rolls-Royce Holdings",
+        "unit": "百萬英鎊",
+        "framework": "IFRS（英國採納的國際會計準則）",
+        "scope": "Rolls-Royce Holdings plc 及其附屬公司全球法定合併。損益系列採持續經營口徑。",
+        "note": "2025 年 Rolls-Royce SMR 不再納入合併報表，同年出售船舶推進器業務。2024 年按當年的法定合併範圍列報，圖表在 2025 年斷開。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "收入",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "11218",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2022 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2022/2022-full-annual-report.pdf#page=104"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "13520",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2023 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2024/2023-annual-report.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "16486",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2024 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2025/2024-annual-report.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "18909",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=115"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "21207",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=115"
+                },
+                "breakBefore": true
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "法定營業利潤",
+            "note": "採用合併損益表的持續經營營業利潤。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "513",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2022 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2022/2022-full-annual-report.pdf#page=104"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "837",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2023 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2024/2023-annual-report.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "1944",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2024 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2025/2024-annual-report.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "2906",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=115"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "4468",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=115"
+                },
+                "breakBefore": true
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "note": "2024 年研發費用已計入 4.13 億英鎊的例外減值撥回，2025 年已計入 600 萬英鎊的例外減值撥回。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "778",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2022 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2022/2022-full-annual-report.pdf#page=104"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "891",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2023 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2024/2023-annual-report.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "739",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2024 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2025/2024-annual-report.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "203",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=115"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "495",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併損益表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=115"
+                },
+                "breakBefore": true
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置物業、廠房及設備的現金支出",
+            "note": "沿用合併現金流量表範圍。2022 年出售 ITP Aero，該公司 2021 及 2022 年的現金流量仍納入相應年度。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "328",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2022 年年報 · 合併現金流量表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2022/2022-full-annual-report.pdf#page=107"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "359",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2023 年年報 · 合併現金流量表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2024/2023-annual-report.pdf#page=119"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "429",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2024 年年報 · 合併現金流量表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2025/2024-annual-report.pdf#page=119"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "519",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併現金流量表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=118"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "621",
+                "status": "已審計",
+                "source": {
+                  "label": "Rolls-Royce 2025 年年報 · 合併現金流量表",
+                  "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf#page=118"
+                },
+                "breakBefore": true
+              }
+            ]
+          }
+        ],
+        "role": "引擎製造與服務",
+        "description": "勞斯萊斯提供民航引擎及售後服務，集團也經營其他動力業務。表內營業利潤採法定報表口徑。",
+        "sources": [
+          {
+            "label": "Rolls-Royce 2025 全年業績",
+            "url": "https://www.rolls-royce.com/media/press-releases/2026/26-02-2026-rr-holdings-plc-2025-full-year-results.aspx"
+          }
+        ]
+      }
+    ]
+  }
+]
