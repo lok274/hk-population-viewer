@@ -1,0 +1,86 @@
+{
+  "NGA": {
+    "title": "尼日利亞電影、錄音及音樂製作",
+    "text": "尼日利亞的國民帳目把電影、錄音及音樂製作合列為一個行業。統計局按這類活動所創造的增加值計算對本地經濟的貢獻，並以 2019 年價格衡量實際變化。尼日利亞電影公司透過國家電影學院培訓從業員。",
+    "sources": [
+      {
+        "label": "尼日利亞國家統計局 · 2025 年 GDP 重訂基年報告",
+        "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf#page=8"
+      },
+      {
+        "label": "尼日利亞國家統計局 · 國民帳目行業計算方法",
+        "url": "https://www.nigerianstat.gov.ng/page/gdp-methodology"
+      },
+      {
+        "label": "尼日利亞電影公司 · 國家電影學院",
+        "url": "https://nfc.gov.ng/departments/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "尼日利亞國家電影學院",
+        "text": "尼日利亞電影公司旗下的國家電影學院，為有意投身電影及相關視聽製作的人提供訓練，支援行業培育新入行的製作人才。",
+        "sources": [
+          {
+            "label": "尼日利亞電影公司 · 國家電影學院",
+            "url": "https://nfc.gov.ng/departments/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "電影、錄音及音樂製作實質增加值",
+        "unit": "百萬奈拉",
+        "scope": "尼日利亞國家統計局國民帳目行業分項，按 2019 年不變基本價格。涵蓋電影、錄音及音樂製作，以增加值衡量產出扣除中間投入後的貢獻。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "1258300.67",
+            "source": {
+              "label": "尼日利亞國家統計局 · 2025 年 GDP 重訂基年報告",
+              "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf#page=8"
+            },
+            "status": "官方重編數字"
+          },
+          {
+            "year": "2021",
+            "value": "1234601.01",
+            "source": {
+              "label": "尼日利亞國家統計局 · 2025 年 GDP 重訂基年報告",
+              "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf#page=8"
+            },
+            "status": "官方重編數字"
+          },
+          {
+            "year": "2022",
+            "value": "1314423.73",
+            "source": {
+              "label": "尼日利亞國家統計局 · 2025 年 GDP 重訂基年報告",
+              "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf#page=8"
+            },
+            "status": "官方重編數字"
+          },
+          {
+            "year": "2023",
+            "value": "1365405.29",
+            "source": {
+              "label": "尼日利亞國家統計局 · 2025 年 GDP 重訂基年報告",
+              "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf#page=8"
+            },
+            "status": "官方重編數字"
+          },
+          {
+            "year": "2024",
+            "value": "1407630.69",
+            "source": {
+              "label": "尼日利亞國家統計局 · 2025 年 GDP 重訂基年報告",
+              "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf#page=8"
+            },
+            "status": "官方重編數字"
+          }
+        ]
+      }
+    ]
+  }
+}

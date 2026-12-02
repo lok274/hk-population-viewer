@@ -1,0 +1,324 @@
+{
+  "HKG": {
+    "title": "香港電影、合拍與海外影展",
+    "text": "戲院是香港電影接觸本地觀眾的渠道之一。首輪電影統計區分港產片、香港與內地合拍片及香港與其他地區合拍片。電影發展基金亦支援部分作品製作或參與海外活動。",
+    "sources": [
+      {
+        "label": "文創產業發展處 · 香港電影業資料彙編 2024 表 2.1",
+        "url": "https://www.fdc.gov.hk/tc/publication/Hong%20Kong%20Film%20Industry%20Data%202024.pdf#page=10"
+      },
+      {
+        "label": "文化體育及旅遊局 · 2026 年電影發展基金",
+        "url": "https://www.info.gov.hk/gia/general/202611/09/P2026110900500p.htm"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《九龍城寨之圍城》",
+        "text": "鄭保瑞執導的香港電影改編自漫畫，入選 2024 年康城影展午夜放映。",
+        "sources": [
+          {
+            "label": "康城影展 · 2024 年官方放映",
+            "url": "https://www.festival-cannes.com/en/2024/twilight-of-the-warriors-walled-in-soi-cheang-s-new-nightmare/"
+          }
+        ]
+      },
+      {
+        "name": "《世外》",
+        "text": "《世外》是獲電影發展基金資助的香港動畫。文體旅局在 2026 年立法會發言指出，它是 2025 年香港電影本地票房最高的一部。",
+        "sources": [
+          {
+            "label": "文化體育及旅遊局 · 2026 年電影發展基金",
+            "url": "https://www.info.gov.hk/gia/general/202611/09/P2026110900500p.htm"
+          },
+          {
+            "label": "香港政府 · 2026 年撥款辯論發言",
+            "url": "https://www.info.gov.hk/gia/general/202604/29/P2026042900463p.htm"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "香港首輪電影上映數",
+        "unit": "部",
+        "scope": "全部在香港上映的首輪電影，包括香港及非香港電影。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "266",
+            "source": {
+              "label": "文創產業發展處 · 香港電影業資料彙編 2024 表 2.1",
+              "url": "https://www.fdc.gov.hk/tc/publication/Hong%20Kong%20Film%20Industry%20Data%202024.pdf#page=10"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2024",
+            "value": "280",
+            "source": {
+              "label": "文創產業發展處 · 香港電影業資料彙編 2024 表 2.1",
+              "url": "https://www.fdc.gov.hk/tc/publication/Hong%20Kong%20Film%20Industry%20Data%202024.pdf#page=10"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2025",
+            "value": "275",
+            "source": {
+              "label": "香港立法會 · 2025 年首輪電影數字",
+              "url": "https://www.info.gov.hk/gia/general/202607/15/P2026071500387p.htm"
+            },
+            "status": "正式統計"
+          }
+        ]
+      },
+      {
+        "label": "香港首輪電影中的香港電影",
+        "unit": "部",
+        "scope": "資料彙編的香港電影分類包括港產片及指定合拍片。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "46",
+            "source": {
+              "label": "文創產業發展處 · 香港電影業資料彙編 2024 表 2.1",
+              "url": "https://www.fdc.gov.hk/tc/publication/Hong%20Kong%20Film%20Industry%20Data%202024.pdf#page=10"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2024",
+            "value": "46",
+            "source": {
+              "label": "文創產業發展處 · 香港電影業資料彙編 2024 表 2.1",
+              "url": "https://www.fdc.gov.hk/tc/publication/Hong%20Kong%20Film%20Industry%20Data%202024.pdf#page=10"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2025",
+            "value": "41",
+            "source": {
+              "label": "香港立法會 · 2025 年首輪電影數字",
+              "url": "https://www.info.gov.hk/gia/general/202607/15/P2026071500387p.htm"
+            },
+            "status": "正式統計"
+          }
+        ]
+      }
+    ]
+  },
+  "CHN": {
+    "title": "中國內地電影市場與動畫發行",
+    "text": "院線票房記錄售票收入。中國國家電影局另外公布其中國產影片的票房，讓讀者追蹤本地製作在內地市場的表現。個別動畫亦透過海外發行商進入外地院線。",
+    "sources": [
+      {
+        "label": "中國國家電影局 · 2025 年全年票房",
+        "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202601/t20260105_944809.html"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《哪吒之魔童鬧海》",
+        "text": "這部動畫電影於 2025 年 2 月在洛杉磯舉行北美首映。中國國家電影局轉載的全年統計列出內地票房 154.46 億元人民幣。",
+        "sources": [
+          {
+            "label": "中國國家電影局 · 2025 年全年票房",
+            "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202601/t20260105_944809.html"
+          },
+          {
+            "label": "中國國家電影局 · 北美首映",
+            "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202502/t20250217_884897.html"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "中國內地電影總票房",
+        "unit": "億元人民幣",
+        "scope": "國家電影局公布的全年票房，採當年金額。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "472.58",
+            "source": {
+              "label": "中國國家電影局 · 2021 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202201/t20220105_441243.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2022",
+            "value": "300.67",
+            "source": {
+              "label": "中國國家電影局 · 2022 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202301/t20230106_666706.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2023",
+            "value": "549.15",
+            "source": {
+              "label": "中國國家電影局 · 2023 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202401/t20240102_825148.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2024",
+            "value": "425.02",
+            "source": {
+              "label": "中國國家電影局 · 2024 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202501/t20250102_879736.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2025",
+            "value": "518.32",
+            "source": {
+              "label": "中國國家電影局 · 2025 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202601/t20260105_944809.html"
+            },
+            "status": "正式統計"
+          }
+        ]
+      },
+      {
+        "label": "中國內地國產影片票房",
+        "unit": "億元人民幣",
+        "scope": "國家電影局公布的國產影片票房，是當年內地電影總票房的其中一部分。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "399.27",
+            "source": {
+              "label": "中國國家電影局 · 2021 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202201/t20220105_441243.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2022",
+            "value": "255.11",
+            "source": {
+              "label": "中國國家電影局 · 2022 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202301/t20230106_666706.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2023",
+            "value": "460.05",
+            "source": {
+              "label": "中國國家電影局 · 2023 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202401/t20240102_825148.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2024",
+            "value": "334.39",
+            "source": {
+              "label": "中國國家電影局 · 2024 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202501/t20250102_879736.html"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2025",
+            "value": "412.93",
+            "source": {
+              "label": "中國國家電影局 · 2025 年全年票房",
+              "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202601/t20260105_944809.html"
+            },
+            "status": "正式統計"
+          }
+        ]
+      }
+    ]
+  },
+  "USA": {
+    "title": "美國電影業與串流發行",
+    "text": "電影經濟活動跨越製作、發行及放映。美國經濟分析局的文化衛星帳戶提供電影業總產出。數字採現價，涵蓋中間投入，與增加值、票房及串流觀看次數各有不同用途。該局於 2026 年 2 月公告停止定期發布這組統計，現有表截至 2023 年。",
+    "sources": [
+      {
+        "label": "美國經濟分析局 · 藝術與文化衛星帳戶",
+        "url": "https://www.bea.gov/data/special-topics/arts-and-culture/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《KPop 獵魔女團》",
+        "text": "Netflix 與 Sony Pictures Animation 合作製作和發行面向串流觀眾的動畫，取材自韓國流行音樂。作品及歌曲〈Golden〉在 2026 年分別獲奧斯卡最佳動畫長片及最佳原創歌曲。",
+        "sources": [
+          {
+            "label": "Netflix · 製作合作與授權",
+            "url": "https://about.netflix.com/en/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro"
+          },
+          {
+            "label": "Netflix · 2026 年得獎記錄",
+            "url": "https://about.netflix.com/en/news/kpop-demon-hunters-by-the-numbers-one-year-anniversary"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "美國電影業總產出",
+        "unit": "百萬美元",
+        "scope": "BEA 藝術與文化衛星帳戶表 7 的 Motion pictures 行業，按現價計算。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "142110",
+            "source": {
+              "label": "美國經濟分析局 · 2023 年版本表 7",
+              "url": "https://www.bea.gov/sites/default/files/2025-03/acpsa0425.pdf"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2020",
+            "value": "121502",
+            "source": {
+              "label": "美國經濟分析局 · 2023 年版本表 7",
+              "url": "https://www.bea.gov/sites/default/files/2025-03/acpsa0425.pdf"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2021",
+            "value": "138882",
+            "source": {
+              "label": "美國經濟分析局 · 2023 年版本表 7",
+              "url": "https://www.bea.gov/sites/default/files/2025-03/acpsa0425.pdf"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2022",
+            "value": "161892",
+            "source": {
+              "label": "美國經濟分析局 · 2023 年版本表 7",
+              "url": "https://www.bea.gov/sites/default/files/2025-03/acpsa0425.pdf"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2023",
+            "value": "167527",
+            "source": {
+              "label": "美國經濟分析局 · 2023 年版本表 7",
+              "url": "https://www.bea.gov/sites/default/files/2025-03/acpsa0425.pdf"
+            },
+            "status": "正式統計"
+          }
+        ]
+      }
+    ]
+  }
+}

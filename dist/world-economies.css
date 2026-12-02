@@ -95,7 +95,12 @@
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
 .world-wdi-source { overflow-wrap: anywhere; }
-.world-geography h3 { color: var(--world-copy); }
+.world-geography h3,
+.world-context h3,
+.world-context h4 { color: var(--world-copy); }
+.world-context .state-card { overflow-wrap: anywhere; }
+.world-context .state-grid { align-items: start; }
+.world-events { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
 .world-geography .world-wdi-source a { text-underline-offset: .15em; }
 .world-study-roles { padding-inline-start: 1.25rem; align-items: start; }
 .world-study-roles li { scroll-margin-top: 135px; overflow-wrap: anywhere; }

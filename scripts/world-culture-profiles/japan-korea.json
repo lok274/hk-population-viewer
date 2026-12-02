@@ -1,0 +1,366 @@
+{
+  "JPN": {
+    "title": "日本動畫與跨境發行",
+    "text": "動畫可透過電視、影院和網上串流發行，亦可授權推出商品或舉辦現場活動。日本動畫協會的廣義市場按終端消費估算，涵蓋日本本地及海外，並另有製作公司營業額統計。2025 年的市場數字來自 2026 年 10 月公布的初步估算。",
+    "sources": [
+      {
+        "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+        "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+      },
+      {
+        "label": "日本動畫協會 · 2026 年版報告及初步數字公告",
+        "url": "https://aja.gr.jp/info/2795"
+      },
+      {
+        "label": "日本動畫協會 · 2025 年市場初步數字",
+        "url": "https://prtimes.jp/main/html/rd/p/000000007.000039770.html"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《鬼滅之刃》無限城篇",
+        "text": "這部動畫電影三部曲的第一部由 Crunchyroll 與 Sony Pictures Entertainment 負責美國和加拿大的院線發行，於 2025 年 9 月 12 日上映。ufotable 製作的這部電影在北美提供日語原聲配英語字幕及英語配音兩個版本。",
+        "sources": [
+          {
+            "label": "《鬼滅之刃》官方 · 北美上映公告",
+            "url": "https://demonslayer-anime.com/news/?id=68350"
+          },
+          {
+            "label": "《鬼滅之刃》官方 · 製作及北美放映版本",
+            "url": "https://demonslayer-anime.com/eda/news/?id=67298"
+          }
+        ]
+      },
+      {
+        "name": "《蒼鷺與少年》",
+        "text": "宮崎駿與鈴木敏夫的《蒼鷺與少年》在 2024 年第 96 屆奧斯卡金像獎獲最佳動畫長片。GKIDS 公布的北美發行安排包括於 2024 年 6 月推出數碼點播，並於 7 月發行 4K UHD、Blu-ray 和 DVD 版本。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 2024 年獲獎名單",
+            "url": "https://www.oscars.org/oscars/ceremonies/2024"
+          },
+          {
+            "label": "GKIDS · 點播及影碟發行公告",
+            "url": "https://gkids.com/2024/05/25/the-boy-and-the-heron-to-be-released-on-4k-uhd-blu-ray-blu-ray-dvd-and-a-limited-edition-steelbook-july-9-2024/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "日本動畫廣義市場",
+        "unit": "十億日圓",
+        "scope": "日本動畫協會估算的日本動畫終端消費，涵蓋日本本地及海外。2025 年初步數字由億日圓精確換算。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "2742.2",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2022",
+            "value": "2927.7",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2023",
+            "value": "3346.5",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2024",
+            "value": "3840.7",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2025",
+            "value": "4449.1",
+            "source": {
+              "label": "日本動畫協會 · 2025 年市場初步數字",
+              "url": "https://prtimes.jp/main/html/rd/p/000000007.000039770.html"
+            },
+            "status": "初步數字"
+          }
+        ]
+      },
+      {
+        "label": "日本動畫本地市場",
+        "unit": "十億日圓",
+        "scope": "廣義市場的日本本地終端消費部分。2025 年初步數字由億日圓精確換算。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "1428.8",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2022",
+            "value": "1468.5",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2023",
+            "value": "1624.3",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2024",
+            "value": "1670.5",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2025",
+            "value": "1906.5",
+            "source": {
+              "label": "日本動畫協會 · 2025 年市場初步數字",
+              "url": "https://prtimes.jp/main/html/rd/p/000000007.000039770.html"
+            },
+            "status": "初步數字"
+          }
+        ]
+      },
+      {
+        "label": "日本動畫海外市場",
+        "unit": "十億日圓",
+        "scope": "廣義市場的海外終端消費部分。2025 年初步數字由億日圓精確換算。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "1313.4",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2022",
+            "value": "1459.2",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2023",
+            "value": "1722.2",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2024",
+            "value": "2170.2",
+            "source": {
+              "label": "日本動畫協會《動畫產業報告 2025》英文摘要",
+              "url": "https://aja.gr.jp/download/air2025samary_en?wpdmdl=2739#page=2"
+            },
+            "status": "正式報告"
+          },
+          {
+            "year": "2025",
+            "value": "2542.6",
+            "source": {
+              "label": "日本動畫協會 · 2025 年市場初步數字",
+              "url": "https://prtimes.jp/main/html/rd/p/000000007.000039770.html"
+            },
+            "status": "初步數字"
+          }
+        ]
+      }
+    ]
+  },
+  "KOR": {
+    "title": "韓國流行音樂與現場演出",
+    "text": "海外演唱會為韓國流行音樂接觸海外聽眾的渠道之一。韓國內容振興院在 2025 年度走勢報告中，把海外演出增加和藝人拓展海外市場列為推動音樂出口的因素。下列銷售額和出口額取自正式《內容產業調查》的整體音樂類。2026 年海外韓流調查於 2025 年在 30 個海外地區訪問 27,400 名 15 至 59 歲、曾接觸韓國文化內容的人士。",
+    "sources": [
+      {
+        "label": "韓國文化體育觀光部 · 2024 年內容產業調查修訂公告",
+        "url": "https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pSeq=2182"
+      },
+      {
+        "label": "韓國內容振興院 · 2025 年內容產業走勢",
+        "url": "https://welcon.kocca.kr/ko/info/business/1957553"
+      },
+      {
+        "label": "韓國文化體育觀光部 · 問卷對象與方法",
+        "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=622"
+      }
+    ],
+    "cases": [
+      {
+        "name": "BTS（防彈少年團）",
+        "text": "2025 年問卷中，曾接觸韓國音樂的受訪者有 21.9% 在開放式題目選 BTS 為最喜愛的韓國歌手或組合。BTS 在 2026 年 3 月於首爾光化門廣場的復出演出透過 Netflix 直播。Netflix 按其 Live+1 口徑估算演出有約 1,840 萬名全球觀眾。",
+        "sources": [
+          {
+            "label": "韓國文化體育觀光部 · 2026 年海外韓流調查摘要",
+            "url": "https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pSeq=2180"
+          },
+          {
+            "label": "Netflix · 首爾復出演出",
+            "url": "https://about.netflix.com/en/news/bts-commands-the-global-stage-as-bts-the-comeback-live-draws-18-million-viewers"
+          }
+        ]
+      },
+      {
+        "name": "BLACKPINK",
+        "text": "同一份 2025 年問卷中，曾接觸韓國音樂的受訪者有 12.6% 選 BLACKPINK 為最喜愛的韓國歌手或組合。YG 娛樂記錄了其《BORN PINK》巡演在 2023 年 9 月於首爾舉行的兩場尾場演出。按 YG 娛樂披露，整個巡演自 2022 年 10 月起在 34 個城市舉行了 66 場演出。",
+        "sources": [
+          {
+            "label": "韓國文化體育觀光部 · 2026 年海外韓流調查摘要",
+            "url": "https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pSeq=2180"
+          },
+          {
+            "label": "YG 娛樂 ·《BORN PINK》首爾尾場報告",
+            "url": "https://www.ygfamily.com/contents/attachments/2024/05/YG%2BEntertainment%2BSustainable%2BConcert%2BReport%28ENG%29.pdf#page=8"
+          },
+          {
+            "label": "YG 娛樂 · 巡演城市和場次",
+            "url": "https://www.ygfamily.com/contents/attachments/2025/03/230313_YGEntertainment%2BInc..pdf#page=14"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "韓國音樂產業銷售額",
+        "unit": "百萬韓圜",
+        "scope": "韓國《內容產業調查》的音樂類事業銷售額，涵蓋各種音樂業務及曲風。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "6064748",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-2-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=88"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2021",
+            "value": "9371728",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-2-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=88"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2022",
+            "value": "11009624",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-2-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=88"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2023",
+            "value": "12633331",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-2-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=88"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2024",
+            "value": "13272894",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-2-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=88"
+            },
+            "status": "正式統計"
+          }
+        ]
+      },
+      {
+        "label": "韓國音樂產業出口額",
+        "unit": "千美元",
+        "scope": "韓國《內容產業調查》的音樂類出口額，涵蓋各種音樂業務及曲風。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "679633",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-4-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=96"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2021",
+            "value": "775274",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-4-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=96"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2022",
+            "value": "927613",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-4-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=96"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2023",
+            "value": "1222535",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-4-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=96"
+            },
+            "status": "正式統計"
+          },
+          {
+            "year": "2024",
+            "value": "1801449",
+            "source": {
+              "label": "韓國文化體育觀光部《2024 年內容產業調查》修訂版 · 表 2-4-1",
+              "url": "https://www.mcst.go.kr/servlets/eduport/front/upload/UplDownloadFile?pFileName=2024%EB%85%84+%EA%B8%B0%EC%A4%80+%EC%BD%98%ED%85%90%EC%B8%A0%EC%82%B0%EC%97%85%EC%A1%B0%EC%82%AC%EC%8A%B9%EC%9D%B8%ED%86%B5%EA%B3%84%EC%9A%A9%28%EC%88%98%EC%A0%95%29.pdf&pRealName=DEPTDATA_20260703013454918406.pdf&pPath=0417000000#page=96"
+            },
+            "status": "正式統計"
+          }
+        ]
+      }
+    ]
+  }
+}
