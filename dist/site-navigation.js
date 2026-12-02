@@ -14,6 +14,7 @@ const regions = [
     topics: [
       ['世界與七大洲', './world-economies.html#continents', '全球 世界 七大洲 大洲 continents economies'],
       ['全球同年比較', './world-economies.html#comparison', '國家 比較 指標 年份'],
+      ['產業專題', './world-industry-studies.html', '全球 產業 供應鏈 五年走勢 企業 半導體 汽車 民航 能源 生物醫藥 交易所'],
       ['世界銀行官方匯總', './world-economies.html#aggregates', '世界 區域 收入組別 匯總']
     ]
   },
@@ -188,7 +189,7 @@ const regions = [
 
 window.siteRegions = regions;
 const modules = {
-  world: [['世界與七大洲', './world-economies.html'], ['同年比較', './world-economies.html#comparison'], ['官方匯總', './world-economies.html#aggregates']],
+  world: [['世界與七大洲', './world-economies.html'], ['同年比較', './world-economies.html#comparison'], ['官方匯總', './world-economies.html#aggregates'], ['產業專題', './world-industry-studies.html']],
   hk: [
     ['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'],
     ['教育', './education.html'], ['行業', './industry.html'], ['科技', './technology.html'],

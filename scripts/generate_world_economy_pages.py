@@ -7,10 +7,13 @@ import re
 
 from world_industry_profiles import read_profiles, render_profile
 from world_geography_profiles import read_geography_profiles, render_geography
+from world_industry_studies import history, read_studies, render_study
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'dist/world-economies-catalog.js'
 TEMPLATE = ROOT / 'scripts/world-economy-template.html'
+STUDY_TEMPLATE = ROOT / 'scripts/world-industry-studies-template.html'
+STUDY_PAGE = ROOT / 'dist/world-industry-studies.html'
 PREFIX = 'export const worldEconomyCatalog = '
 
 
@@ -31,14 +34,17 @@ def read_catalog():
     return economies
 
 
-def render(template, economy, profile, geography):
-    return (template
+def render(template, economy, profile, geography, histories, studies):
+    page = (template
             .replace('{{CODE}}', escape(economy['code'], quote=True))
             .replace('{{NAME}}', escape(economy['name'], quote=True))
             .replace('{{GEOGRAPHY_LINK}}', '<a href="#geography-development">地理與發展</a>' if geography else '')
-            .replace('{{GEOGRAPHY}}', render_geography(geography) if geography else '')
+            .replace('{{GEOGRAPHY}}', render_geography(geography, studies) if geography else '')
             .replace('{{PROFILE_LINK}}', '<a href="#industry-profile">特色產業與企業</a>' if profile else '')
-            .replace('{{PROFILE}}', render_profile(economy, profile) if profile else ''))
+            .replace('{{PROFILE}}', render_profile(economy, profile, histories) if profile else '')
+            .replace('{{HISTORY_SCRIPT}}', '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if histories else '')
+            )
+    return re.sub(r'(?m)^[ \t]+$', '', page)
 
 
 def main():
@@ -50,7 +56,7 @@ def main():
     template = TEMPLATE.read_text(encoding='utf-8')
     if any(template.count(field) == 0 for field in ('{{CODE}}', '{{NAME}}')):
         raise ValueError('Economy page template is missing placeholders')
-    if any(template.count(field) != 1 for field in ('{{PROFILE_LINK}}', '{{PROFILE}}', '{{GEOGRAPHY_LINK}}', '{{GEOGRAPHY}}')):
+    if any(template.count(field) != 1 for field in ('{{PROFILE_LINK}}', '{{PROFILE}}', '{{GEOGRAPHY_LINK}}', '{{GEOGRAPHY}}', '{{HISTORY_SCRIPT}}')):
         raise ValueError('Economy page template must include each profile placeholder once')
     economies = read_catalog()
     profiles = read_profiles(ROOT / 'scripts/world-industry-profiles')
@@ -70,14 +76,33 @@ def main():
     print(f'geography_missing={",".join(missing_geography)}')
     if args.require_geography and (missing_geography or extra_geography):
         parser.error('Geography dataset does not match the current economy catalogue')
+    studies = read_studies(ROOT / 'scripts/world-industry-studies', codes, profiles)
+    histories = {}
+    related_studies = {}
+    for study in studies:
+        for company in study['companies']:
+            code = company['economy']
+            if not company.get('standalone'):
+                histories.setdefault(code, {})[company['id']] = history(company, study)
+            related_studies.setdefault(code, {})[study['id']] = study
     changed = []
     for economy in economies:
         path = ROOT / 'dist' / f"world-economy-{economy['code'].lower()}.html"
-        content = render(template, economy, profiles.get(economy['code']), geographies.get(economy['code']))
+        code = economy['code']
+        content = render(template, economy, profiles.get(code), geographies.get(code),
+                         histories.get(code, {}), related_studies.get(code, {}).values())
         if not path.exists() or path.read_text(encoding='utf-8') != content:
             changed.append(path)
             if args.write:
                 path.write_text(content, encoding='utf-8')
+    if studies:
+        study_template = STUDY_TEMPLATE.read_text(encoding='utf-8')
+        nav = ''.join(f'<a href="#{s["id"]}">{escape(s["title"])}</a>' for s in studies)
+        content = study_template.replace('{{STUDY_NAV}}', nav).replace('{{STUDIES}}', '\n    '.join(map(render_study, studies)))
+        if not STUDY_PAGE.exists() or STUDY_PAGE.read_text(encoding='utf-8') != content:
+            changed.append(STUDY_PAGE)
+            if args.write:
+                STUDY_PAGE.write_text(content, encoding='utf-8')
     print(f'economies={len(economies)}; profiles={len(codes & profiles.keys())}; pages_changed={len(changed)}; written={bool(changed and args.write)}')
 
 

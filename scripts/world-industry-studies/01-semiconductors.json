@@ -1,0 +1,1224 @@
+[
+  {
+    "id": "semiconductors",
+    "title": "半導體",
+    "summary": "設計公司定義晶片的功能，設備供應商提供製造工具，製造商把設計變成晶片，測試商驗證產品。五個案例展示這些環節。韓國的出口數據按商品原產地貿易統計，與各企業全球合併收入的範圍不同。",
+    "background": {
+      "label": "韓國半導體出口額",
+      "unit": "十億美元",
+      "scope": "按韓國貿易主管部門全年貨物貿易公告的半導體品目，以美元計值。2021 年及 2023 年按原公告的億美元換算為十億美元。各年保留公告所列精度。",
+      "observations": [
+        {
+          "year": "2021",
+          "value": "128.0",
+          "source": {
+            "label": "韓國產業通商資源部 2021 年全年貨物貿易公告",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/165108/view"
+          }
+        },
+        {
+          "year": "2022",
+          "value": "129.2",
+          "source": {
+            "label": "韓國產業通商資源部 2022 年全年貨物貿易公告",
+            "url": "https://english.motir.go.kr/eng/article/EATCLdfa319ada/1167/view"
+          }
+        },
+        {
+          "year": "2023",
+          "value": "98.63",
+          "source": {
+            "label": "韓國產業通商資源部 2023 年全年貨物貿易公告・主要品目表",
+            "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/4a7de7455a5f8828f95f6fbbc5d5926a/9a9db098b587ee18b321c826f3707a49#page=7"
+          }
+        },
+        {
+          "year": "2024",
+          "value": "141.9",
+          "source": {
+            "label": "韓國產業通商資源部 2024 年全年貨物貿易公告",
+            "url": "https://english.motir.go.kr/eng/article/EATCLdfa319ada/2185/view?bbsCdN=2"
+          }
+        },
+        {
+          "year": "2025",
+          "value": "173.4",
+          "source": {
+            "label": "韓國貿易產業資源部 2025 年全年貨物貿易公告",
+            "url": "https://english.motir.go.kr/eng/article/EATCLdfa319ada/2470/view"
+          }
+        }
+      ]
+    },
+    "companies": [
+      {
+        "id": "nvidia",
+        "economy": "USA",
+        "name": "NVIDIA",
+        "unit": "百萬美元",
+        "framework": "US GAAP",
+        "scope": "NVIDIA Corporation 及其附屬公司全球合併",
+        "note": "財年於 1 月結束。現金流量表合列物業、設備及無形資產購入支出，固定資產支出暫無可單列數字。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "收入",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-01-30",
+                "value": "26914",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2024 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000106/a2024annualreport.pdf#page=150"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-01-29",
+                "value": "26974",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2024 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000106/a2024annualreport.pdf#page=150"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-01-28",
+                "value": "60922",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-01-26",
+                "value": "130497",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-01-25",
+                "value": "215938",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-01-30",
+                "value": "10041",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2024 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000106/a2024annualreport.pdf#page=150"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-01-29",
+                "value": "4224",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2024 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000106/a2024annualreport.pdf#page=150"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-01-28",
+                "value": "32972",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-01-26",
+                "value": "81453",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-01-25",
+                "value": "130387",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-01-30",
+                "value": "5268",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2024 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000106/a2024annualreport.pdf#page=150"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-01-29",
+                "value": "7339",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2024 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000106/a2024annualreport.pdf#page=150"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-01-28",
+                "value": "8675",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-01-26",
+                "value": "12914",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-01-25",
+                "value": "18497",
+                "status": "已審計",
+                "source": {
+                  "label": "NVIDIA 2026 財年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=139"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "晶片設計",
+        "description": "設計 GPU 和相關運算平台，委託晶圓製造及封裝供應商生產。產品涵蓋數據中心、遊戲和其他應用。",
+        "sources": [
+          {
+            "label": "NVIDIA 2026 財年 Form 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          }
+        ]
+      },
+      {
+        "id": "asml",
+        "economy": "NLD",
+        "name": "ASML",
+        "unit": "百萬歐元",
+        "framework": "EU-IFRS",
+        "scope": "ASML Holding N.V. 及附屬公司全球合併",
+        "note": "研發費用採損益表列報金額，按 EU-IFRS 處理資本化開發支出。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "淨銷售額",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "18611.0",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2023 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000010/a2023annualreportbasedon.htm"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "21173.4",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2023 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000010/a2023annualreportbasedon.htm"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "27558.5",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "28262.9",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "32667.3",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "7043.9",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2023 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000010/a2023annualreportbasedon.htm"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "7321.0",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2023 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000010/a2023annualreportbasedon.htm"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "9511.9",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "9937.1",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "12054.0",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "1861.6",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2023 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000010/a2023annualreportbasedon.htm"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "2282.1",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2023 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000010/a2023annualreportbasedon.htm"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "3113.1",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "3181.0",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "3619.6",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併損益表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=270"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置固定資產的現金支出",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "900.7",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2021 EU-IFRS 年報 · 合併現金流量表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796622000011/a2021asmlannualreportifr.htm"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "1281.8",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2024 EU-IFRS 年報 · 合併現金流量表",
+                  "url": "https://ourbrand.asml.com/m/3035813cf1b8ea4f/original/2024-Annual-Report-based-on-IFRS-FINAL.pdf#page=333"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "2155.6",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併現金流量表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=275"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "2067.2",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併現金流量表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=275"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "1573.6",
+                "status": "已審計",
+                "source": {
+                  "label": "ASML 2025 EU-IFRS 年報 · 合併現金流量表",
+                  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=275"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "光刻設備",
+        "description": "供應 EUV 和 DUV 光刻設備，讓晶圓廠把電路圖形轉移到晶圓上，並提供已安裝設備的支援。",
+        "sources": [
+          {
+            "label": "ASML 2025 年報",
+            "url": "https://www.asml.com/investors/annual-report/2025"
+          }
+        ]
+      },
+      {
+        "id": "samsung-electronics",
+        "economy": "KOR",
+        "name": "三星電子（Samsung Electronics）",
+        "unit": "百萬韓圜",
+        "framework": "K-IFRS",
+        "scope": "三星電子及附屬公司全球合併，涵蓋半導體、裝置體驗及其他業務。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "279604799",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2021 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2021_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "302231360",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2022 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2022_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "258935494",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2023 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2023_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "300870903",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2024 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "333605938",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2025 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf#page=9"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業損益",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "51633856",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2021 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2021_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "43376630",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2022 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2022_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "6566976",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2023 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2023_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "32725961",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2024 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_con_quarter04_all.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "43601051",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2025 年合併財報損益表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf#page=9"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "note": "採計入損益的研發費用。2021 年採扣除資本化部分後的金額。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "22401726",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2021 年合併財報研發費用附註",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2021_con_quarter04_all.pdf#page=72"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "24919198",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2022 年合併財報研發費用附註",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2022_con_quarter04_all.pdf#page=71"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "28339724",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2023 年合併財報研發費用附註",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2023_con_quarter04_all.pdf#page=64"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "34998142",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2024 年合併財報研發費用附註",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_con_quarter04_all.pdf#page=65"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "37740392",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2025 年合併財報研發費用附註",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf#page=70"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "固定資產購置現金支出",
+            "note": "採投資活動的物業、廠房及設備購置金額，以正數表示支出。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "47122106",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2021 年合併財報現金流量表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2021_con_quarter04_all.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "49430428",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2022 年合併財報現金流量表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2022_con_quarter04_all.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "57611292",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2023 年合併財報現金流量表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2023_con_quarter04_all.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "51406355",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2024 年合併財報現金流量表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_con_quarter04_all.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "47522179",
+                "status": "已審計",
+                "source": {
+                  "label": "三星電子 2025 年合併財報現金流量表",
+                  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf#page=15"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "晶圓代工及記憶體",
+        "description": "製造 DRAM 和 NAND 等記憶體，也為外部客戶提供晶圓代工。財務數據涵蓋三星電子的整個合併集團，包括其他電子產品。",
+        "sources": [
+          {
+            "label": "三星半導體業務",
+            "url": "https://semiconductor.samsung.com/about-us/business-area/"
+          }
+        ]
+      },
+      {
+        "id": "sk-hynix",
+        "economy": "KOR",
+        "name": "SK 海力士（SK hynix）",
+        "unit": "百萬韓圜",
+        "framework": "K-IFRS",
+        "scope": "SK 海力士及附屬公司全球合併。",
+        "note": "2021 年採 2022 年已審計財報的重列比較欄。集團於 2021 年底完成英特爾 NAND 業務收購的首階段，2022 年涵蓋較完整的合併期間，圖表於兩年之間斷開。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "42997792",
+                "status": "已審計重列",
+                "source": {
+                  "label": "SK 海力士 2021 年重列比較欄合併財報綜合收益表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=211"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "44621568",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2022 年合併財報綜合收益表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=211"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "32765719",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2023 年比較欄合併財報綜合收益表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20Inc._2025%20-%20Final%20Offering%20Circular%20%289.4.25%29.ashx?App=Prospectus&FileID=67332#page=193"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "66192960",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2024 年比較欄合併財報綜合收益表",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "97146675",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2025 年合併財報綜合收益表",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=9"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業損益",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "12410340",
+                "status": "已審計重列",
+                "source": {
+                  "label": "SK 海力士 2021 年重列比較欄合併財報綜合收益表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=211"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "6809417",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2022 年合併財報綜合收益表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=211"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "-7730313",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2023 年比較欄合併財報綜合收益表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20Inc._2025%20-%20Final%20Offering%20Circular%20%289.4.25%29.ashx?App=Prospectus&FileID=67332#page=193"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "23467319",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2024 年比較欄合併財報綜合收益表",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=9"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "47206319",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2025 年合併財報綜合收益表",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=9"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "note": "採扣除資本化開發成本後、計入損益的研發費用。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "3551197",
+                "status": "已審計重列",
+                "source": {
+                  "label": "SK 海力士 2021 年重列比較欄合併財報研發費用附註",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=295"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "4474553",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2022 年合併財報研發費用附註",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=295"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "3750707",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2023 年比較欄合併財報研發費用附註",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20Inc._2025%20-%20Final%20Offering%20Circular%20%289.4.25%29.ashx?App=Prospectus&FileID=67332#page=265"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "4436341",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2024 年比較欄合併財報研發費用附註",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=81"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "6465637",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2025 年合併財報研發費用附註",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=81"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "固定資產購置現金支出",
+            "note": "採投資活動的物業、廠房及設備購置金額，以正數表示支出。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "12486635",
+                "status": "已審計重列",
+                "source": {
+                  "label": "SK 海力士 2021 年重列比較欄合併財報現金流量表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=214"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "19010261",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2022 年合併財報現金流量表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20-%20Final%20Offering%20Circular%20%28January%208%2C%202024%29.ashx?App=Prospectus&FileID=61119#page=214"
+                },
+                "breakBefore": true
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "8325138",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2023 年比較欄合併財報現金流量表",
+                  "url": "https://links.sgx.com/FileOpen/SK%20hynix%20Inc._2025%20-%20Final%20Offering%20Circular%20%289.4.25%29.ashx?App=Prospectus&FileID=67332#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "15945534",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2024 年比較欄合併財報現金流量表",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=12"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "27518924",
+                "status": "已審計",
+                "source": {
+                  "label": "SK 海力士 2025 年合併財報現金流量表",
+                  "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf#page=12"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "記憶體",
+        "description": "開發和生產 DRAM、NAND 及高頻寬記憶體。高頻寬記憶體把多層 DRAM 堆疊，供需要大量傳輸資料的運算應用使用。",
+        "sources": [
+          {
+            "label": "SK 海力士 HBM3E 量產公告",
+            "url": "https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-industry-first-hbm3e/"
+          }
+        ]
+      },
+      {
+        "id": "aem-holdings",
+        "economy": "SGP",
+        "name": "AEM Holdings",
+        "unit": "千新加坡元",
+        "framework": "新加坡財務報告準則（國際）SFRS(I)",
+        "scope": "AEM Holdings Ltd. 及其附屬公司全球合併。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營收",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "565462",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=84"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "870491",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=84"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "481283",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2024 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2025/04/AEM-Annual-Report-2024.pdf#page=50"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "380410",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=40"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "399338",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=40"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業損益",
+            "note": "採用已審計合併全面收益表的營業活動業績。2023 年集團帳目包含當年存貨調整。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "111823",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=84"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "160287",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=84"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "13752",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2024 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2025/04/AEM-Annual-Report-2024.pdf#page=50"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "17972",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=40"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "21999",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=40"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "note": "按合併全面收益表列報的研發費用，以支出正值顯示。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "19935",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=84"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "23126",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=84"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "24350",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2024 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2025/04/AEM-Annual-Report-2024.pdf#page=50"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "23684",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報比較欄 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=40"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "23890",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報 · 合併全面收益表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=40"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置固定資產現金支出",
+            "note": "採用合併現金流量表中購置物業、廠房及設備的實際現金支出，以支出正值顯示。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "4278",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報比較欄 · 合併現金流量表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=87"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "12808",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2022 年年報 · 合併現金流量表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2023/04/AEM-AR2022.pdf#page=87"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "7725",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2024 年年報比較欄 · 合併現金流量表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2025/04/AEM-Annual-Report-2024.pdf#page=52"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "5869",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報比較欄 · 合併現金流量表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=41"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "7735",
+                "status": "已審計",
+                "source": {
+                  "label": "AEM 2025 年年報 · 合併現金流量表",
+                  "url": "https://investors.aem.com.sg/wp-content/uploads/sites/10/2026/04/Publication-Version-AEM-Annual-Report-2025.pdf#page=41"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "晶片測試設備",
+        "description": "提供系統級測試設備，在接近實際使用情境的條件下驗證晶片功能。",
+        "sources": [
+          {
+            "label": "AEM 系統級測試方案",
+            "url": "https://aem.com.sg/solutions/system-level-test-solutions/"
+          }
+        ]
+      }
+    ]
+  }
+]
