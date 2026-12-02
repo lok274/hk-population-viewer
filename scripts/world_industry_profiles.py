@@ -15,6 +15,13 @@ SPECIAL_PAGES = {
     'CHN': './china-industry.html#industries',
     'JPN': './japan-industry.html#companies',
 }
+DETAIL_TITLES = {
+    'operations': '產品與服務',
+    'business-model': '客戶與營運方式',
+    'local-role': '與當地的關係',
+    'milestone': '發展里程碑',
+    'evidence': '文件記錄與資料範圍',
+}
 
 
 def object_without_duplicate_keys(pairs):
@@ -42,13 +49,36 @@ def check_source(source):
         raise ValueError(f'Source URL must be encoded: {url}')
 
 
-def check_description(record):
-    require_text(record, 'name', 'summary')
+def check_sources(record):
     sources = record.get('sources')
     if not isinstance(sources, list) or not sources:
         raise ValueError('The introduction must cite an original source')
     for source in sources:
         check_source(source)
+
+
+def check_description(record):
+    require_text(record, 'name', 'summary')
+    check_sources(record)
+
+
+def check_case_details(case, seen_ids):
+    require_text(case, 'id')
+    case_id = case['id']
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', case_id) or case_id in seen_ids:
+        raise ValueError(f'Invalid or duplicate company ID: {case_id}')
+    seen_ids.add(case_id)
+
+    details = case.get('details')
+    if not isinstance(details, list) or not details:
+        raise ValueError(f'Company case needs sourced details: {case_id}')
+    for detail in details:
+        require_text(detail, 'kind', 'text')
+        if detail['kind'] not in DETAIL_TITLES:
+            raise ValueError(f'Unknown company detail type: {detail["kind"]}')
+        if 'period' in detail or detail['kind'] == 'milestone':
+            require_text(detail, 'period')
+        check_sources(detail)
 
 
 def check_measure(record, *fields):
@@ -66,8 +96,10 @@ def check_profile(profile):
     cases = profile.get('cases', [])
     if not isinstance(cases, list) or len(cases) > 2:
         raise ValueError('Expected up to two cases')
+    seen_ids = set()
     for case in cases:
         check_description(case)
+        check_case_details(case, seen_ids)
         financials = case.get('financials', [])
         if not isinstance(financials, list) or len(financials) > 2:
             raise ValueError('Expected up to two financial measures')
@@ -138,6 +170,26 @@ def related_page(economy):
     return ''
 
 
+def render_case(case):
+    anchor = f'company-{escape(case["id"])}'
+    name = escape(case['name'])
+    lines = [f'<article class="state-card world-company-card" id="{anchor}" tabindex="-1">',
+             f'<h3>{name}</h3>', f'<p>{escape(case["summary"])}</p>', source_list(case['sources'])]
+    if case.get('financials'):
+        lines.append(render_metrics(case['financials'], financial=True))
+    else:
+        lines.append('<p>未有可核實的全年財務數字。</p>')
+    lines.extend([f'<a class="world-company-link" href="#{anchor}" aria-label="案例連結：{name}">案例連結</a>',
+                  '<details class="world-company-details">', f'<summary aria-label="詳細介紹：{name}">詳細介紹</summary>'])
+    for detail in case['details']:
+        title = DETAIL_TITLES[detail['kind']]
+        if 'period' in detail:
+            title += f' · {escape(detail["period"])}'
+        lines.extend([f'<h4>{title}</h4>', f'<p>{escape(detail["text"])}</p>', source_list(detail['sources'])])
+    lines.extend(['</details>', '</article>'])
+    return lines
+
+
 def render_profile(economy, profile):
     industry = profile['industry']
     result = ['<section class="us-topic world-industry-profile" id="industry-profile">',
@@ -151,13 +203,7 @@ def render_profile(economy, profile):
     if cases:
         result.append('<div class="state-grid">')
         for case in cases:
-            result.extend(['<article class="state-card">', f'<h3>{escape(case["name"])}</h3>',
-                           f'<p>{escape(case["summary"])}</p>', source_list(case['sources'])])
-            if case.get('financials'):
-                result.append(render_metrics(case['financials'], financial=True))
-            else:
-                result.append('<p>未有可核實的全年財務數字。</p>')
-            result.append('</article>')
+            result.extend(render_case(case))
         result.append('</div>')
         if any(case.get('financials') for case in cases):
             result.append('<p class="us-lead">企業數字採用各自報表的財年、貨幣及範圍。集團合併業績可涵蓋境內外業務，與上面的本地產業統計口徑不同。</p>')

@@ -9,7 +9,32 @@
             "url": "https://www.airportaruba.com/press-releases/annual-report-2025"
           }
         ],
-        "summary": "機場管理公司營運阿魯巴國際機場，負責旅客設施、航空公司接駁和機場服務。"
+        "summary": "機場管理公司營運阿魯巴國際機場，負責旅客設施、航空公司接駁和機場服務。",
+        "id": "aruba-airport-authority",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "阿魯巴機場管理局在 2025 年啟用 Gateway 2030 的第一 A 期，包括新登機手續大堂及行李處理系統。管理局指，新設施尤其改善飛往美國旅客在機場內的通行流程。",
+            "sources": [
+              {
+                "label": "阿魯巴機場管理局：2025 年年報",
+                "url": "https://www.airportaruba.com/press-releases/annual-report-2025"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "evidence",
+            "text": "管理局按機場處理的人次衡量設施使用量，2025 年有逾 340 萬旅客人次經過機場。這個數字包含機場的旅客流量，適合觀察航站樓負荷。",
+            "sources": [
+              {
+                "label": "阿魯巴機場管理局：2025 年年報",
+                "url": "https://www.airportaruba.com/press-releases/annual-report-2025"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -70,7 +95,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm"
           }
         ],
-        "summary": "集團在阿根廷種植大豆等作物，也經營其他農業及加工業務；財務報表涵蓋集團在南美多地的業務。"
+        "summary": "集團在阿根廷種植大豆等作物，也經營其他農業及加工業務；財務報表涵蓋集團在南美多地的業務。",
+        "id": "adecoagro",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Adecoagro 在阿根廷濕潤潘帕斯一帶及北部耕作，產品包括大豆、粟米、小麥和花生。集團也在阿根廷東北部種植灌溉稻米，透過區內四間碾米廠處理自產和向其他種植者購入的稻米。",
+            "sources": [
+              {
+                "label": "美國證交會：Adecoagro 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "business-model",
+            "text": "集團亦在布宜諾斯艾利斯省巴伊亞布蘭卡生產顆粒尿素，透過阿根廷不同港口的接收、儲存與發運站供應農業市場。年報把肥料、農業及其他業務分開說明，合併財務涵蓋各地經營。",
+            "sources": [
+              {
+                "label": "美國證交會：Adecoagro 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -105,7 +155,30 @@
             "url": "https://www.americansamoa.gov/reopeningu-s-fishinggrounds"
           }
         ],
-        "summary": "StarKist 的美屬薩摩亞工廠把吞拿魚加工成罐頭產品，是當地漁業連接出口加工的一個例子。"
+        "summary": "StarKist 的美屬薩摩亞工廠把吞拿魚加工成罐頭產品，是當地漁業連接出口加工的一個例子。",
+        "id": "starkist-samoa",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "美屬薩摩亞政府在 2025 年漁業政策資料中指出，StarKist Samoa 每年製造逾五億罐吞拿魚罐頭，主要供應美國市場。",
+            "sources": [
+              {
+                "label": "美屬薩摩亞政府：美國漁場與當地加工業",
+                "url": "https://www.americansamoa.gov/reopeningu-s-fishinggrounds"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "StarKist 把美屬薩摩亞帕果帕果列為生產據點。島上的工廠把運抵的吞拿魚加工成可長期保存的罐頭。",
+            "sources": [
+              {
+                "label": "StarKist：公司營運據點",
+                "url": "https://starkist.com/about-starkist/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -129,7 +202,31 @@
             "url": "https://antiguacruiseport.com/port/"
           }
         ],
-        "summary": "公司營運聖約翰港的郵輪泊位和旅客服務，連接郵輪旅客與本地交通和遊覽。"
+        "summary": "公司營運聖約翰港的郵輪泊位和旅客服務，連接郵輪旅客與本地交通和遊覽。",
+        "id": "antigua-cruise-port",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "安提瓜郵輪港在 2020 年第四季完成第五個泊位。新增的 700 英尺泊位讓港口有條件接待大型郵輪，擴充聖約翰市港口的泊船安排。",
+            "sources": [
+              {
+                "label": "安提瓜郵輪港：港口發展沿革",
+                "url": "https://antiguacruiseport.com/about/"
+              }
+            ],
+            "period": "2020 年第四季"
+          },
+          {
+            "kind": "local-role",
+            "text": "旅客下船後，港方在旅客服務頁列出市內購物及轉乘安排，並由聖約翰的士協會提供獲授權的接載服務。泊位因此既是船隻停靠設施，也是島上交通和商戶接觸郵輪客的入口。",
+            "sources": [
+              {
+                "label": "安提瓜郵輪港：旅客服務",
+                "url": "https://antiguacruiseport.com/services-home/guest-services"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -179,7 +276,31 @@
             "url": "https://www.bhp.com/annualreport"
           }
         ],
-        "summary": "公司在西澳營運鐵礦、鐵路及出口港口設施，全球集團亦經營其他礦產。"
+        "summary": "公司在西澳營運鐵礦、鐵路及出口港口設施，全球集團亦經營其他礦產。",
+        "id": "bhp",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "BHP 的西澳鐵礦業務把皮爾巴拉五個採礦樞紐、四個處理樞紐和黑德蘭港設施連接起來。礦石由鐵路運往港口，形成由開採、加工到出口的物流鏈。",
+            "sources": [
+              {
+                "label": "BHP：西澳業務",
+                "url": "https://www.bhp.com/what-we-do/global-locations/australia/western-australia"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "BHP 自 2024 年 10 月暫停西澳 Nickel West 營運及 West Musgrave 鎳礦項目；鐵礦業務則另有營運體系。查閱集團年報時，可分開追蹤西澳不同礦種的發展。",
+            "sources": [
+              {
+                "label": "BHP：西澳業務",
+                "url": "https://www.bhp.com/what-we-do/global-locations/australia/western-australia"
+              }
+            ],
+            "period": "2024 年 10 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -214,7 +335,31 @@
             "url": "https://nassaucruiseport.com/schedule"
           }
         ],
-        "summary": "拿騷郵輪港負責泊船和郵輪旅客服務，並發布船期。"
+        "summary": "拿騷郵輪港負責泊船和郵輪旅客服務，並發布船期。",
+        "id": "nassau-cruise-port",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "拿騷郵輪港在 2023 年 5 月重建後開幕。改善後的六個泊位可接待不同船型，包括大型郵輪和遊艇，令港口能安排多艘船同日到訪。",
+            "sources": [
+              {
+                "label": "拿騷郵輪港：港口重建及泊位",
+                "url": "https://nassaucruiseport.com/content/news/historic-7-ship-day-at-nassau-cruise-port/"
+              }
+            ],
+            "period": "2023 年 5 月"
+          },
+          {
+            "kind": "local-role",
+            "text": "港方另設推廣巴哈馬文化的租戶計劃，讓港區商戶可以向下船旅客展示本地產品與文化。這項措施針對碼頭和商戶之間的連接，營運資料可與港方公布的到港船期一併閱讀。",
+            "sources": [
+              {
+                "label": "拿騷郵輪港：巴哈馬租戶計劃",
+                "url": "https://nassaucruiseport.com/content/news/authentically-bahamian-program-at-nassau-cruise-port-promotes-local-culture-and-provides-unprecedented-benefits-to-tenants/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -249,7 +394,30 @@
             "url": "https://asr-group.com/index.php/belize-sugar-industries"
           }
         ],
-        "summary": "在伯利茲塔山營運糖廠，向當地蔗農收購甘蔗，負責製糖和裝運。"
+        "summary": "在伯利茲塔山營運糖廠，向當地蔗農收購甘蔗，負責製糖和裝運。",
+        "id": "belize-sugar-industries",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Belize Sugar Industries 同時加工自種和獨立蔗農供應的甘蔗。母公司介紹列出有逾 5,000 名獨立種植者向糖廠供貨，反映壓榨和製糖廠在集結北部蔗農產量上的角色。",
+            "sources": [
+              {
+                "label": "ASR Group：伯利茲製糖業務",
+                "url": "https://asr-group.com/index.php/belize-sugar-industries"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "榨取蔗汁後留下的蔗渣可作燃料。糖廠的聯合發電設施利用蔗渣供應廠內加工用電，並向伯利茲電網供電，把製糖副產品轉成可用能源。",
+            "sources": [
+              {
+                "label": "ASR Group：伯利茲製糖業務",
+                "url": "https://asr-group.com/index.php/belize-sugar-industries"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -298,7 +466,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
           }
         ],
-        "summary": "集團總部在百慕達，經營財產、意外和特種保險相關再保險及承保業務。"
+        "summary": "集團總部在百慕達，經營財產、意外和特種保險相關再保險及承保業務。",
+        "id": "renaissancere-holdings",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "RenaissanceRe 承接保險公司轉移的風險。以超額賠款再保險為例，約定損失超過門檻後才觸發賠付；比例合約則按約定份額分攤保費與賠款。年報按合約類型和財產、意外及專項業務分列承保保費。",
+            "sources": [
+              {
+                "label": "美國證交會：RenaissanceRe 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "evidence",
+            "text": "2025 年報的承保保費表按集團業務分部編製。把這些數字用來了解百慕達註冊的再保險集團時，應保留全球合併口徑，另看當地實體的披露以回答百慕達本地收入或賠付等問題。",
+            "sources": [
+              {
+                "label": "美國證交會：RenaissanceRe 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -333,7 +526,31 @@
             "url": "https://www.minerasancristobal.com/v3/es/inicio/operaciones/planta-de-concentracion/"
           }
         ],
-        "summary": "礦商在玻利維亞以露天方式開採多金屬礦石，就地研磨和選礦，產出鋅、鉛等精礦。"
+        "summary": "礦商在玻利維亞以露天方式開採多金屬礦石，就地研磨和選礦，產出鋅、鉛等精礦。",
+        "id": "minera-san-cristobal",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "San Cristóbal 的選礦廠先把礦石破碎及磨細，再利用浮選把硫化鋅和硫化鉛與其他岩石分離。廠方分別過濾及乾燥兩種精礦；含銀礦物與鉛礦物相伴，銀因此隨含鉛精礦進入下游。",
+            "sources": [
+              {
+                "label": "Minera San Cristóbal：選礦廠",
+                "url": "https://www.minerasancristobal.com/v3/es/inicio/operaciones/planta-de-concentracion/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "採用浮選工藝的選礦廠於 2007 年中啟用。公司列出的設計處理能力約為每日 52,000 公噸乾礦，供比較設備規模；實際產量須看不同期間的運作數據。",
+            "sources": [
+              {
+                "label": "Minera San Cristóbal：選礦廠",
+                "url": "https://www.minerasancristobal.com/v3/es/inicio/operaciones/planta-de-concentracion/"
+              }
+            ],
+            "period": "2007 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -382,7 +599,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm"
           }
         ],
-        "summary": "巴西礦商開採鐵礦石，也以鐵路和港口網絡把礦石付運至國際客戶。財務數字為全球集團口徑。"
+        "summary": "巴西礦商開採鐵礦石，也以鐵路和港口網絡把礦石付運至國際客戶。財務數字為全球集團口徑。",
+        "id": "vale",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "淡水河谷北部系統把帕拉州卡拉雅斯的鐵礦石沿卡拉雅斯鐵路運往馬拉尼昂州的馬德拉角港。礦山、鐵路和裝船港是同一出口鏈；年報把鐵路或港口中斷列作影響出貨的風險。",
+            "sources": [
+              {
+                "label": "美國證交會：Vale 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "淡水河谷公布 Novo Carajás 計劃，著眼於改善卡拉雅斯鐵礦營運及增加銅礦產出。年報所述為計劃及投資方向，適合觀察同一礦區的業務如何擴展到鐵礦之外。",
+            "sources": [
+              {
+                "label": "美國證交會：Vale 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm"
+              }
+            ],
+            "period": "2025 年 2 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -417,7 +659,31 @@
             "url": "https://www.mountgayrum.com/visitor-centre/"
           }
         ],
-        "summary": "公司在巴巴多斯釀製蘭姆酒，並設有訪客中心介紹調配及酒廠工藝。"
+        "summary": "公司在巴巴多斯釀製蘭姆酒，並設有訪客中心介紹調配及酒廠工藝。",
+        "id": "mount-gay",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "Mount Gay 在巴巴多斯聖米高區設訪客中心，開辦導賞品酒和以當地文化為主題的調酒工作坊。蒸餾品牌由此直接向訪客介紹產品，酒業也成為旅遊體驗的一部分。",
+            "sources": [
+              {
+                "label": "Mount Gay：巴巴多斯訪客中心",
+                "url": "https://www.mountgayrum.com/visitor-centre/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Mount Gay 把品牌沿革追溯到 1703 年巴巴多斯聖露西區吉爾博亞山上的小型蒸餾廠。其官方沿革區分了早期製酒地點和今天的品牌歷史，與聖米高區的訪客中心相互補充。",
+            "sources": [
+              {
+                "label": "Mount Gay：品牌沿革",
+                "url": "https://www.mountgayrum.com/heritage/"
+              }
+            ],
+            "period": "1703 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -466,7 +732,32 @@
             "url": "https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-annual-report-en.pdf"
           }
         ],
-        "summary": "加拿大能源公司，經營艾伯塔油砂開採、提取和升級設施，集團亦有煉油等下游業務。"
+        "summary": "加拿大能源公司，經營艾伯塔油砂開採、提取和升級設施，集團亦有煉油等下游業務。",
+        "id": "suncor-energy",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Suncor 在亞伯達省北部以露天開採和地下原位開採取得瀝青。部分瀝青經升級處理成合成原油，部分與稀釋劑混合後供煉油或銷售。年報逐項列出礦場、升級設施和原位開採項目。",
+            "sources": [
+              {
+                "label": "Suncor：2025 年年報",
+                "url": "https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-annual-report-en.pdf"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "business-model",
+            "text": "集團同時經營加拿大和美國的煉油業務，以及加拿大的 Petro-Canada 油站及批發網絡。同一公司參與開採、加工和銷售，因此油砂開採產量與集團零售及其他收入屬不同口徑。",
+            "sources": [
+              {
+                "label": "Suncor：2025 年年報",
+                "url": "https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-annual-report-en.pdf"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -504,7 +795,31 @@
             "url": "https://www.codelco.com/transparencia/estados-financieros-y-memorias/estados-financieros-consolidados"
           }
         ],
-        "summary": "智利國營銅公司，業務包括礦山、選礦和冶煉。公司在合併報表列出各業務所產生的財務結果。"
+        "summary": "智利國營銅公司，業務包括礦山、選礦和冶煉。公司在合併報表列出各業務所產生的財務結果。",
+        "id": "codelco",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "丘基卡馬塔礦區位於智利北部安托法加斯塔區的卡拉馬附近。Codelco 由開採百多年的露天礦向地下礦體推進，開發位於原礦床以下約一公里深的儲量。",
+            "sources": [
+              {
+                "label": "Codelco：丘基卡馬塔礦區",
+                "url": "https://codelco.com/operaciones/chuquicamata/division-chuquicamata"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "丘基卡馬塔地下採礦工程首期在 2019 年 8 月啟用，採用區塊崩落法，利用重力使下方已掏空的礦體逐步崩落以便收集。Codelco 在項目頁分開交代首期投產和後續層位的設計進度。",
+            "sources": [
+              {
+                "label": "Codelco：丘基卡馬塔地下工程",
+                "url": "https://www.codelco.com/proyectos/chuquicamata-subterranea"
+              }
+            ],
+            "period": "2019 年 8 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -553,7 +868,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/1444406/000110465926053172/ec-20251231x20f.htm"
           }
         ],
-        "summary": "哥倫比亞能源集團，經營石油勘探、生產、運輸和煉油。集團財務涵蓋當地與海外活動。"
+        "summary": "哥倫比亞能源集團，經營石油勘探、生產、運輸和煉油。集團財務涵蓋當地與海外活動。",
+        "id": "ecopetrol",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Ecopetrol 在下游業務中分開披露卡塔赫納和巴蘭卡韋梅哈兩座煉油廠。2025 年第四季，卡塔赫納的平均進料量為每日 18.75 萬桶。進料量反映煉油廠處理的原料，原油開採量要看上游業務表。",
+            "sources": [
+              {
+                "label": "Ecopetrol：2025 年第四季報告",
+                "url": "https://files.ecopetrol.com.co/web/esp/resultados/2025/master-reporte-4t25-ecopetrol-esp.pdf#page=19"
+              }
+            ],
+            "period": "2025 年第四季"
+          },
+          {
+            "kind": "local-role",
+            "text": "公司在 2025 年首季報告記載，把卡塔赫納煉油停止使用的催化劑轉供巴蘭卡韋梅哈再用。這個項目說明即使廠房分開營運，集團也可在哥倫比亞廠房之間調配部分煉油物料。",
+            "sources": [
+              {
+                "label": "Ecopetrol：2025 年首季業務報告",
+                "url": "https://www.ecopetrol.com.co/wps/wcm/connect/e08b36f4-2cc1-4b53-98d2-7af7b4b9c6b4/Informe%20Peri%C3%B3dico%20Trimestral%201T25%20Circular%20012%20Final.pdf?MOD=AJPERES&attachment=false&id=1750177423246#page=20"
+              }
+            ],
+            "period": "2025 年首季"
+          }
+        ]
       }
     ],
     "industry": {
@@ -602,7 +942,35 @@
             "url": "https://investors.bostonscientific.com/~/media/Files/B/Boston-Scientific-IR-V3/2025-annual-report.pdf#page=40"
           }
         ],
-        "summary": "公司在哥斯達黎加有製造據點，生產醫療器材。集團的財務報表涵蓋該公司全球業務。"
+        "summary": "公司在哥斯達黎加有製造據點，生產醫療器材。集團的財務報表涵蓋該公司全球業務。",
+        "id": "boston-scientific",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "波士頓科學列出的哥斯達黎加據點包括卡塔戈、Coyol 和埃雷迪亞。公司曾為 Coyol 自由貿易區的生產部門招聘，具體顯示當地設施參與器材製造。",
+            "sources": [
+              {
+                "label": "波士頓科學：全球營運地點",
+                "url": "https://www.bostonscientific.com/en-US/about-us/locations.html"
+              },
+              {
+                "label": "波士頓科學：Coyol 生產職位",
+                "url": "https://jobs.bostonscientific.com/job/Propark-Free-Zone%2C-Coyol-de-Al-Poblaci%C3%B3n-referida-para-el-%C3%A1rea-de-Producci%C3%B3n%2C-Coyol-1/1386677600/"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "年報把內窺鏡、泌尿科、神經調控和心血管等業務的銷售按集團分部呈列。這些數字用於理解波士頓科學服務的醫療領域；評估哥斯達黎加廠房產值時需要另外的廠房披露。",
+            "sources": [
+              {
+                "label": "Boston Scientific：2025 年年報",
+                "url": "https://investors.bostonscientific.com/~/media/Files/B/Boston-Scientific-IR-V3/2025-annual-report.pdf#page=40"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -637,7 +1005,20 @@
             "url": "https://www.habanos.com/en/distributors/?type=151"
           }
         ],
-        "summary": "公司負責古巴雪茄的國際品牌和銷售網絡，連接當地製成品與海外經銷商。"
+        "summary": "公司負責古巴雪茄的國際品牌和銷售網絡，連接當地製成品與海外經銷商。",
+        "id": "habanos",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "Habanos 的經銷名錄按市場列出授權經銷商，部分授權明確區分國內市場和免稅渠道。例如，Coprova 的範圍包括法國、阿爾及利亞和摩納哥的本地零售及免稅市場。名錄可追查古巴品牌如何進入不同市場。",
+            "sources": [
+              {
+                "label": "Habanos：官方經銷網絡",
+                "url": "https://www.habanos.com/en/distributors/?type=151"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -672,7 +1053,32 @@
             "url": "https://www.curacao.com/nl/article/curacao-sustainable-tourism-growth"
           }
         ],
-        "summary": "庫拉索旅遊局負責目的地推廣，並利用旅客和住宿資料研究當地接待能力。"
+        "summary": "庫拉索旅遊局負責目的地推廣，並利用旅客和住宿資料研究當地接待能力。",
+        "id": "curacao-tourist-board",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "庫拉索旅遊局在 2025 年公布旅遊承載力研究，與 Sustainable Travel International 及喬治華盛頓大學的旅遊研究團隊合作。研究把社區觀感、自然環境、基建容量及文化認同納入評估，補充旅客人數所能反映的情況。",
+            "sources": [
+              {
+                "label": "庫拉索旅遊局：旅遊接待能力研究",
+                "url": "https://www.curacao.com/nl/article/curacao-sustainable-tourism-growth"
+              }
+            ],
+            "period": "2025 年 3 月"
+          },
+          {
+            "kind": "evidence",
+            "text": "旅遊局於研究公告引述 2024 年超過 70 萬名留宿旅客。這個口徑可用來比較留宿需求；若要評估郵輪靠港造成的設施負荷，需另看郵輪旅客資料。",
+            "sources": [
+              {
+                "label": "庫拉索旅遊局：旅遊接待能力研究",
+                "url": "https://www.curacao.com/nl/article/curacao-sustainable-tourism-growth"
+              }
+            ],
+            "period": "2024 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -696,7 +1102,30 @@
             "url": "https://maples.com/locations/cayman-islands"
           }
         ],
-        "summary": "集團在開曼群島提供基金及信託相關服務，是當地基金專業服務的一個例子。"
+        "summary": "集團在開曼群島提供基金及信託相關服務，是當地基金專業服務的一個例子。",
+        "id": "maples-group",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Maples Group 的開曼辦事處集合 Maples and Calder 的當地法律服務，以及基金和信託相關的服務團隊。閱讀個案時，可分開看設立法律架構與架構成立後的行政工作。",
+            "sources": [
+              {
+                "label": "Maples Group：開曼群島辦事處",
+                "url": "https://maples.com/locations/cayman-islands"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "集團列出的客戶包括當地企業、國際金融機構及私人客戶。開曼團隊也提供實體設立、管理和合規服務，說明同一所在地可兼具面向本地與跨境客戶的專業職能。",
+            "sources": [
+              {
+                "label": "Maples Group：開曼群島辦事處",
+                "url": "https://maples.com/locations/cayman-islands"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -720,7 +1149,32 @@
             "url": "https://pressroomopm.gov.dm/a-trade-milestone-for-dominica-as-dexia-begins-shipment-of-plantains-to-us-market/"
           }
         ],
-        "summary": "多米尼克進出口機構從農戶收購農產，曾組織大蕉出口美國，協助小型農戶接觸外銷市場。"
+        "summary": "多米尼克進出口機構從農戶收購農產，曾組織大蕉出口美國，協助小型農戶接觸外銷市場。",
+        "id": "dominica-export-import-agency",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "多米尼克出口進口局在 2025 年 6 月安排兩批試運，把逾三十名本地農民供應的共 41,000 磅大蕉付運美國。政府公告把兩批貨稱作試運，反映機構在集貨和建立出口渠道上的作用。",
+            "sources": [
+              {
+                "label": "多米尼克總理辦公室：向美國付運大蕉",
+                "url": "https://pressroomopm.gov.dm/a-trade-milestone-for-dominica-as-dexia-begins-shipment-of-plantains-to-us-market/"
+              }
+            ],
+            "period": "2025 年 6 月"
+          },
+          {
+            "kind": "milestone",
+            "text": "政府於 2023 年設立農產品採購機制，讓出口進口局採購本地農產品時可在 48 小時內付款。政府把這項安排與大蕉試運一起公布，說明集貨機構也協助農戶較快收到貨款。",
+            "sources": [
+              {
+                "label": "多米尼克總理辦公室：向美國付運大蕉",
+                "url": "https://pressroomopm.gov.dm/a-trade-milestone-for-dominica-as-dexia-begins-shipment-of-plantains-to-us-market/"
+              }
+            ],
+            "period": "2023 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -755,7 +1209,30 @@
             "url": "https://procigar.org/members/tabacalera-de-garcia"
           }
         ],
-        "summary": "工廠在多明尼加的拉羅馬納製造雪茄，連接當地捲製工序和海外銷售。"
+        "summary": "工廠在多明尼加的拉羅馬納製造雪茄，連接當地捲製工序和海外銷售。",
+        "id": "tabacalera-de-garcia",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "多明尼加雪茄製造商協會把 Tabacalera de García 的生產設施列在拉羅馬納，並介紹在同一工廠生產的不同品牌手工雪茄。這個個案可用來了解地方廠房如何集中製造多個品牌的成品。",
+            "sources": [
+              {
+                "label": "多明尼加雪茄製造商協會：Tabacalera de García",
+                "url": "https://procigar.org/members/tabacalera-de-garcia"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "協會也把工廠導賞列入拉羅馬納的業界活動。預約參觀和 ProCigar 節慶行程讓訪客了解製造地點及工序，把工廠的生產角色延伸到當地旅遊。",
+            "sources": [
+              {
+                "label": "多明尼加雪茄製造商協會：Tabacalera de García",
+                "url": "https://procigar.org/members/tabacalera-de-garcia"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -790,7 +1267,20 @@
             "url": "https://santa-priscila.com/quienes-somos/"
           }
         ],
-        "summary": "厄瓜多爾的養蝦和食品加工商，業務由養殖延伸至加工和出口。"
+        "summary": "厄瓜多爾的養蝦和食品加工商，業務由養殖延伸至加工和出口。",
+        "id": "industrial-pesquera-santa-priscila",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Santa Priscila 生產及出口蝦和羅非魚。公司把育種、育苗實驗室、養殖池、飼料生產和包裝設施放入同一套生產流程，讓讀者可以從魚蝦苗追蹤到出口成品。",
+            "sources": [
+              {
+                "label": "Santa Priscila：公司與業務介紹",
+                "url": "https://santa-priscila.com/quienes-somos/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -851,7 +1341,31 @@
             "url": "https://fsc.com.fj/annualreports/"
           }
         ],
-        "summary": "斐濟製糖公司向蔗農收購甘蔗並營運糖廠，在正式年報披露營運及財務。"
+        "summary": "斐濟製糖公司向蔗農收購甘蔗並營運糖廠，在正式年報披露營運及財務。",
+        "id": "fiji-sugar-corporation",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司經營三間糖廠，其中勞托卡和拉拉瓦伊糖廠位於維提島，拉巴薩糖廠位於瓦努阿島。甘蔗的供應條件和壓榨安排因此可按廠區觀察。",
+            "sources": [
+              {
+                "label": "斐濟糖業公司：糖廠地點",
+                "url": "https://fsc.com.fj/fiji-sugar-corporation/"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "公司年報指出，2025 年乾旱對勞托卡和拉拉瓦伊糖廠所在區域的原料供應造成壓力，拉巴薩廠表現相對較強。分廠披露有助理解同一季不同島嶼的種植情況。",
+            "sources": [
+              {
+                "label": "斐濟糖業公司：2025 年報",
+                "url": "https://fsc.com.fj/wp-content/uploads/2025/11/FSC-Annual-Inserts-2025_compressed.pdf#page=15"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -886,7 +1400,20 @@
             "url": "https://www.cfsm.gov.fm/wp-content/uploads/2024/07/CB_20-264.pdf#page=2"
           }
         ],
-        "summary": "密克羅尼西亞聯邦的遠洋資源管理機構，和各州合作管理漁業。"
+        "summary": "密克羅尼西亞聯邦的遠洋資源管理機構，和各州合作管理漁業。",
+        "id": "national-oceanic-resource-management-authority",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "海洋資源管理局按活動分開審理本國漁船、外國漁船、補給及運輸船和科研許可，並透過網上系統處理申請。這套分類有助辨識魚獲捕撈和海上支援由不同許可管理。",
+            "sources": [
+              {
+                "label": "密克羅尼西亞國家海洋資源管理局：漁業許可",
+                "url": "https://norma.fm/licensing/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -921,7 +1448,21 @@
             "url": "https://www.grenadanutmeg.com/about.html"
           }
         ],
-        "summary": "合作組織接收各地農戶的肉豆蔻及肉豆蔻衣，負責加工和銷售。"
+        "summary": "合作組織接收各地農戶的肉豆蔻及肉豆蔻衣，負責加工和銷售。",
+        "id": "grenada-cooperative-nutmeg-association",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "格林納達肉豆蔻合作協會依議會立法於 1947 年 3 月成立。協會由農民組成，協助種植戶發展產品，並推廣本地、區域及海外銷售，把分散的小農與市場連接起來。",
+            "sources": [
+              {
+                "label": "Grenada Cooperative Nutmeg Association：機構介紹",
+                "url": "https://www.grenadanutmeg.com/about.html"
+              }
+            ],
+            "period": "1947 年 3 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -982,7 +1523,32 @@
             "url": "https://www.royalgreenland.com/frontpage/a/royal-greenland-releases-its-2025-annual-report-1"
           }
         ],
-        "summary": "格陵蘭的海產公司經營捕撈、採購和加工，並把海產銷往外地。"
+        "summary": "格陵蘭的海產公司經營捕撈、採購和加工，並把海產銷往外地。",
+        "id": "royal-greenland",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Royal Greenland 在 2025 年報指，管理團隊集中到首府努克，以便更接近格陵蘭的捕撈和加工業務。集團以北大西洋海產業務為重心，也另行交代了智利和挪威等地業務調整對全組業績的影響。",
+            "sources": [
+              {
+                "label": "Royal Greenland：2025 年年報摘要",
+                "url": "https://www.royalgreenland.com/frontpage/a/royal-greenland-releases-its-2025-annual-report-1"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "local-role",
+            "text": "公司記載 2022 年在格陵蘭西岸有 37 個規模不一的工場接收漁獲。這個網絡讓較小聚落也有地點交收魚獲，可用來觀察加工業與分散的漁業社區如何配合。",
+            "sources": [
+              {
+                "label": "Royal Greenland：格陵蘭漁獲上岸網絡",
+                "url": "https://www.royalgreenland.com/en-GB/a/fishing-is-of-great-importance-to-the-greenlandic-society-en-GB"
+              }
+            ],
+            "period": "2022 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1010,7 +1576,32 @@
             "url": "https://www.anacafe.org/caf%C3%A9-de-guatemala-resultados-de-la-cosecha-2025-2026/"
           }
         ],
-        "summary": "危地馬拉全國咖啡協會由生產者參與，提供行業資訊及技術支援，並整理各咖啡年度的出口表現。"
+        "summary": "危地馬拉全國咖啡協會由生產者參與，提供行業資訊及技術支援，並整理各咖啡年度的出口表現。",
+        "id": "anacafe",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "Anacafé 的可持續盈利計劃把農務和財務培訓帶到種植單位。2025–2026 咖啡年度，計劃覆蓋逾七萬公頃，並舉辦工作坊和田間考察，讓農戶學習判斷肥料需要和經營成本。",
+            "sources": [
+              {
+                "label": "Anacafé：2025–2026 年咖啡收成",
+                "url": "https://www.anacafe.org/caf%C3%A9-de-guatemala-resultados-de-la-cosecha-2025-2026/"
+              }
+            ],
+            "period": "2025–2026 咖啡年度"
+          },
+          {
+            "kind": "evidence",
+            "text": "Anacafé 按咖啡年度公布危地馬拉出口表現，並按北美、歐洲等市場拆分去向。協會的培訓覆蓋和全國的咖啡出口額分屬不同統計，可分別用來看支援活動和行業表現。",
+            "sources": [
+              {
+                "label": "Anacafé：2025–2026 年咖啡收成",
+                "url": "https://www.anacafe.org/caf%C3%A9-de-guatemala-resultados-de-la-cosecha-2025-2026/"
+              }
+            ],
+            "period": "2025–2026 咖啡年度"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1045,7 +1636,31 @@
             "url": "https://www.guamvisitorsbureau.com/research/visitor-arrivals"
           }
         ],
-        "summary": "關島旅遊局負責目的地推廣，亦發布旅客來源和抵達調查。"
+        "summary": "關島旅遊局負責目的地推廣，亦發布旅客來源和抵達調查。",
+        "id": "guam-visitors-bureau",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "關島觀光局每月按客源市場整理抵達資料，並列出海空抵達、住宿及稅收指標。這些表可用來觀察某個客源市場的變化，並與同月酒店住宿情況對讀。",
+            "sources": [
+              {
+                "label": "關島旅遊局：抵達旅客統計",
+                "url": "https://www.guamvisitorsbureau.com/research/visitor-arrivals"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "關島在 1983 年透過《關島觀光局法》將觀光局重組為公共、非牟利的會員制機構。其職能包括推廣旅遊和發展目的地，可與機構公布的訪客統計對照。",
+            "sources": [
+              {
+                "label": "關島觀光局：機構沿革",
+                "url": "https://guamvisitorsbureau.com/history-and-mission"
+              }
+            ],
+            "period": "1983 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1094,7 +1709,31 @@
             "url": "https://corporate.exxonmobil.com/Locations/Guyana"
           }
         ],
-        "summary": "埃克森美孚透過當地公司營運 Stabroek 離岸油田項目。母公司財務數字為全球業務合計。"
+        "summary": "埃克森美孚透過當地公司營運 Stabroek 離岸油田項目。母公司財務數字為全球業務合計。",
+        "id": "exxonmobil-guyana",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "ExxonMobil Guyana 在喬治城設辦公室，並營運離岸的 Stabroek 和 Canje 區塊。陸上辦公和離岸開發屬業務不同環節；查閱項目披露時，可按區塊和開發期追蹤。",
+            "sources": [
+              {
+                "label": "ExxonMobil：圭亞那業務",
+                "url": "https://corporate.exxonmobil.com/Locations/Guyana"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Stabroek 區塊的 Liza 首期在 2019 年 12 月開始產油。公司把這個項目列作圭亞那離岸勘探由發現進入商業生產的首階段。",
+            "sources": [
+              {
+                "label": "ExxonMobil：圭亞那業務",
+                "url": "https://corporate.exxonmobil.com/Locations/Guyana"
+              }
+            ],
+            "period": "2019 年 12 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1129,7 +1768,24 @@
             "url": "https://ihcafe.hn/listado-de-exportadores/"
           }
         ],
-        "summary": "洪都拉斯咖啡機構提供生產及銷售資訊，並維護出口商名錄。"
+        "summary": "洪都拉斯咖啡機構提供生產及銷售資訊，並維護出口商名錄。",
+        "id": "instituto-hondureno-del-cafe",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "洪都拉斯咖啡研究所維護出口商名錄。按該機構公布的規例，出口相關方可向其杯測實驗室申請每批出口咖啡的官方品質報告。名錄用來查出口商，品質報告則只適用於相關批次。",
+            "sources": [
+              {
+                "label": "IHCAFE：出口商名錄",
+                "url": "https://ihcafe.hn/listado-de-exportadores/"
+              },
+              {
+                "label": "洪都拉斯咖啡研究所：咖啡銷售規例",
+                "url": "https://www.ihcafe.hn/wp-content/uploads/2021/08/Reglamento-de-Comercializacion-de-cafe-1.pdf#page=52"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1164,7 +1820,32 @@
             "url": "https://publications.iadb.org/publications/english/document/T%C3%A8t-dwat-pou-peyim-vanse-Stories-of-How-Haiti-is-Moving-Forward.pdf#page=54"
           }
         ],
-        "summary": "韓國紡織集團在海地卡拉科爾工業園設廠的案例，反映海地把成衣組裝接入出口供應鏈的方式。"
+        "summary": "韓國紡織集團在海地卡拉科爾工業園設廠的案例，反映海地把成衣組裝接入出口供應鏈的方式。",
+        "id": "global-sae-a",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "美洲開發銀行的歷史個案把 S&H Global 列為海地北部卡拉科爾工業園的主要租戶。報告在當時記載，工廠在園內製衣，向包括 Target、Walmart 和 Gap 在內的美國零售商供貨。",
+            "sources": [
+              {
+                "label": "美洲開發銀行：卡拉科爾工業園案例",
+                "url": "https://publications.iadb.org/publications/english/document/T%C3%A8t-dwat-pou-peyim-vanse-Stories-of-How-Haiti-is-Moving-Forward.pdf#page=54"
+              }
+            ],
+            "period": "2015 年個案報告"
+          },
+          {
+            "kind": "milestone",
+            "text": "海地政府與美國國際開發署和美洲開發銀行合作，於 2012 年 10 月啟動卡拉科爾工業園，目標是在首都以外吸引投資。園區的建設投資和租戶個別廠房的經營數字各有口徑。",
+            "sources": [
+              {
+                "label": "美洲開發銀行：卡拉科爾工業園成立背景",
+                "url": "https://publications.iadb.org/publications/english/document/T%C3%A8t-dwat-pou-peyim-vanse-Stories-of-How-Haiti-is-Moving-Forward.pdf#page=51"
+              }
+            ],
+            "period": "2012 年 10 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1199,7 +1880,31 @@
             "url": "https://www.jamalco.com/about/"
           }
         ],
-        "summary": "在牙買加開採鋁土礦及加工氧化鋁，將本地原礦接駁到氧化鋁精煉及外銷。"
+        "summary": "在牙買加開採鋁土礦及加工氧化鋁，將本地原礦接駁到氧化鋁精煉及外銷。",
+        "id": "jamalco",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Jamalco 的牙買加業務把鋁土礦開採、氧化鋁精煉和港口出口連起來。位於克拉倫登的 Halse Hall 設施把鋁土礦加工成氧化鋁，再透過 Rocky Point 港出口，供下游煉鋁。",
+            "sources": [
+              {
+                "label": "牙買加氧化鋁公司：沿革",
+                "url": "https://www.jamalco.com/history/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Halse Hall 在 1972 年開始生產氧化鋁，當時的年產能為 50 萬公噸。這是投產時的規模，方便比較後續廠房擴充。",
+            "sources": [
+              {
+                "label": "牙買加氧化鋁公司：沿革",
+                "url": "https://www.jamalco.com/history/"
+              }
+            ],
+            "period": "1972 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1234,7 +1939,20 @@
             "url": "https://website.mfor.gov.ki/index.php/division/oceanic-fisheries"
           }
         ],
-        "summary": "遠洋漁業組負責跟進基里巴斯海域的商業遠洋作業和漁業管理。"
+        "summary": "遠洋漁業組負責跟進基里巴斯海域的商業遠洋作業和漁業管理。",
+        "id": "oceanic-fisheries-division",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "基里巴斯遠洋漁業組將發牌和監察工作分開。發牌隊處理准入協議，並記錄漁撈活動、漁獲組成和轉運資料；監察隊則安排巡查及觀察員，按准入條件核對專屬經濟區內的作業。",
+            "sources": [
+              {
+                "label": "基里巴斯漁業及海洋資源部：遠洋漁業組",
+                "url": "https://website.mfor.gov.ki/index.php/division/oceanic-fisheries"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1262,7 +1980,20 @@
             "url": "https://www.gov.kn/ministry-of-tourism-labour-civil-aviation-and-urban-development/"
           }
         ],
-        "summary": "公共部門負責旅遊政策，協調旅遊接待及民用航空業務。"
+        "summary": "公共部門負責旅遊政策，協調旅遊接待及民用航空業務。",
+        "id": "ministry-tourism-labour-civil-aviation-urban-development",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "聖基茨和尼維斯政府把旅遊、航空運輸、勞工和城市發展四項職能放在同一部門。旅遊團隊負責推廣自然及文化景點，航空團隊處理民航政策、雙邊協議和運輸基建，分別服務旅遊需求和對外連接。",
+            "sources": [
+              {
+                "label": "聖基茨和尼維斯政府：主管部門",
+                "url": "https://www.gov.kn/ministry-of-tourism-labour-civil-aviation-and-urban-development/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1286,7 +2017,20 @@
             "url": "https://slhta.com/about/"
           }
         ],
-        "summary": "聖盧西亞的酒店及旅遊業協會，代表酒店和其他旅遊經營者，提供會員支援。"
+        "summary": "聖盧西亞的酒店及旅遊業協會，代表酒店和其他旅遊經營者，提供會員支援。",
+        "id": "saint-lucia-hospitality-tourism-association",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "聖盧西亞旅遊及接待業協會代表私營業者與政府溝通，也向會員提供培訓和行業資訊。協會以 2020 年疫情為例，說明它如何把溝通和營運延續支援集中提供給會員。",
+            "sources": [
+              {
+                "label": "SLHTA：機構及會員",
+                "url": "https://slhta.com/about/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1310,7 +2054,20 @@
             "url": "https://www.com-saint-martin.fr/thematiques/economie-et-entrepreneuriat/economie-touristique/la-gouvernance-du-tourisme-a-saint-martin"
           }
         ],
-        "summary": "法屬聖馬丁旅遊局負責目的地推廣和旅客接待資訊，服務法屬一側的旅遊業。"
+        "summary": "法屬聖馬丁旅遊局負責目的地推廣和旅客接待資訊，服務法屬一側的旅遊業。",
+        "id": "office-de-tourisme-saint-martin",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "法屬聖馬丁政府在旅遊治理資料中分開介紹公共旅遊政策和旅遊辦事處的工作。辦事處為目的地提供旅遊資訊及推廣，政府則統籌旅遊經濟發展，方便讀者辨識推廣和政策的分工。",
+            "sources": [
+              {
+                "label": "法屬聖馬丁政府：旅遊管理",
+                "url": "https://www.com-saint-martin.fr/thematiques/economie-et-entrepreneuriat/economie-touristique/la-gouvernance-du-tourisme-a-saint-martin"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1348,7 +2105,32 @@
             "url": "https://news.gm.com.mx/newsroom.detail.html/Pages/news/mx/es/2026/may/AniversarioRamos.html"
           }
         ],
-        "summary": "通用汽車集團在墨西哥的 Ramos Arizpe 等地營運汽車組裝廠。財報為全球母公司及附屬公司的合併數字。"
+        "summary": "通用汽車集團在墨西哥的 Ramos Arizpe 等地營運汽車組裝廠。財報為全球母公司及附屬公司的合併數字。",
+        "id": "general-motors-ramos-arizpe",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "通用汽車的拉莫斯阿里斯佩廠區位於科阿韋拉州，涵蓋沖壓、總裝、噴漆、發動機和變速箱五類工序。公司在 2026 年公布廠區在州內有 90 家供應商，可用來了解整車廠與本地零件鏈的連接。",
+            "sources": [
+              {
+                "label": "通用汽車墨西哥：Ramos Arizpe 工廠",
+                "url": "https://news.gm.com.mx/newsroom.detail.html/Pages/news/mx/es/2026/may/AniversarioRamos.html"
+              }
+            ],
+            "period": "2026 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "拉莫斯阿里斯佩在 2023 年成為通用汽車於墨西哥首間生產純電動車的廠區，先製造 Chevrolet Blazer EV，其後加入 Equinox EV 和 Cadillac OPTIQ。公司按廠區及車型記錄這段轉型。",
+            "sources": [
+              {
+                "label": "通用汽車墨西哥：Ramos Arizpe 工廠",
+                "url": "https://news.gm.com.mx/newsroom.detail.html/Pages/news/mx/es/2026/may/AniversarioRamos.html"
+              }
+            ],
+            "period": "2023 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1383,7 +2165,20 @@
             "url": "https://www.mimra.com/"
           }
         ],
-        "summary": "公共漁業機構管理馬紹爾群島的海洋資源、商業漁業及相關牌照。"
+        "summary": "公共漁業機構管理馬紹爾群島的海洋資源、商業漁業及相關牌照。",
+        "id": "marshall-islands-marine-resources-authority",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "馬紹爾群島海洋資源管理局的財務組按捕魚日數安排、捕魚權、圍網或延繩釣漁船牌照，以及港口轉運分別處理交易。收取的費用反映當地如何管理漁業准入和相關服務。",
+            "sources": [
+              {
+                "label": "馬紹爾群島海洋資源管理局",
+                "url": "https://www.mimra.com/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1407,7 +2202,32 @@
             "url": "https://mva.mymarianas.com/wp-content/uploads/2024/11/MVA-Citizen-Centric-Report-2024-FINAL.pdf"
           }
         ],
-        "summary": "政府旅遊推廣機構，追蹤塞班、天寧及羅塔等北馬里亞納群島地區的旅遊活動。"
+        "summary": "政府旅遊推廣機構，追蹤塞班、天寧及羅塔等北馬里亞納群島地區的旅遊活動。",
+        "id": "marianas-visitors-authority",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "北馬里亞納群島觀光局在 2024 年報說明，在日本和韓國委託代表接觸旅行業界、推廣旅遊及處理公關，也規劃改善羅塔等島的旅遊設施。這些工作分別處理海外需求和本地接待。",
+            "sources": [
+              {
+                "label": "馬里亞納旅遊局：年度公共報告",
+                "url": "https://mva.mymarianas.com/wp-content/uploads/2024/11/MVA-Citizen-Centric-Report-2024-FINAL.pdf"
+              }
+            ],
+            "period": "2024 財政年度"
+          },
+          {
+            "kind": "evidence",
+            "text": "該年度報告記載，觀光局的主要預算來源為酒店房間佔用稅。2024 年度撥款安排下，八成分給觀光局，其餘分給其他機構。這是當年度公共預算安排，與旅館的營業收入分開。",
+            "sources": [
+              {
+                "label": "馬里亞納旅遊局：年度公共報告",
+                "url": "https://mva.mymarianas.com/wp-content/uploads/2024/11/MVA-Citizen-Centric-Report-2024-FINAL.pdf"
+              }
+            ],
+            "period": "2024 財政年度"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1431,7 +2251,31 @@
             "url": "https://www.pronyresources.com/fr/carriere/travailler-chez-prony-resources/nos-metiers/la-mine"
           }
         ],
-        "summary": "公司在新喀里多尼亞南部開採鎳礦和營運加工設施，是當地鎳礦加工鏈的一個例子。"
+        "summary": "公司在新喀里多尼亞南部開採鎳礦和營運加工設施，是當地鎳礦加工鏈的一個例子。",
+        "id": "prony-resources",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Prony Resources 把採出的礦石破碎、磨細和篩選，再調成礦漿送往濕法冶金廠的高壓釜。公司按工作站介紹採礦、設備維修和礦石準備，可用來了解礦場和加工廠之間的接續。",
+            "sources": [
+              {
+                "label": "Prony Resources：採礦業務",
+                "url": "https://www.pronyresources.com/fr/carriere/travailler-chez-prony-resources/nos-metiers/la-mine"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司記載 2020 年精煉廠關閉後，生產轉向含鎳和鈷的氫氧化鎳餅。這類中間產品仍需下游處理，才可用於電動車電池材料。",
+            "sources": [
+              {
+                "label": "Prony Resources：鎳產品與加工",
+                "url": "https://pronyresources.com/en/a-growth-market"
+              }
+            ],
+            "period": "2020 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1455,7 +2299,21 @@
             "url": "https://cnzf.gob.ni/wp-content/uploads/2025/07/DirZF020725.pdf"
           }
         ],
-        "summary": "尼加拉瓜自由區的紡織及服裝製造商，列於政府發布的自由區企業名錄。"
+        "summary": "尼加拉瓜自由區的紡織及服裝製造商，列於政府發布的自由區企業名錄。",
+        "id": "sae-a-technotex",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "尼加拉瓜自由貿易區委員會把 Sae-A Technotex 列入紡織及成衣企業名錄，登記地點位於馬那瓜省蒂皮塔帕。名錄可確認公司及設施位置；廠房產量和銷售仍要查企業披露。",
+            "sources": [
+              {
+                "label": "尼加拉瓜全國自由貿易區委員會：紡織及成衣企業名錄",
+                "url": "https://cnzf.gob.ni/wp-content/uploads/2025/07/DirZF020725.pdf#page=34"
+              }
+            ],
+            "period": "2025 年名錄"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1490,7 +2348,32 @@
             "url": "https://www.elibrary.imf.org/view/journals/002/2025/275/article-A001-en.xml"
           }
         ],
-        "summary": "瑙魯政府的磷礦企業，國際貨幣基金組織將其營運納入國營企業的財政風險分析。"
+        "summary": "瑙魯政府的磷礦企業，國際貨幣基金組織將其營運納入國營企業的財政風險分析。",
+        "id": "republic-of-nauru-phosphate-corporation",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "瑙魯政府記載，1970 年磷礦所有權和管理權由英國磷礦委員會移交本地的 Nauru Phosphate Corporation。該機構於 2005 年改用 RONPhos 名稱。",
+            "sources": [
+              {
+                "label": "瑙魯政府：磷礦管理權移交",
+                "url": "https://www.nauru.gov.nr/media/130845/phosphate_industry_celebrate_50_years.pdf#page=1"
+              }
+            ],
+            "period": "1970 年及 2005 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "容易開採的儲量接近耗盡後，國營 RONPhos 於 2007 年恢復採礦及出口，並於 2009 年底開始開發地下的次生磷礦。這段沿革也記載開採與已採礦土地復修同步推進。",
+            "sources": [
+              {
+                "label": "瑙魯政府：經濟背景報告",
+                "url": "https://www.nauru.gov.nr/media/195477/nauru_mer_2012.pdf#page=16"
+              }
+            ],
+            "period": "2007–2009 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1528,7 +2411,32 @@
             "url": "https://beta.nzx.com/announcements/480426"
           }
         ],
-        "summary": "紐西蘭酪農合作社向會員收集生乳，製成奶粉和其他乳品供國內外市場。"
+        "summary": "紐西蘭酪農合作社向會員收集生乳，製成奶粉和其他乳品供國內外市場。",
+        "id": "fonterra",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "Fonterra 以新西蘭農戶供應的牛奶作為合作社的基本原料。合作社分開公布每公斤乳固體的原奶收購價和給股東的分派，前者反映交奶所得的價格，後者反映股東的身份及持股。",
+            "sources": [
+              {
+                "label": "紐西蘭交易所：Fonterra 2026 財年業績",
+                "url": "https://www.nzx.com/announcements/480426"
+              }
+            ],
+            "period": "2026 財政年度"
+          },
+          {
+            "kind": "milestone",
+            "text": "Fonterra 在 2026 年 3 月完成出售 Mainland Group，將業務重心放在向企業供應乳製品原料及餐飲服務。分析集團年報時，可用持續經營業務的口徑追蹤出售後的表現。",
+            "sources": [
+              {
+                "label": "紐西蘭交易所：Fonterra 2026 財年業績",
+                "url": "https://www.nzx.com/announcements/480426"
+              }
+            ],
+            "period": "2026 年 3 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1577,7 +2485,32 @@
             "url": "https://pancanal.com/informes-anuales/"
           }
         ],
-        "summary": "巴拿馬法定機構，負責營運及維護運河船閘和引航等通航服務，並公布經審計的年度財務報表。"
+        "summary": "巴拿馬法定機構，負責營運及維護運河船閘和引航等通航服務，並公布經審計的年度財務報表。",
+        "id": "panama-canal-authority",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "管理局按年度記錄船舶通行次數和貨運噸位。2025 財政年度共有 13,404 次船舶通行；管理局另按船閘船型公布貨運量，方便比較通行頻率和實際承運規模。",
+            "sources": [
+              {
+                "label": "巴拿馬運河管理局：2025 財政年度營運數字",
+                "url": "https://pancanal.com/en/panama-canal-maintains-operational-and-financial-strength/"
+              }
+            ],
+            "period": "2025 財政年度"
+          },
+          {
+            "kind": "milestone",
+            "text": "2016 年 6 月，擴建後的運河正式投入運作。科科利和阿瓜克拉拉兩組新船閘為較大的 NeoPanamax 船隻增加一條通行線，改變了運河能處理的船型與貨物規模。",
+            "sources": [
+              {
+                "label": "巴拿馬運河管理局：運河擴建沿革",
+                "url": "https://pancanal.com/descubre-el-canal-ampliado/"
+              }
+            ],
+            "period": "2016 年 6 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1627,7 +2560,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
           }
         ],
-        "summary": "公司在秘魯南部營運 Cuajone 和 Toquepala 銅礦，亦在墨西哥營運。財務數字涵蓋整個公司。"
+        "summary": "公司在秘魯南部營運 Cuajone 和 Toquepala 銅礦，亦在墨西哥營運。財務數字涵蓋整個公司。",
+        "id": "southern-copper",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Southern Copper 在秘魯的托克帕拉和夸霍內採礦及選礦，再以鐵路把銅精礦運往伊洛熔煉。伊洛的熔煉設施將精礦加工成含銅約 99.7% 的陽極銅，供進一步精煉。",
+            "sources": [
+              {
+                "label": "美國證交會：Southern Copper 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "evidence",
+            "text": "年報把秘魯礦區和伊洛加工設施列明，也報告墨西哥營運。閱讀秘魯個案時，可用各礦的產量和轉運資料了解當地活動，合併報表則涵蓋集團各國。",
+            "sources": [
+              {
+                "label": "美國證交會：Southern Copper 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1662,7 +2620,21 @@
             "url": "https://pristineparadisepalau.com/"
           }
         ],
-        "summary": "帛琉旅遊局營運官方旅遊資訊平台，介紹當地潛水、住宿和遊覽服務。"
+        "summary": "帛琉旅遊局營運官方旅遊資訊平台，介紹當地潛水、住宿和遊覽服務。",
+        "id": "palau-visitors-authority",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "帕勞推行入境旅遊承諾，請入境旅客承諾保護自然環境及尊重地方傳統。帕勞旅遊局配合推廣，接觸政府辦公室、旅遊業者和來訪者，協助將環境規範帶入旅遊服務。",
+            "sources": [
+              {
+                "label": "帕勞旅遊局：Palau Pledge 推廣",
+                "url": "https://pristineparadisepalau.com/happenings/palau-visitors-authority-to-promote-the-palau-pledge/"
+              }
+            ],
+            "period": "2017 年 12 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1700,7 +2672,31 @@
             "url": "https://www.santos.com/wp-content/uploads/2026/02/Appendix-4E-and-2025-Annual-Report.pdf"
           }
         ],
-        "summary": "Santos 持有巴布亞新畿內亞液化天然氣項目權益。公司財務資料涵蓋該集團的所有油氣項目。"
+        "summary": "Santos 持有巴布亞新畿內亞液化天然氣項目權益。公司財務資料涵蓋該集團的所有油氣項目。",
+        "id": "santos-png-lng",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "PNG LNG 項目由 Hides 天然氣處理廠、逾 700 公里陸上及海底管道和莫爾茲比港附近兩條液化生產線組成。Santos 是項目權益方，這些設施規模按整個項目計算。",
+            "sources": [
+              {
+                "label": "Santos：上游天然氣及液態烴業務",
+                "url": "https://www.santos.com/upstream-gas-liquids/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "2018 年地震後，項目先重啟 Hides 天然氣處理廠及一條液化生產線，再恢復正常生產。這個復產次序顯示液化設施需要上游處理廠重新供氣。",
+            "sources": [
+              {
+                "label": "Santos：PNG LNG 恢復生產公告",
+                "url": "https://www.santos.com/news/png-lng-resumes-normal-production/"
+              }
+            ],
+            "period": "2018 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1749,7 +2745,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm"
           }
         ],
-        "summary": "公司在波多黎各的洪科斯設有製造設施。財報列出的是全球集團財務，與單一工廠的產出範圍不同。"
+        "summary": "公司在波多黎各的洪科斯設有製造設施。財報列出的是全球集團財務，與單一工廠的產出範圍不同。",
+        "id": "amgen-juncos",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Amgen 在 2025 年報的設施表把波多黎各洪科斯列為製造、倉儲和配送地點，另有行政職能。這個組合顯示洪科斯廠負責生產及物流多個環節。",
+            "sources": [
+              {
+                "label": "美國證交會：Amgen 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "Amgen 在年報記載於 2025 年公布擴充波多黎各製造網絡。這是公司公布的投資安排；評估個別生產線是否已投產，可再查後續啟用或牌照資料。",
+            "sources": [
+              {
+                "label": "美國證交會：Amgen 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1787,7 +2808,31 @@
             "url": "https://www.itaipu.gov.py/wp-content/uploads/2026/03/Estados-Contables-y-Anexo-2025.pdf#page=5"
           }
         ],
-        "summary": "巴拉圭與巴西共營的水電機構，負責伊泰普電站運作。財報收入屬跨境機構整體，包括兩國相關業務。"
+        "summary": "巴拉圭與巴西共營的水電機構，負責伊泰普電站運作。財報收入屬跨境機構整體，包括兩國相關業務。",
+        "id": "itaipu-binacional",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "伊泰普水電站由巴拉圭與巴西共同營運。二十組發電機中，各有十組使用兩國各自的 50 或 60 赫茲電力頻率，讓同一水電站接續不同供電系統。",
+            "sources": [
+              {
+                "label": "伊泰普水電站巴拉圭方：常見問題",
+                "url": "https://www.itaipu.gov.py/contactenos/preguntas-frecuentes"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "伊泰普按接收方分開記錄供電。2025 年供應巴拉圭約 2,577 萬兆瓦時，供應巴西約 4,668 萬兆瓦時。兩項是送到各方的電量，查閱機構財務時仍要看雙方合併口徑。",
+            "sources": [
+              {
+                "label": "伊泰普水電站巴拉圭方：2025 年財務報表及附表",
+                "url": "https://www.itaipu.gov.py/wp-content/uploads/2026/03/Estados-Contables-y-Anexo-2025.pdf#page=46"
+              }
+            ],
+            "period": "2025 年"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1822,7 +2867,30 @@
             "url": "https://www.robertwan.com/the-emperor-of-tahitian-pearls"
           }
         ],
-        "summary": "法屬波利尼西亞的珍珠品牌，由當地養珠業延伸至珍珠挑選、設計及珠寶銷售。"
+        "summary": "法屬波利尼西亞的珍珠品牌，由當地養珠業延伸至珍珠挑選、設計及珠寶銷售。",
+        "id": "robert-wan",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Robert Wan 的珍珠養殖場分布在法屬波利尼西亞不同地點，包括 Marutea、Aukena 和 Taku。品牌按養殖場介紹不同色澤的珍珠，可用來理解原料分級和珠寶產品的關係。",
+            "sources": [
+              {
+                "label": "Robert Wan：業務介紹",
+                "url": "https://www.robertwan.com/the-emperor-of-tahitian-pearls"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "Robert Wan 珍珠博物館把珍珠移植技術和成品收藏展示給訪客。養殖場提供原料，博物館則介紹工作和工序，讓珠寶製造與當地旅遊有直接連接。",
+            "sources": [
+              {
+                "label": "Robert Wan：業務介紹",
+                "url": "https://www.robertwan.com/the-emperor-of-tahitian-pearls"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1846,7 +2914,30 @@
             "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/162941511510972653"
           }
         ],
-        "summary": "在所羅門群島加工吞拿魚，把鮮魚處理、罐裝成供本地和出口市場出售的食品。"
+        "summary": "在所羅門群島加工吞拿魚，把鮮魚處理、罐裝成供本地和出口市場出售的食品。",
+        "id": "soltuna",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "國際金融公司的投資個案記錄，SolTuna 的吞拿魚加工廠位於所羅門群島西部省諾羅。這個地點是個案所追蹤的岸上加工設施，與船隊捕魚活動屬不同環節。",
+            "sources": [
+              {
+                "label": "國際金融公司：SolTuna 加工廠個案",
+                "url": "https://www.ifc.org/content/dam/ifc/doc/2010/2016-business-case-for-women-s-employment-in-agribusiness.pdf#page=97"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "國際金融公司另記載，SolTuna 在檢視性別薪酬差距後，按工作性質重整職位分類和薪金範圍，以職位決定薪酬範圍。這項措施具體反映加工企業如何調整就業制度。",
+            "sources": [
+              {
+                "label": "國際金融公司：包容就業個案",
+                "url": "https://www.ifc.org/content/dam/ifc/doc/2023/inclusive-employment-advancing-economic-opportunities-at-bop.pdf#page=24"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1881,7 +2972,30 @@
             "url": "https://www.sae-a.com/sae-a-trading-announces-acquisition-of-swisstex-el-salvador-plants-to-expand-global-manufacturing-network/?lang=en"
           }
         ],
-        "summary": "紡織集團在薩爾瓦多收購 Swisstex 工廠，從當地製造供應鏈擴充成衣所需的布料生產。"
+        "summary": "紡織集團在薩爾瓦多收購 Swisstex 工廠，從當地製造供應鏈擴充成衣所需的布料生產。",
+        "id": "sae-a-trading-swisstex",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Sae-A Trading 收購 Swisstex 在薩爾瓦多的兩處製造設施，當中包括 Swisstex El Salvador 和 Unique El Salvador。兩廠集中針織、染色和整理工序，讓布料在當地完成由編織到功能處理的多個步驟。",
+            "sources": [
+              {
+                "label": "Sae-A Trading：薩爾瓦多生產據點公告",
+                "url": "https://www.sae-a.com/sae-a-trading-announces-acquisition-of-swisstex-el-salvador-plants-to-expand-global-manufacturing-network/?lang=en"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "收購公告另列明同時買入設於美國的銷售公司，原有美國製造廠則繼續獨立運作。薩爾瓦多兩處工廠的範圍可據此辨識，公告沒有披露交易金額。",
+            "sources": [
+              {
+                "label": "Sae-A Trading：薩爾瓦多生產據點公告",
+                "url": "https://www.sae-a.com/sae-a-trading-announces-acquisition-of-swisstex-el-salvador-plants-to-expand-global-manufacturing-network/?lang=en"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -1930,7 +3044,31 @@
             "url": "https://operations.newmont.com/latin-america/merian-suriname/"
           }
         ],
-        "summary": "Newmont 在蘇里南營運 Merian 金礦，年報有列出該礦山的分部銷售額，可直接查看當地項目的業績。"
+        "summary": "Newmont 在蘇里南營運 Merian 金礦，年報有列出該礦山的分部銷售額，可直接查看當地項目的業績。",
+        "id": "newmont-merian",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Merian 是位於蘇里南 Moengo 以南的露天金礦。廠房把礦石破碎、研磨和提取後熔鑄成含金合金，供下游精煉。Newmont 持有合夥業務 75%，蘇里南國營 Staatsolie 持有其餘 25%。",
+            "sources": [
+              {
+                "label": "Newmont：Merian 礦山",
+                "url": "https://operations.newmont.com/latin-america/merian-suriname/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Merian 項目於 2014 年 8 月動工，在 2016 年 10 月開始商業生產。礦山頁把施工、投產及累計產出放在各自的時間點，適合用來追蹤項目的發展。",
+            "sources": [
+              {
+                "label": "Newmont：Merian 礦山",
+                "url": "https://operations.newmont.com/latin-america/merian-suriname/"
+              }
+            ],
+            "period": "2016 年 10 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -1965,7 +3103,31 @@
             "url": "https://www.sxmairport.com/flight-information"
           }
         ],
-        "summary": "公司營運荷屬聖馬丁國際機場，提供接駁島嶼旅遊市場的航空設施。"
+        "summary": "公司營運荷屬聖馬丁國際機場，提供接駁島嶼旅遊市場的航空設施。",
+        "id": "princess-juliana-international-airport",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "茱莉安娜公主國際機場營運方在航班資訊頁提供抵達和離境資料。航班表可供旅客查詢航班，也可查看機場有哪些即日航空連接。",
+            "sources": [
+              {
+                "label": "SXM Airport：航班及機場服務",
+                "url": "https://www.sxmairport.com/flight-information"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "世界銀行項目報告記載，機場經颶風伊爾瑪後重建，航站樓於 2024 年 11 月全面啟用，設計年處理能力恢復到 250 萬旅客人次。實際旅客人次要另查營運統計。",
+            "sources": [
+              {
+                "label": "世界銀行：茱莉安娜公主國際機場重建報告",
+                "url": "https://documents1.worldbank.org/curated/en/099021025183542196/pdf/P167974-aef9e433-94ae-4f33-b215-fc156e0e8fbd.pdf#page=3"
+              }
+            ],
+            "period": "2024 年 11 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -2000,7 +3162,21 @@
             "url": "https://www.gov.tc/tourism/agencies"
           }
         ],
-        "summary": "旅遊推廣機構經營遊客資訊，亦安排本地旅遊業者參與目的地推廣。"
+        "summary": "旅遊推廣機構經營遊客資訊，亦安排本地旅遊業者參與目的地推廣。",
+        "id": "experience-turks-and-caicos",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "政府在 2026 年公布擬將 Experience TCI 的目的地推廣及管理工作轉入新旅遊管理局框架，以按公共財務規例加強監管。公告也回顧了原有機構在跨部門旅遊規劃及業界合作的工作。",
+            "sources": [
+              {
+                "label": "特克斯和凱科斯群島政府：旅遊管理框架公告",
+                "url": "https://www.gov.tc/pressoffice/latest/tcig-strengthens-tourism-governance-with-new-tourism-authority-framework"
+              }
+            ],
+            "period": "2026 年 1 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -2024,7 +3200,30 @@
             "url": "https://maff.gov.to/extension/"
           }
         ],
-        "summary": "政府部門提供農作物種植和技術推廣服務，支援包括根莖類農產在內的生產者。"
+        "summary": "政府部門提供農作物種植和技術推廣服務，支援包括根莖類農產在內的生產者。",
+        "id": "tonga-ministry-agriculture-food-forests",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "湯加農業、食物及森林部的推廣和婦女發展組提供病蟲害管理、土壤健康及農戶培訓，也協助組織農戶推進優先出口作物。這些服務提供給種植者，以改善耕作和市場連接。",
+            "sources": [
+              {
+                "label": "湯加農業部：技術推廣事務",
+                "url": "https://maff.gov.to/extension/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "同一部門的檢疫及生物安全組在口岸檢查及處理受管制貨物。農戶培訓和口岸檢疫由不同單位負責，分別支援生產和貨物通過邊境。",
+            "sources": [
+              {
+                "label": "湯加農業、食物及森林部：檢疫及生物安全",
+                "url": "https://maff.gov.to/qqmd/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -2066,7 +3265,32 @@
             "url": "https://www.methanex.com/about-us/global-locations/trinidad-and-tobago/"
           }
         ],
-        "summary": "集團在千里達和多巴哥有以天然氣生產甲醇的設施，當地是其跨國供應網絡中的一個生產地。"
+        "summary": "集團在千里達和多巴哥有以天然氣生產甲醇的設施，當地是其跨國供應網絡中的一個生產地。",
+        "id": "methanex-trinidad",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Methanex 在千里達和多巴哥曾以當地天然氣作原料，在 Atlas 和 Titan 廠製造甲醇。Atlas 自 2024 年 9 月停產，2025 年年度資料表因此將 Titan 作為當地運作中的產能。",
+            "sources": [
+              {
+                "label": "Methanex：2025 年年度資料表",
+                "url": "https://www.methanex.com/wp-content/uploads/2025-AIF.pdf#page=18"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "Methanex 於 2026 年 6 月 29 日公布開始安排 Titan 廠無限期停產。個案中的舊產能數字可反映曾有的生產規模，追蹤最新運作則應看廠房的停產公告。",
+            "sources": [
+              {
+                "label": "Methanex：千里達和多巴哥業務",
+                "url": "https://www.methanex.com/about-us/global-locations/trinidad-and-tobago/"
+              }
+            ],
+            "period": "2026 年 6 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -2101,7 +3325,20 @@
             "url": "https://tuvalufisheries.tv/2021/11/04/guidelines-to-get-a-tuvalu-fishing-permit/"
           }
         ],
-        "summary": "當地漁業主管機構負責遠洋捕魚管理，並公開申請捕魚許可的程序。"
+        "summary": "當地漁業主管機構負責遠洋捕魚管理，並公開申請捕魚許可的程序。",
+        "id": "tuvalu-fisheries-authority",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "圖瓦盧漁業主管機構為圍網、延繩釣和竿釣漁船發牌，涵蓋聯營、租船及區域准入安排。漁船申請由圖瓦盧電子登記系統（ELR）處理，再透過區域漁業資訊系統（PNA FIMS）評核。",
+            "sources": [
+              {
+                "label": "圖瓦盧漁業主管機構 2025 至 2029 年吞拿魚管理計劃",
+                "url": "https://tuvalufisheries.tv/wp-content/uploads/2026/01/Tuvalu-Tuna-Management-Plan-2025-2029.pdf#page=18"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -2125,7 +3362,31 @@
             "url": "https://herramientas.uruguayxxi.gub.uy/directorio_de_exportadores/ficha_empresa.php?i=210220860017"
           }
         ],
-        "summary": "烏拉圭牛肉加工和出口企業，官方出口商名錄列出其貨品種類。"
+        "summary": "烏拉圭牛肉加工和出口企業，官方出口商名錄列出其貨品種類。",
+        "id": "frigorifico-tacuarembo",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "Marfrig 在 2024 年綜合報告記錄，烏拉圭的塔夸倫博廠區當年增設漢堡扒生產廠，增加本地肉類加工環節，以回應出口需求。",
+            "sources": [
+              {
+                "label": "Marfrig：2024 年綜合報告",
+                "url": "https://marfrig.com.br/en/Lists/CentralConteudo/Attachments/3/Sustainability%20Report%202024%20%28Integrated%20Report%29.pdf#page=15"
+              }
+            ],
+            "period": "2024 年"
+          },
+          {
+            "kind": "evidence",
+            "text": "烏拉圭出口商名錄以 Frigorífico Tacuarembó 為個別登記經濟單位。需要了解廠區歷史時可配合母公司年報，市場和銷售額則應核對資料涵蓋這個廠區、烏拉圭業務或整個集團。",
+            "sources": [
+              {
+                "label": "Uruguay XXI：出口商名錄",
+                "url": "https://herramientas.uruguayxxi.gub.uy/directorio_de_exportadores/ficha_empresa.php?i=210220860017"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -2186,7 +3447,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
           }
         ],
-        "summary": "美國晶片設計公司，開發用於圖像及資料中心運算的加速器，並委託供應商生產和封裝。"
+        "summary": "美國晶片設計公司，開發用於圖像及資料中心運算的加速器，並委託供應商生產和封裝。",
+        "id": "nvidia",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "NVIDIA 將圖像處理器與 CUDA 開發工具、加速運算程式庫和應用框架組合。開發人員可在相容晶片上運行經加速的程式；同一套軟硬件基礎因而可延伸到遊戲、資料中心及專業視覺化。",
+            "sources": [
+              {
+                "label": "美國證交會：NVIDIA 2026 財年 10-K",
+                "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+              }
+            ],
+            "period": "2026 財政年度"
+          },
+          {
+            "kind": "operations",
+            "text": "NVIDIA 集中設計晶片和相關軟件，並委託包括台積電和三星在內的供應商製造晶圓，也依靠合作夥伴處理部分組裝、測試及封裝。美國設計環節與不同地區的實際製造地點可以分開追蹤。",
+            "sources": [
+              {
+                "label": "美國證交會：NVIDIA 2026 財年 10-K",
+                "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+              }
+            ],
+            "period": "2026 財政年度"
+          }
+        ]
       },
       {
         "financials": [
@@ -2210,7 +3496,32 @@
             "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm"
           }
         ],
-        "summary": "美國晶片設計公司，開發中央處理器和資料中心加速器，由外部晶圓代工等夥伴支援生產。"
+        "summary": "美國晶片設計公司，開發中央處理器和資料中心加速器，由外部晶圓代工等夥伴支援生產。",
+        "id": "amd",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "AMD 的資料中心業務同時提供 EPYC 中央處理器和 Instinct 運算加速器。2025 年報把第五代 EPYC 和 Instinct MI350 系列列為增長來源，並將這個分部與個人電腦、遊戲和嵌入式產品分開。",
+            "sources": [
+              {
+                "label": "美國證交會：AMD 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm"
+              }
+            ],
+            "period": "2025 財政年度"
+          },
+          {
+            "kind": "milestone",
+            "text": "AMD 與 OpenAI 簽訂 GPU 購買協議，年報列出的部署計劃首批採用 Instinct MI450 系列。協議安排與後續實際交付屬於不同時間點。",
+            "sources": [
+              {
+                "label": "美國證交會：AMD 2025 年報",
+                "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm"
+              }
+            ],
+            "period": "2025 年 10 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -2234,7 +3545,31 @@
             "url": "https://caribmillers.com/members/"
           }
         ],
-        "summary": "聖文森特和格林納丁斯的麵粉製造商，參與加勒比區域磨粉業協會。"
+        "summary": "聖文森特和格林納丁斯的麵粉製造商，參與加勒比區域磨粉業協會。",
+        "id": "east-caribbean-flour-mills",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "加勒比海製粉商協會把集團生產設施列在聖文森特 Campden Park 工業區。名錄同時列出麵粉、米、包裝及飼料業務，便於把本地麵粉廠放回同一地點的食品加工鏈理解。",
+            "sources": [
+              {
+                "label": "加勒比磨粉業協會：會員名錄",
+                "url": "https://caribmillers.com/members/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "協會記載，東加勒比集團在 Campden Park 的新麵粉廠於 2025 年 3 月全面運作，車間採用新的自動化設備。企業預期新廠增加生產能力，實際麵粉產量仍要看投產後的統計。",
+            "sources": [
+              {
+                "label": "加勒比海製粉商協會：新麵粉廠投產",
+                "url": "https://caribmillers.com/ecgcs-new-state-of-the-art-flour-mill/"
+              }
+            ],
+            "period": "2025 年 3 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -2269,7 +3604,30 @@
             "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/"
           }
         ],
-        "summary": "委內瑞拉國營石油公司參與原油開採、煉製和國內油品供應。"
+        "summary": "委內瑞拉國營石油公司參與原油開採、煉製和國內油品供應。",
+        "id": "pdvsa",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "美國能源資訊署把帕拉瓜納煉油中心列為 PDVSA 設施，並在表內列出法爾孔州的 Amuay 和 Cardón 廠區。表內估算的是煉油能力，供辨識加工設施的規模；實際生產和出口另有統計。",
+            "sources": [
+              {
+                "label": "美國能源資訊署：委內瑞拉能源分析",
+                "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "美國能源資訊署亦記錄，部分委內瑞拉原油出口用於償還貸款，以及部分國際合作採用合資開採。出口桶數可反映貨物流動；若要了解 PDVSA 收取的現金，還需要合約及企業報表資料。",
+            "sources": [
+              {
+                "label": "美國能源資訊署：委內瑞拉能源分析",
+                "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -2308,7 +3666,30 @@
             "url": "https://www.bvifsc.vg/sites/default/files/annual_report_2024.pdf#page=14"
           }
         ],
-        "summary": "金融服務委員會旗下的公司註冊處，負責公司與有限合夥等實體的註冊。"
+        "summary": "金融服務委員會旗下的公司註冊處，負責公司與有限合夥等實體的註冊。",
+        "id": "registry-of-corporate-affairs",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "英屬維爾京群島公司事務註冊處透過 VIRRGIN 處理電子提交。獲授權的本地註冊代理可辦理文件提交；需要確認某家公司的記錄時，可使用註冊處的查冊服務。",
+            "sources": [
+              {
+                "label": "英屬維爾京群島金融服務委員會：公司註冊處常見問題",
+                "url": "https://www.bvifsc.vg/faqs"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "委員會的查冊服務涵蓋當地公司、有限合夥及外國公司等登記類別。查冊結果可核對公司法定身份；實際營運地點和本地僱員人數則需另查企業披露。",
+            "sources": [
+              {
+                "label": "英屬維爾京群島金融服務委員會：註冊實體查冊服務",
+                "url": "https://www.bvifsc.vg/searches-bvi-registered-entities"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -2332,7 +3713,32 @@
             "url": "https://www.visitusvi.com/press-release/us-virgin-islands-closes-2025-with-strong-tourism-performance-and-momentum-into-2026/"
           }
         ],
-        "summary": "當地旅遊部門推廣三個主要島嶼的旅遊服務，並公布郵輪及航空客流等數字。"
+        "summary": "當地旅遊部門推廣三個主要島嶼的旅遊服務，並公布郵輪及航空客流等數字。",
+        "id": "us-virgin-islands-department-of-tourism",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "美屬維爾京群島旅遊部分開報告海空旅客。2025 年聖托馬斯和聖克羅伊兩座機場共接待近一百萬名航空旅客，兩島另有約 183 萬名郵輪旅客抵達，反映兩種接待設施各自的使用情況。",
+            "sources": [
+              {
+                "label": "美屬處女群島旅遊部：2025 年旅遊回顧",
+                "url": "https://www.visitusvi.com/press-release/us-virgin-islands-closes-2025-with-strong-tourism-performance-and-momentum-into-2026/"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "operations",
+            "text": "旅遊部在里約熱內盧的 Routes Americas 活動會晤航空公司和機場營運夥伴，商討往來群島的航空服務。公告記錄的是航線合作接觸；正式航線安排則以航空公司發布為準。",
+            "sources": [
+              {
+                "label": "美屬維爾京群島旅遊部：航空服務發展公告",
+                "url": "https://www.visitusvi.com/press-release/us-virgin-islands-advances-airlift-development-strategy-at-routes-americas-2026/"
+              }
+            ],
+            "period": "2026 年 3 月"
+          }
+        ]
       }
     ],
     "industry": {
@@ -2356,7 +3762,20 @@
             "url": "https://www.vanuatu.travel/en/about-us"
           }
         ],
-        "summary": "瓦努阿圖旅遊推廣機構向訪客提供住宿和遊覽資訊，並支援當地旅遊業者的市場推廣。"
+        "summary": "瓦努阿圖旅遊推廣機構向訪客提供住宿和遊覽資訊，並支援當地旅遊業者的市場推廣。",
+        "id": "vanuatu-tourism-office",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "瓦努阿圖旅遊局透過澳洲、新西蘭和其他市場的代表接觸旅行商和媒體，也與本地業界及航空、海運供應商合作。其工作目標包括讓旅客分散到埃法特和聖埃斯皮里圖以外的島嶼。",
+            "sources": [
+              {
+                "label": "瓦努阿圖旅遊局：機構介紹",
+                "url": "https://www.vanuatu.travel/en/about-us"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {
@@ -2380,7 +3799,30 @@
             "url": "https://www.samoa.travel/"
           }
         ],
-        "summary": "薩摩亞旅遊局提供目的地資訊和旅遊產品名錄，協助本地業者接觸海外訪客。"
+        "summary": "薩摩亞旅遊局提供目的地資訊和旅遊產品名錄，協助本地業者接觸海外訪客。",
+        "id": "samoa-tourism-authority",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "薩摩亞旅遊局向本地旅遊業者提供推廣、教育及培訓，協助經營者了解合適的客源市場。機構亦支持新旅遊服務和基礎設施發展，讓同一平台連接業界和旅客。",
+            "sources": [
+              {
+                "label": "薩摩亞旅遊局：機構職能",
+                "url": "https://www.samoa.travel/pagepreview/about-samoa-tourism-authority"
+              }
+            ]
+          },
+          {
+            "kind": "operations",
+            "text": "旅遊局代表政府統籌 Samoa Tourism Exchange，讓薩摩亞旅遊和住宿業者與旅行業買家交流。交易會以業界安排為主，有別於旅遊網站向旅客提供的行程資訊。",
+            "sources": [
+              {
+                "label": "薩摩亞旅遊局：旅遊交易會",
+                "url": "https://www.samoa.travel/tourismexchange"
+              }
+            ]
+          }
+        ]
       }
     ],
     "industry": {

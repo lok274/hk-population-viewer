@@ -30,6 +30,20 @@
             "label": "世界銀行阿富汗農產加工企業調查",
             "url": "https://www.worldbank.org/en/news/feature/2026/11/04/when-businesses-invest-markets-grow-lessons-from-afghanistan-s-agricultural-econom"
           }
+        ],
+        "id": "kanda-fruit",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "案例照片記錄技術員在實驗室測試水果酸度。世界銀行亦記錄，公司與天主教救援服務合作籌設獲 ISO/IEC 17025 認可的食品安全及農業實驗室，並計劃擴展土壤測試服務。認可屬項目目標。",
+            "sources": [
+              {
+                "label": "世界銀行阿富汗農產加工企業調查",
+                "url": "https://www.worldbank.org/en/news/feature/2026/11/04/when-businesses-invest-markets-grow-lessons-from-afghanistan-s-agricultural-econom"
+              }
+            ],
+            "period": "2026 年世界銀行案例"
+          }
         ]
       }
     ]
@@ -79,6 +93,30 @@
               "url": "https://www.adnocgas.ae/-/media/gas/investor-relation/2025/mda-report-q4-2025--english.ashx#page=7"
             }
           }
+        ],
+        "id": "adnoc-gas",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "ADNOC Gas 的業績公告分開交代國內天然氣及出口相關業務。天然氣處理後可供阿聯酋本地使用，部分產品則透過氣體液化及相關設施進入出口市場。",
+            "sources": [
+              {
+                "label": "ADNOC Gas 2025 年度業績公告",
+                "url": "https://www.adnocgas.ae/en/news-and-media/press-releases/2025/q4-2025"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "ADNOC Gas 公布為富氣開發項目首階段作投資決定。工程合約涵蓋 Habshan 氣體處理設施和 Das Island 液化設施等，公告記錄的是投資與工程安排。",
+            "sources": [
+              {
+                "label": "ADNOC Gas 富氣開發項目公告",
+                "url": "https://adnocgas.ae/en/news-and-media/press-releases/2025/rgd"
+              }
+            ],
+            "period": "2025 年 6 月"
+          }
         ]
       }
     ]
@@ -113,6 +151,30 @@
           {
             "label": "亞美尼亞珠寶商協會會員資料",
             "url": "https://aja.international/membership/directory/almandine-jewellery"
+          }
+        ],
+        "id": "almandine-jewellery",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "亞美尼亞珠寶商協會的名錄記載，Almandine 於 2007 年在埃里溫創立，由家族第二代經營。",
+            "sources": [
+              {
+                "label": "亞美尼亞珠寶商協會會員資料",
+                "url": "https://aja.international/membership/directory/almandine-jewellery"
+              }
+            ],
+            "period": "2007 年"
+          },
+          {
+            "kind": "operations",
+            "text": "協會名錄列出戒指、耳環、吊墜及頸鏈等成品，並列有鑽石、彩色寶石、黃金首飾及訂製服務。訂製業務的訂單量及客戶分布未見於該名錄。",
+            "sources": [
+              {
+                "label": "亞美尼亞珠寶商協會會員資料",
+                "url": "https://aja.international/membership/directory/almandine-jewellery"
+              }
+            ]
           }
         ]
       }
@@ -175,6 +237,20 @@
               "url": "https://www.socar.az/mediafiles/reports/davamli-inkisaf-hesabatlari/az/SOCAR_Sustainability_Report_2025_AZE.pdf#page=23"
             }
           }
+        ],
+        "id": "socar",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "SOCAR 的可持續發展報告記載，蓋達爾·阿利耶夫煉油廠生產的柴油在該年提升至 Euro 5 標準。報告把同等標準的汽油生產另列為後續計劃。",
+            "sources": [
+              {
+                "label": "SOCAR 2023 可持續發展報告，煉油廠改造",
+                "url": "https://socar.az/mediafiles/reports/davamli-inkisaf-hesabatlari/en/sustainable-development-report-2023_ueWwspK.pdf#page=57"
+              }
+            ],
+            "period": "2023 年"
+          }
         ]
       }
     ]
@@ -213,6 +289,30 @@
           {
             "label": "孟加拉成衣製造及出口商協會／出口促進局出口資料",
             "url": "https://www.bgmea.com.bd/page/Export_Performance"
+          }
+        ],
+        "id": "bgmea",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "協會服務涵蓋梭織、針織及毛衣製造商，透過會員服務和能力培訓支援廠房管理及員工技能。",
+            "sources": [
+              {
+                "label": "BGMEA 可持續發展報告，會員服務",
+                "url": "https://download.bgmea.com.bd/BGMEA%20Sustainability%20Report%202023.pdf#page=27"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "BGMEA 在達卡總部設立 Khalilur Rahman 知識中心，供業界使用產業出版物和其他參考資源。",
+            "sources": [
+              {
+                "label": "BGMEA 知識中心啟用公告",
+                "url": "https://www.bgmea.com.bd/page/BGMEA_launches_%E2%80%98Khalilur_Rahman_Knowledge_Center%E2%80%99"
+              }
+            ],
+            "period": "2024 年 4 月"
           }
         ]
       }
@@ -275,6 +375,29 @@
               "url": "https://www.albasmelter.com/uploads/Alba_AR_2025_21.05.26.pdf"
             }
           }
+        ],
+        "id": "aluminium-bahrain",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Alba 銷售鋁水，也把鋁鑄成鋁坯、板坯、鑄造合金及鋁錠。不同交付形態讓下游廠商可銜接擠壓、軋製或鑄造等工序。",
+            "sources": [
+              {
+                "label": "Alba 2025 年報，銷售收入會計政策",
+                "url": "https://www.albasmelter.com/uploads/Alba_AR_2025_21.05.26.pdf#page=51"
+              }
+            ]
+          },
+          {
+            "kind": "business-model",
+            "text": "年報把製造及銷售上述鋁材列為營收業務，並說明一般於交付、貨品控制權轉移時確認銷售收入。",
+            "sources": [
+              {
+                "label": "Alba 2025 年報，銷售收入會計政策",
+                "url": "https://www.albasmelter.com/uploads/Alba_AR_2025_21.05.26.pdf#page=51"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -309,6 +432,29 @@
           {
             "label": "Brunei LNG 廠房介紹",
             "url": "https://bruneilng.com/the-plant/"
+          }
+        ],
+        "id": "brunei-lng",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "盧穆特廠房有五條液化生產線、低溫儲罐和裝船碼頭。液化後的天然氣可先在儲罐內儲存，再在船舶靠泊時裝運。",
+            "sources": [
+              {
+                "label": "Brunei LNG 廠房介紹",
+                "url": "https://bruneilng.com/the-plant/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "廠房介紹記載，設施更新同時更換儲存與碼頭設施、翻修產線，並加入一體化數碼控制。由蒸汽鍋爐供能的廠內能源系統也是整個液化流程的一部分。",
+            "sources": [
+              {
+                "label": "Brunei LNG 廠房介紹",
+                "url": "https://bruneilng.com/the-plant/"
+              }
+            ]
           }
         ]
       }
@@ -348,6 +494,30 @@
           {
             "label": "Druk Green Power Corporation 公司介紹",
             "url": "https://www.drukgreen.bt/about-us/"
+          }
+        ],
+        "id": "druk-green-power",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司把 Chhukha、Tala 及 Mangdechhu 等發電站列為營運設施。把不同水電站交由同一機構經營，有助理解它在發電資產管理與維護的角色。",
+            "sources": [
+              {
+                "label": "Druk Green Power Corporation 公司介紹",
+                "url": "https://www.drukgreen.bt/about-us/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司沿革記載，Druk Green Power 在該月成立為不丹統一的發電公用事業機構。",
+            "sources": [
+              {
+                "label": "Druk Green Power Corporation 公司介紹",
+                "url": "https://www.drukgreen.bt/about-us/"
+              }
+            ],
+            "period": "2007 年 12 月"
           }
         ]
       }
@@ -410,6 +580,30 @@
               "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=16"
             }
           }
+        ],
+        "id": "byd",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "年報把新能源乘用車分為純電動及插電式混合動力等產品。兩類車的動力安排不同，年報同時把電池、電機及電控技術列入汽車業務說明。",
+            "sources": [
+              {
+                "label": "比亞迪股份 2025 年報，管理層討論與分析",
+                "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=16"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "比亞迪公布一款用於儲能的刀片電芯及「浩瀚」儲能系統。這類產品用於電力儲存，是年報在汽車以外另列的業務。",
+            "sources": [
+              {
+                "label": "比亞迪股份 2025 年報，儲能技術",
+                "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF#page=32"
+              }
+            ],
+            "period": "2025 年 9 月"
+          }
         ]
       }
     ]
@@ -459,6 +653,31 @@
               "url": "https://www.vassiliko.com/images/media/redirectfile/Financial%20Reports/2025/Annual_Report_2025_ENG_WS_VR_compressed.pdf#page=38"
             }
           }
+        ],
+        "id": "vassiliko-cement-works",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "公司自建的 Vassiliko 港開始營運。港口同時服務原料進口及對外銷售，讓靠海的水泥廠可以銜接海運。",
+            "sources": [
+              {
+                "label": "Vassiliko Cement Works 公司介紹",
+                "url": "https://www.vassiliko.com/en/the-company"
+              }
+            ],
+            "period": "1984 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "新熟料廠完成安裝。公司指出翻新提升了水泥中間原料熟料的生產能力，並改善環境表現和生產成本。",
+            "sources": [
+              {
+                "label": "Vassiliko Cement Works 公司介紹",
+                "url": "https://www.vassiliko.com/en/the-company"
+              }
+            ],
+            "period": "2011 年"
+          }
         ]
       }
     ]
@@ -493,6 +712,30 @@
           {
             "label": "格魯吉亞國家葡萄酒署 2025 年報",
             "url": "https://www.wine.gov.ge/En/Files/Download/15579#page=25"
+          }
+        ],
+        "id": "teliani-valley",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "酒莊介紹以格魯吉亞傳統陶甕 qvevri 釀造的做法，也透過 Wine People 計劃協助小型釀酒商。兩項活動分別反映釀造工藝與本地合作。",
+            "sources": [
+              {
+                "label": "Teliani Valley 葡萄園及釀酒廠資料",
+                "url": "https://telianivalley.com/en/sustainability"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "國家葡萄酒署年報把 Teliani Valley 列為九間獲支援的酒商之一，計劃用途是優先市場的推廣活動。年報所列總額涵蓋九間酒商。",
+            "sources": [
+              {
+                "label": "格魯吉亞國家葡萄酒署 2025 年報",
+                "url": "https://www.wine.gov.ge/En/Files/Download/15579#page=25"
+              }
+            ],
+            "period": "2025 年"
           }
         ]
       }
@@ -555,6 +798,29 @@
               "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
             }
           }
+        ],
+        "id": "hkex",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "聯交所及期交所分別營運香港證券和期貨市場。香港結算、期貨結算公司、聯交所期權結算所及場外結算公司在不同產品成交後提供結算安排。",
+            "sources": [
+              {
+                "label": "港交所主要附屬公司",
+                "url": "https://www.hkexgroup.com/About-HKEX/Organisation/Principal-Subsidiaries?sc_lang=en"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "港交所與上海及深圳的交易所合作營運互聯互通，讓香港與內地投資者按計劃規則參與對方的證券市場。",
+            "sources": [
+              {
+                "label": "港交所 2025 年報，主要業務",
+                "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e_WCAG.pdf#page=131"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -603,6 +869,31 @@
               "label": "Astra Agro Lestari 2025 年報，財務摘要",
               "url": "https://www.astra-agro.co.id/wp-content/uploads/2026/03/AR-2025-AALI-web.pdf"
             }
+          }
+        ],
+        "id": "astra-agro-lestari",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "年報營運地圖列出亞齊及東加里曼丹的種植園與加工廠，亦標示廖內的精煉廠。由種植、榨油到精煉，幾個工序可分布在不同省份。",
+            "sources": [
+              {
+                "label": "Astra Agro Lestari 2025 年報，營運地圖",
+                "url": "https://astra-agro.co.id/wp-content/uploads/2026/03/AR-2025-AALI-web.pdf#page=71"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "local-role",
+            "text": "中加里曼丹的設施還包括肥料混配廠，與當地種植園及加工廠一同列在營運地圖。這項工序為上游種植環節提供投入品。",
+            "sources": [
+              {
+                "label": "Astra Agro Lestari 2025 年報，營運地圖",
+                "url": "https://astra-agro.co.id/wp-content/uploads/2026/03/AR-2025-AALI-web.pdf#page=71"
+              }
+            ],
+            "period": "2025 年"
           }
         ]
       }
@@ -665,6 +956,30 @@
               "url": "https://www.cipla.com/sites/default/files/Cipla-Annual-Report-FY2025-26.pdf#page=145"
             }
           }
+        ],
+        "id": "cipla",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Cipla 的呼吸科業務涵蓋哮喘及慢性阻塞性肺病。公司介紹列有吸入及霧化等給藥方式，產品開發同時涉及藥物配方和給藥裝置。",
+            "sources": [
+              {
+                "label": "Cipla 呼吸科產品及發展沿革",
+                "url": "https://www.cipla.com/our-offerings/our-therapies/respiratory"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司沿革記載，Cipla 在印度先推出沙丁胺醇片劑，兩年後推出同成分的吸入劑，反映同一種成分可配製成不同劑型。",
+            "sources": [
+              {
+                "label": "Cipla 呼吸科產品及發展沿革",
+                "url": "https://www.cipla.com/our-offerings/our-therapies/respiratory"
+              }
+            ],
+            "period": "1976 至 1978 年"
+          }
         ]
       }
     ]
@@ -700,6 +1015,31 @@
             "label": "美國能源資訊署伊朗能源國別分析",
             "url": "https://www.eia.gov/international/content/analysis/countries_long/Iran/"
           }
+        ],
+        "id": "nioc",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "美國能源資訊署記錄，NIOC 與 PetroPars 把南帕爾斯氣田最後一期的一部分投入運作。這是其中一期的部分投產紀錄。",
+            "sources": [
+              {
+                "label": "美國能源資訊署伊朗能源國別分析",
+                "url": "https://www.eia.gov/international/content/analysis/countries_long/Iran/"
+              }
+            ],
+            "period": "2023 年 8 月"
+          },
+          {
+            "kind": "milestone",
+            "text": "美國能源資訊署記錄，NIOC 向本地公司批出六個油田開發合約，包括靠近伊拉克的 Azadegan。合約公告交代開發安排，並無公布各油田實際新增產量。",
+            "sources": [
+              {
+                "label": "美國能源資訊署伊朗能源國別分析",
+                "url": "https://www.eia.gov/international/content/analysis/countries_long/Iran/"
+              }
+            ],
+            "period": "2024 年 3 月"
+          }
         ]
       }
     ]
@@ -734,6 +1074,29 @@
           {
             "label": "伊拉克石油營銷公司月度出口報告索引",
             "url": "https://www.somooil.gov.iq/en/researches"
+          }
+        ],
+        "id": "somo",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "SOMO 的標準出口合約按市場採用統一的官方售價方式。當有可售原油及市場機會，亦可邀請已簽約公司或透過國際平台進行現貨銷售。",
+            "sources": [
+              {
+                "label": "SOMO 原油出口銷售職責",
+                "url": "https://www.somooil.gov.iq/en/about/duties"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "官方原油出口圖表按月列出出口桶數及收入，並分列巴士拉、北部及庫爾德地區油田的出口量。讀者可藉此分開看出口總量與來源地。",
+            "sources": [
+              {
+                "label": "SOMO 原油出口月度圖表",
+                "url": "https://www.somooil.gov.iq/en/exports/chart"
+              }
+            ]
           }
         ]
       }
@@ -796,6 +1159,31 @@
               "url": "https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/zk2634286.htm"
             }
           }
+        ],
+        "id": "inmode",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "InMode 年度申報列出多款射頻設備平台及相配的手持治療配件。一套平台可按系統配用不同手持件，設備功能取決於所配的型號。",
+            "sources": [
+              {
+                "label": "InMode 2025 年度 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/zk2634286.htm"
+              }
+            ],
+            "period": "2025 年"
+          },
+          {
+            "kind": "local-role",
+            "text": "申報列出位於約克尼姆的總部、製造及研發設施。公司在該地生產激光及強脈衝光手持件，其他主要部件則涉及外部供應商。",
+            "sources": [
+              {
+                "label": "InMode 2025 年度 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/zk2634286.htm"
+              }
+            ],
+            "period": "2025 年"
+          }
         ]
       }
     ]
@@ -844,6 +1232,29 @@
               "label": "約旦磷礦公司 2025 年度業績披露",
               "url": "https://www.jpmc.com.jo/en/news/alfwsfat-601286-mlywn-dynar-safy-alarbah-bd-aldrybt-llam-2025-wbnsbt-zyadt-blght-313-balmyt-mqarnt-balam-2024"
             }
+          }
+        ],
+        "id": "jordan-phosphate-mines",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司列出 Al Hasa、Al Wadi Al Abyad 及 Eshidia 三個開採地點。磷礦石是可再加工的原料，公司亦把工業加工列為業務。",
+            "sources": [
+              {
+                "label": "約旦磷礦公司業務介紹",
+                "url": "https://www.jpmc.com.jo/en/about-us"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "亞喀巴設有公司的工業園和磷礦石裝運港。工業園承擔後續處理，港口把採礦與海運出口銜接起來。",
+            "sources": [
+              {
+                "label": "約旦磷礦公司業務介紹",
+                "url": "https://www.jpmc.com.jo/en/about-us"
+              }
+            ]
           }
         ]
       }
@@ -906,6 +1317,42 @@
               "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/R3.htm"
             }
           }
+        ],
+        "id": "toyota-motor",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "豐田在 Form 20-F 說明，生產系統一方面按所需時間及數量安排零件，另一方面讓工人或設備在出現異常時停線檢查。兩項安排分別處理備貨與品質。",
+            "sources": [
+              {
+                "label": "豐田汽車 2026 財年 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+              }
+            ],
+            "period": "截至 2026 年 3 月的財政年度"
+          },
+          {
+            "kind": "business-model",
+            "text": "年度申報把汽車與金融服務分開列為業務。金融服務包括車輛零售融資、租賃和經銷商融資。",
+            "sources": [
+              {
+                "label": "豐田汽車 2026 財年 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+              }
+            ],
+            "period": "截至 2026 年 3 月的財政年度"
+          },
+          {
+            "kind": "local-role",
+            "text": "申報的主要設施表把元町工廠列在愛知縣豐田市，主要產品為汽車。這是豐田日本國內生產網絡的其中一個據點。",
+            "sources": [
+              {
+                "label": "豐田汽車 2026 財年 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+              }
+            ],
+            "period": "截至 2026 年 3 月的財政年度"
+          }
         ]
       }
     ]
@@ -966,6 +1413,30 @@
               "label": "Kazatomprom 2025 年綜合年報",
               "url": "https://www.kazatomprom.kz/storage/cc/integrated_annual_report_2025.pdf#page=26"
             }
+          }
+        ],
+        "id": "kazatomprom",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司在哈薩克的多個礦區採用原地浸出法回收鈾。作業會把溶液送入地下礦層，再抽回含有鈾的溶液處理，硫酸是這種工藝的一項投入品。",
+            "sources": [
+              {
+                "label": "Kazatomprom 鈾礦技術報告，原地浸出及硫酸供應",
+                "url": "https://www.kazatomprom.kz/storage/77/uk31126_kazatomprom_2025_cpr_final.pdf#page=214"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "合併財報附註把鈾礦勘探與生產、物流，以及 Ulba 冶金廠的鈾材料加工列為不同附屬公司的活動，顯示採礦和材料加工在集團內分工。",
+            "sources": [
+              {
+                "label": "Kazatomprom 2025 合併財報，主要附屬公司",
+                "url": "https://www.kazatomprom.kz/storage/0a/5493008JG5TXJP2JSY44_viewer.html"
+              }
+            ],
+            "period": "2025 年"
           }
         ]
       }
@@ -1028,6 +1499,29 @@
               "url": "https://www.kumtor.kg/en/2026-zhyldyn-13-martyndagy-maalymattyk-bildir%D2%AF%D2%AF/"
             }
           }
+        ],
+        "id": "kumtor-gold",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Kumtor 礦場會把礦石加工成含金及銀的合金錠（doré）。公司生產資料交代，合金錠交由 Kyrgyzaltyn 購買，再在卡拉巴爾塔煉廠提純。",
+            "sources": [
+              {
+                "label": "Kumtor 礦場生產流程及本地精煉",
+                "url": "https://www.kumtor.kg/en/about/faq/production/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "上述分工把礦山、初步加工和本地精煉連接起來。公司列明三方銷售協議涵蓋 Kumtor、Kyrgyzaltyn 及吉爾吉斯政府。",
+            "sources": [
+              {
+                "label": "Kumtor 礦場生產流程及本地精煉",
+                "url": "https://www.kumtor.kg/en/about/faq/production/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1066,6 +1560,31 @@
           {
             "label": "國際勞工組織 Better Factories Cambodia 計劃資料",
             "url": "https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/109154"
+          }
+        ],
+        "id": "taftac",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "TAFTAC 與政府同為國際勞工組織 Better Factories Cambodia 的合作方。協會在項目中代表業界，工廠的勞工合規評估、諮詢及培訓屬項目的工作。",
+            "sources": [
+              {
+                "label": "國際勞工組織 Better Factories Cambodia 計劃資料",
+                "url": "https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/109154"
+              }
+            ],
+            "period": "2022 至 2027 年項目"
+          },
+          {
+            "kind": "operations",
+            "text": "國際勞工組織指出，柬埔寨成衣及鞋履出口牌照要求參與 Better Factories Cambodia。這項安排把工廠的工作條件評估與出口程序連接起來。",
+            "sources": [
+              {
+                "label": "國際勞工組織 Better Factories Cambodia 計劃資料",
+                "url": "https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/109154"
+              }
+            ],
+            "period": "2022 至 2027 年項目"
           }
         ]
       }
@@ -1132,6 +1651,39 @@
               "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf"
             }
           }
+        ],
+        "id": "samsung-electronics",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "三星半導體把業務分為記憶體、System LSI 及晶圓代工。記憶體部門供應 DRAM 及 NAND 等產品，System LSI 設計運算和影像等晶片，代工部門則為具備晶片設計的客戶提供製造服務。",
+            "sources": [
+              {
+                "label": "三星半導體三大業務介紹",
+                "url": "https://semiconductor.samsung.com/about-us/business-area/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "三星代工在京畿道的器興、華城和平澤設有晶圓廠。公司列出器興的成熟製程產線，以及華城和平澤可承接先進製程的產線。",
+            "sources": [
+              {
+                "label": "三星晶圓代工製造據點",
+                "url": "https://semiconductor.samsung.com/foundry/manufacturing/manufacturing-sites/"
+              }
+            ]
+          },
+          {
+            "kind": "operations",
+            "text": "三星把高頻寬記憶體（HBM）列在 DRAM 產品下。HBM 把多層 DRAM 晶粒疊在一起，讓 AI 加速器和高效能運算系統能更快存取資料。",
+            "sources": [
+              {
+                "label": "三星高頻寬記憶體技術及產品",
+                "url": "https://semiconductor.samsung.com/dram/hbm/"
+              }
+            ]
+          }
         ]
       },
       {
@@ -1167,6 +1719,41 @@
               "label": "SK 海力士 2025 年已審計合併綜合收益表",
               "url": "https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf"
             }
+          }
+        ],
+        "id": "sk-hynix",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "SK 海力士的產品涵蓋 DRAM 及 NAND 快閃記憶體。DRAM 可提供伺服器運算所需的工作記憶體，採用 NAND 的企業級固態硬碟則供資料中心作持久儲存。",
+            "sources": [
+              {
+                "label": "SK 海力士官方業務資料",
+                "url": "https://www.skhynix.com/company/UI-FR-CP02/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "SK 海力士宣布位於京畿道利川總部的 M16 晶圓廠完工。公司當時把新廠定位為新一代 DRAM 的製造基地，並預留導入極紫外光（EUV）設備的空間。",
+            "sources": [
+              {
+                "label": "SK 海力士利川 M16 晶圓廠完工公告",
+                "url": "https://news.skhynix.com/en/sk-hynix-announces-the-completion-of-m16-plant-construction/"
+              }
+            ],
+            "period": "2021 年 2 月"
+          },
+          {
+            "kind": "milestone",
+            "text": "SK 海力士宣布開始量產 HBM3E。這是一款為 AI 運算設計的高頻寬記憶體，讓運算晶片以較高速度從相鄰記憶體讀取資料。",
+            "sources": [
+              {
+                "label": "SK 海力士 HBM3E 量產公告",
+                "url": "https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-industry-first-hbm3e/"
+              }
+            ],
+            "period": "2024 年 3 月"
           }
         ]
       }
@@ -1207,6 +1794,30 @@
             "label": "科威特石油公司年報",
             "url": "https://www.kpc.com.kw/Publications?filter=AnnualReport"
           }
+        ],
+        "id": "kuwait-petroleum",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "集團按工序分由附屬公司營運。Kuwait Oil Company 負責本國的油氣勘探和生產，Kuwait National Petroleum Company 則有煉油等下游職能。",
+            "sources": [
+              {
+                "label": "KPC 附屬公司及業務",
+                "url": "https://www.kpc.com.kw/KCompanies"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "集團油業史記載，科威特把負責油氣生產、加工及運輸的國營公司納入新成立的 KPC，原本分散在不同機構的業務由同一集團統籌。",
+            "sources": [
+              {
+                "label": "科威特石油公司企業沿革",
+                "url": "https://www.kpc.com.kw/OilHistory"
+              }
+            ],
+            "period": "1980 年"
+          }
         ]
       }
     ]
@@ -1242,6 +1853,30 @@
             "label": "LXML Sepon 礦場資料",
             "url": "https://lxml.la/en/about-sepon/company-overview/?tab=key-facts"
           }
+        ],
+        "id": "lane-xang-minerals",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "Sepon 礦位於沙灣拿吉省 Vilabouly 區。公司資料把 Discovery Deeps 列為礦區的地下開採項目，並另列項目估計資源及產量。",
+            "sources": [
+              {
+                "label": "LXML Sepon 礦場資料",
+                "url": "https://lxml.la/en/about-sepon/company-overview/?tab=key-facts"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司披露 Sepon 礦當年同時出產黃金及銅。這項已公布的年度紀錄呈現當時的金銅組合，現行產量需參考相應年度公告。",
+            "sources": [
+              {
+                "label": "LXML Sepon 礦 2022 年生產公告",
+                "url": "https://lxml.la/en/news/news/news/lxml-sepon-mine-produces-67-tonnes-gold-in-2022/"
+              }
+            ],
+            "period": "2022 年"
+          }
         ]
       }
     ]
@@ -1276,6 +1911,30 @@
           {
             "label": "Al Wadi Al Akhdar 公司沿革",
             "url": "https://www.alwadi.com/english/our-story"
+          }
+        ],
+        "id": "al-wadi-al-akhdar",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "公司推出品牌時的三款核心產品是芝麻醬鷹嘴豆泥、熟蠶豆及鷹嘴豆。這些罐裝產品可作為現成食品或烹調食材。",
+            "sources": [
+              {
+                "label": "Al Wadi Al Akhdar 公司沿革",
+                "url": "https://www.alwadi.com/english/our-story"
+              }
+            ],
+            "period": "1979 年"
+          },
+          {
+            "kind": "operations",
+            "text": "產品目錄另列玫瑰水及橙花水。這些烹調用食材反映品牌產品涵蓋豆類罐頭、香味食材及調味用品。",
+            "sources": [
+              {
+                "label": "Al Wadi Al Akhdar 產品目錄",
+                "url": "https://www.alwadi.com/Library/Assets/Gallery/Files/Flagship%20Catalogue%20%28LR%29.pdf#page=28"
+              }
+            ]
           }
         ]
       }
@@ -1338,6 +1997,30 @@
               "url": "https://cdn.cse.lk/cmt/upload_report_file/489_1784052647709.pdf#page=33"
             }
           }
+        ],
+        "id": "dilmah-ceylon-tea",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "Dilmah 以在斯里蘭卡生產、加工和封裝的單一產地茶作為品牌特色。以其單一產地錫蘭紅茶為例，茶葉在當地採摘及處理，並以獨立茶包等零售規格出售。",
+            "sources": [
+              {
+                "label": "Dilmah 單一產地錫蘭紅茶資料",
+                "url": "https://shop.dilmahtea.com/collections/premium-ceylon-single-origin-tea/products/premium-ceylon-black-tea-100-string-tag-tea-bags"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "斯里蘭卡出口發展局的總統出口獎名單列出 Dilmah 獲「茶葉／大型企業」組別優異獎。該獎項按財政年度表揚出口表現。",
+            "sources": [
+              {
+                "label": "斯里蘭卡出口發展局總統出口獎",
+                "url": "https://pea.edb.gov.lk/home/company/162/dilmah-ceylon-tea-company-plc"
+              }
+            ],
+            "period": "2024/25 財政年度"
+          }
         ]
       }
     ]
@@ -1387,6 +2070,30 @@
               "url": "https://en.wynnmacaulimited.com/static-files/6ed92131-d97d-497c-9e72-deb9c52c811a#page=176"
             }
           }
+        ],
+        "id": "wynn-macau",
+        "details": [
+          {
+            "kind": "business-model",
+            "text": "永利在澳門的綜合度假村設有酒店、餐飲、零售及博彩設施。永利澳門半島項目另列會議及會展空間，服務範圍包括過夜、娛樂和商務活動。",
+            "sources": [
+              {
+                "label": "永利澳門公司資料",
+                "url": "https://www.wynnmacaulimited.com/corporate-profile"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "澳門半島的永利澳門於 2006 年對外開放，2010 年加開萬利，路氹的永利皇宮於 2016 年營業。選看公司數字時可按物業分辨所指地點。",
+            "sources": [
+              {
+                "label": "永利澳門公司資料",
+                "url": "https://www.wynnmacaulimited.com/corporate-profile"
+              }
+            ],
+            "period": "2006 至 2016 年"
+          }
         ]
       }
     ]
@@ -1421,6 +2128,29 @@
           {
             "label": "馬爾代夫旅遊部登記設施",
             "url": "https://www.tourism.gov.mv/en/registered/facilities/filter-t1-a15"
+          }
+        ],
+        "id": "soneva-jani",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "馬爾代夫旅遊部把 Soneva Jani 列為諾努環礁 Medhufaru 的註冊度假村，名錄提供房間及床位欄位，反映監管登記的住宿規模。",
+            "sources": [
+              {
+                "label": "馬爾代夫旅遊部登記設施",
+                "url": "https://www.tourism.gov.mv/en/registered/facilities/filter-t1-a15"
+              }
+            ]
+          },
+          {
+            "kind": "operations",
+            "text": "度假村的官方指引列出由馬累乘水上飛機，以及經附近機場再轉乘快艇的安排。接駁選項反映環礁旅遊同時依賴航空與水路。",
+            "sources": [
+              {
+                "label": "Soneva Jani 官方交通及接駁資料",
+                "url": "https://soneva.com/resorts/soneva-jani/your-journey-soneva-jani/"
+              }
+            ]
           }
         ]
       }
@@ -1461,6 +2191,30 @@
             "label": "緬甸豆類、粟米及芝麻商協會官方資料",
             "url": "https://www.mpbmsma.org/products/"
           }
+        ],
+        "id": "mpbmsma",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "協會網站整理仰光出口離岸價及本地市場報價，並按豆類、粟米及芝麻分類。官方網站的價格資源可協助會員了解不同產品口徑。",
+            "sources": [
+              {
+                "label": "緬甸豆類、粟米及芝麻商協會官方資料",
+                "url": "https://www.mpbmsma.org/products/"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "協會發布的豆類出口登記表列出企業、登記編號及獲登記產品，例如綠豆及鷹嘴豆。表格記錄登記資格，出口數量與營收須用另行公布的資料核實。",
+            "sources": [
+              {
+                "label": "MPBMSMA 豆類出口登記企業表",
+                "url": "https://www.mpbmsma.org/gacc-list-of-registered-enterprises-to-export-products-from-myanmar-bean-pulses-1/"
+              }
+            ],
+            "period": "出口登記名錄"
+          }
         ]
       }
     ]
@@ -1495,6 +2249,31 @@
           {
             "label": "國際貨幣基金組織蒙古 2025 年第四條磋商報告",
             "url": "https://www.elibrary.imf.org/view/journals/002/2025/265/article-A001-en.xml"
+          }
+        ],
+        "id": "erdenes-tavan-tolgoi",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "國際貨幣基金組織指出，國有煤炭企業 ETT 向公眾派息，與工資及退休金上升等因素一起支持家庭收入和消費。派息只是報告指出的多項因素之一。",
+            "sources": [
+              {
+                "label": "國際貨幣基金組織蒙古 2025 年第四條磋商報告",
+                "url": "https://www.elibrary.imf.org/view/journals/002/2025/265/article-A001-en.xml"
+              }
+            ],
+            "period": "2025 年 IMF 國別報告"
+          },
+          {
+            "kind": "evidence",
+            "text": "國際貨幣基金組織記錄，ETT 在這段期間簽訂多項煤炭承購協議。承購約定涉及日後交付，報告分開討論協議及相關基建的外匯影響。",
+            "sources": [
+              {
+                "label": "國際貨幣基金組織 2023 蒙古國別報告，煤炭承購協議",
+                "url": "https://www.imf.org/-/media/files/publications/cr/2023/english/1mngea2023002.pdf#page=59"
+              }
+            ],
+            "period": "2019 至 2022 年"
           }
         ]
       }
@@ -1561,6 +2340,30 @@
               "url": "https://www.insas.net/pdf/Insas%20Circular%2011%20November%202026.pdf#page=55"
             }
           }
+        ],
+        "id": "inari-amertron",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "年報將 Inari 的服務列為外判半導體組裝及測試，範圍包括射頻、光纖收發器、感測器及定製集成電路。這些工序把晶粒封裝成可安裝的元件，並在交付前檢查功能。",
+            "sources": [
+              {
+                "label": "Inari Amertron 2025 年報，業務概覽",
+                "url": "https://www.inari-amertron.com/wp-content/uploads/2025/10/FY2025-Inari-Annual-Report-2025.pdf#page=28"
+              }
+            ],
+            "period": "截至 2025 年 6 月的財政年度"
+          },
+          {
+            "kind": "local-role",
+            "text": "集團聯絡資料列出檳城峇六拜自由工業區的 Inari Technology 等設施，是公司在馬來西亞的營運據點。",
+            "sources": [
+              {
+                "label": "Inari Amertron 馬來西亞營運據點",
+                "url": "https://www.inari-amertron.com/contact-us/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1595,6 +2398,19 @@
           {
             "label": "尼泊爾貿易及出口推廣中心地毯出口手冊",
             "url": "https://tepc.gov.np/pages/export-promotion-manual-for-nepalese-missions-abroad-annexe-iv"
+          }
+        ],
+        "id": "nepal-carpet-industries",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "尼泊爾貿易及出口促進中心把 Nepal Carpet Industries 列入手結羊毛地毯頁的企業名錄。名錄把公司與這個品類連起來。產量、客戶和近期營運仍需其他資料核實。",
+            "sources": [
+              {
+                "label": "尼泊爾貿易及出口促進中心，手結羊毛地毯企業名單",
+                "url": "https://www.tepc.gov.np/major_products/full_content/hand-knotted-woolen-carpet-of-nepal"
+              }
+            ]
           }
         ]
       }
@@ -1648,6 +2464,30 @@
               "label": "Oman LNG 2025 可持續發展報告",
               "url": "https://omanlng.co.om/Style%20Library/assets/images/covers/publication/2025%20Sustainability%20Report%20EN.pdf#page=30"
             }
+          }
+        ],
+        "id": "oman-lng",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Oman LNG 在蘇爾附近的 Qalhat 海岸廠房營運三條天然氣液化線，並銷售液化天然氣及副產品天然氣液（NGL）。兩類產品分別由天然氣液化及回收工序得出。",
+            "sources": [
+              {
+                "label": "Oman LNG 公司及液化設施介紹",
+                "url": "https://omanlng.co.om/en/OmanLNGInBrief/Pages/oman-lng-in-brief.aspx"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Oman LNG 與 Qalhat LNG 整合，以 Oman LNG 名義營運。公司簡介所列三條生產線是整合後廠房配置。",
+            "sources": [
+              {
+                "label": "Oman LNG 公司及液化設施介紹",
+                "url": "https://omanlng.co.om/en/OmanLNGInBrief/Pages/oman-lng-in-brief.aspx"
+              }
+            ],
+            "period": "2013 年 9 月"
           }
         ]
       }
@@ -1710,6 +2550,29 @@
               "url": "https://nishatmillsltd.com/wp-content/uploads/2026/10/Annual-Report-2026.pdf#page=133"
             }
           }
+        ],
+        "id": "nishat-mills",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "Nishat Mills 涵蓋紡紗、織布、染色、印花和成品製造，產品包括牛仔布、工作服及家用紡織品。由紗線到製成品的不同工序可在集團內銜接。",
+            "sources": [
+              {
+                "label": "Nishat Mills 公司介紹",
+                "url": "https://nishatmillsltd.com/about/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "公司列出拉合爾、費薩拉巴德和謝胡布爾等營運地點，也有發電設施支援生產。這些資料說明生產並非集中在單一廠房。",
+            "sources": [
+              {
+                "label": "Nishat Mills 公司介紹",
+                "url": "https://nishatmillsltd.com/about/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1749,6 +2612,30 @@
             "label": "菲律賓投資委員會：ATEC 生產線",
             "url": "https://boi.gov.ph/ph-semiconductor-industry-gains-momentum-with-new-manufacturing-lines-supporting-global-automotive-ev-market/"
           }
+        ],
+        "id": "atec",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "菲律賓投資委員會把 ATEC 列為外判半導體組裝及測試商。這個生產環節把晶粒組裝成可安裝的元件，並在交付前檢查表現。",
+            "sources": [
+              {
+                "label": "菲律賓投資委員會：ATEC 生產線",
+                "url": "https://boi.gov.ph/ph-semiconductor-industry-gains-momentum-with-new-manufacturing-lines-supporting-global-automotive-ev-market/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "投資委員會記錄，ATEC 在拉古納省卡布堯廠啟用為 Panjit International 服務的生產線。公告將其用途連到汽車業半導體，包括電動車相關應用。",
+            "sources": [
+              {
+                "label": "菲律賓投資委員會：ATEC 生產線",
+                "url": "https://boi.gov.ph/ph-semiconductor-industry-gains-momentum-with-new-manufacturing-lines-supporting-global-automotive-ev-market/"
+              }
+            ],
+            "period": "2025 年 6 月"
+          }
         ]
       }
     ]
@@ -1784,6 +2671,20 @@
             "label": "聯合國糧農組織朝鮮 2020 年作物報告",
             "url": "https://www.fao.org/uploads/media/Crop_Production_in_2020_in_DPRK_narrative_report_revised_020421_01.pdf#page=9"
           }
+        ],
+        "id": "chongsan-cooperative-farm",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "糧農組織報告附有 5 月 12 日在南浦青山里合作農場移栽稻苗的現場照片。可核對的資料是該次栽培與觀察紀錄，近年收成、營運及收入仍待核實。",
+            "sources": [
+              {
+                "label": "聯合國糧農組織朝鮮作物報告，2020 年稻田紀錄",
+                "url": "https://www.fao.org/uploads/media/Crop_Production_in_2020_in_DPRK_narrative_report_revised_020421_01.pdf#page=6"
+              }
+            ],
+            "period": "2020 年 5 月"
+          }
         ]
       }
     ]
@@ -1818,6 +2719,20 @@
           {
             "label": "巴勒斯坦貿易中心企業支援公告",
             "url": "https://paltrade.org/single-news/46/en"
+          }
+        ],
+        "id": "al-mandoob-stone-marble",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "巴勒斯坦貿易中心宣布與卡巴提亞的 Al-Mandoob 簽訂 EU4Trade 技術支援合約，目標是提升進入歐盟及其他市場的準備。公告記錄技術支援的安排，沒有披露由此取得的出口訂單。",
+            "sources": [
+              {
+                "label": "巴勒斯坦貿易中心企業支援公告",
+                "url": "https://paltrade.org/single-news/46/en"
+              }
+            ],
+            "period": "2025 年 9 月"
           }
         ]
       }
@@ -1884,6 +2799,29 @@
               "url": "https://www.rns-pdf.londonstockexchange.com/rns/3364I_1-2026-6-15.pdf#page=11"
             }
           }
+        ],
+        "id": "qatarenergy",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "拉斯拉凡工業城的規則列出冷卻海水系統的排放及海水化淡設施的管理要求。這些公用設施支援工業區的岸上加工活動。",
+            "sources": [
+              {
+                "label": "QatarEnergy 拉斯拉凡工業城環境規則",
+                "url": "https://www.qatarenergy.qa/en/Whatwedo/IndustrialCities/Documents/Regulations/HSE/RLC%20Environmental%20Regulations.pdf#page=34"
+              }
+            ]
+          },
+          {
+            "kind": "operations",
+            "text": "北方氣田在離岸，拉斯拉凡工業城是岸上處理基地。從岸上加工再進入港口的安排，連起氣田、液化及裝船環節。",
+            "sources": [
+              {
+                "label": "QatarEnergy 產業城市與拉斯拉凡港介紹",
+                "url": "https://www.qatarenergy.qa/en/WhatWeDo/IndustrialCities/Pages/default.aspx?mod=article_inline"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -1944,6 +2882,31 @@
               "label": "沙特阿美 2025 年合併財報",
               "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf"
             }
+          }
+        ],
+        "id": "saudi-aramco",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "公司總部在達蘭。合併財報附註說明，沙特政府按油氣法決定公司可生產的上限，油氣由勘探到開採則受特許經營安排規管。",
+            "sources": [
+              {
+                "label": "沙特阿美 2025 合併財報，企業及特許經營資料",
+                "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=19"
+              }
+            ],
+            "period": "2025 年財報"
+          },
+          {
+            "kind": "milestone",
+            "text": "新的油氣特許經營協議取代原協議。財報附註列出特許區勘探、開發及開採的權利，也交代在本國營銷及分銷相關產品的安排。",
+            "sources": [
+              {
+                "label": "沙特阿美 2025 合併財報，企業及特許經營資料",
+                "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=19"
+              }
+            ],
+            "period": "2017 年 12 月"
           }
         ]
       }
@@ -2010,6 +2973,29 @@
               "url": "https://links.sgx.com/FileOpen/AEM_Annual%20Report%202025.ashx?App=Announcement&FileID=882962#page=15"
             }
           }
+        ],
+        "id": "aem-holdings",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "AEM 的系統級測試設備可並行測試多顆元件。主動溫控可在不同發熱條件下調節元件的測試溫度，供運算、記憶體及汽車等應用的晶片使用。",
+            "sources": [
+              {
+                "label": "AEM 系統級測試與主動溫控方案",
+                "url": "https://aem.com.sg/solutions/system-level-test-solutions/"
+              }
+            ]
+          },
+          {
+            "kind": "local-role",
+            "text": "集團全球總部位於新加坡實龍崗北。公司亦列出其他地區的據點，讓讀者可把新加坡的總部角色與集團的對外服務分開看。",
+            "sources": [
+              {
+                "label": "AEM 全球總部及據點資料",
+                "url": "https://aem.com.sg/contact/"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -2033,6 +3019,29 @@
           {
             "label": "聯合國糧農組織敘利亞農業合作資料",
             "url": "https://www.fao.org/syria/news/details/fao-and-uk-government-announce-multi-year-food-and-agriculture-partnership-to-support-114-000-farming-households-across-syria/en"
+          }
+        ],
+        "id": "gosm",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "糧農組織把 GOSM 列為種子系統復原的合作方，其他合作方包括敘利亞農業科研機構和國際旱地農業研究中心。種子生產與科研由多個機構合作。",
+            "sources": [
+              {
+                "label": "聯合國糧農組織敘利亞農業合作資料",
+                "url": "https://www.fao.org/syria/news/details/fao-and-uk-government-announce-multi-year-food-and-agriculture-partnership-to-support-114-000-farming-households-across-syria/en"
+              }
+            ]
+          },
+          {
+            "kind": "evidence",
+            "text": "公告提出恢復小麥、大麥、鷹嘴豆及扁豆的種子生產，亦計劃支援機構及農戶的生產能力。這些是計劃目的，完成後的種子產量需要另行核實。",
+            "sources": [
+              {
+                "label": "聯合國糧農組織敘利亞農業合作資料",
+                "url": "https://www.fao.org/syria/news/details/fao-and-uk-government-announce-multi-year-food-and-agriculture-partnership-to-support-114-000-farming-households-across-syria/en"
+              }
+            ]
           }
         ]
       }
@@ -2069,6 +3078,30 @@
             "label": "泰國投資促進委員會五十鈴生產投資公告",
             "url": "https://osos.boi.go.th/EN/news/2376/%E0%B8%9A%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B9%84%E0%B8%AD%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%AD%E0%B8%B5%E0%B8%8B%E0%B8%B9%E0%B8%8B%E0%B8%B8-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-1-5-%E0%B8%AB%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4/"
           }
+        ],
+        "id": "isuzu-thailand",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "泰國投資促進委員會列出北欖府的 Samrong 廠及北柳府的 Gateway 廠。官方沿革也記載，五十鈴在 2002 年將皮卡生產基地移到泰國，並在 2010 年將相關研發移到當地。",
+            "sources": [
+              {
+                "label": "泰國投資促進委員會五十鈴生產投資公告",
+                "url": "https://osos.boi.go.th/EN/news/2376/%E0%B8%9A%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B9%84%E0%B8%AD%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%AD%E0%B8%B5%E0%B8%8B%E0%B8%B9%E0%B8%8B%E0%B8%B8-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-1-5-%E0%B8%AB%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "泰國投資促進委員會公布批准兩項產線改善投資，內容包括在焊接、噴漆及組裝加入自動化，並提升產品以符合 Euro 6 排放標準。批准公告記錄的是計劃及範圍。",
+            "sources": [
+              {
+                "label": "泰國投資促進委員會五十鈴生產投資公告",
+                "url": "https://osos.boi.go.th/EN/news/2376/%E0%B8%9A%E0%B8%B5%E0%B9%82%E0%B8%AD%E0%B9%84%E0%B8%AD%E0%B9%84%E0%B8%9F%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%AD%E0%B8%B5%E0%B8%8B%E0%B8%B9%E0%B8%8B%E0%B8%B8-%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2-1-5-%E0%B8%AB%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4/"
+              }
+            ],
+            "period": "2026 年 4 月"
+          }
         ]
       }
     ]
@@ -2104,6 +3137,30 @@
             "label": "Better Cotton Initiative 塔吉克項目資料",
             "url": "https://bettercotton.org/where-is-better-cotton-grown/better-cotton-in-tajikistan/"
           }
+        ],
+        "id": "sarob",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "Better Cotton 列 Sarob 為塔吉克項目的本地合作社。其工作服務棉農，重點包括農地用水管理和栽培培訓。",
+            "sources": [
+              {
+                "label": "Better Cotton Initiative 塔吉克項目資料",
+                "url": "https://bettercotton.org/where-is-better-cotton-grown/better-cotton-in-tajikistan/"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "Better Cotton 的案例記載，Sarob 成為項目執行伙伴後，在賈博爾拉蘇洛夫區與棉農試行節水方法，並由本地農民把做法教給附近農戶。",
+            "sources": [
+              {
+                "label": "Better Cotton 在塔吉克的棉田節水案例",
+                "url": "https://hr.bettercotton.org/tackling-water-shortages-in-tajikistan-one-bci-farmers-commitment-to-trialing-innovative-water-saving-practices/"
+              }
+            ],
+            "period": "2014 年起"
+          }
         ]
       }
     ]
@@ -2138,6 +3195,20 @@
           {
             "label": "美國能源資訊署裏海區域能源報告",
             "url": "https://www.eia.gov/international/content/analysis/regions_of_interest/Caspian_Sea/pdf/Caspian%20Sea%20Regional%20Analysis%20Brief%202025.pdf#page=23"
+          }
+        ],
+        "id": "turkmengaz",
+        "details": [
+          {
+            "kind": "evidence",
+            "text": "報告把 Turkmengaz 列為 TAPI 管道項目的主要股東，並說明阿富汗、巴基斯坦及印度的其餘合作方各佔部分權益。報告所列管輸量是項目規劃能力，實際輸氣要待投運資料核實。",
+            "sources": [
+              {
+                "label": "美國能源資訊署裏海區域能源報告",
+                "url": "https://www.eia.gov/international/content/analysis/regions_of_interest/Caspian_Sea/pdf/Caspian%20Sea%20Regional%20Analysis%20Brief%202025.pdf#page=23"
+              }
+            ],
+            "period": "2025 年美國能源資訊署報告"
           }
         ]
       }
@@ -2180,6 +3251,30 @@
               "label": "TIMOR GAP 2025 年度合併財務報表",
               "url": "https://www.timorgap.com/wp-content/uploads/2026/07/FINAL_ENG_ANNUAL-REPORT-ACCOUNTS_2025_U.pdf#page=68"
             }
+          }
+        ],
+        "id": "timor-gap",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "TIMOR GAP 年報記載，公司完成收購 Bayu-Undan 油氣田的參與權益。參與權反映國營公司在項目中的持份，營運成果可另查項目披露。",
+            "sources": [
+              {
+                "label": "TIMOR GAP 2024 年報，Bayu-Undan 項目",
+                "url": "https://www.timorgap.com/wp-content/uploads/2025/07/TIMOR-GAP-Annual-Report-Accounts-2024_Final_ENG.pdf#page=26"
+              }
+            ],
+            "period": "2024 年"
+          },
+          {
+            "kind": "local-role",
+            "text": "公司的附屬公司清單把陸上或離岸勘探牌照、Bayu-Undan 參與權，以及 Greater Sunrise 權益分開列出。各項權益處於不同開發階段。",
+            "sources": [
+              {
+                "label": "TIMOR GAP 附屬公司及項目權益",
+                "url": "https://www.timorgap.com/our-business/subsidiaries/"
+              }
+            ]
           }
         ]
       }
@@ -2242,6 +3337,30 @@
               "url": "https://kap.org.tr/tr/api/file/download/4028328d9b827481019c4466ab8662b2"
             }
           }
+        ],
+        "id": "ford-otosan",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "土耳其科賈埃利的 Gölcük 廠生產 Transit，Yeniköy 廠生產 Custom，埃斯基謝希爾廠生產重型貨車及牽引車。不同車系對應不同工廠。",
+            "sources": [
+              {
+                "label": "Ford Otosan 生產據點及產品",
+                "url": "https://www.fordotosan.com.tr/en/operations/production/production-and-capacity"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "公司在 2023 年整合年報的設施介紹記載，Gölcük 廠在 2022 年第二季開始生產電動商用車 E-Transit。",
+            "sources": [
+              {
+                "label": "Ford Otosan 2023 整合年報，設施及產品",
+                "url": "https://fordotosan.com.tr/documents/Surdurulebilirlik/2023-ford-otosan-integrated-annual-report.pdf#page=21"
+              }
+            ],
+            "period": "2022 年第二季"
+          }
         ]
       }
     ]
@@ -2303,6 +3422,30 @@
               "url": "https://www.ngmk.uz/wp-content/uploads/2026/03/NMMC-FY-2025-IFRS-ENG.pdf#page=2"
             }
           }
+        ],
+        "id": "navoi-mining-metallurgical",
+        "details": [
+          {
+            "kind": "operations",
+            "text": "公司投資者資料把穆龍套列為營運金礦，並提供該礦資源量及集團整體產金資料。兩項數據各有範圍，閱讀時可分開看礦藏與實際生產。",
+            "sources": [
+              {
+                "label": "NMMC 投資者資料，資產及營運概況",
+                "url": "https://www.ngmk.uz/images/main-page/Investor%20Presentation%202026.pdf#page=6"
+              }
+            ]
+          },
+          {
+            "kind": "milestone",
+            "text": "NMMC 公布當年產金約 315 萬金衡盎司。公司將較上一年增產與更多礦石的開採和處理連繫，讓讀者可從營運數字追蹤產量變化。",
+            "sources": [
+              {
+                "label": "NMMC 2025 年度業績及產金資料",
+                "url": "https://www.ngmk.uz/en/press-center/news-and-press-releases/2025-IFRS-Financial-Results/"
+              }
+            ],
+            "period": "2025 年"
+          }
         ]
       }
     ]
@@ -2338,6 +3481,31 @@
             "label": "三星越南公布的當地生產設施資料",
             "url": "https://news.samsung.com/vn/sev-va-sevt-nhan-bang-khen-tai-le-vinh-danh-doanh-nghiep-tieu-bieu-vi-nguoi-lao-dong-nam-2025"
           }
+        ],
+        "id": "samsung-electronics-vietnam",
+        "details": [
+          {
+            "kind": "milestone",
+            "text": "三星越南資料記載，太原 SEVT 廠在該年正式投產。其官方介紹列智能手機和流動平板裝置為主要產品。",
+            "sources": [
+              {
+                "label": "三星越南太原廠投產及生產資料",
+                "url": "https://news.samsung.com/vn/nha-may-samsung-electronics-viet-nam-thai-nguyen-can-moc-1-ty-san-pham-dien-thoai"
+              }
+            ],
+            "period": "2014 年"
+          },
+          {
+            "kind": "milestone",
+            "text": "三星越南公布，北寧 SEV 與太原 SEVT 分別獲越南總工會及越南工商聯合會表揚。公告指名的是兩間本地生產企業，可各自核對營運資料。",
+            "sources": [
+              {
+                "label": "三星越南公布的當地生產設施資料",
+                "url": "https://news.samsung.com/vn/sev-va-sevt-nhan-bang-khen-tai-le-vinh-danh-doanh-nghiep-tieu-bieu-vi-nguoi-lao-dong-nam-2025"
+              }
+            ],
+            "period": "2025 年"
+          }
         ]
       }
     ]
@@ -2361,6 +3529,31 @@
           {
             "label": "聯合國開發計劃署也門漁業合作案例",
             "url": "https://www.undp.org/yemen/news/sustaining-yemens-fisheries-collaborative-effort"
+          }
+        ],
+        "id": "foqum-association",
+        "details": [
+          {
+            "kind": "local-role",
+            "text": "聯合國開發計劃署的項目照片記錄亞丁 Foqum Association 的吞拿魚小型加工設施。項目報告說明，10 名女生產者接受吞拿魚罐頭製作培訓，項目亦協助成立加工廠。",
+            "sources": [
+              {
+                "label": "聯合國開發計劃署也門漁業合作案例",
+                "url": "https://www.undp.org/yemen/news/sustaining-yemens-fisheries-collaborative-effort"
+              }
+            ],
+            "period": "2023 年項目紀錄"
+          },
+          {
+            "kind": "evidence",
+            "text": "項目文章也列出亞丁及其他地區的培訓和資助總數，各地合計覆蓋多間企業。Foqum 個案可核對的是設施及培訓紀錄，現時銷量和財務數字須另行核實。",
+            "sources": [
+              {
+                "label": "聯合國開發計劃署也門漁業合作案例",
+                "url": "https://www.undp.org/yemen/news/sustaining-yemens-fisheries-collaborative-effort"
+              }
+            ],
+            "period": "2024 年項目回顧"
           }
         ]
       }

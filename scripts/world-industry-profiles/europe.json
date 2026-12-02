@@ -2,7 +2,30 @@
   "ALB": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "AIDA 鞋業企業名錄",
+                "url": "https://aida.gov.al/wp-content/uploads/2024/09/MOMAD-brochure-finale.pdf#page=9"
+              }
+            ],
+            "text": "Prodyn 是鞋類製造部門，生產男裝鞋和女裝鞋，客戶包括海外品牌。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "AIDA 鞋業企業名錄",
+                "url": "https://aida.gov.al/wp-content/uploads/2024/09/MOMAD-brochure-finale.pdf#page=9"
+              }
+            ],
+            "text": "同一企業組合中，EFA Solution 負責貿易，Prodyn 則負責製造。投資發展局的名錄記載，這項業務於 2015 年由家族創辦。"
+          }
+        ],
         "financials": [],
+        "id": "prodyn-albania",
         "name": "Prodyn Albania",
         "sources": [
           {
@@ -38,7 +61,30 @@
   "AND": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "安道爾旅遊局 Grandvalira 雪場指南",
+                "url": "https://visitandorra.com/en/ski/grandvalira-ski-resort/"
+              }
+            ],
+            "text": "Grandvalira 雪場分成多個區段，包括 Canillo、Soldeu 和 Pas de la Casa，遊客可在雪季使用纜車及雪道。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "安道爾旅遊局 Grandvalira 雪場指南",
+                "url": "https://visitandorra.com/en/ski/grandvalira-ski-resort/"
+              }
+            ],
+            "text": "Andorra Pass 把 Grandvalira、Ordino Arcalís 和 Pal Arinsal 納入同一張滑雪通行證，讓旅客可在不同雪場滑雪。"
+          }
+        ],
         "financials": [],
+        "id": "grandvalira-resorts",
         "name": "Grandvalira Resorts Andorra",
         "sources": [
           {
@@ -63,6 +109,28 @@
   "AUT": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "OMV 2025 年報業務說明",
+                "url": "https://reports.omv.com/en/annual-report/2025/further-information/fields-of-activity.html"
+              }
+            ],
+            "text": "燃料分部把原油和其他原料煉成燃料，經銷售網絡供應商業客戶及終端用戶。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "OMV 2025 年報業務說明",
+                "url": "https://reports.omv.com/en/annual-report/2025/further-information/fields-of-activity.html"
+              }
+            ],
+            "text": "奧地利 Schwechat 煉油廠結合煉油和石化生產。集團也在德國及羅馬尼亞設有煉油設施。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -78,6 +146,7 @@
             "value": "24308"
           }
         ],
+        "id": "omv",
         "name": "OMV",
         "sources": [
           {
@@ -113,6 +182,28 @@
   "BEL": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "UCB 比利時生產及工程業務",
+                "url": "https://careers.ucb.com/global/en/engineering-manufacturing-Belgium"
+              }
+            ],
+            "text": "UCB 在 Braine-l’Alleud 設有生物藥製造設施，生產業務涵蓋工程、製程和品質管理。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "UCB 生物藥製造介紹",
+                "url": "https://www.ucb.com/about-ucb/magazine/detail/article/pioneering-innovation-fueling-growth-ucb-s-commitment-to-delivering-differentiated-solutions"
+              }
+            ],
+            "text": "UCB 把生物藥製程開發和製造設施設在比利時，讓當地團隊參與把研發階段的製程放大至可供生產的規模。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -128,6 +219,7 @@
             "value": "7741"
           }
         ],
+        "id": "ucb",
         "name": "UCB",
         "sources": [
           {
@@ -163,7 +255,30 @@
   "BGR": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Aurubis Bulgaria 公司簡介",
+                "url": "https://www.aurubis.com/en/bulgaria/about--aurubis-bulgaria/company-profile"
+              }
+            ],
+            "text": "Pirdop 工廠把銅原料加工成陽極銅和陰極銅，冶煉亦產出硫酸和鐵矽酸鹽。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Aurubis Bulgaria 原料說明",
+                "url": "https://www.aurubis.com/en/bulgaria/products/raw-materials"
+              }
+            ],
+            "text": "部分銅精礦以船運抵 Burgas，再以鐵路運往內陸的 Pirdop 工廠。港口與鐵路因此是這間冶煉廠的原料運輸環節。"
+          }
+        ],
         "financials": [],
+        "id": "aurubis-bulgaria",
         "name": "Aurubis Bulgaria",
         "sources": [
           {
@@ -199,7 +314,30 @@
   "BIH": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "EPBiH Neretva 流域水力發電設施",
+                "url": "https://www.epbih.ba/stranica/hidroelektrane-na-neretvi"
+              }
+            ],
+            "text": "公司在 Neretva 河流域管理水力發電設施，包括 Jablanica 的水力發電站。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "EPBiH 2024 至 2026 年業務計劃",
+                "url": "https://www.epbih.ba/upload/documents/80.SDPlan_poslovanja2024-2026_26.03.pdf#page=16"
+              }
+            ],
+            "text": "公司另外負責配電，業務計劃列有 Tuzla 等地方配電單位。發電站負責生產電力，配電單位則管理供應用戶的網絡。"
+          }
+        ],
         "financials": [],
+        "id": "epbih",
         "name": "Elektroprivreda Bosne i Hercegovine",
         "sources": [
           {
@@ -235,7 +373,30 @@
   "BLR": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Savushkin Product 產品目錄",
+                "url": "https://savushkin.com/en/products/milk/"
+              }
+            ],
+            "text": "牛奶產品有不同脂肪含量，當中包括以超高溫處理的牛奶。"
+          },
+          {
+            "kind": "evidence",
+            "sources": [
+              {
+                "label": "Savushkin Product 官方網站",
+                "url": "https://savushkin.com/en/"
+              }
+            ],
+            "text": "公司列出的聯絡地址位於 Brest。企業官網和產品目錄可用來核對公司地點及產品種類，當地銷量及原奶採購比例則未能從這些資料確認。"
+          }
+        ],
         "financials": [],
+        "id": "savushkin-product",
         "name": "Savushkin Product",
         "sources": [
           {
@@ -275,6 +436,28 @@
   "CHE": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Novartis in Switzerland 2025",
+                "url": "https://www.novartis.com/ch-de/sites/novartis_ch/files/novartis-in-switzerland-2025.pdf#page=7"
+              }
+            ],
+            "text": "2025 年公司列出的瑞士業務據點包括巴塞爾研發園區和 Stein 生產設施，涵蓋藥物研發及生產兩個環節。"
+          },
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Novartis in Switzerland 2025",
+                "url": "https://www.novartis.com/ch-de/sites/novartis_ch/files/novartis-in-switzerland-2025.pdf#page=7"
+              }
+            ],
+            "text": "Rotkreuz 的團隊負責瑞士市場業務，向本國市場供應處方藥。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -289,6 +472,7 @@
             "value": "54532"
           }
         ],
+        "id": "novartis",
         "name": "Novartis",
         "sources": [
           {
@@ -324,7 +508,30 @@
   "CHI": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Jersey Finance 機構簡介",
+                "url": "https://www.jerseyfinance.com/about/"
+              }
+            ],
+            "text": "Jersey Finance 是由政府及業界會員資助的機構，服務對象包括澤西金融業及對澤西市場有興趣的海外機構。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Jersey Finance 機構簡介",
+                "url": "https://www.jerseyfinance.com/about/"
+              }
+            ],
+            "text": "機構與政府、監管方和業界就政策及規則交流，並透過海外團隊介紹澤西的金融服務。"
+          }
+        ],
         "financials": [],
+        "id": "jersey-finance",
         "name": "Jersey Finance",
         "sources": [
           {
@@ -364,6 +571,29 @@
   "CZE": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Škoda Auto 2025 年產量公告",
+                "url": "https://www.skoda-storyboard.com/en/press-releases/skoda-auto-steps-up-production-in-2025-surpassing-one-million-skoda-vehicles-built/"
+              }
+            ],
+            "text": "Mladá Boleslav 廠生產 Enyaq 和 Elroq 電動車，當地亦裝配電池系統。這個據點同時負責整車生產和部分零件供應。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2025 年 1 月",
+            "sources": [
+              {
+                "label": "Škoda Auto 2025 年產量公告",
+                "url": "https://www.skoda-storyboard.com/en/press-releases/skoda-auto-steps-up-production-in-2025-surpassing-one-million-skoda-vehicles-built/"
+              }
+            ],
+            "text": "Elroq 在 Mladá Boleslav 正式投入量產。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -390,6 +620,7 @@
             "value": "2.5"
           }
         ],
+        "id": "skoda-auto",
         "name": "Škoda Auto",
         "sources": [
           {
@@ -425,6 +656,28 @@
   "DEU": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Volkswagen 2025 年報金融服務",
+                "url": "https://annualreport2025.volkswagen-group.com/group-management-report/business-development/financial-services.html"
+              }
+            ],
+            "text": "金融服務分部向經銷商和買車客戶提供融資，亦經營租賃、保險和車隊管理。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Volkswagen Tayron 車型與生產資料",
+                "url": "https://www.volkswagen-newsroom.com/en/the-new-tayron-media-drive-19011/exterior-19017"
+              }
+            ],
+            "text": "德國 Wolfsburg 主廠負責 Tayron 的設計、開發和整車製造，也生產 Golf 和 Tiguan。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -439,6 +692,7 @@
             "value": "321.9"
           }
         ],
+        "id": "volkswagen-group",
         "name": "Volkswagen Group",
         "sources": [
           {
@@ -474,6 +728,28 @@
   "DNK": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Maersk 2025 年報業務分部",
+                "url": "https://investor.maersk.com/static-files/75fac9de-c2cc-421c-8eaf-17d5c5d86135#page=9"
+              }
+            ],
+            "text": "Maersk 把業務劃分為海運、物流與服務、碼頭三個分部。海運負責貨櫃運輸，碼頭分部則經營港口裝卸設施。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Maersk 2025 年報業務分部",
+                "url": "https://investor.maersk.com/static-files/75fac9de-c2cc-421c-8eaf-17d5c5d86135#page=9"
+              }
+            ],
+            "text": "物流與服務分部讓企業客戶採購陸上運輸、倉儲等服務。年報按分部披露業績，可把這類服務與海運分開閱讀。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -489,6 +765,7 @@
             "value": "54.0"
           }
         ],
+        "id": "maersk",
         "name": "A.P. Møller - Mærsk",
         "sources": [
           {
@@ -513,6 +790,29 @@
   "ESP": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "milestone",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "SEAT 2025 年報 Martorell 電動車計劃",
+                "url": "https://www.seat-cupra-mediacenter.com/content/dam/seat-media-center/homepage/anual-report/annual-report-2025.pdf#page=29"
+              }
+            ],
+            "text": "西班牙 Martorell 廠先試製電池系統和車身部件，再組裝 CUPRA Raval 及 Volkswagen ID. Polo 的試產車。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "CUPRA 2026 年 Martorell 生產線介紹",
+                "url": "https://www.seat-cupra-mediacenter.com/CUPRA-Brand/cupra-news/2026/follow-the-cupra-raval-through-the-production-line"
+              }
+            ],
+            "text": "CUPRA Raval 使用的電池組在 Martorell 廠區內裝配，經有蓋通道運到車體工序，再與底盤和電動馬達合裝。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -527,6 +827,7 @@
             "value": "15.3"
           }
         ],
+        "id": "seat-sa",
         "name": "SEAT S.A.",
         "sources": [
           {
@@ -562,6 +863,28 @@
   "EST": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Tallink 2026 年 1 月公司資料",
+                "url": "https://image.tallink.com/image/upload/grupp/documents/Factsheet/factsheet-january-2026.pdf#page=1"
+              }
+            ],
+            "text": "Tallink 向乘客和貨運客戶提供渡輪服務。船上商店和餐廳提供額外的零售及餐飲服務。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Tallink 2024 年報航線資料",
+                "url": "https://image.tallink.com/image/upload/grupp/documents/annual-reports/2024/tallink-annual-report-2024-eng.pdf#page=6"
+              }
+            ],
+            "text": "2024 年報顯示，MyStar 和 Megastar 服務塔林至赫爾辛基航線，為愛沙尼亞和芬蘭之間提供載客和運貨通道。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -577,6 +900,7 @@
             "value": "765.3"
           }
         ],
+        "id": "tallink-grupp",
         "name": "Tallink Grupp",
         "sources": [
           {
@@ -601,6 +925,28 @@
   "FIN": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "UPM 2025 年報分部說明",
+                "url": "https://www.upm.com/siteassets/investors/reports-and-presentations/2025/upm-annual-report-2025.pdf#page=136"
+              }
+            ],
+            "text": "UPM Fibres 生產木漿和鋸材，分別供下游製造及木材加工使用。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "UPM 2025 年芬蘭木材採購公告",
+                "url": "https://www.upm.com/news-and-stories/releases/2025/09/upm-strengthens-its-wood-sourcing-through-a-strategic-partnership-in-finland/"
+              }
+            ],
+            "text": "UPM Forest 在芬蘭採購木材和提供林業服務。供應給木漿廠的原料包括製漿材和木片。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -615,6 +961,7 @@
             "value": "9656"
           }
         ],
+        "id": "upm",
         "name": "UPM",
         "sources": [
           {
@@ -650,6 +997,29 @@
   "FRA": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Airbus 圖盧茲第二條 A320 系列總裝線公告",
+                "url": "https://mediaassets.airbus.com/pm_38_911_911844-maugb8mwmp.pdf?fileName=en-airbus-inaugurates-second-a320-family-final-assembly-line-in-toulouse.pdf#page=1"
+              }
+            ],
+            "text": "圖盧茲總裝線把已製造的部件組裝成客機，是 Airbus 安排 A320 系列生產的多個據點之一。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2026 年 6 月 15 日",
+            "sources": [
+              {
+                "label": "Airbus 圖盧茲第二條 A320 系列總裝線公告",
+                "url": "https://mediaassets.airbus.com/pm_38_911_911844-maugb8mwmp.pdf?fileName=en-airbus-inaugurates-second-a320-family-final-assembly-line-in-toulouse.pdf#page=1"
+              }
+            ],
+            "text": "Airbus 在圖盧茲啟用第二條 A320 系列客機總裝線。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -664,6 +1034,7 @@
             "value": "74954"
           }
         ],
+        "id": "airbus",
         "name": "Airbus",
         "sources": [
           {
@@ -699,6 +1070,28 @@
   "FRO": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Bakkafrost 2025 年綜合年報發布",
+                "url": "https://www.bakkafrost.com/en/about-us/news/bakkafrost-publishes-2025-integrated-annual-report"
+              }
+            ],
+            "text": "企業經營三文魚養殖，業務由魚飼料延伸至養殖、收魚和加工。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Bakkafrost 營運及可持續發展數據",
+                "url": "https://www.bakkafrost.com/en/sustainability/data/"
+              }
+            ],
+            "text": "公司披露的法羅群島業務包括 Havsbrún 生產魚粉及魚飼料，以及 Glyvrar 的設施。集團另外在蘇格蘭養殖三文魚。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -713,6 +1106,7 @@
             "value": "7.0"
           }
         ],
+        "id": "bakkafrost",
         "name": "Bakkafrost",
         "sources": [
           {
@@ -748,6 +1142,28 @@
   "GBR": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Rolls-Royce TotalCare 服務",
+                "url": "https://www.rolls-royce.com/products-and-services/civil-aerospace/services/totalcare"
+              }
+            ],
+            "text": "航空公司可按引擎實際飛行時數付費購買 TotalCare，引擎使用情況影響服務費。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Rolls-Royce Derby 生產測試設施",
+                "url": "https://www.rolls-royce.com/media/our-stories/discover/2023/poweroftrent-how-does-our-production-test-facility-work.aspx"
+              }
+            ],
+            "text": "英國 Derby 的設施裝配並測試 Trent 系列引擎。測試完成的引擎可送往 Airbus 和 Boeing 的總裝線。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -762,6 +1178,7 @@
             "value": "21207"
           }
         ],
+        "id": "rolls-royce",
         "name": "Rolls-Royce Holdings",
         "sources": [
           {
@@ -797,7 +1214,30 @@
   "GIB": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "直布羅陀政府海事業務說明",
+                "url": "https://www.gibraltar.gov.gi/maritime"
+              }
+            ],
+            "text": "港務局負責港口的管理及海事協調。船舶停靠時也會由代理和服務商處理補給、人員更換等工作。"
+          },
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "直布羅陀政府港口業界問答",
+                "url": "https://www.gibraltar.gov.gi/press-releases/government-publishes-responses-to-port-sector-treaty-questions-on-treaty-website-1742026-11789"
+              }
+            ],
+            "text": "政府對港口業界的說明列出代理、海關和港口服務各自涉及的程序，反映一艘船停靠可經過多個不同服務環節。"
+          }
+        ],
         "financials": [],
+        "id": "gibraltar-port-authority",
         "name": "直布羅陀港務局",
         "sources": [
           {
@@ -833,6 +1273,28 @@
   "GRC": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "AEGEAN 認可訓練機構",
+                "url": "https://el.about.aegeanair.com/etaireia/approved-training-organisation/"
+              }
+            ],
+            "text": "AEGEAN 設有認可飛行訓練機構，提供 Airbus A320、ATR 及 Dash 8 等機型的訓練。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "AEGEAN 認可訓練機構",
+                "url": "https://el.about.aegeanair.com/etaireia/approved-training-organisation/"
+              }
+            ],
+            "text": "機型訓練按歐洲航空安全規則為機組人員提供特定飛機的資格訓練。航空業務因此也涉及培訓專業人員。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -847,6 +1309,7 @@
             "value": "1859.7"
           }
         ],
+        "id": "aegean-airlines",
         "name": "AEGEAN Airlines",
         "sources": [
           {
@@ -882,6 +1345,28 @@
   "HRV": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Valamar 2025 年綜合年報住宿組合",
+                "url": "https://valamar-riviera.com/media/539169/annual-report-for-2025-consolidated.pdf#page=9"
+              }
+            ],
+            "text": "Valamar 經營沿岸住宿，年報列出 Dubrovnik 的酒店、Hvar 的 Arkada 住宿設施和 Rabac 的露營設施。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Valamar 2025 年綜合年報住宿組合",
+                "url": "https://valamar-riviera.com/media/539169/annual-report-for-2025-consolidated.pdf#page=9"
+              }
+            ],
+            "text": "旗下住宿分為酒店、度假村和露營設施等形式，各自服務有不同住宿需要的旅客。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -897,6 +1382,7 @@
             "value": "461"
           }
         ],
+        "id": "valamar-riviera",
         "name": "Valamar Riviera",
         "sources": [
           {
@@ -932,6 +1418,29 @@
   "HUN": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Audi Hungaria 第三代 Q3 生產公告",
+                "url": "https://www.audi.hu/en/news/media-releases/production-of-the-new-audi-q3-starts-in-gyr.html"
+              }
+            ],
+            "text": "Győr 廠同時生產 Audi Q3 和集團另一品牌的 CUPRA Terramar，服務不同品牌的整車生產安排。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2025 年 7 月 10 日",
+            "sources": [
+              {
+                "label": "Audi Hungaria 第三代 Q3 生產公告",
+                "url": "https://www.audi.hu/en/news/media-releases/production-of-the-new-audi-q3-starts-in-gyr.html"
+              }
+            ],
+            "text": "第三代 Audi Q3 在 Győr 開始生產。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -946,6 +1455,7 @@
             "value": "9.222"
           }
         ],
+        "id": "audi-hungaria",
         "name": "Audi Hungaria",
         "sources": [
           {
@@ -981,7 +1491,31 @@
   "IMN": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "曼島博彩監管委員會 2025 年法規文件",
+                "url": "https://www.legislation.gov.im/cms/images/LEGISLATION/SUBORDINATE/2025/2025-0063/2025-0063.pdf#page=8"
+              }
+            ],
+            "text": "委員會按法規發牌及監管博彩業務，範圍涵蓋實體和網上營運。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2026 年 2 月",
+            "sources": [
+              {
+                "label": "曼島政府博彩業風險評估公告",
+                "url": "https://www.gov.im/news/2026/feb/25/gambling-sector-money-laundering-risk-assessment-published?iomg-device=Mobile"
+              }
+            ],
+            "text": "曼島發表博彩業洗錢風險評估，為監管方按風險安排檢查提供資料。"
+          }
+        ],
         "financials": [],
+        "id": "gambling-supervision-commission",
         "name": "馬恩島博彩監管委員會",
         "sources": [
           {
@@ -1006,7 +1540,31 @@
   "IRL": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Pfizer 愛爾蘭生產據點",
+                "url": "https://www.pfizer.ie/careers/life-at-pfizer-in-ireland"
+              }
+            ],
+            "text": "Ringaskiddy 據點生產小分子藥物的活性成分，供下游藥品製程使用。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2021 年",
+            "sources": [
+              {
+                "label": "Pfizer 愛爾蘭生產據點",
+                "url": "https://www.pfizer.ie/careers/life-at-pfizer-in-ireland"
+              }
+            ],
+            "text": "Grange Castle 新增 mRNA 生產設施，參與集團疫苗供應。"
+          }
+        ],
         "financials": [],
+        "id": "pfizer-ireland",
         "name": "Pfizer 愛爾蘭業務",
         "sources": [
           {
@@ -1042,7 +1600,30 @@
   "ISL": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Brim 冰島加工業務",
+                "url": "https://www.brim.is/is/about/processing"
+              }
+            ],
+            "text": "位於 Reykjavík 的 Norðurgarður 工廠把鱈魚、紅魚和青鱈等漁獲加工成魚片。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Brim 冰島加工業務",
+                "url": "https://www.brim.is/is/about/processing"
+              }
+            ],
+            "text": "Vopnafjörður 的冷凍加工設施處理毛鱗魚、鯡魚等中上層漁獲。公司的兩個冰島據點分別加工不同類型的漁獲。"
+          }
+        ],
         "financials": [],
+        "id": "brim",
         "name": "Brim",
         "sources": [
           {
@@ -1078,6 +1659,28 @@
   "ITA": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Ferrari 向 SEC 提交的 2025 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1648416/000164841626000024/race-20251231.htm"
+              }
+            ],
+            "text": "Ferrari 的收入來自車輛及零件銷售，也來自品牌、贊助和商業活動。這些項目在年報分欄披露。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Ferrari 向 SEC 提交的 2025 Form 20-F",
+                "url": "https://www.sec.gov/Archives/edgar/data/1648416/000164841626000024/race-20251231.htm"
+              }
+            ],
+            "text": "Maranello 廠負責整車生產。集團為客戶提供個人化訂製，包括以個別客戶為對象的 One-Off 車款。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1092,6 +1695,7 @@
             "value": "7146"
           }
         ],
+        "id": "ferrari",
         "name": "Ferrari",
         "sources": [
           {
@@ -1127,6 +1731,28 @@
   "LIE": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Hilti Schaan 總部及創新中心",
+                "url": "https://careers.hilti.group/en-us/where-we-are/schaan-liechtenstein/"
+              }
+            ],
+            "text": "Hilti 在 Schaan 的總部設有創新中心和產品測試設施，供工程團隊試驗及開發建築用工具。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Hilti 工具管理服務",
+                "url": "https://www.hilti.group/content/hilti/CP/XX/en/services/tool-services/fleet-management.html"
+              }
+            ],
+            "text": "建築企業可按月付定額費用使用工具組合。費用涵蓋合約內的工具使用、保養和維修。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1141,6 +1767,7 @@
             "value": "728"
           }
         ],
+        "id": "hilti",
         "name": "Hilti",
         "sources": [
           {
@@ -1165,7 +1792,30 @@
   "LTU": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "IKEA Industry 立陶宛工廠介紹",
+                "url": "https://www.ikea.com/global/en/jobs/industry/lithuania/"
+              }
+            ],
+            "text": "Kazlų Rūda 工廠生產木粒板和家居家具，涵蓋板材和下游木製品。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "IKEA Industry 業務介紹",
+                "url": "https://www.ikea.com/global/en/jobs/industry/"
+              }
+            ],
+            "text": "IKEA Industry 專為 IKEA 製造，工廠把產品供應給集團零售體系。"
+          }
+        ],
         "financials": [],
+        "id": "ikea-industry-lithuania",
         "name": "IKEA Industry Lithuania",
         "sources": [
           {
@@ -1201,6 +1851,28 @@
   "LUX": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "ArcelorMittal Differdange 工廠",
+                "url": "https://sections.arcelormittal.com/about_us/production_sites/Differdange/EN"
+              }
+            ],
+            "text": "Differdange 工廠用電弧爐煉鋼，再經連續鑄造工序把鋼液製成可供進一步加工的半成品。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "ArcelorMittal Belval 工廠",
+                "url": "https://sections.arcelormittal.com/about_us/production_sites/Belval/EN"
+              }
+            ],
+            "text": "Belval 工廠以廢鋼作為電弧爐原料，並設有熱軋生產線。這個盧森堡據點把本地煉鋼和鋼材加工連在一起。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1216,6 +1888,7 @@
             "value": "61352"
           }
         ],
+        "id": "arcelormittal",
         "name": "ArcelorMittal",
         "sources": [
           {
@@ -1251,6 +1924,28 @@
   "LVA": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Latvijas Finieris Riga Wood 產品手冊",
+                "url": "https://www.finieris.com/wp-content/uploads/2025/05/RigaWood_PlywoodHandbook.pdf#page=11"
+              }
+            ],
+            "text": "集團用樺木製造夾板，可另為板材提供表面覆膜與其他加工，供需要不同表面特性的客戶採用。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Latvijas Finieris Riga Wood 產品手冊",
+                "url": "https://www.finieris.com/wp-content/uploads/2025/05/RigaWood_PlywoodHandbook.pdf#page=11"
+              }
+            ],
+            "text": "拉脫維亞業務包括里加 Troja 的工廠，以及木材相關配套；公司列出的生產網絡亦包括其他波羅的海國家及芬蘭。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1265,6 +1960,7 @@
             "value": "414"
           }
         ],
+        "id": "latvijas-finieris",
         "name": "Latvijas Finieris",
         "sources": [
           {
@@ -1300,6 +1996,28 @@
   "MCO": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Monte-Carlo SBM 2025/26 年度報告",
+                "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/ra-ri-documents/529900EOUMEP2AXWRT17-2026-03-31-1-fr_viewer.html"
+              }
+            ],
+            "text": "摩納哥設施包括 Hôtel de Paris 和 Hôtel Hermitage。集團的 Monte-Carlo Beach 位於法國 Roquebrune-Cap-Martin。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Monte-Carlo SBM 2025/26 年度報告",
+                "url": "https://www.montecarlosbm-corporate.com/wp-content/uploads/ra-ri-documents/529900EOUMEP2AXWRT17-2026-03-31-1-fr_viewer.html"
+              }
+            ],
+            "text": "集團年報把酒店、博彩和物業租賃分開披露。旅客住宿消費與物業租金屬不同業務收入。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2026-03-31",
@@ -1314,6 +2032,7 @@
             "value": "861.6"
           }
         ],
+        "id": "monte-carlo-sbm",
         "name": "Monte-Carlo Société des Bains de Mer",
         "sources": [
           {
@@ -1338,7 +2057,30 @@
   "MDA": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Trans-Oil 2024 可持續發展報告",
+                "url": "https://www.transoilcorp.com/db/media/sust/TOGC_2024_ESG_Report_20062025_1.pdf#page=25"
+              }
+            ],
+            "text": "集團向農業供應方採購穀物和油籽，經儲存和運送後交予客戶或加工。2024 年報告列出在摩爾多瓦設有三間油籽壓榨廠。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Trans-Oil 2025 上半年投資者簡報",
+                "url": "https://transoilcorp.com/db/media/reports/Trans-Oil_Investor_Presentation_1H_2025.pdf#page=18"
+              }
+            ],
+            "text": "Giurgiulești 港口設施連接陸路和多瑙河運輸，可把本地及周邊地區處理的農產品轉運出口。"
+          }
+        ],
         "financials": [],
+        "id": "trans-oil",
         "name": "Trans-Oil Group",
         "sources": [
           {
@@ -1374,7 +2116,30 @@
   "MKD": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Johnson Matthey 2026 年 9 月中期業績簡報",
+                "url": "https://matthey.com/documents/d/guest/presentation-for-the-half-year-ended-30th-september-2026#page=19"
+              }
+            ],
+            "text": "公司把 Skopje 據點納入 Clean Air 生產網絡。當地工廠是汽車排氣處理零件生產的一環。"
+          },
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Johnson Matthey 2026 年中期業績問答",
+                "url": "https://matthey.com/investors/financial-results-and-reports/faqs-half-year-results-for-the-six-months-ended-30th-september-2026"
+              }
+            ],
+            "text": "Clean Air 業務向汽車業提供排氣催化產品，協助處理汽車排放物。"
+          }
+        ],
         "financials": [],
+        "id": "johnson-matthey",
         "name": "Johnson Matthey",
         "sources": [
           {
@@ -1410,7 +2175,31 @@
   "MLT": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "STMicroelectronics Kirkop 廠",
+                "url": "https://www.st.com/content/st_com/en/about/manufacturing-at-st/our-facilities/kirkop-st-site.html"
+              }
+            ],
+            "text": "Kirkop 廠負責半導體後段工作，包括把晶片封裝和測試，生產涵蓋微機電系統和車用產品。"
+          },
+          {
+            "kind": "milestone",
+            "period": "1981 年",
+            "sources": [
+              {
+                "label": "STMicroelectronics Kirkop 廠",
+                "url": "https://www.st.com/content/st_com/en/about/manufacturing-at-st/our-facilities/kirkop-st-site.html"
+              }
+            ],
+            "text": "STMicroelectronics 的 Kirkop 生產據點開始營運。"
+          }
+        ],
         "financials": [],
+        "id": "stmicroelectronics-malta",
         "name": "意法半導體（STMicroelectronics）",
         "sources": [
           {
@@ -1450,7 +2239,31 @@
   "MNE": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "黑山旅遊局 Aleksandar 酒店",
+                "url": "https://www.montenegro.travel/en/poi/2505-aleksandar"
+              }
+            ],
+            "text": "Aleksandar 是 Budva 海岸附近的度假酒店，設施面向家庭旅客。"
+          },
+          {
+            "kind": "milestone",
+            "period": "1989 年",
+            "sources": [
+              {
+                "label": "黑山旅遊局 Aleksandar 酒店",
+                "url": "https://www.montenegro.travel/en/poi/2505-aleksandar"
+              }
+            ],
+            "text": "黑山旅遊局的酒店名錄記載，Aleksandar 自這年開始接待旅客。"
+          }
+        ],
         "financials": [],
+        "id": "budvanska-rivijera",
         "name": "Budvanska Rivijera",
         "sources": [
           {
@@ -1486,6 +2299,28 @@
   "NLD": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "ASML 2025 年報",
+                "url": "https://www.asml.com/investors/annual-report/2025"
+              }
+            ],
+            "text": "ASML 生產極紫外光（EUV）和深紫外光（DUV）光刻機。晶片製造商用光刻機把電路圖案轉印到晶圓。"
+          },
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "ASML 2025 年報",
+                "url": "https://www.asml.com/investors/annual-report/2025"
+              }
+            ],
+            "text": "收入來源包括設備銷售，以及已安裝設備的維護和升級。這兩類收入在年報有分項披露。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1501,6 +2336,7 @@
             "value": "32667.3"
           }
         ],
+        "id": "asml",
         "name": "ASML",
         "sources": [
           {
@@ -1525,6 +2361,29 @@
   "NOR": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Equinor Johan Sverdrup 第三期公告",
+                "url": "https://www.equinor.com/news/20250701-developing-johan-sverdrup"
+              }
+            ],
+            "text": "Johan Sverdrup 是挪威大陸架上的油田，海上設施使用由陸上輸送的電力。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2025 年 7 月",
+            "sources": [
+              {
+                "label": "Equinor Johan Sverdrup 第三期公告",
+                "url": "https://www.equinor.com/news/20250701-developing-johan-sverdrup"
+              }
+            ],
+            "text": "Equinor 公布 Johan Sverdrup 第三期開發計劃，透過增設水下設施開採更多原油。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1539,6 +2398,7 @@
             "value": "106462"
           }
         ],
+        "id": "equinor",
         "name": "Equinor",
         "sources": [
           {
@@ -1574,7 +2434,31 @@
   "POL": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "LG Energy Solution 波蘭工廠介紹",
+                "url": "https://news.lgensol.com/company-news/supplementary-stories/5677/"
+              }
+            ],
+            "text": "Wrocław 附近的廠房生產供電動車使用的電池產品，為歐洲汽車製造供應電池。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "LG Energy Solution 與 PGE 協議",
+                "url": "https://news.lgensol.com/company-news/press-releases/3748/"
+              }
+            ],
+            "text": "集團公布與波蘭電力企業 PGE 簽訂儲能電池供應協議，公告預計在 2026 至 2027 年交付。"
+          }
+        ],
         "financials": [],
+        "id": "lg-energy-solution-wroclaw",
         "name": "LG Energy Solution Wroclaw",
         "sources": [
           {
@@ -1610,6 +2494,28 @@
   "PRT": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Galp 工業及中游業務",
+                "url": "https://www.galp.com/corp/en/about-us/what-we-do/industrial-and-midstream/biocombustibles"
+              }
+            ],
+            "text": "Sines 煉油廠從原油蒸餾出柴油等產品。蒸餾剩下的重質原料可再分流到廠內其他裝置加工。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Galp 2025 年綜合年報 Sines 業務",
+                "url": "https://www.galp.com/corp/Portals/0/Recursos/Investidores/IMR2025/AnnualIntegratedReport2025.pdf#page=40"
+              }
+            ],
+            "text": "Galp 綜合年報列有 Sines 廠的熱電聯產設施。廠區透過同一設施供應電力和生產用熱。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1625,6 +2531,7 @@
             "value": "18978"
           }
         ],
+        "id": "galp",
         "name": "Galp",
         "sources": [
           {
@@ -1660,7 +2567,31 @@
   "ROU": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Renault Group Mioveni 工廠資料",
+                "url": "https://www.renaultgroup.com/en/group/locations/mioveni-plant/"
+              }
+            ],
+            "text": "Mioveni 的園區生產車身及底盤零件，也負責整車組裝與物流。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "Renault Group Mioveni 工廠資料",
+                "url": "https://www.renaultgroup.com/en/group/locations/mioveni-plant/"
+              }
+            ],
+            "text": "工廠開始生產 Dacia Bigster，在既有園區加入新車型。"
+          }
+        ],
         "financials": [],
+        "id": "dacia-mioveni",
         "name": "Dacia 米奧韋尼廠",
         "sources": [
           {
@@ -1685,6 +2616,28 @@
   "RUS": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Rosneft 2025 年報業務概況",
+                "url": "https://www.rosneft.com/upload/site2/document_file/a_report_2025_eng.pdf#page=11"
+              }
+            ],
+            "text": "公司在俄羅斯開採油氣、經營煉油和銷售燃料，零售網絡為終端用戶提供成品油。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Rosneft 2025 年報業務概況",
+                "url": "https://www.rosneft.com/upload/site2/document_file/a_report_2025_eng.pdf#page=11"
+              }
+            ],
+            "text": "按公司 2025 年報，國內加油站網絡覆蓋 62 個俄羅斯地區。這是零售網絡的統計範圍。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1699,6 +2652,7 @@
             "value": "8164"
           }
         ],
+        "id": "rosneft",
         "name": "Rosneft",
         "sources": [
           {
@@ -1734,7 +2688,31 @@
   "SMR": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "milestone",
+            "period": "1962 年",
+            "sources": [
+              {
+                "label": "Del Conca Ceramica Faetano 公司歷史",
+                "url": "https://www.delconca.com/en/del-conca/chi-siamo/faetano/"
+              }
+            ],
+            "text": "集團歷史資料記載 Ceramica Faetano 在這一年創立，在聖馬力諾發展瓷磚業務。"
+          },
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Ceramica Faetano 2026 瓷磚產品聲明",
+                "url": "https://www.delconca.com/file/Home/caratteristichetecniche/Caratteristiche_Tecniche_Faetano_DoP_2026.pdf#page=5"
+              }
+            ],
+            "text": "2026 年的產品符合性資料列出 Faetano 的乾壓成形瓷磚，以及該產品按建材規則申報的性能。"
+          }
+        ],
         "financials": [],
+        "id": "ceramica-faetano",
         "name": "Ceramica Faetano",
         "sources": [
           {
@@ -1759,7 +2737,31 @@
   "SRB": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Stellantis Kragujevac Citroën C3 生產公告",
+                "url": "https://www.media.stellantis.com/em-en/citroen/press/citroen-starts-a-new-production-line-for-the-new-c3-in-serbia"
+              }
+            ],
+            "text": "Kragujevac 廠經過改造，以 Smart Car 平台組裝汽車，並為組裝電動車作準備。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2025 年",
+            "sources": [
+              {
+                "label": "Stellantis Kragujevac Citroën C3 生產公告",
+                "url": "https://www.media.stellantis.com/em-en/citroen/press/citroen-starts-a-new-production-line-for-the-new-c3-in-serbia"
+              }
+            ],
+            "text": "集團公布在廠內開設新生產線，生產 Citroën C3 車系。"
+          }
+        ],
         "financials": [],
+        "id": "stellantis-kragujevac",
         "name": "Stellantis 克拉古耶瓦茨工廠",
         "sources": [
           {
@@ -1795,7 +2797,30 @@
   "SVK": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Volkswagen Slovakia 2025 企業年報",
+                "url": "https://sk.volkswagen.sk/content/dam/companies/sk_vw_slovakia/podnik/vyrocne_spravy/Rok_Jahr_Year_2025.pdf#page=49"
+              }
+            ],
+            "text": "Bratislava 廠為 Volkswagen、Audi、Porsche 及 Škoda 等品牌組裝車款，包括 Audi Q7 和 Porsche Cayenne。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Volkswagen Slovakia 2025 企業年報",
+                "url": "https://sk.volkswagen.sk/content/dam/companies/sk_vw_slovakia/podnik/vyrocne_spravy/Rok_Jahr_Year_2025.pdf#page=49"
+              }
+            ],
+            "text": "Martin 據點製造汽車零件。斯洛伐克業務同時涵蓋整車和零件兩種生產。"
+          }
+        ],
         "financials": [],
+        "id": "volkswagen-slovakia",
         "name": "Volkswagen Slovakia",
         "sources": [
           {
@@ -1831,7 +2856,30 @@
   "SVN": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Krka 2025 年報製藥據點",
+                "url": "https://www.krka.biz/_assets/Annual-report_2025.pdf#page=126"
+              }
+            ],
+            "text": "Krka 在 Novo mesto 和 Krško 生產藥物活性成分，把部分原料製程留在斯洛文尼亞。"
+          },
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Krka 2025 年報製藥據點",
+                "url": "https://www.krka.biz/_assets/Annual-report_2025.pdf#page=126"
+              }
+            ],
+            "text": "集團以活性成分製造製劑，旗下慢性病藥物也包括把多種有效成分結合在同一款藥內的產品。"
+          }
+        ],
         "financials": [],
+        "id": "krka",
         "name": "Krka",
         "sources": [
           {
@@ -1871,6 +2919,29 @@
   "SWE": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Volvo Cars EX60 生產公告",
+                "url": "https://www.volvocars.com/intl/media/press-releases/24928A8C5C6C5E4E/"
+              }
+            ],
+            "text": "EX60 是在瑞典設計、開發及製造的純電動車。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2026 年 4 月 22 日",
+            "sources": [
+              {
+                "label": "Volvo Cars EX60 生產公告",
+                "url": "https://www.volvocars.com/intl/media/press-releases/24928A8C5C6C5E4E/"
+              }
+            ],
+            "text": "Volvo Cars 公布 EX60 在瑞典 Torslanda 工廠投入生產，當地廠房由此加入新的純電車型。"
+          }
+        ],
         "financials": [
           {
             "fiscalEnd": "2025-12-31",
@@ -1885,6 +2956,7 @@
             "value": "357.3"
           }
         ],
+        "id": "volvo-cars",
         "name": "Volvo Cars",
         "sources": [
           {
@@ -1920,7 +2992,30 @@
   "UKR": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "business-model",
+            "sources": [
+              {
+                "label": "Kernel 2025 財政年度年報加工業務",
+                "url": "https://www.kernel.ua/wp-content/uploads/2025/10/FY2025_Kernel_Annual_Report.pdf#page=16"
+              }
+            ],
+            "text": "公司把葵花籽加工成油，部分以散裝銷售，亦供應自有品牌或客戶自家品牌的瓶裝油。"
+          },
+          {
+            "kind": "local-role",
+            "sources": [
+              {
+                "label": "Kernel 2025 財政年度年報出口基建",
+                "url": "https://www.kernel.ua/wp-content/uploads/2025/10/FY2025_Kernel_Annual_Report.pdf#page=22"
+              }
+            ],
+            "text": "年報分別列出穀物和食用油的港口業務。這些設施把烏克蘭加工業務與對外貨運接駁。"
+          }
+        ],
         "financials": [],
+        "id": "kernel",
         "name": "Kernel",
         "sources": [
           {
@@ -1956,7 +3051,31 @@
   "XKX": {
     "cases": [
       {
+        "details": [
+          {
+            "kind": "operations",
+            "sources": [
+              {
+                "label": "Limak 普里什蒂納機場項目資料",
+                "url": "https://www.limak.com.tr/sectors/infrastructure-investments/infrastructure-projects/pristina-adem-jashari-international-airport"
+              }
+            ],
+            "text": "普里什蒂納機場項目涵蓋客運大樓、停車、地勤和貨運，服務乘客及航空公司。"
+          },
+          {
+            "kind": "milestone",
+            "period": "2010 年",
+            "sources": [
+              {
+                "label": "Limak 2013 年報機場特許經營資料",
+                "url": "https://www.limak.com.tr/files/LimakAnnualReport2013.pdf#page=54"
+              }
+            ],
+            "text": "Limak 的年報記載，機場項目以建造、營運及移交方式批出，當時公布的特許期為 20 年。"
+          }
+        ],
         "financials": [],
+        "id": "limak-kosovo",
         "name": "Limak Kosovo",
         "sources": [
           {
