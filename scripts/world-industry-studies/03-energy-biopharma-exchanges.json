@@ -1,0 +1,1614 @@
+[
+  {
+    "id": "energy",
+    "title": "能源",
+    "summary": "資源開採及天然氣供應牽涉產區、處理和運輸。挪威大陸架的天然氣數據涵蓋該統計區的企業，兩家企業報表各自涵蓋全球合併業務。",
+    "background": {
+      "label": "挪威大陸架可銷售天然氣淨產量",
+      "unit": "十億標準立方米",
+      "scope": "挪威大陸架各油氣田的曆年合計，採用挪威海洋管理局年度表的天然氣淨產量。數值屬實際可銷售產量。",
+      "observations": [
+        {
+          "year": "2021",
+          "value": "115.201",
+          "source": {
+            "label": "挪威海洋管理局 FactPages · 大陸架年度可銷售產量",
+            "url": "https://factpages.sodir.no/en/field/TableView/Production/Saleable/TotalNcsYear"
+          }
+        },
+        {
+          "year": "2022",
+          "value": "124.210",
+          "source": {
+            "label": "挪威海洋管理局 FactPages · 大陸架年度可銷售產量",
+            "url": "https://factpages.sodir.no/en/field/TableView/Production/Saleable/TotalNcsYear"
+          }
+        },
+        {
+          "year": "2023",
+          "value": "117.322",
+          "source": {
+            "label": "挪威海洋管理局 FactPages · 大陸架年度可銷售產量",
+            "url": "https://factpages.sodir.no/en/field/TableView/Production/Saleable/TotalNcsYear"
+          }
+        },
+        {
+          "year": "2024",
+          "value": "126.249",
+          "source": {
+            "label": "挪威海洋管理局 FactPages · 大陸架年度可銷售產量",
+            "url": "https://factpages.sodir.no/en/field/TableView/Production/Saleable/TotalNcsYear"
+          }
+        },
+        {
+          "year": "2025",
+          "value": "121.840",
+          "source": {
+            "label": "挪威海洋管理局 FactPages · 大陸架年度可銷售產量",
+            "url": "https://factpages.sodir.no/en/field/TableView/Production/Saleable/TotalNcsYear"
+          }
+        }
+      ]
+    },
+    "companies": [
+      {
+        "id": "saudi-aramco",
+        "economy": "SAU",
+        "name": "沙特阿美（Saudi Aramco）",
+        "unit": "百萬沙特里亞爾",
+        "framework": "IFRS（沙特阿拉伯認可版本及當地會計規定）",
+        "scope": "Saudi Arabian Oil Company 及其附屬公司的全球合併財務報表，涵蓋上游油氣、下游煉化及其他業務。",
+        "note": "2023 年 3 月起合併 Valvoline 全球產品業務。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "收入及銷售相關其他收益",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "1501758",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2022 年年報 · 合併損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2022-english.pdf#page=158"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "2266373",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2023 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/images/investors/annual-report/2023/ara-2023-consolidated-english.pdf#page=11"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "1856373",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2024 年年報 · 合併損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2024-english.pdf#page=166"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "1801674",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=14"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "1671204",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=14"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業利潤",
+            "note": "合併損益表的營業利潤包括已入賬的減值及持有待售資產重估虧損。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "771918",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2022 年年報 · 合併損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2022-english.pdf#page=158"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "1144077",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2023 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/images/investors/annual-report/2023/ara-2023-consolidated-english.pdf#page=11"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "868287",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2024 年年報 · 合併損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2024-english.pdf#page=166"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "774625",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=14"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "706822",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=14"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發費用",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "3873",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2022 年年報 · 合併損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2022-english.pdf#page=158"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "4419",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2023 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/images/investors/annual-report/2023/ara-2023-consolidated-english.pdf#page=11"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "5197",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2024 年年報 · 合併損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2024-english.pdf#page=166"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "5816",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=14"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "5443",
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 損益表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=14"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置物業、廠房及設備的現金支出",
+            "note": "合併現金流量表披露整體資本支出。單列物業、廠房及設備購置的現金金額留空。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2022 年年報 · 合併現金流量表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2022-english.pdf#page=162"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2022 年年報 · 合併現金流量表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2022-english.pdf#page=162"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2024 年年報 · 合併現金流量表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/annual-reports/saudi-aramco-ara-2024-english.pdf#page=170"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 現金流量表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=18"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "沙特阿美 2025 年合併財報 · 現金流量表",
+                  "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf#page=18"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "綜合油氣供應",
+        "description": "沙特阿美的業務橫跨油氣開採、煉製及化工。合併財務亦受集團收購及報表分類影響。",
+        "sources": [
+          {
+            "label": "沙特阿美 2025 年合併財報",
+            "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf"
+          }
+        ]
+      },
+      {
+        "id": "equinor",
+        "economy": "NOR",
+        "name": "Equinor",
+        "unit": "百萬美元",
+        "framework": "IFRS（歐盟採納及 IASB 發布版本）",
+        "scope": "Equinor ASA 及其附屬公司全球合併，並計入公司所佔的聯合營運與權益法投資。",
+        "note": "2025 年 12 月，部分英國上游業務轉入與 Shell 合組的 Adura，合資企業改按權益法入賬。集團同年出售巴西 Peregrino 油田 40% 營運權益。收入及營業利潤在 2025 年標記範圍變動。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "總收入及其他收益",
+            "note": "包括收入、權益法投資的淨損益及其他收益。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "90924",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2023 年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062524000034/eqnr20231231.pdf#page=157"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "150806",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2024 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062525000062/eqnr-20241231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "107174",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "103774",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "106462",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                },
+                "breakBefore": true
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "淨營業利潤",
+            "note": "採用合併損益表的淨營業利潤。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "33663",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2023 年年報 · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062524000034/eqnr20231231.pdf#page=157"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "78811",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2024 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062525000062/eqnr-20241231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "35770",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "30927",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "25352",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併損益表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Total%20revenues%20and%20other%20income"
+                },
+                "breakBefore": true
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發總開支（包括向合作方收回的部分）",
+            "note": "採用經審計合併財報附註 9 的研發開支總額。Equinor 自身承擔的部分列入營業支出，附註沒有單獨列出該金額。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "291",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2023 年年報 · 合併財報附註 9",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062524000034/eqnr20231231.pdf#page=183"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "308",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2024 年 Form 20-F · 合併財報附註 9",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062525000062/eqnr-20241231.htm#:~:text=R%26D%20expenditures%20including%20amounts%20charged%20to%20partners"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "311",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併財報附註 9",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=R%26D%20expenditures%20including%20amounts%20charged%20to%20partners"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "348",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併財報附註 9",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=R%26D%20expenditures%20including%20amounts%20charged%20to%20partners"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "352",
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併財報附註 9",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=R%26D%20expenditures%20including%20amounts%20charged%20to%20partners"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置物業、廠房及設備的現金支出",
+            "note": "合併現金流量表合列資本支出及投資。單列物業、廠房及設備購置的現金金額留空。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2023 年 Form 20-F · 合併現金流量表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062524000034/eqnr20231231.htm#:~:text=Capital%20expenditures%20and%20investments"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2023 年 Form 20-F · 合併現金流量表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062524000034/eqnr20231231.htm#:~:text=Capital%20expenditures%20and%20investments"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併現金流量表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Capital%20expenditures%20and%20investments"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併現金流量表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Capital%20expenditures%20and%20investments"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": null,
+                "status": "已審計",
+                "source": {
+                  "label": "Equinor 2025 年 Form 20-F · 合併現金流量表",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm#:~:text=Capital%20expenditures%20and%20investments"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "海上開採",
+        "description": "Equinor 在挪威大陸架及海外經營上游油氣，亦有其他能源及交易業務。各財年研發總額按年報所列口徑。",
+        "sources": [
+          {
+            "label": "Equinor 2025 年報",
+            "url": "https://www.equinor.com/investors/annual-reports"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "biopharma",
+    "title": "生物製藥",
+    "summary": "研發、臨床試驗及監管審查是藥物上市過程的不同環節。FDA 新藥批准數顯示美國一項監管活動，兩間藥廠的收入和研發費用由各公司全球財報提供。",
+    "background": {
+      "label": "美國 FDA 藥物評估及研究中心初次批准的新藥",
+      "unit": "項",
+      "scope": "曆年內由美國 FDA 藥物評估及研究中心（CDER）批准、此前未在美國獲批或上市的新分子實體及新治療用生物製品。已批准藥物的新增用途及其他中心批准的產品另行統計。",
+      "observations": [
+        {
+          "year": "2021",
+          "value": "50",
+          "source": {
+            "label": "美國 FDA CDER 2021 年新藥批准清單",
+            "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2021"
+          }
+        },
+        {
+          "year": "2022",
+          "value": "37",
+          "source": {
+            "label": "美國 FDA CDER 2022 年新藥批准清單",
+            "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2022"
+          }
+        },
+        {
+          "year": "2023",
+          "value": "55",
+          "source": {
+            "label": "美國 FDA CDER 2023 年新藥批准清單",
+            "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2023"
+          }
+        },
+        {
+          "year": "2024",
+          "value": "50",
+          "source": {
+            "label": "美國 FDA CDER 2024 年新藥批准清單",
+            "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2024"
+          }
+        },
+        {
+          "year": "2025",
+          "value": "46",
+          "source": {
+            "label": "美國 FDA CDER 2025 年新藥批准清單",
+            "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025"
+          }
+        }
+      ]
+    },
+    "companies": [
+      {
+        "id": "novartis",
+        "economy": "CHE",
+        "name": "Novartis",
+        "unit": "百萬美元",
+        "framework": "國際財務報告準則（IFRS）",
+        "scope": "Novartis AG 及其附屬公司全球合併，全部系列採用持續經營業務口徑。",
+        "note": "Novartis 於 2023 年拆分 Sandoz。2023 年已審計年報按 IFRS 重列 2021 及 2022 年比較數字，四項數據均按拆分後持續經營業務呈列。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "持續經營業務淨銷售額",
+            "note": "採用年報的淨銷售額項目。其他收入在年報另列。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "42781",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "42206",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "45440",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "50317",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "54532",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "持續經營業務營業收益",
+            "note": "採用 IFRS 營業收益。公司另行披露經調整的核心營業收益。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "10056",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "7946",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "9769",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "14544",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "17644",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "持續經營業務研發開支",
+            "note": "採用年報損益表研發開支，以正數表示。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "8641",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "9172",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=196"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "11371",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "10022",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "11200",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報 · 合併損益表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=174"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "持續經營業務購置物業、廠房及設備的現金支出",
+            "note": "以現金流量表的物業、廠房及設備購置支出列作正數。出售所得和無形資產購置在年報另列。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "1066",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併現金流量表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=200"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "916",
+                "status": "已審計重列",
+                "source": {
+                  "label": "Novartis 2023 年報重列比較欄 · 合併現金流量表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2023.pdf#page=200"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "1060",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併現金流量表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=178"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "1366",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報比較欄 · 合併現金流量表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=178"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "1548",
+                "status": "已審計",
+                "source": {
+                  "label": "Novartis 2025 年報 · 合併現金流量表",
+                  "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=178"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "創新藥及研發",
+        "description": "諾華研發與銷售處方藥。表內採持續經營口徑，以年報重列數字接續分拆前後的可比期間。",
+        "sources": [
+          {
+            "label": "Novartis 2025 年報",
+            "url": "https://www.novartis.com/sites/novartis_com/files/novartis-annual-report-2025.pdf#page=49"
+          }
+        ]
+      },
+      {
+        "id": "ucb",
+        "economy": "BEL",
+        "name": "UCB",
+        "unit": "百萬歐元",
+        "framework": "歐盟採納的國際財務報告準則（IFRS）",
+        "scope": "UCB SA 及其附屬公司全球合併，按年報持續經營業務呈列。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "收入",
+            "note": "收入包括淨銷售額、特許權使用費及其他收入。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "5777",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2022 年報節錄比較欄 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2023-03/2022_Full-Year_Management_Report-ENG.pdf#page=19"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "5517",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報比較欄 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=198"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "5252",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=198"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "6152",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表比較欄 · 合併損益表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "7741",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表 · 合併損益表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=15"
+                }
+              }
+            ]
+          },
+          {
+            "id": "operating-profit",
+            "label": "營業溢利",
+            "note": "採用年報列示的營業溢利。2024 年計入出售中國成熟藥品業務及珠海廠房的收益。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "1284",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2022 年報節錄比較欄 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2023-03/2022_Full-Year_Management_Report-ENG.pdf#page=19"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "585",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報比較欄 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=198"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "604",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=198"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "1324",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表比較欄 · 合併損益表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "1948",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表 · 合併損益表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=15"
+                }
+              }
+            ]
+          },
+          {
+            "id": "research",
+            "label": "研發開支",
+            "note": "採用年報損益表研發開支，以正數表示。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "1629",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2022 年報節錄比較欄 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2023-03/2022_Full-Year_Management_Report-ENG.pdf#page=19"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "1670",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報比較欄 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=198"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "1630",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報 · 合併損益表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=198"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "1781",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表比較欄 · 合併損益表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=15"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "1822",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表 · 合併損益表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=15"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置物業、廠房及設備的現金支出",
+            "note": "採用年報現金流量表購置物業、廠房及設備項目，以正數表示。出售所得和無形資產購置在年報另列。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "282",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2022 年報節錄比較欄 · 合併現金流量表",
+                  "url": "https://www.ucb.com/sites/default/files/2023-03/2022_Full-Year_Management_Report-ENG.pdf#page=22"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "252",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報比較欄 · 合併現金流量表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=201"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "238",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2023 年報 · 合併現金流量表",
+                  "url": "https://www.ucb.com/sites/default/files/2024-03/2023_Full-Year_Integrated_Annual_Report-ENG_0.pdf#page=201"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "234",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表比較欄 · 合併現金流量表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=17"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "281",
+                "status": "已審計",
+                "source": {
+                  "label": "UCB 2025 年報財務報表 · 合併現金流量表",
+                  "url": "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf#page=17"
+                }
+              }
+            ]
+          }
+        ],
+        "role": "專科製藥",
+        "description": "UCB 的業務涵蓋神經科和免疫學等專科藥物。收入和研發數字按集團財務報表發布。",
+        "sources": [
+          {
+            "label": "UCB 官方全年披露",
+            "url": "https://www.ucb.com/newsroom/press-releases/article/strong-execution-fueling-sustained-company-growth"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exchanges",
+    "title": "交易所",
+    "summary": "交易所提供上市、交易及市場基礎設施。成交額是投資者的成交金額，交易所收入則包括公司按報表列出的交易、上市、結算或其他服務收益。",
+    "background": {
+      "label": "香港證券市場日均成交額",
+      "unit": "百萬港元",
+      "scope": "香港交易所按曆年公布的證券市場成交額，以交易日平均，涵蓋主板及 GEM。",
+      "observations": [
+        {
+          "year": "2021",
+          "value": "166730",
+          "source": {
+            "label": "港交所 2021 年市場統計 · 主板及 GEM",
+            "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics/2021-Market-Statistics_e.pdf#page=3"
+          }
+        },
+        {
+          "year": "2022",
+          "value": "124907",
+          "source": {
+            "label": "港交所 2022 年市場統計 · 主板及 GEM",
+            "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics/e_2022-Market-Statistics.pdf#page=3"
+          }
+        },
+        {
+          "year": "2023",
+          "value": "105012",
+          "source": {
+            "label": "港交所 2023 年市場統計 · 主板及 GEM",
+            "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics/FY_2023-Annual-Market-Stat_Eng.pdf#page=3"
+          }
+        },
+        {
+          "year": "2024",
+          "value": "131825",
+          "source": {
+            "label": "港交所 2024 年市場統計 · 主板及 GEM",
+            "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics/2024FY-Ann-Mkt-Stat_eng.pdf#page=3"
+          }
+        },
+        {
+          "year": "2025",
+          "value": "249820",
+          "source": {
+            "label": "港交所 2025 年市場統計 · 主板及 GEM",
+            "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics/2025FY-Annual-Market-Stat_Eng.pdf#page=3"
+          }
+        }
+      ]
+    },
+    "companies": [
+      {
+        "id": "hkex",
+        "economy": "HKG",
+        "name": "香港交易所",
+        "unit": "百萬港元",
+        "framework": "香港財務報告準則（HKFRS）",
+        "scope": "香港交易及結算所有限公司及其附屬公司全球合併。",
+        "role": "上市、交易、結算及市場數據",
+        "description": "香港交易所旗下的聯交所及期交所營運香港證券和期貨市場，集團提供結算和市場數據服務，並透過倫敦金屬交易所營運金屬交易市場。",
+        "sources": [
+          {
+            "label": "香港交易所集團業務",
+            "url": "https://www.hkexgroup.com/Media-Centre/News-Release/HKEX-Group/2024/241220news?sc_lang=en"
+          }
+        ],
+        "note": "年報現金流量表合併列示固定資產與無形資產購置支出，2025 年總部物業付款則獨立列示。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "列報收入及其他收益",
+            "note": "按合併損益表的收入及其他收益總額，當中包括淨投資收益。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "20950",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2022 年度合併財務報表比較欄",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2023/230223_accounts_e.pdf#page=2"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "18456",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2023 年度合併財務報表比較欄",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2024/240229_accounts_e.pdf#page=2"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "20516",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2023 年度合併財務報表",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2024/240229_accounts_e.pdf#page=2"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "22374",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2025 年報合併報表比較欄",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "29161",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2025 年報合併報表",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+                }
+              }
+            ]
+          },
+          {
+            "id": "attributable-profit",
+            "label": "股東應佔溢利",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2021-12-31",
+                "value": "12535",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2022 年度合併財務報表比較欄",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2023/230223_accounts_e.pdf#page=2"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-12-31",
+                "value": "10078",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2023 年度合併財務報表比較欄",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2024/240229_accounts_e.pdf#page=2"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-12-31",
+                "value": "11862",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2023 年度合併財務報表",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2024/240229_accounts_e.pdf#page=2"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-12-31",
+                "value": "13050",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2025 年報合併報表比較欄",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-12-31",
+                "value": "17754",
+                "status": "已審計",
+                "source": {
+                  "label": "港交所 2025 年報合併報表",
+                  "url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=143"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "japan-exchange-group",
+        "economy": "JPN",
+        "name": "日本交易所集團",
+        "unit": "百萬日圓",
+        "framework": "國際財務報告準則（IFRS）",
+        "scope": "Japan Exchange Group, Inc. 及其附屬公司的合併數據。沿用公司財年編號，每年度截至次年 3 月 31 日。",
+        "standalone": true,
+        "role": "上市、交易、結算及市場數據",
+        "description": "東京證券交易所提供證券上市及現貨交易。大阪交易所和東京商品交易所提供衍生產品交易，而日本證券結算公司及 JPX Market Innovation & Research 分別提供結算和市場數據等服務。",
+        "sources": [
+          {
+            "label": "日本交易所集團業務",
+            "url": "https://www.jpx.co.jp/english/corporate/about-jpx/business/index.html"
+          },
+          {
+            "label": "日本交易所集團財年口徑",
+            "url": "https://www.jpx.co.jp/english/corporate/investor-relations/financials/data/index.html"
+          }
+        ],
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "note": "採用報表的營業收入。2025 財年調整營業收入分項的呈列，總額沿用原口徑。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2022-03-31",
+                "value": "135432",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2022 有價證券報告書比較欄 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2022.pdf#page=112"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2023-03-31",
+                "value": "133991",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2022 有價證券報告書 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2022.pdf#page=112"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2024-03-31",
+                "value": "152871",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2023 有價證券報告書 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2023.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2025-03-31",
+                "value": "162230",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2025 有價證券報告書比較欄 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2025.pdf#page=113"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2026-03-31",
+                "value": "198735",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2025 有價證券報告書 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2025.pdf#page=113"
+                }
+              }
+            ]
+          },
+          {
+            "id": "attributable-profit",
+            "label": "母公司擁有人應佔溢利",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2022-03-31",
+                "value": "49955",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2022 有價證券報告書比較欄 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2022.pdf#page=112"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2023-03-31",
+                "value": "46342",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2022 有價證券報告書 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2022.pdf#page=112"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2024-03-31",
+                "value": "60822",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2023 有價證券報告書 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2023.pdf#page=116"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2025-03-31",
+                "value": "61092",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2025 有價證券報告書比較欄 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2025.pdf#page=113"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2026-03-31",
+                "value": "79139",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2025 有價證券報告書 · 合併損益表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2025.pdf#page=113"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fixed-asset-purchases",
+            "label": "購置物業及設備的現金支出",
+            "note": "以現金流量表的購置物業及設備支出列作正數。無形資產購置和出售所得另列。",
+            "observations": [
+              {
+                "fiscalYear": "2021",
+                "fiscalEnd": "2022-03-31",
+                "value": "2344",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2022 有價證券報告書比較欄 · 合併現金流量表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2022.pdf#page=118"
+                }
+              },
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2023-03-31",
+                "value": "565",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2022 有價證券報告書 · 合併現金流量表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2022.pdf#page=118"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2024-03-31",
+                "value": "6551",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2023 有價證券報告書 · 合併現金流量表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2023.pdf#page=121"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2025-03-31",
+                "value": "1716",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2025 有價證券報告書比較欄 · 合併現金流量表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2025.pdf#page=117"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2026-03-31",
+                "value": "973",
+                "status": "已審計",
+                "source": {
+                  "label": "日本交易所集團 FY2025 有價證券報告書 · 合併現金流量表",
+                  "url": "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/securities-reports/tcgh5100000049ke-att/Annual_Securities_Report_fy2025.pdf#page=117"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "singapore-exchange",
+        "economy": "SGP",
+        "name": "新加坡交易所",
+        "unit": "千新加坡元",
+        "framework": "新加坡財務報告準則（國際）SFRS(I)",
+        "scope": "Singapore Exchange Limited 及其附屬公司的全球合併數據。財年由上年 7 月 1 日至標示年份 6 月 30 日。",
+        "standalone": true,
+        "role": "多資產交易、上市及交易後服務",
+        "description": "新加坡交易所經營股票、固定收益、貨幣和商品市場，提供上市、交易、清算、交收、存管、市場數據及指數服務。",
+        "sources": [
+          {
+            "label": "新加坡交易所集團業務",
+            "url": "https://corp.sgx.com/about"
+          },
+          {
+            "label": "新加坡交易所年報及財年口徑",
+            "url": "https://investorrelations.sgx.com/financial-information/annual-reports"
+          }
+        ],
+        "note": "已審計現金流量表合併列示物業、廠房、設備及軟件購置支出。",
+        "series": [
+          {
+            "id": "revenue",
+            "label": "營業收入",
+            "note": "採用合併損益表扣除交易相關開支前的營業收入。業績公告的淨收入另扣交易相關開支。",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-06-30",
+                "value": "1099041",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2023 已審計財務報表比較欄 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/c97b402b-cdbe-47e1-8bf9-582c37428bdb#page=26"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-06-30",
+                "value": "1194408",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2023 已審計財務報表 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/c97b402b-cdbe-47e1-8bf9-582c37428bdb#page=26"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-06-30",
+                "value": "1231675",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2025 已審計財務報表比較欄 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/634d5dd6-260a-4d66-ba38-3502fbe92587#page=24"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-06-30",
+                "value": "1370625",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2026 已審計財務報表比較欄 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/3f7a49c0-fc5e-44fa-a851-bf26067249c5#page=23"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-06-30",
+                "value": "1559469",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2026 已審計財務報表 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/3f7a49c0-fc5e-44fa-a851-bf26067249c5#page=23"
+                }
+              }
+            ]
+          },
+          {
+            "id": "attributable-profit",
+            "label": "母公司股東應佔溢利",
+            "note": "採用合併損益表母公司股東應佔除稅後溢利。公司另行披露經調整溢利。",
+            "observations": [
+              {
+                "fiscalYear": "2022",
+                "fiscalEnd": "2022-06-30",
+                "value": "451398",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2023 已審計財務報表比較欄 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/c97b402b-cdbe-47e1-8bf9-582c37428bdb#page=27"
+                }
+              },
+              {
+                "fiscalYear": "2023",
+                "fiscalEnd": "2023-06-30",
+                "value": "570895",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2023 已審計財務報表 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/c97b402b-cdbe-47e1-8bf9-582c37428bdb#page=27"
+                }
+              },
+              {
+                "fiscalYear": "2024",
+                "fiscalEnd": "2024-06-30",
+                "value": "597907",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2025 已審計財務報表比較欄 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/634d5dd6-260a-4d66-ba38-3502fbe92587#page=25"
+                }
+              },
+              {
+                "fiscalYear": "2025",
+                "fiscalEnd": "2025-06-30",
+                "value": "647983",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2026 已審計財務報表比較欄 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/3f7a49c0-fc5e-44fa-a851-bf26067249c5#page=24"
+                }
+              },
+              {
+                "fiscalYear": "2026",
+                "fiscalEnd": "2026-06-30",
+                "value": "698411",
+                "status": "已審計",
+                "source": {
+                  "label": "新加坡交易所 FY2026 已審計財務報表 · 合併損益表",
+                  "url": "https://investorrelations.sgx.com/static-files/3f7a49c0-fc5e-44fa-a851-bf26067249c5#page=24"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
