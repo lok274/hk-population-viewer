@@ -1,0 +1,116 @@
+import {worldEconomyCatalog} from './world-economies-catalog.js';
+import {continentName, createSeriesCard, economyName, loadWorldTopic} from './world-economy-ui.js';
+
+const code = document.body.dataset.economyCode;
+const economy = worldEconomyCatalog.economies.find(item => item.code === code);
+const errorNotice = document.querySelector('#data-error');
+const topicList = [
+  ['population', '人口'], ['economy', '經濟'], ['prices', '物價'], ['labour', '就業'],
+  ['living', '民生'], ['education', '教育'], ['health', '健康'], ['fiscal', '公共財政'],
+  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源']
+];
+const indicatorsByTopic = new Map();
+for (const item of worldEconomyCatalog.indicators) {
+  if (!indicatorsByTopic.has(item.topic)) indicatorsByTopic.set(item.topic, []);
+  indicatorsByTopic.get(item.topic).push(item);
+}
+
+function localDetail(code) {
+  const direct = {
+    HKG: ['./hk-population.html', '香港完整資料'],
+    CHN: ['./china.html', '中國內地完整資料'],
+    USA: ['./us-economy.html', '美國完整資料'],
+    JPN: ['./japan.html', '日本完整資料'],
+    BRN: ['./southeast-asia-bn.html', '汶萊東南亞專頁'],
+    KHM: ['./southeast-asia-kh.html', '柬埔寨東南亞專頁'],
+    IDN: ['./southeast-asia-id.html', '印尼東南亞專頁'],
+    LAO: ['./southeast-asia-la.html', '老撾東南亞專頁'],
+    MYS: ['./southeast-asia-my.html', '馬來西亞東南亞專頁'],
+    MMR: ['./southeast-asia-mm.html', '緬甸東南亞專頁'],
+    PHL: ['./southeast-asia-ph.html', '菲律賓東南亞專頁'],
+    SGP: ['./southeast-asia-sg.html', '新加坡東南亞專頁'],
+    THA: ['./southeast-asia-th.html', '泰國東南亞專頁'],
+    TLS: ['./southeast-asia-tl.html', '東帝汶東南亞專頁'],
+    VNM: ['./southeast-asia-vn.html', '越南東南亞專頁']
+  };
+  if (direct[code]) return direct[code];
+  const eu = {
+    AUT: 'at', BEL: 'be', BGR: 'bg', HRV: 'hr', CYP: 'cy', CZE: 'cz', DNK: 'dk',
+    EST: 'ee', FIN: 'fi', FRA: 'fr', DEU: 'de', GRC: 'el', HUN: 'hu', IRL: 'ie',
+    ITA: 'it', LVA: 'lv', LTU: 'lt', LUX: 'lu', MLT: 'mt', NLD: 'nl', POL: 'pl',
+    PRT: 'pt', ROU: 'ro', SVK: 'sk', SVN: 'si', ESP: 'es', SWE: 'se'
+  };
+  return eu[code] ? ['./eu-country-' + eu[code] + '.html', '歐盟成員國專頁'] : null;
+}
+
+function renderTopic(topic, label, section, details) {
+  if (details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
+  details.dataset.loading = 'true';
+  section.textContent = '正在載入 ' + label + ' 指標…';
+  loadWorldTopic(topic).then(snapshot => {
+    const items = Object.values(snapshot.series).filter(item => item.topic === topic);
+    if (!items.length) throw new Error('WDI topic has no series: ' + topic);
+    const grid = document.createElement('div');
+    grid.className = 'state-grid';
+    for (const item of items) {
+      try {
+        grid.append(createSeriesCard(item, code));
+      } catch (error) {
+        errorNotice.hidden = false;
+        console.error(error);
+      }
+    }
+    section.replaceChildren(grid);
+    details.dataset.loaded = 'true';
+    details.dataset.loading = 'false';
+    document.querySelector('#snapshot-date').textContent = 'WDI 資料庫版本：' + snapshot.databaseUpdatedAt + ' · 本經濟體位於' + continentName(economy.continent);
+  }).catch(error => {
+    section.textContent = '此主題暫時未能載入，請稍後重試。';
+    details.dataset.loading = 'false';
+    errorNotice.hidden = false;
+    console.error(error);
+  });
+}
+
+if (!economy) {
+  errorNotice.hidden = false;
+} else {
+  const name = economyName(code);
+  document.title = name + '｜全球經濟體數據';
+  document.querySelector('#page-title').textContent = name + '數據';
+  document.querySelector('#snapshot-date').textContent = '經濟體代碼：' + code + ' · ' + continentName(economy.continent) + ' · WDI 各指標按實際期間顯示';
+  const crumb = document.querySelector('.level-breadcrumb');
+  if (crumb) crumb.textContent = '所在位置：各地總覽 / 全球 / 世界與七大洲 / ' + name;
+  const detail = localDetail(code);
+  const detailSlot = document.querySelector('#regional-detail-link');
+  if (detail) {
+    const link = document.createElement('a');
+    link.href = detail[0];
+    link.textContent = '前往' + detail[1] + ' ↗';
+    detailSlot.append(link);
+    detailSlot.hidden = false;
+  }
+  const nav = document.querySelector('#country-chapters');
+  const content = document.querySelector('#country-topics');
+  for (const [topic, label] of topicList) {
+    const items = indicatorsByTopic.get(topic) || [];
+    if (!items.length) continue;
+    const details = document.createElement('details');
+    details.className = 'world-topic-details';
+    details.id = topic;
+    const summary = document.createElement('summary');
+    summary.textContent = label + ' · ' + items.length + ' 項指標';
+    const panel = document.createElement('div');
+    panel.className = 'world-topic-panel';
+    panel.textContent = '展開以載入本主題的十年趨勢、數據表及官方來源。';
+    details.append(summary, panel);
+    details.addEventListener('toggle', () => {
+      if (details.open) renderTopic(topic, label, panel, details);
+    });
+    content.append(details);
+    const link = document.createElement('a');
+    link.href = '#' + topic;
+    link.textContent = label;
+    nav.append(link);
+  }
+}

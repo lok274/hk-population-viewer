@@ -10,6 +10,14 @@ const southeastAsiaCountries = {
 };
 const regions = [
   {
+    id: 'world', label: '全球', english: 'World', summary: '世界與七大洲經濟體人口、經濟及社會指標', href: './world-economies.html',
+    topics: [
+      ['世界與七大洲', './world-economies.html#continents', '全球 世界 七大洲 大洲 continents economies'],
+      ['全球同年比較', './world-economies.html#comparison', '國家 比較 指標 年份'],
+      ['世界銀行官方匯總', './world-economies.html#aggregates', '世界 區域 收入組別 匯總']
+    ]
+  },
+  {
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業及科技', href: './hk-population.html#total',
     map: {longitude: 114.17, latitude: 22.32},
     topics: [
@@ -180,6 +188,7 @@ const regions = [
 
 window.siteRegions = regions;
 const modules = {
+  world: [['世界與七大洲', './world-economies.html'], ['同年比較', './world-economies.html#comparison'], ['官方匯總', './world-economies.html#aggregates']],
   hk: [
     ['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'],
     ['教育', './education.html'], ['行業', './industry.html'], ['科技', './technology.html'],
@@ -207,9 +216,10 @@ if (regionBar) {
 }
 if (pageModules) {
   const page = location.pathname.split('/').pop();
-  const countryCode = (pageRegion === 'eu' ? /^eu-country-([a-z]{2})\.html$/ : pageRegion === 'sea' ? /^southeast-asia-([a-z]{2})\.html$/ : /$^/).exec(page)?.[1]?.toUpperCase();
-  const countryName = pageRegion === 'eu' ? euCountryNames[countryCode] : pageRegion === 'sea' ? southeastAsiaCountries[countryCode] : null;
-  const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page) || (countryName ? pageModules.find(([, href]) => href === (pageRegion === 'eu' ? './eu-members.html' : './southeast-asia.html')) : null);
+  const countryCode = (pageRegion === 'eu' ? /^eu-country-([a-z]{2})\.html$/ : pageRegion === 'sea' ? /^southeast-asia-([a-z]{2})\.html$/ : pageRegion === 'world' ? /^world-economy-([a-z0-9]{3})\.html$/ : /$^/).exec(page)?.[1]?.toUpperCase();
+  const countryName = pageRegion === 'eu' ? euCountryNames[countryCode] : pageRegion === 'sea' ? southeastAsiaCountries[countryCode] : pageRegion === 'world' ? document.body.dataset.economyName : null;
+  const countryModuleHref = pageRegion === 'eu' ? './eu-members.html' : pageRegion === 'sea' ? './southeast-asia.html' : pageRegion === 'world' ? pageModules[0][1] : null;
+  const activeModule = pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page) || (countryName ? pageModules.find(([, href]) => href === countryModuleHref) : null);
   const currentRegion = regions.find(region => region.id === pageRegion);
   const breadcrumb = document.createElement('p');
   breadcrumb.className = 'level-breadcrumb';
