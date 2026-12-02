@@ -90,6 +90,12 @@
 .world-topic-panel > p { color: var(--world-muted); }
 .world-wdi-source { overflow-wrap: anywhere; }
 
+.world-industry-profile .state-card { overflow-wrap: anywhere; }
+.world-industry-profile .world-profile-metrics { margin-block: .75rem; }
+.world-profile-metrics dt { font-weight: 700; }
+.world-profile-metrics dd { margin: .15rem 0 .65rem; }
+.world-industry-profile a { text-underline-offset: .15em; }
+
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-land,
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-economy-map .world-land { stroke: #203d32; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .world-economy-map .world-country[data-continent="africa"] .world-land,

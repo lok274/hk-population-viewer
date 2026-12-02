@@ -22,6 +22,14 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 合併 PR 前應查看差異並對照各指標的 WDI 原始頁和上游定義；只有合併後才由既有 GitHub Pages 工作流程發布。網站不直接從瀏覽器呼叫 WDI API。
 
+## 特色產業及企業介紹
+
+在 `scripts/world-industry-profiles/` 依洲維護繁體中文介紹，以目錄的三位經濟體代碼索引。選擇能由統計機關、公共機構或國際組織核對的本地產業。若引用 WITS 商品數字，保留報告年份、貨值單位及 HS 細項，清楚交代交易範圍。產業增加值、產量、貨物出口等數字各用自己的口徑。地區範圍小於該經濟體時須標明。
+
+每個案例說明企業或機構在當地的角色。財務採最近可核實完整財年，優先使用經審計年報或監管申報，保留財年截至日、原幣與單位、公司或分部的報表範圍及修訂狀態，並直接連到原表。財報缺少時保留文字介紹。若同一數字亦在地區專頁刊出，核對兩處是否採相同年度和定義。產業及財務變更由人工核對後提交待審 PR。
+
+執行 `python scripts/generate_world_economy_pages.py --require-profiles --write` 檢查全目錄覆蓋並重建頁面。一般 WDI 排程會讀取現有介紹，新加入但尚未核對的經濟體保留 WDI 頁，候選 PR 會列出待補介紹的代碼。
+
 官方參考：
 
 - [World Bank Indicators API 基本查詢及批次指標限制](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581)
