@@ -1,0 +1,32 @@
+# 全球經濟體資料與更新
+
+全球頁使用世界銀行 World Development Indicators（WDI）公開 Indicators API。指標清單沿用 update_southeast_asia.py 的 104 項 WDI 系列及原有中文說明；上游機構和原文定義沿用該頁已核對的 WDI 快照，該檔案更新時全球工作流亦會觸發。東南亞專用的 WITS、ADB、Global Findex 和其他非 WDI 系列不納入全球共同指標。部分 WDI 系列引用各國、聯合國、ILO、WHO 或國際估算，並非每項都由各國統計機構直接發布。
+
+## 經濟體與洲別
+
+世界銀行 /country 端點列出各經濟體和匯總類別。全球逐國頁只包括有官方區域分類的 217 個經濟體；不把匯總組別當作國家。洲別依聯合國 M49 地理區域表：非洲、亞洲、歐洲、大洋洲、北美洲、南美洲和南極洲。中美洲及加勒比地區歸入北美洲。世界銀行的 Channel Islands 及 Kosovo 代碼分別用 CHI、XKX；因 M49 沒有相同的合併代碼，在對照表內明確歸入歐洲。新增的世界銀行經濟體若沒有 M49 對照，更新會失敗並保留舊資料，須先核對官方地理分類。
+
+洲別只用於地圖與目錄瀏覽，不代表世界銀行提供七大洲匯總數。世界、世銀地理區域和收入組別數值直接取自 WDI 官方匯總系列，不自行加總國家數據。世銀不同指標的匯總方法可能不同。
+
+## 快照欄位與期間
+
+dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／收入組別及座標。dist/world-economy-data/ 按主題保存 WDI 指標，讓頁面只載入目前選擇的主題。每項系列保留 WDI 指標碼、單位、中文說明、來源網址、上游資料機構、原文定義、資料庫更新日期，以及經濟體和官方匯總組別的觀測值。
+
+每個系列顯示該系列最近可用年度起的十個曆年。更新時重讀最近 12 年；若某系列最新資料較舊，以該系列的小型補充查詢讀齊十年窗口並核對修訂。缺值保留 null，不補零、不插值；每筆觀測保留 WDI 狀態和腳註。lastupdated 是 WDI 資料庫版本日期，不是單筆觀測的發布日期。
+
+## 更新與審核
+
+手動執行 python scripts/update_world_economies.py --write 讀取及驗證 WDI，並寫入本地候選快照。執行 python scripts/generate_world_economy_pages.py --write 會按目錄及共用模板建立缺少的靜態經濟體頁面。每日 GitHub Actions 依次執行兩項更新；只有快照或頁面改變時才建立待審 PR。已存在同類 PR 時保留新的候選 artifact，不重複開 PR。
+
+更新器核對 217 個經濟體、M49 洲別對照、官方區域及收入組別、WDI 指標身份、API 分頁、單一資料庫版本、年份、單位、數值、狀態和腳註。若舊快照中非空的觀測在新回應中消失，受影響系列沿用舊值並令工作流失敗；其他已核實變更仍可產生候選 PR。任何沒有舊快照的設定系列若無法取得有效來源，拒絕寫入不完整初始快照。
+
+合併 PR 前應查看差異並對照各指標的 WDI 原始頁和上游定義；只有合併後才由既有 GitHub Pages 工作流程發布。網站不直接從瀏覽器呼叫 WDI API。
+
+官方參考：
+
+- [World Bank Indicators API 基本查詢及批次指標限制](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581)
+- [World Bank Country API](https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries)
+- [World Bank Aggregate API](https://datahelpdesk.worldbank.org/knowledgebase/articles/898614-aggregate-api-queries)
+- [World Bank WDI 匯總方法](https://datahelpdesk.worldbank.org/knowledgebase/articles/198549-what-methods-are-used-to-calculate-aggregates-for)
+- [UN Statistics Division M49 地理區域與經濟體清單](https://unstats.un.org/unsd/methodology/m49/overview/)
+- [Natural Earth 1:110m cultural vectors](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/)
