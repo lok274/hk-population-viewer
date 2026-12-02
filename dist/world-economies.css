@@ -5,18 +5,24 @@
   --world-muted: var(--us-muted);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-data-page,
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-data-page {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-data-page {
   --us-paper: #1a3028;
   --us-ink: #e3eee8;
   --us-muted: #bfd3c7;
   --us-line: #3a594b;
   --us-mint: #274338;
   --us-primary: #78d4a2;
-  --world-panel: #1a3028;
-  --world-border: #3a594b;
-  --world-copy: #e3eee8;
-  --world-muted: #bfd3c7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .world-data-page {
+    --us-paper: #1a3028;
+    --us-ink: #e3eee8;
+    --us-muted: #bfd3c7;
+    --us-line: #3a594b;
+    --us-mint: #274338;
+    --us-primary: #78d4a2;
+  }
 }
 
 .world-data-page .world-map-source,
@@ -89,6 +95,8 @@
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
 .world-wdi-source { overflow-wrap: anywhere; }
+.world-geography h3 { color: var(--world-copy); }
+.world-geography .world-wdi-source a { text-underline-offset: .15em; }
 
 .world-industry-profile .state-card { overflow-wrap: anywhere; }
 .world-industry-profile .world-profile-metrics { margin-block: .75rem; }

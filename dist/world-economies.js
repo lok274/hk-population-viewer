@@ -1,8 +1,8 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js';
+import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261202-geography';
 import {
   aggregateName, continentName, createLineChart, createObservationTable,
   economyName, formatNumber, incomeName, loadWorldTopic, statusLabel
-} from './world-economy-ui.js';
+} from './world-economy-ui.js?v=20261202-geography';
 
 const countries = worldEconomyCatalog.economies;
 const aggregates = worldEconomyCatalog.aggregates;
@@ -11,7 +11,7 @@ const continentCodes = ['africa', 'asia', 'europe', 'north-america', 'south-amer
 const topics = [
   ['population', '人口'], ['economy', '經濟'], ['prices', '物價'], ['labour', '就業'],
   ['living', '民生'], ['education', '教育'], ['health', '健康'], ['fiscal', '公共財政'],
-  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源']
+  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源'], ['geography', '地理']
 ];
 const byIndicator = new Map(indicators.map(item => [item.id, item]));
 const formatter = new Intl.Collator('zh-Hant-HK');

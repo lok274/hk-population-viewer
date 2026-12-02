@@ -1,0 +1,686 @@
+{
+  "AFG": {
+    "title": "山地內陸與跨境貨運",
+    "text": "阿富汗位處亞洲內陸，地形多山。世界銀行的貿易研究指出，貨物進出口集中經少數陸路通道，往海港須借道鄰國，實際運費和運期也受邊境手續及跨境安排影響。",
+    "sources": [
+      {
+        "label": "世界銀行《以貿易帶動阿富汗增長》",
+        "url": "https://documents1.worldbank.org/curated/en/696611501212586551/pdf/117202-PUBLIC-Output-P158552-final-clean.pdf#page=15"
+      }
+    ]
+  },
+  "ARE": {
+    "title": "深水港接駁工業區",
+    "text": "哈利法港位於阿布扎比與杜拜之間，深水碼頭可供貨櫃及其他貨運船舶使用。港口和毗鄰的 KEZAD 工業及物流區相連，區內企業可經這個港口把貨物運往海外。",
+    "sources": [
+      {
+        "label": "阿布扎比港口集團經濟區資料",
+        "url": "https://www.adportsgroup.com/integrated-clusters/economic-cities-and-free-zones/"
+      }
+    ]
+  },
+  "ARG": {
+    "title": "巴拉那河與出口航道",
+    "text": "阿根廷巴拉那河沿岸的羅薩里奧港經河道接到拉普拉塔河口。船隻可從沿岸港區把貨物運往大西洋，適用船型及載貨量則受不同河段的航道水深影響。",
+    "sources": [
+      {
+        "label": "阿根廷港務部門主航道資料",
+        "url": "https://www.argentina.gob.ar/transporte/administracion-general-de-puertos-se/via-navegable-troncal/la-via-navegable-troncal-en-argentina"
+      },
+      {
+        "label": "阿根廷羅薩里奧港資料",
+        "url": "https://www.argentina.gob.ar/puertos-vias-navegables-y-marina-mercante/informaci%C3%B3n-portuaria/rosario"
+      }
+    ]
+  },
+  "ARM": {
+    "title": "山地內陸與運輸成本",
+    "text": "亞美尼亞位於南高加索山區，貨物經陸路往鄰國港口。世界銀行 2024 年研究指出，當時經格魯吉亞的上拉爾斯過境通道受地形、雪崩及山泥傾瀉影響，貨車也會因通關容量有限而等候。",
+    "sources": [
+      {
+        "label": "世界銀行亞美尼亞貿易競爭力研究",
+        "url": "https://documents1.worldbank.org/curated/en/099011624140018781/pdf/BOSIB1b3d133de00818091188944f5e26a4.pdf#page=73"
+      }
+    ]
+  },
+  "AZE": {
+    "title": "裏海東西貨運接駁",
+    "text": "阿塞拜疆位於裏海西岸。往來中亞與南高加索的貨物可經裏海航段銜接阿塞拜疆的鐵路，構成中間走廊的一部分。這條路線的貨運效率也取決於海陸轉運、班次和通關。",
+    "sources": [
+      {
+        "label": "世界銀行中間走廊研究",
+        "url": "https://www.worldbank.org/en/region/eca/publication/middle-trade-and-transport-corridor"
+      }
+    ]
+  },
+  "BGD": {
+    "title": "低地三角洲與農業",
+    "text": "孟加拉沿岸三角洲的低地易受潮汐、水浸及風暴潮影響，鹹水湧入亦會影響耕地。水利發展局修復部分圍堤及排水設施，保護指定沿岸地區的村落及農田。",
+    "sources": [
+      {
+        "label": "世界銀行孟加拉海岸韌性項目成果",
+        "url": "https://www.worldbank.org/en/results/2022/08/24/helping-bangladish-protect-its-coastal-communities-from-tidal-flooding-and-storm-surges"
+      }
+    ]
+  },
+  "BHR": {
+    "title": "海灣濕地與填海限制",
+    "text": "巴林沿岸的圖布利灣有具保育價值的潮間帶和紅樹林。巴林政府把海灣列為自然保護區，並發布限制填海的命令，沿岸工程因此須考慮保育範圍及相關規定。",
+    "sources": [
+      {
+        "label": "巴林國家門戶自然保護區資料",
+        "url": "https://www.bahrain.bh/wps/portal/en/BNP/HomeNationalPortal/ContentDetailsPage/%21ut/p/z0/lc4xb8JADAXgv3IMmc8QCHQsIJFWAtIOFb0FOYkVDBdfuFyi_vymdKnKxOZnPT192uiDNoI9VxjYCdohf5rkOH6ZQbpYAWTr6QTePp7ek-V2DNtNrF-1-VtId9kakn26mE_my3ifxT8LfL5ezbM2hZNAX0EfcmmOJBFg7rqgwonUhaUqXR1BjiePLKwsVdzam6ONwNNwUqmCa7gYciBLhavrTrj47fyX3FMflJD07J7uKbc_WuWpJd9Tq5uLyWe2Gn0DNtXm0g%21%21/"
+      }
+    ]
+  },
+  "BOL": {
+    "title": "內陸貨運經鄰國港口",
+    "text": "玻利維亞位於南美洲內陸，前往太平洋港口的貨車可經智利或秘魯轉運。世界銀行的區域物流項目指出，路途和過境手續都會影響貨物出海所需時間及成本。",
+    "sources": [
+      {
+        "label": "世界銀行跨境貨運走廊資料",
+        "url": "https://www.worldbank.org/en/programs/global-facility-to-decarbonize-transport/grantees"
+      }
+    ]
+  },
+  "BRA": {
+    "title": "內陸礦區與沿海鐵路",
+    "text": "卡拉雅斯礦區位於巴西帕拉州內陸，鐵路把鐵礦石運往馬拉尼昂州聖路易斯的馬德拉角碼頭。礦區與沿海港口之間的專用路網，讓大量礦石可轉接海運出口。",
+    "sources": [
+      {
+        "label": "巴西國家陸路運輸局卡拉雅斯鐵路資料",
+        "url": "https://www.gov.br/antt/pt-br/assuntos/ferrovias/concessoes-ferroviarias/vale-estrada-de-ferro-carajas/demostracoes-financeiras/dezembro-de-2022.pdf#page=11"
+      },
+      {
+        "label": "巴西國家物流觀察站北部物流報告",
+        "url": "https://ontl.infrasa.gov.br/wp-content/uploads/2026/03/Panorama-Logistico-Regiao-Norte_Rev04.pdf#page=16"
+      }
+    ]
+  },
+  "BRN": {
+    "title": "灣口深水港與海運",
+    "text": "摩拉港位於文萊灣東北面的入口，接近南海。文萊海事及港務局記錄，這個深水商港設有貨櫃碼頭，讓文萊可透過定期海運處理貨櫃及一般貨物。",
+    "sources": [
+      {
+        "label": "文萊海事及港務局港口發展紀錄",
+        "url": "https://mpabd.gov.bn/about-us/about-us-journey/"
+      },
+      {
+        "label": "摩拉港官方位置及服務資料",
+        "url": "https://www.muaraportcompany.com.bn/"
+      }
+    ]
+  },
+  "BTN": {
+    "title": "河流落差與水力發電",
+    "text": "不丹的山區河流為水力發電提供條件，電力亦可透過跨境電網售往印度。世界銀行指出，枯水季可用發電量低於裝機容量，河流流量變化是發電規劃要考慮的因素。",
+    "sources": [
+      {
+        "label": "世界銀行不丹經濟備忘錄能源分析",
+        "url": "https://documents1.worldbank.org/curated/en/099062425142074685/pdf/P179932-5bc91128-ad12-40bf-be5c-63259a6da6a0.pdf#page=46"
+      }
+    ]
+  },
+  "CHL": {
+    "title": "乾旱礦區與工業用水",
+    "text": "智利不少銅礦位於供水有限的北部乾旱區。智利銅業委員會記錄，部分礦場使用海水或化淡海水，減少對內陸淡水來源的依賴。",
+    "sources": [
+      {
+        "label": "智利銅業委員會北部礦區用水報告",
+        "url": "https://www.cochilco.cl/web/download/816/2024/12669/consumo-de-agua-en-la-mineria-del-cobre-2023.pdf#page=26"
+      },
+      {
+        "label": "智利銅業委員會海水使用資料",
+        "url": "https://www.cochilco.cl/web/mineria-del-cobre-aumenta-uso-de-agua-de-mar-en-2025-y-reduce-en-7-la-extraccion-de-agua-continental/"
+      }
+    ]
+  },
+  "CHN": {
+    "title": "長江水系與內河貨運",
+    "text": "長江幹流和支流把沿江內陸城市接到下游水運網。世界銀行的交通研究記錄，長江水系是中國使用最頻繁的內河運輸系統，沿河的港口和航道使貨物可在內陸和沿海之間水運。",
+    "sources": [
+      {
+        "label": "世界銀行交通發展研究長江水系",
+        "url": "https://documents1.worldbank.org/curated/en/099355105182214741/pdf/IDU0252045cf029fb04b3c0a3b8015c08103310d.pdf#page=38"
+      }
+    ]
+  },
+  "COL": {
+    "title": "山地腹地與加勒比港口",
+    "text": "哥倫比亞的安第斯山脈貫穿內陸，馬格達萊納河谷地勢相對較低。太陽之路是連接波哥大一帶與加勒比港口的公路走廊，讓內陸企業可經陸路接駁沿岸貨運。",
+    "sources": [
+      {
+        "label": "世界銀行哥倫比亞地形及氣候報告",
+        "url": "https://documents1.worldbank.org/curated/en/099031324234513228/pdf/P1798601cfd3890ea1a074111a7f9ece5fd.pdf#page=9"
+      },
+      {
+        "label": "哥倫比亞國家基建局公路走廊資料",
+        "url": "https://www.ani.gov.co/sites/default/files/preguntasfrecuentes.2024._actualizado.pdf#page=28"
+      }
+    ]
+  },
+  "CYP": {
+    "title": "島嶼淡水與海水化淡",
+    "text": "塞浦路斯島上的河流、水庫和地下水依賴本地降雨。水務發展局記錄，二十世紀末長期乾旱後興建海水化淡設施，讓主要城市及旅遊區有較不受降雨左右的供水來源。",
+    "sources": [
+      {
+        "label": "塞浦路斯水務發展局海水化淡資料",
+        "url": "https://www.gov.cy/moa-wdd/en/documents/desalination-plants/"
+      },
+      {
+        "label": "塞浦路斯水務發展局水資源概況",
+        "url": "https://www.gov.cy/moa-wdd/en/documents/introduction/"
+      }
+    ]
+  },
+  "ECU": {
+    "title": "河口航道與港口貿易",
+    "text": "厄瓜多爾的瓜亞基爾港位於太平洋沿岸的薩拉多河口水域。船隻要經外海及河口兩段航道才能抵達碼頭，航道管理因而是港口貨運的重要配套。",
+    "sources": [
+      {
+        "label": "厄瓜多爾基建及交通部港口統計",
+        "url": "https://www.mit.gob.ec/wp-content/uploads/downloads/2026/07/SPTMF_Boletin-Estadistico-2025_compressed.pdf#page=51"
+      }
+    ]
+  },
+  "GEO": {
+    "title": "黑海港口與高加索轉運",
+    "text": "格魯吉亞把南高加索的鐵路接到黑海港口。中間走廊貨物可經此由阿塞拜疆方向轉運往歐洲，港口容量和班次會影響可處理的貨量及時間。",
+    "sources": [
+      {
+        "label": "世界銀行與國際金融公司格魯吉亞經濟診斷",
+        "url": "https://documents1.worldbank.org/curated/en/099946403082432432/pdf/IDU1179ea721160261417a19580129c5725fc9e0.pdf#page=100"
+      }
+    ]
+  },
+  "GUY": {
+    "title": "低窪海岸與排水",
+    "text": "圭亞那的首都喬治敦及不少居民和經濟活動聚集在狹窄的沿岸平原，部分土地低於海平面。當地利用堤防和排水設施減低水浸，農業部和世界銀行支持的項目已在部分地區加建抽水設備。",
+    "sources": [
+      {
+        "label": "世界銀行圭亞那水浸管理項目個案",
+        "url": "https://www.worldbank.org/en/news/feature/2025/04/07/the-bullet-pump-modernizing-flood-management-in-guyana"
+      },
+      {
+        "label": "世界銀行圭亞那海岸防洪項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2020/11/19/world-bank-provides-additional-financing-of-us26-million-to-strengthen-flood-risk-management-in-guyana"
+      }
+    ]
+  },
+  "HKG": {
+    "title": "陡坡、集水區與城市用地",
+    "text": "香港有陡坡、集水區和水塘，規劃署在《香港2030+》把這些條件連同生態及基建限制列入土地發展評估。個別地段能否發展，仍須視乎工程可行性、保育要求及交通配套。",
+    "sources": [
+      {
+        "label": "香港規劃署《香港2030+》圖13土地發展主要挑戰",
+        "url": "https://www.pland.gov.hk/file/planning_studies/comp_s/hk2030plus/TC/document/2030%2BBooklet_Chi.pdf#page=20"
+      }
+    ]
+  },
+  "IDN": {
+    "title": "群島與島際物流",
+    "text": "印尼由眾多島嶼組成，定期客貨船把主要島嶼的市場和較偏遠島嶼連起來。世界銀行的貨運研究指出，港口作業與港口至工業區的陸路接駁也會影響貨物在各島之間轉運的時間。",
+    "sources": [
+      {
+        "label": "世界銀行印尼貨運物流研究",
+        "url": "https://documents1.worldbank.org/curated/en/617051540584814484/pdf/WP-PUBLIC-2015-WBG-Improving-Freight-Logistics.pdf#page=8"
+      }
+    ]
+  },
+  "IND": {
+    "title": "恒河水系與貨運",
+    "text": "印度把恒河及下游相連水道用作國家水道，連接瓦拉納西與近海的哈爾迪亞。政府推行河道通航及貨運設施工程，目的是讓沿線商戶多一種運貨選擇。",
+    "sources": [
+      {
+        "label": "印度政府新聞資訊局內河航運資料",
+        "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=158354&id=158354&lang=2&reg=48"
+      }
+    ]
+  },
+  "IRN": {
+    "title": "乾旱與農業用水",
+    "text": "伊朗多個地區乾旱，農業用水亦受地下水供應影響。世界銀行記錄，2021 年前後的嚴重少雨令缺水加劇並影響農業生產，地下水耗用也受取水管理及用水量左右。",
+    "sources": [
+      {
+        "label": "世界銀行伊朗經濟監測水資源分析",
+        "url": "https://documents1.worldbank.org/curated/en/911661640286887490/pdf/Iran-Economic-Monitor-Adapting-to-the-New-Normal-A-Protracted-Pandemic-and-Ongoing-Sanctions.pdf#page=18"
+      }
+    ]
+  },
+  "IRQ": {
+    "title": "兩河流域的供水依賴",
+    "text": "底格里斯河及幼發拉底河為伊拉克農田、工業和居民供水。世界銀行水務項目文件指出，河流來水有跨境來源，水資源穩定程度也受用水需求及管理影響。",
+    "sources": [
+      {
+        "label": "世界銀行伊拉克供水項目文件",
+        "url": "https://documents1.worldbank.org/curated/en/099052526092071737/pdf/P513829-9134ed47-b72c-4b74-8fc5-51a57ca79d51.pdf#page=4"
+      }
+    ]
+  },
+  "ISR": {
+    "title": "沿岸化淡與城市供水",
+    "text": "以色列的供水來源包括山地及海岸含水層、湖泊河川和海水化淡。當地以地中海及紅海海水化淡補充天然淡水，並以處理後的污水回用紓緩部分用水壓力。",
+    "sources": [
+      {
+        "label": "以色列衞生部飲用水系統",
+        "url": "https://www.gov.il/en/pages/drinking_water_pages?chapterIndex=1"
+      },
+      {
+        "label": "以色列中央統計局水資源資料",
+        "url": "https://www.cbs.gov.il/he/publications/DocLib/isr_in_n/isr_in_n25e.pdf#page=49"
+      }
+    ]
+  },
+  "JOR": {
+    "title": "缺水與供水管網",
+    "text": "約旦天然淡水有限，城市供水因此特別受管網漏水影響。世界銀行 2023 年公布的項目包括修復管網，以減低輸水損失，增加已有水源可供家庭使用的水量。",
+    "sources": [
+      {
+        "label": "世界銀行約旦供水韌性項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2023/06/18/estimated-1-6-million-people-in-jordan-to-benefit-from-new-project-to-tackle-jordan-s-water-crisis-and-build-climate-res"
+      }
+    ]
+  },
+  "JPN": {
+    "title": "陡峭河流與平原防洪",
+    "text": "日本列島多山，很多河流短而坡度急。國土交通省指出，人口和不少建築集中在河流沖積平原，暴雨時河水可快速上漲，因此河道管理和城市防洪與土地使用密切相關。",
+    "sources": [
+      {
+        "label": "日本國土交通省國土與河流概況",
+        "url": "https://www.mlit.go.jp/river/basic_info/english/land.html"
+      }
+    ]
+  },
+  "KAZ": {
+    "title": "內陸鐵路與裏海路線",
+    "text": "哈薩克是中亞內陸國，橫越國境的鐵路可把中國方向貨運接到裏海航運，再往阿塞拜疆及格魯吉亞。世界銀行 2026 年支持的鐵路項目旨在改善這條走廊的通行能力，實際效益尚待項目完成後評估。",
+    "sources": [
+      {
+        "label": "世界銀行哈薩克鐵路連通項目文件",
+        "url": "https://documents1.worldbank.org/curated/en/099021126050514788/pdf/P512386-581fb883-1d5f-414a-839b-be04a6964087.pdf#page=4"
+      }
+    ]
+  },
+  "KGZ": {
+    "title": "天山地形與道路風險",
+    "text": "吉爾吉斯位於中亞山區，內陸貨運及居民出入依靠跨越山谷和坡地的道路。世界銀行指出，泥石流、山泥傾瀉及雪崩會令路段中斷，公路韌性直接關乎居民能否穩定進出市場及使用公共服務。",
+    "sources": [
+      {
+        "label": "世界銀行道路韌性評估吉爾吉斯個案",
+        "url": "https://documents1.worldbank.org/curated/en/099122325125513950/pdf/P509479-c78db540-2db9-4aa9-911d-fbc1c4ca3051.pdf#page=18"
+      }
+    ]
+  },
+  "KHM": {
+    "title": "洞里薩湖洪水與漁業",
+    "text": "雨季湄公河水位上升，洞里薩河倒流入湖並淹浸湖邊低地。湖泊水位的季節變化為魚類提供繁殖和覓食空間，支持沿湖居民依賴的漁業。",
+    "sources": [
+      {
+        "label": "湄公河委員會地理區域及洪水周期",
+        "url": "https://www.mrcmekong.org/geographic-regions/"
+      }
+    ]
+  },
+  "KOR": {
+    "title": "半島港口與貨櫃中轉",
+    "text": "釜山港位於朝鮮半島東南端，接通太平洋航線。港口的貨櫃碼頭和轉運服務讓韓國本地貨物及經釜山轉船的貨櫃可接駁其他海外航線。",
+    "sources": [
+      {
+        "label": "釜山廣域市港口物流資料",
+        "url": "https://www.busan.go.kr/eng/bsport"
+      }
+    ]
+  },
+  "KWT": {
+    "title": "海岸化淡與供水",
+    "text": "科威特的國家適應計劃列出沿岸海水化淡設施。電力、水務及再生能源部把蒸餾及逆滲透設施的產水接入輸水管網，以供居民及其他用戶使用。",
+    "sources": [
+      {
+        "label": "科威特環境署國家適應計劃",
+        "url": "https://epa.gov.kw/Portals/0/PDF/KNAPEN.pdf#page=99"
+      },
+      {
+        "label": "科威特水務部供水項目",
+        "url": "https://www.mew.gov.kw/en/ShowStructureDetails?name=Water+Projects+Sector"
+      }
+    ]
+  },
+  "LAO": {
+    "title": "內陸鐵路接駁海外市場",
+    "text": "老撾沒有海港，跨境鐵路讓貨物可經萬象向北接駁中國。世界銀行分析指出，鐵路配合支線交通、口岸和物流服務，才較能把沿線農村和商戶接到區域市場。",
+    "sources": [
+      {
+        "label": "世界銀行老撾跨境鐵路研究",
+        "url": "https://www.worldbank.org/en/country/lao/publication/transforming-lao-pdr-from-a-land-locked-to-a-land-linked-economy"
+      }
+    ]
+  },
+  "LBN": {
+    "title": "山脈雨量差異與灌溉",
+    "text": "黎巴嫩的沿海平原、山地和貝卡谷地雨量有別，山脈會遮擋部分吹向內陸的濕氣。貝卡谷地土壤肥沃但雨量較少，農業用水規劃因此須考慮降雨分布及供水。",
+    "sources": [
+      {
+        "label": "世界銀行黎巴嫩地形及農業資料",
+        "url": "https://documents1.worldbank.org/curated/en/255881468055738312/pdf/NonAsciiFileName0.pdf#page=10"
+      },
+      {
+        "label": "黎巴嫩政府與世界銀行生物多樣性分析",
+        "url": "https://documents1.worldbank.org/curated/en/099042923122521609/pdf/P180334052604e0b0a498046f36f8ba196.pdf#page=171"
+      }
+    ]
+  },
+  "LKA": {
+    "title": "科倫坡海港與貨櫃轉運",
+    "text": "斯里蘭卡的科倫坡港鄰近印度洋東西向航線。港務局指出，這個位置配合貨櫃碼頭和航線服務，讓印度洋及其他地區的貨櫃可在此轉船。",
+    "sources": [
+      {
+        "label": "斯里蘭卡港務局科倫坡港概況",
+        "url": "https://www.slpa.lk/port-colombo/about-colombo"
+      }
+    ]
+  },
+  "MAC": {
+    "title": "海岸填地與城市規劃",
+    "text": "澳門的城市空間分布在半島、氹仔及路環等地。澳門城市總體規劃把沿岸填地列作部分未來市區用地及土地儲備，具體開發須按各區規劃及工程進度核對。",
+    "sources": [
+      {
+        "label": "澳門新聞局城市總體規劃說明",
+        "url": "https://www.gcs.gov.mo/news/detail/en/M22DHOmM1b"
+      }
+    ]
+  },
+  "MDV": {
+    "title": "低窪環礁與公共服務",
+    "text": "馬爾代夫居民分布在印度洋多個低窪珊瑚島。世界銀行指出，島嶼距離和人口分散推高運輸、基建和公共服務成本，低海拔亦令沿岸設施面對海水浸淹風險。",
+    "sources": [
+      {
+        "label": "世界銀行馬爾代夫氣候及服務項目文件",
+        "url": "https://documents1.worldbank.org/curated/en/099540104122234235/pdf/P1770400bca34b020935c0cf1ff06a54fc.pdf#page=3"
+      }
+    ]
+  },
+  "MMR": {
+    "title": "伊洛瓦底三角洲與稻作",
+    "text": "伊洛瓦底江三角洲是緬甸重要的稻米、豆類及油料作物產區。世界銀行的流域評估指出，低窪沿海農地易受風暴潮和鹹水入侵影響，灌排條件會左右耕作。",
+    "sources": [
+      {
+        "label": "世界銀行緬甸流域基線評估",
+        "url": "https://documents1.worldbank.org/curated/en/918121548868817368/pdf/134197-WP-MM-V6-SEA-Baseline-Assessment-Economics-PUBLIC.pdf#page=37"
+      }
+    ]
+  },
+  "MNG": {
+    "title": "草原牧業與市場距離",
+    "text": "蒙古是中俄之間的內陸國，人口和牧場分布廣。世界銀行的基建研究指出，地方道路把草原的畜牧產品運到烏蘭巴托及出口通道，路網狀況影響牧戶接觸市場。",
+    "sources": [
+      {
+        "label": "世界銀行蒙古基建與區域連通研究",
+        "url": "https://documents1.worldbank.org/curated/en/460711593758757501/pdf/Mongolia-InfraSAP-Infrastructure-for-Connectivity-and-Economic-Diversification.pdf#page=13"
+      }
+    ]
+  },
+  "MYS": {
+    "title": "東馬河道與內陸交通",
+    "text": "馬來西亞的沙巴和砂拉越位於婆羅洲，居民分布於沿岸及內陸。馬來西亞民航管理局指出，砂拉越的內河運輸服務部分公路難以覆蓋的地區，河道在當地交通的角色特別重要。",
+    "sources": [
+      {
+        "label": "馬來西亞民航管理局東馬交通概況",
+        "url": "https://www.caam.gov.my/industry/public-service-obligations/profile-of-east-malaysia/"
+      }
+    ]
+  },
+  "NPL": {
+    "title": "陡坡、雨季與道路韌性",
+    "text": "尼泊爾的納拉揚加特至穆格林公路沿山谷行走，部分陡坡在雨季易滑落而封路。該路段已採用排水、植被護坡及小型支護工程，降低交通因山坡失穩而中斷的風險。",
+    "sources": [
+      {
+        "label": "世界銀行尼泊爾山坡道路復修個案",
+        "url": "https://www.worldbank.org/en/news/feature/2025/02/10/protecting-slopes-to-build-resilient-roads-in-nepal"
+      }
+    ]
+  },
+  "OMN": {
+    "title": "阿拉伯海與港口轉運",
+    "text": "阿曼南部的塞拉萊港位於阿拉伯海，靠近東西向海運航線。貨物可在港口轉接往東非或海灣地區的航班，港口也接駁本地自由區的倉儲及物流服務。",
+    "sources": [
+      {
+        "label": "塞拉萊港官方物流網絡資料",
+        "url": "https://www.salalahport.com.om/salalah-ecosystem"
+      },
+      {
+        "label": "塞拉萊港營運商區位資料",
+        "url": "https://www2.apmterminals.com/en/salalah/about/our-terminal"
+      }
+    ]
+  },
+  "PAK": {
+    "title": "印度河灌溉與糧食",
+    "text": "印度河及支流供應巴基斯坦的灌溉網，河水經水庫、水閘和渠道送到農田。灌溉支撐流域糧食生產，河水管理也須處理洪水及部分地區的積水問題。",
+    "sources": [
+      {
+        "label": "世界銀行巴基斯坦印度河流域研究",
+        "url": "https://documents1.worldbank.org/curated/en/650851468288636753/pdf/Indus-basin-of-Pakistan-impacts-of-climate-risks-on-water-and-agriculture.pdf#page=21"
+      },
+      {
+        "label": "世界銀行印度河地下水研究",
+        "url": "https://www.worldbank.org/en/news/feature/2021/03/25/managing-groundwater-resources-in-pakistan-indus-basin"
+      }
+    ]
+  },
+  "PER": {
+    "title": "乾燥海岸與農田灌溉",
+    "text": "秘魯的太平洋沿岸部分地區屬沙漠氣候，耕作集中在可引水灌溉的河谷。世界銀行在聖洛倫索灌溉項目記錄，渠道把河水送到皮烏拉一帶的農田，讓農戶可在少雨的環境下種植。",
+    "sources": [
+      {
+        "label": "世界銀行秘魯聖洛倫索灌溉項目",
+        "url": "https://documents1.worldbank.org/curated/en/173601468914147693/pdf/Peru-San-Lorenzo-Irrigation-and-Land-Settlement-Stage-Three-Project.pdf#page=13"
+      }
+    ]
+  },
+  "PHL": {
+    "title": "群島渡輪與市場連通",
+    "text": "菲律賓群島之間的貨車可搭乘滾裝渡輪銜接公路。亞洲開發銀行對 2003 年開始運作的島際體系所作的初步評估，記錄部分路線的運費下降、付運更頻密，以及農戶接觸市場的機會增加。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行菲律賓海上公路初步評估",
+        "url": "https://www.adb.org/publications/bridges-across-oceans-initial-impact-assessment-philippines-nautical-highway-system-and"
+      }
+    ]
+  },
+  "PRK": {
+    "title": "山地與耕作空間",
+    "text": "朝鮮多山，較平坦的西部沿海地區聚居較多人口。糧農組織刊載的農地及水資源報告指出，山地限制可耕空間，當時的農業政策著重集約耕作和灌溉。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織刊載朝鮮農地及水資源報告",
+        "url": "https://www.fao.org/4/ac623e/ac623e0e.htm"
+      }
+    ]
+  },
+  "PRY": {
+    "title": "內陸河運與低水位",
+    "text": "巴拉圭沒有海岸，巴拉圭河與巴拉那河航道讓內陸貨物可用駁船接駁海外市場。美洲開發銀行指出，當河流水位偏低，船隻須減載，影響農產等大宗貨物的運輸。",
+    "sources": [
+      {
+        "label": "美洲開發銀行巴拉圭跨境走廊分析",
+        "url": "https://www.iadb.org/en/blog/regional-integration/capricorn-bioceanic-corridor-paraguay-center-south-american-integration"
+      },
+      {
+        "label": "美洲開發銀行河運與低水位研究",
+        "url": "https://publications.iadb.org/publications/english/document/Transportation-2050-pathways-to-decarbonization-and-climate-resilience-in-Latin-America-and-the-Caribbean.pdf#page=86"
+      }
+    ]
+  },
+  "PSE": {
+    "title": "加沙海岸含水層",
+    "text": "加沙位於地中海沿岸，地下水主要來自海岸含水層。世界銀行的加沙供水文件記錄，長期過度抽取地下水使海水入侵並降低水質，化淡供水是所列的其中一項應對方式。",
+    "sources": [
+      {
+        "label": "世界銀行加沙供水項目文件",
+        "url": "https://documents1.worldbank.org/curated/en/990451572631938642/pdf/West-Bank-and-Gaza-Water-Security-Development-Program-Project-Environmental-and-Social-Impact-Assessment-Executive-Summary.pdf#page=4"
+      }
+    ]
+  },
+  "QAT": {
+    "title": "海上氣田與液化出口",
+    "text": "卡塔爾北方氣田位於海上，開採的天然氣可輸往東北海岸的拉斯拉凡工業城加工。拉斯拉凡港的專用船席讓液化天然氣等產品可由沿岸設施裝船出口。",
+    "sources": [
+      {
+        "label": "卡塔爾能源公司拉斯拉凡港資料",
+        "url": "https://www.qatarenergy.qa/en/MarketingAndTrading/Pages/PortsInformation.aspx"
+      }
+    ]
+  },
+  "SAU": {
+    "title": "東部地質與石油開採",
+    "text": "沙特阿拉伯東部的地質蘊藏石油，沙特阿美在陸上的加瓦爾油田和近海的薩法尼亞油田進行勘探及開採。油藏位於陸地或海床，會影響井場及生產設施的布局。",
+    "sources": [
+      {
+        "label": "沙特阿美油氣勘探與地質資料",
+        "url": "https://www.aramco.com/en/what-we-do/operations/exploration"
+      }
+    ]
+  },
+  "SGP": {
+    "title": "海上航線與港口轉運",
+    "text": "新加坡港位於東南亞主要海上航道的交會處，接駁多個地區的定期船班。海事及港務管理局指出，航線網絡和港口設施配合，讓來自其他港口的貨櫃可在新加坡轉船。",
+    "sources": [
+      {
+        "label": "新加坡海事及港務管理局全球港口連通資料",
+        "url": "https://www.mpa.gov.sg/maritime-singapore/what-maritime-singapore-offers/global-hub-port"
+      }
+    ]
+  },
+  "SUR": {
+    "title": "河口低地與都市排水",
+    "text": "蘇里南首都帕拉馬里博位於蘇里南河旁的低窪海岸平原。暴雨及水位上升會影響市區，當地利用運河疏導積水，改善大帕拉馬里博排水是世界銀行防洪項目的重點。",
+    "sources": [
+      {
+        "label": "世界銀行帕拉馬里博水浸風險評估",
+        "url": "https://documents1.worldbank.org/curated/en/463821538552629012/pdf/Suriname-FRA-REPORT-FINAL.pdf#page=45"
+      },
+      {
+        "label": "世界銀行蘇里南防洪項目資料",
+        "url": "https://www.worldbank.org/ext/en/country/suriname"
+      }
+    ]
+  },
+  "SYR": {
+    "title": "幼發拉底河水位與耕作",
+    "text": "幼發拉底河流經敘利亞北部及東部農區。聯合國糧農組織記錄，2026 年部分沿河地區因降雨及水位上升而水浸，拉卡、代爾祖爾及阿勒頗部分穀物田受損。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織敘利亞糧食與農業簡報",
+        "url": "https://cb.apps.fao.org/country.jsp?code=SYR&lang=en"
+      }
+    ]
+  },
+  "THA": {
+    "title": "昭披耶河低地與工業",
+    "text": "昭披耶河流經泰國中部平原和曼谷後出海。2011 年洪水淹浸流域內的住宅、商業區及工業設施，顯示位於低地的工業區也需要把洪水納入廠址及基建規劃。",
+    "sources": [
+      {
+        "label": "世界銀行泰國洪水經濟影響個案",
+        "url": "https://documents1.worldbank.org/curated/en/808031525850704076/pdf/126048-REPLACEMENT-PUBLIC-Aftershocks.pdf#page=52"
+      }
+    ]
+  },
+  "TJK": {
+    "title": "高山河谷與道路連通",
+    "text": "塔吉克的帕米爾山區地勢高，村落依靠道路和橋樑前往市場及使用公共服務。世界銀行指出，季節性洪水及泥石流會威脅這些連接，沿河路段及橋樑需要保護和維修。",
+    "sources": [
+      {
+        "label": "世界銀行塔吉克防災及道路個案",
+        "url": "https://www.worldbank.org/en/news/feature/2022/09/12/protecting-lives-and-livelihoods-from-natural-disasters-in-tajikistan"
+      }
+    ]
+  },
+  "TKM": {
+    "title": "沙漠綠洲與灌溉",
+    "text": "土庫曼大部分地區屬沙漠，部分綠洲農業依靠灌溉。聯合國糧農組織記載，卡拉庫姆運河把阿姆河水引到南部農區，讓指定地區在降雨有限的環境下耕作。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織土庫曼灌溉資料",
+        "url": "https://www.fao.org/4/w4356e/w4356e0x.htm"
+      }
+    ]
+  },
+  "TLS": {
+    "title": "東部與南岸道路連通",
+    "text": "東帝汶的東部與南岸之間須靠道路接駁社區。亞洲開發銀行與當地政府在 2025 年簽署道路復修融資，計劃改善這個沿線地區的通行和道路抗災能力。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行東帝汶國家公路項目",
+        "url": "https://www.adb.org/news/adb-timor-leste-sign-78-million-financing-upgrade-national-road-network"
+      }
+    ]
+  },
+  "TUR": {
+    "title": "海峽與黑海航運",
+    "text": "土耳其的伊斯坦堡海峽、馬爾馬拉海及達達尼爾海峽連接黑海和地中海。往返黑海港口與外海的海運須經這條水道，通航及安全管理因此關乎區域航運。",
+    "sources": [
+      {
+        "label": "土耳其外交部土耳其海峽資料",
+        "url": "https://www.mfa.gov.tr/the-turkish-straits.en.mfa"
+      }
+    ]
+  },
+  "URY": {
+    "title": "拉普拉塔河口與轉運",
+    "text": "烏拉圭的蒙得維的亞港位於拉普拉塔河口北岸，是當地主要商港。港口接駁河運及遠洋船，區內貨物可在此換船再運往其他市場。",
+    "sources": [
+      {
+        "label": "烏拉圭國家港務局蒙得維的亞港資料",
+        "url": "https://anp.com.uy/es/inicio/puertos/comerciales/montevideo"
+      },
+      {
+        "label": "烏拉圭國家港務局港口航線及服務資料",
+        "url": "https://anp.com.uy/sites/default/files/archivos/parrafo-colapsable/2026-01/Original_Folleto%20puerto%20de%20Montevideo_Ingl%C3%A9s.pdf#page=1"
+      }
+    ]
+  },
+  "UZB": {
+    "title": "乾燥氣候與灌溉設施",
+    "text": "烏茲別克降雨有限，灌溉對農業十分重要，部分耕地須靠水泵供水。世界銀行支持的 2025 年項目以改善灌溉設施為目標，減少輸水損失和部分供水所需的能源。",
+    "sources": [
+      {
+        "label": "世界銀行烏茲別克灌溉現代化項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2025/05/21/uzbekistan-to-modernize-its-irrigation-infrastructure-with-world-bank-support"
+      }
+    ]
+  },
+  "VEN": {
+    "title": "奧里諾科重油與輸送",
+    "text": "委內瑞拉的奧里諾科油帶蘊藏大量超重原油。美國能源資訊署指出，部分超重原油須混入較輕油類才可經管道輸往煉油廠或出口碼頭，稀釋劑供應會影響運輸及加工。",
+    "sources": [
+      {
+        "label": "美國能源資訊署委內瑞拉能源分析",
+        "url": "https://www.eia.gov/international/analysis/country/VEN"
+      },
+      {
+        "label": "美國能源資訊署重油輸送分析",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=39532"
+      }
+    ]
+  },
+  "VNM": {
+    "title": "三角洲鹹淡水與稻蝦輪作",
+    "text": "越南湄公河三角洲部分沿海農地在旱季受到鹹水入侵。世界銀行記錄，部分農戶因應季節水質，在雨季淡水較多時種稻，旱季水較鹹時轉養蝦。",
+    "sources": [
+      {
+        "label": "世界銀行越南湄公河三角洲生計個案",
+        "url": "https://www.worldbank.org/en/news/feature/2022/11/11/half-a-world-apart-vietnam-and-the-sahel-face-climate-fueled-food-challenges"
+      }
+    ]
+  },
+  "YEM": {
+    "title": "高地梯田與雨水利用",
+    "text": "也門高地部分農戶在斜坡築梯田，減慢雨水流走並留住土壤水分。世界銀行的水資源研究記錄，這種做法讓部分雨量少而不穩的高地仍可耕作。",
+    "sources": [
+      {
+        "label": "世界銀行也門水資源及梯田研究",
+        "url": "https://documents1.worldbank.org/curated/en/879811468347336596/pdf/519270ESW0P1061Yemen1Revised0Jun028.pdf#page=112"
+      }
+    ]
+  }
+}

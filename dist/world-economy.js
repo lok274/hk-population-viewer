@@ -1,5 +1,5 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js';
-import {continentName, createSeriesCard, economyName, loadWorldTopic} from './world-economy-ui.js';
+import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261202-geography';
+import {continentName, createSeriesCard, economyName, loadWorldTopic} from './world-economy-ui.js?v=20261202-geography';
 
 const code = document.body.dataset.economyCode;
 const economy = worldEconomyCatalog.economies.find(item => item.code === code);
@@ -47,9 +47,14 @@ function renderTopic(topic, label, section, details) {
   if (details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
   details.dataset.loading = 'true';
   section.textContent = '正在載入 ' + label + ' 指標…';
-  loadWorldTopic(topic).then(snapshot => {
+  loadWorldTopic(topic).then(async snapshot => {
     const items = Object.values(snapshot.series).filter(item => item.topic === topic);
     if (!items.length) throw new Error('WDI topic has no series: ' + topic);
+    if (topic === 'geography') {
+      const population = loadWorldTopic('population').then(data => data.series['pop-urban']);
+      const environment = loadWorldTopic('environment').then(data => data.series.forest);
+      items.push(...await Promise.all([population, environment]));
+    }
     const grid = document.createElement('div');
     grid.className = 'state-grid';
     for (const item of items) {
@@ -92,6 +97,14 @@ if (!economy) {
   }
   const nav = document.querySelector('#country-chapters');
   const content = document.querySelector('#country-topics');
+  const geography = document.querySelector('#geography-indicators');
+  if (geography) {
+    const panel = geography.querySelector('.world-topic-panel');
+    geography.addEventListener('toggle', () => {
+      if (geography.open) renderTopic('geography', '地理', panel, geography);
+    });
+    if (geography.open) renderTopic('geography', '地理', panel, geography);
+  }
   for (const [topic, label] of topicList) {
     const items = indicatorsByTopic.get(topic) || [];
     if (!items.length) continue;

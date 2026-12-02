@@ -3796,6 +3796,33 @@ export const worldEconomyCatalog = {
       "unit": "每千名 15–64 歲人口",
       "description": "以當年新登記的有限責任公司或相等法律形式的企業數量計算。各國登記程序與涵蓋範圍有別。",
       "source": "https://data.worldbank.org/indicator/IC.BUS.NDNS.ZS"
+    },
+    {
+      "id": "land-area",
+      "topic": "geography",
+      "label": "土地面積",
+      "indicator": "AG.LND.TOTL.K2",
+      "unit": "平方公里",
+      "description": "土地面積扣除內陸水域。測量或統計範圍修訂也可令數字有變。",
+      "source": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2"
+    },
+    {
+      "id": "population-density",
+      "topic": "geography",
+      "label": "人口密度",
+      "indicator": "EN.POP.DNST",
+      "unit": "每平方公里土地人口",
+      "description": "以年中人口除以土地面積。數字是整個經濟體的平均密度。",
+      "source": "https://data.worldbank.org/indicator/EN.POP.DNST"
+    },
+    {
+      "id": "agricultural-land",
+      "topic": "geography",
+      "label": "農業用地比例",
+      "indicator": "AG.LND.AGRI.ZS",
+      "unit": "佔土地面積 %",
+      "description": "包括耕地、永久作物用地及永久牧地。",
+      "source": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
     }
   ],
   "checkedAt": "2026-12-02",

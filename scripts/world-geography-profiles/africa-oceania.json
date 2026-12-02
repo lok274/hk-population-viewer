@@ -1,0 +1,756 @@
+{
+  "AGO": {
+    "title": "大西洋港口與礦區鐵路",
+    "text": "安哥拉的大西洋港口洛比托經本格拉鐵路連接內陸。非洲開發銀行於 2026 年指出，安哥拉至剛果民主共和國一段已恢復發展，接駁贊比亞銅礦帶則有待下一階段推進。",
+    "sources": [
+      {
+        "label": "非洲開發銀行洛比托走廊評估",
+        "url": "https://www.afdb.org/en/documents/multinational-lobito-integrated-economic-corridor-development-project-project-appraisal-report"
+      }
+    ]
+  },
+  "ASM": {
+    "title": "天然深水港與魚類加工",
+    "text": "美屬薩摩亞帕果帕果港水深且有山地遮擋。美國國家海洋及大氣管理局指出，這個天然港灣供船隻停泊，也支援港區的魚類加工，包括吞拿魚罐頭生產。",
+    "sources": [
+      {
+        "label": "美國國家海洋及大氣管理局帕果帕果港資料",
+        "url": "https://repository.library.noaa.gov/view/noaa/60741/noaa_60741_DS1.pdf#page=23"
+      }
+    ]
+  },
+  "AUS": {
+    "title": "皮爾巴拉礦床與出口",
+    "text": "澳洲的鐵礦資源集中在西澳洲皮爾巴拉。澳洲地球科學局記錄，這一帶亦是全國鐵礦石生產重心，開採帶動區內的出口運輸網絡。",
+    "sources": [
+      {
+        "label": "澳洲地球科學局礦產資源及勘探資料",
+        "url": "https://www.ga.gov.au/amer2025/significant-drill-results-precious-metals-and-other-commodities"
+      }
+    ]
+  },
+  "BDI": {
+    "title": "坦噶尼喀湖水運",
+    "text": "布隆迪位於非洲大湖地區，布瓊布拉港座落於坦噶尼喀湖畔。港口透過湖運連接同一湖岸的贊比亞、坦桑尼亞和剛果民主共和國港口，為內陸商貿提供水路。",
+    "sources": [
+      {
+        "label": "非洲開發銀行布瓊布拉港環境及社會評估",
+        "url": "https://www.afdb.org/en/documents/burundi-bujumbura-port-and-lake-tanganyika-transport-corridor-development-project-esia-summary"
+      }
+    ]
+  },
+  "BEN": {
+    "title": "幾內亞灣與過境貨運",
+    "text": "貝寧位於幾內亞灣沿岸，科托努港有公路北上通往尼日爾，也接駁沿岸的阿比讓至拉各斯走廊。世界銀行指出，這個位置令港口可為內陸鄰國處理過境貨物，陸路效率亦影響其吸引力。",
+    "sources": [
+      {
+        "label": "世界銀行貝寧經濟及交通走廊報告",
+        "url": "https://www.worldbank.org/en/news/press-release/2023/06/26/benin-can-boost-economic-transformation-by-modernizing-road-networks-and-economic-corridors"
+      }
+    ]
+  },
+  "BFA": {
+    "title": "內陸市場與沿海港口",
+    "text": "布基納法索位於西非內陸。世界銀行的走廊研究列出由首都瓦加杜古通往洛美、特馬和阿比讓等港口的路線，其中阿比讓線亦有貨運鐵路，海運貨物仍須跨越陸地邊境。",
+    "sources": [
+      {
+        "label": "世界銀行布基納法索交通走廊研究",
+        "url": "https://documents1.worldbank.org/curated/en/120971576492235825/pdf/Enhancing-Burkina-Faso-Regional-Connectivity-An-Economic-Corridor-Approach.pdf#page=11"
+      }
+    ]
+  },
+  "BWA": {
+    "title": "旱情與城鎮供水",
+    "text": "博茨瓦納位於南部非洲內陸，面對乾旱及供水波動。世界銀行記錄，供水項目在圖圖梅等地增設供水網絡，已為部分城鎮及鄉村提供較穩定的供水服務。",
+    "sources": [
+      {
+        "label": "世界銀行博茨瓦納概況及供水項目",
+        "url": "https://www.worldbank.org/ext/en/country/botswana"
+      }
+    ]
+  },
+  "CAF": {
+    "title": "內陸位置與跨境走廊",
+    "text": "中非共和國位於內陸，貨物由班吉沿公路通往喀麥隆港口。世界銀行於 2026 年估計，逾八成對外貿易經杜阿拉至班吉走廊，路況和沿線檢查站都影響運輸成本。",
+    "sources": [
+      {
+        "label": "世界銀行 2026 年杜阿拉至班吉走廊項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/06/12/world-bank-approves-us-1-12-billion-program-to-modernize-the-douala-bangui-economic-corridor"
+      }
+    ]
+  },
+  "CIV": {
+    "title": "南北環境與農業分布",
+    "text": "科特迪瓦南部森林帶較濕潤，北部有熱帶草原。世界銀行的農業投資計劃記錄，南部常見可可、咖啡和橡膠，北部農業則包括靠雨水灌溉的粟米、小米、棉花及流動放牧。",
+    "sources": [
+      {
+        "label": "世界銀行科特迪瓦氣候智慧農業計劃",
+        "url": "https://documents1.worldbank.org/curated/en/181591575308113164/pdf/Climate-Smart-Agriculture-Investment-Plan-for-Cote-d-Ivoire.pdf#page=24"
+      }
+    ]
+  },
+  "CMR": {
+    "title": "沿海港口與區域貨運",
+    "text": "喀麥隆的杜阿拉和克里比港位於幾內亞灣一側，並經陸路連接中非共和國及乍得。世界銀行將這個港路網絡列為喀麥隆服務中非區域過境貿易的重要基礎，沿線道路狀況亦影響貨運效率。",
+    "sources": [
+      {
+        "label": "世界銀行杜阿拉至班吉走廊項目評估",
+        "url": "https://documents1.worldbank.org/curated/en/099121925080017906/pdf/P513683-27204a51-ec4e-4f46-a75f-4278d962557a.pdf#page=4"
+      }
+    ]
+  },
+  "COD": {
+    "title": "剛果河與港口轉運",
+    "text": "剛果民主共和國的馬塔迪港位於剛果河下游，海運貨物在該港落貨後，可由公路和鐵路往金沙薩。世界銀行的運輸評估把這個轉運環節列為沿岸港口連接內陸市場的一部分。",
+    "sources": [
+      {
+        "label": "世界銀行剛果民主共和國運輸評估",
+        "url": "https://documents1.worldbank.org/curated/en/099027206242234922/pdf/IDU0e04324a0026800474a0b43c0d9dca0b42871.pdf#page=49"
+      }
+    ]
+  },
+  "COG": {
+    "title": "剛果盆地森林資產",
+    "text": "剛果共和國的森林屬於剛果盆地。世界銀行的森林生態系統帳目把這些森林的碳儲存與氣候調節列入自然資產，並透過歷年資料評估森林範圍及狀況，供土地和林業決策參考。",
+    "sources": [
+      {
+        "label": "世界銀行剛果共和國森林生態帳目",
+        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099101925093739515"
+      }
+    ]
+  },
+  "COM": {
+    "title": "離島補給與轉船",
+    "text": "科摩羅各島之間依靠船運轉送貨物。世界銀行 2024 年項目文件記錄，前往莫埃利島的部分進口貨須在莫羅尼或穆察穆杜港卸貨再轉船，港口設施狀況影響補給。",
+    "sources": [
+      {
+        "label": "世界銀行科摩羅島際交通第二期項目文件",
+        "url": "https://documents.worldbank.org/curated/en/099020724054028958/pdf/P17910915840c10f186e712272234321e5.pdf#page=6"
+      }
+    ]
+  },
+  "CPV": {
+    "title": "島際交通與旅遊分布",
+    "text": "佛得角由西非外海多個島嶼組成。世界銀行 2026 年報告指出，島際船運及航班成本和可靠性影響商戶運貨，亦增加其他島嶼參與薩爾島及博阿維斯塔島旅遊供應鏈的難度。",
+    "sources": [
+      {
+        "label": "世界銀行 2026 年佛得角島際交通報告",
+        "url": "https://www.worldbank.org/pt/country/caboverde/publication/cabo-verde-2026-economic-update-inter-island-connectivity-for-inclusive-growth"
+      }
+    ]
+  },
+  "DJI": {
+    "title": "紅海口岸與物流",
+    "text": "吉布提位於紅海通往亞丁灣的位置，港口經公路走廊接往埃塞俄比亞。世界銀行把這條路線列為內陸鄰國的主要出海通道之一，過境貨運亦支持吉布提的港口及物流活動。",
+    "sources": [
+      {
+        "label": "世界銀行吉布提區域經濟走廊文件",
+        "url": "https://documents1.worldbank.org/curated/en/850181641925218427/pdf/Djibouti-Regional-Economic-Corridor-Project.pdf#page=66"
+      }
+    ]
+  },
+  "DZA": {
+    "title": "內陸油氣與沿岸出口",
+    "text": "阿爾及利亞的油氣產地包括撒哈拉一帶的哈西邁薩烏德和哈西魯邁勒。美國能源資訊署指出，油氣由內陸產區經管道運往沿海處理，其中地中海方向的天然氣管道連接歐洲市場。",
+    "sources": [
+      {
+        "label": "美國能源資訊署阿爾及利亞能源分析",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Algeria/"
+      }
+    ]
+  },
+  "EGY": {
+    "title": "尼羅河灌溉與農地",
+    "text": "埃及大部分土地屬乾旱環境，農地集中於尼羅河谷及三角洲一帶。聯合國糧農組織指出，尼羅河提供當地大部分灌溉用水，供水及分配影響這些農地的耕作。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織埃及水資源概況",
+        "url": "https://www.fao.org/in-action/water-scarcity-initiative-nena/countries/egy/en"
+      }
+    ]
+  },
+  "ERI": {
+    "title": "季節降雨與糧食生產",
+    "text": "厄立特里亞西部加什巴爾卡是主要作物產區。聯合國糧農組織的 2026 年作物監測顯示，雨量不足影響當區植被狀況，糧食收成因而有下跌風險。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織厄立特里亞作物監測",
+        "url": "https://www.fao.org/giews/countrybrief/country.jsp?code=ERI&lang=en"
+      }
+    ]
+  },
+  "ETH": {
+    "title": "內陸貨運與乾港",
+    "text": "埃塞俄比亞的海運貨物經吉布提港，再以陸路送往內陸。世界銀行 2026 年報道指出，莫焦乾港是這條路線的主要入口，港口作業及跨境通道效率亦影響貨物到達企業的時間。",
+    "sources": [
+      {
+        "label": "世界銀行埃塞俄比亞莫焦乾港項目",
+        "url": "https://www.worldbank.org/en/news/feature/2026/05/28/building-ethiopia-s-logistics-future-from-bottlenecks-to-flow"
+      }
+    ]
+  },
+  "FJI": {
+    "title": "主島渡河與道路連接",
+    "text": "斐濟群島的主島維提島有多處跨河道路。亞洲開發銀行於 2024 年批准更換四座主要橋樑，項目旨在維持出行和貨運路線，並減低洪水等災害造成中斷的風險。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行斐濟主要橋樑韌性項目",
+        "url": "https://www.adb.org/news/adb-approves-199-5-million-project-improve-domestic-connectivity-fiji"
+      }
+    ]
+  },
+  "FSM": {
+    "title": "四州島群與海運服務",
+    "text": "密克羅尼西亞聯邦的楚克、科斯雷、波納佩及雅浦四州分布於海域廣闊的各島群。世界銀行的海運項目評估指出，貨物和居民在群島之間往來依靠航運，改善各州港口是提升服務連接的一環。",
+    "sources": [
+      {
+        "label": "世界銀行密克羅尼西亞聯邦海運項目評估",
+        "url": "https://documents1.worldbank.org/curated/en/527911552978895626/pdf/FSMIP-ESMF-and-ESMP.pdf#page=24"
+      }
+    ]
+  },
+  "GAB": {
+    "title": "熱帶森林與木材加工",
+    "text": "加蓬屬剛果盆地森林區。世界銀行 2024 年報告指出，加蓬的原木出口限制及加工園區政策引導部分產業由出口原木轉向本地加工，森林資源的收益亦受管理方式影響。",
+    "sources": [
+      {
+        "label": "世界銀行加蓬 2024 年森林經濟報告",
+        "url": "https://www.worldbank.org/en/country/gabon/publication/gabon-economic-update-2024-designing-fiscal-policies-for-sustainable-forestry"
+      }
+    ]
+  },
+  "GHA": {
+    "title": "狹窄海岸與防護工程",
+    "text": "加納凱塔位於沃爾特河口與潟湖之間的狹長海岸。世界銀行記錄，海岸侵蝕危及當地住宅及社區，防波堤等工程用於保護這段沿海定居地。",
+    "sources": [
+      {
+        "label": "世界銀行加納凱塔海岸侵蝕案例",
+        "url": "https://documents1.worldbank.org/curated/en/541981527661149414/pdf/CS-Ghana-Fighting-Coastal-Erosion-in-Keta-Area.pdf#page=2"
+      }
+    ]
+  },
+  "GIN": {
+    "title": "高原礦藏與出海鐵路",
+    "text": "幾內亞博凱一帶的高原蘊藏鋁土礦。國際金融公司項目文件記載，桑加雷迪礦區的礦石由重載鐵路運到卡姆薩爾加工設施及港口，鐵路把內陸礦場接上出口航線。",
+    "sources": [
+      {
+        "label": "國際金融公司幾內亞 CBG 項目評估",
+        "url": "https://disclosures.ifc.org/project-detail/ESRS/34203/cbg-expansion"
+      },
+      {
+        "label": "國際金融公司博凱鋁土礦礦床資料",
+        "url": "https://disclosures.ifc.org/project-detail/ESRS/24374/guinea-alumina-corporation"
+      }
+    ]
+  },
+  "GMB": {
+    "title": "河谷平原與農業",
+    "text": "岡比亞的國土沿岡比亞河向內陸延伸。世界銀行指出，河流形成肥沃平原並維繫濕地等生態系統，為當地農業及其他依靠自然資源的活動提供條件。",
+    "sources": [
+      {
+        "label": "世界銀行岡比亞地理及經濟概況",
+        "url": "https://www.worldbank.org/ext/en/country/gambia"
+      }
+    ]
+  },
+  "GNB": {
+    "title": "潮汐濕地與稻作",
+    "text": "幾內亞比紹部分農戶在潮汐紅樹林濕地種稻。聯合國糧農組織指出，這類耕地要處理土壤酸度及鹽度，水土管理影響稻作。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織幾內亞比紹稻作資料",
+        "url": "https://www.fao.org/4/y4347e/y4347e0u.htm"
+      }
+    ]
+  },
+  "GNQ": {
+    "title": "近海天然氣與島上加工",
+    "text": "赤道幾內亞的阿爾巴和阿倫天然氣田位於近海。液化天然氣項目營運方列出，這些氣田為本地液化設施供氣，經加工的液化天然氣可由船運出口。",
+    "sources": [
+      {
+        "label": "赤道幾內亞液化天然氣項目資料",
+        "url": "https://globallng.conocophillips.com/equatorial-guinealng/"
+      }
+    ]
+  },
+  "GUM": {
+    "title": "阿普拉港與島嶼補給",
+    "text": "關島位於西太平洋，阿普拉港是島上的主要海運貨物設施。關島規劃部門的 2050 規劃草案指出，港口作業關係到食品、燃料和建築物料的供應，沿岸水浸會威脅部分關鍵設施。",
+    "sources": [
+      {
+        "label": "關島規劃部門 2050 可持續發展規劃草案",
+        "url": "https://bsp.guam.gov/wp-bsp-content/uploads/2026/01/Guahan-2050-Sustainability-Plan-Public-Draft-12-2025.pdf#page=129"
+      }
+    ]
+  },
+  "KEN": {
+    "title": "乾旱區與流動放牧",
+    "text": "肯尼亞有廣闊的乾旱和半乾旱地帶。世界銀行的項目評估記錄，乾旱郡份耕地有限，牧民和牲畜常隨可得牧草與水源移動，放牧是這些地區的重要生計。",
+    "sources": [
+      {
+        "label": "世界銀行肯尼亞乾旱地帶畜牧項目評估",
+        "url": "https://documents1.worldbank.org/curated/en/099715107272221128/pdf/P1765170ec9fdf03309b9f06f152c98da38.pdf#page=28"
+      }
+    ]
+  },
+  "KIR": {
+    "title": "分散環礁與外島運輸",
+    "text": "基里巴斯的居民分布在相距甚遠的低窪島嶼和環礁。亞洲開發銀行指出，海運對外島的物資及人員往來尤其重要，部分外島碼頭和入港水道的條件影響運輸安全及服務。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行基里巴斯外島交通評估",
+        "url": "https://www.adb.org/sites/default/files/linked-documents/53043-001-ssa.pdf#page=1"
+      }
+    ]
+  },
+  "LBR": {
+    "title": "季節降雨與雨養稻作",
+    "text": "利比里亞有明顯的季節降雨變化，部分農戶以降雨供水種稻。世界銀行的 2024 年氣候與發展報告按氣候情景估算，天氣變化可能令這類稻田的產量下降。",
+    "sources": [
+      {
+        "label": "世界銀行利比里亞氣候歷史資料",
+        "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/country-profiles/16806-WB_Liberia%20Country%20Profile-WEB.pdf#page=11"
+      },
+      {
+        "label": "世界銀行利比里亞 2024 年氣候與發展報告",
+        "url": "https://www.worldbank.org/en/news/press-release/2024/03/25/new-world-bank-group-report-says-liberia-needs-to-prioritize-essential-climate-actions-to-promote-growth-and-development"
+      }
+    ]
+  },
+  "LBY": {
+    "title": "沙漠地下水與沿岸用水",
+    "text": "利比亞的南部沙漠地表淡水有限。大人工河工程以管道把部分地下水輸往北部，為較集中人口和農業活動的沿岸地區供水，水源包括難以補充的古地下水。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織利比亞水資源及灌溉",
+        "url": "https://www.fao.org/4/V8260B/V8260B11.htm"
+      }
+    ]
+  },
+  "LSO": {
+    "title": "高地水源與跨境供水",
+    "text": "萊索托高地的水源經水壩和隧道輸往南非豪登一帶。萊索托高地發展局亦記錄，項目第一期已設水力發電設施，水源同時支援跨境供水及本地發電。",
+    "sources": [
+      {
+        "label": "萊索托高地發展局供水及發電項目",
+        "url": "https://www.lhda.org.ls/projectphases/phasei"
+      }
+    ]
+  },
+  "MAR": {
+    "title": "降雨波動與灌溉",
+    "text": "摩洛哥的降雨及供水量有明顯波動。世界銀行記錄，降雨減少令農民較依賴地下水，灌溉項目改善用水量度和分配，以應對淡水不足。",
+    "sources": [
+      {
+        "label": "世界銀行摩洛哥氣候韌性灌溉項目",
+        "url": "https://www.worldbank.org/en/news/feature/2024/06/17/promoting-climate-resilient-irrigation-in-morocco"
+      }
+    ]
+  },
+  "MDG": {
+    "title": "高地稻區與公路市場",
+    "text": "馬達加斯加阿洛特拉一帶是稻米產區。世界銀行記錄，通往該區的 44 號國道雨季曾難以通行，修路改善農產品外運及居民出行。",
+    "sources": [
+      {
+        "label": "世界銀行馬達加斯加道路項目",
+        "url": "https://www.worldbank.org/en/results/2023/02/10/how-are-roads-changing-lives-in-madagascar"
+      }
+    ]
+  },
+  "MHL": {
+    "title": "低窪環礁與海岸基建",
+    "text": "馬紹爾群島由低窪島嶼和珊瑚環礁組成。世界銀行記錄，沿岸水浸和侵蝕會威脅首都馬朱羅的基建及生計，2026 年獲批的城市韌性項目包括支援沿岸防護。",
+    "sources": [
+      {
+        "label": "聯合國開發計劃署馬紹爾群島環礁項目",
+        "url": "https://www.undp.org/rmi-ridge-reef-project/our-project"
+      },
+      {
+        "label": "世界銀行馬紹爾群島 2026 年城市韌性項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/04/08/new-world-bank-support-to-strengthen-disaster-resilience-and-protect-jobs-in-the-marshall-islands"
+      }
+    ]
+  },
+  "MLI": {
+    "title": "內陸首都與達喀爾通道",
+    "text": "馬里位於西非內陸。世界銀行的運輸研究列出兩條由巴馬科方向越境並在塞內加爾匯合的公路，供貨物通往達喀爾港，公路及口岸安排都影響內陸商戶的出海路線。",
+    "sources": [
+      {
+        "label": "世界銀行達喀爾至巴馬科走廊研究",
+        "url": "https://documents1.worldbank.org/curated/en/099004108052210410/pdf/IDU03e008c4a0fb380499e0b2f1043f07c329859.pdf#page=71"
+      }
+    ]
+  },
+  "MNP": {
+    "title": "島際機場與海港",
+    "text": "北馬里亞納群島的居民分居塞班、天寧及羅塔等島嶼。當地港務局在這些島上管理機場及海港，分布在多島的運輸設施支援居民出行、貨運及旅遊。",
+    "sources": [
+      {
+        "label": "北馬里亞納群島港務局設施概況",
+        "url": "https://www.cnmiports.com/cpa-information/about-cpa/cpa-overview"
+      }
+    ]
+  },
+  "MOZ": {
+    "title": "印度洋港口與內陸鐵路",
+    "text": "莫桑比克東岸的納卡拉港面向印度洋。非洲開發銀行的項目文件記載，鐵路由西部莫阿蒂澤礦區經馬拉維通往納卡拉，為內陸礦產接駁海運。",
+    "sources": [
+      {
+        "label": "非洲開發銀行納卡拉鐵路及港口項目",
+        "url": "https://www.afdb.org/fileadmin/uploads/afdb/Documents/Project-and-Operations/Project_Brief_Nacala_Rail___Port__Project__Multinational_2015.pdf#page=2"
+      }
+    ]
+  },
+  "MRT": {
+    "title": "沿岸湧升流與漁場",
+    "text": "毛里塔尼亞沿岸受湧升流影響，較深層的冷水把養分帶到表面。毛里塔尼亞漁業策略將這個海洋過程列為當地漁業資源的重要自然條件。",
+    "sources": [
+      {
+        "label": "毛里塔尼亞漁業策略（聯合國 FAO 文件庫）",
+        "url": "https://faolex.fao.org/docs/pdf/Mau147204.pdf#page=4"
+      }
+    ]
+  },
+  "MUS": {
+    "title": "沿岸生計與供水壓力",
+    "text": "毛里求斯有居民和旅遊活動集中於沿岸。世界銀行的氣候與發展報告指出，水浸及氣旋會威脅沿海基建以及旅遊和漁業，淡水不足亦令旅遊、農業和住戶的用水需求相互競爭。",
+    "sources": [
+      {
+        "label": "世界銀行毛里求斯氣候與發展報告",
+        "url": "https://www.worldbank.org/en/country/mauritius/publication/mauritius-country-climate-and-development-report-ccdr"
+      }
+    ]
+  },
+  "MWI": {
+    "title": "湖泊河流與水力發電",
+    "text": "馬拉維湖經希雷河向南排水。利翁德的卡穆祖攔河壩調節湖泊和下游的水流，世界銀行指出，下游水力發電及灌溉都受流量影響。",
+    "sources": [
+      {
+        "label": "世界銀行馬拉維湖及希雷河調節資料",
+        "url": "https://documents1.worldbank.org/curated/en/099082624115013692/pdf/P165704159767900819cd91048bed7ceb86.pdf#page=11"
+      }
+    ]
+  },
+  "NAM": {
+    "title": "大西洋港口與內陸貨運",
+    "text": "納米比亞的沃爾維斯灣港位於大西洋岸中段。納米比亞港口管理局指出，港口連接區域陸路走廊，可為包括博茨瓦納和贊比亞在內的內陸市場處理轉運。",
+    "sources": [
+      {
+        "label": "納米比亞港口管理局沃爾維斯灣港資料",
+        "url": "https://www.namport.com.na/ports/39/"
+      }
+    ]
+  },
+  "NCL": {
+    "title": "風化岩層與鎳業",
+    "text": "新喀里多尼亞有因岩石風化而形成的鎳和鈷礦床。當地礦業部門記錄，不同礦石的成分和分布影響可用的加工方式，礦產支援採礦與冶煉。",
+    "sources": [
+      {
+        "label": "新喀里多尼亞政府鎳礦及加工資料",
+        "url": "https://dimenc.gouv.nc/mines-et-carrieres/secteur-minier/le-nickel-en-nouvelle-caledonie"
+      }
+    ]
+  },
+  "NER": {
+    "title": "河谷水源與農地",
+    "text": "尼日爾的雨量有限且變化大。聯合國糧農組織指出，尼日爾河及支流為灌溉提供地表水，河谷有種植糧食和園藝作物的條件，水資源管理影響收成。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織尼日爾氣候及水資源",
+        "url": "https://www.fao.org/in-action/building-forward-better/countries/niger/en"
+      }
+    ]
+  },
+  "NGA": {
+    "title": "三角洲油氣產業",
+    "text": "尼日利亞南部的尼日爾河三角洲及其外海是主要油氣產地。美國能源資訊署的分析把當地產區與全國石油及天然氣生產相連，並記錄運輸及設施狀況會影響供應。",
+    "sources": [
+      {
+        "label": "美國能源資訊署尼日利亞能源分析",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Nigeria/nigeria.pdf#page=2"
+      }
+    ]
+  },
+  "NRU": {
+    "title": "磷礦開採與高地用地",
+    "text": "瑙魯內陸高地曾大規模開採磷酸鹽，留下石灰岩尖峰及受擾動的土地。瑙魯政府的氣候承諾文件指出，這些地貌增加高地再利用的難度，發展前須考慮土地復修。",
+    "sources": [
+      {
+        "label": "瑙魯政府更新版國家自主貢獻文件",
+        "url": "https://lpr.adb.org/sites/default/files/resource/662/nauru-updated-nationally-determined-contribution.pdf.pdf#page=16"
+      }
+    ]
+  },
+  "NZL": {
+    "title": "南島河湖與水力發電",
+    "text": "新西蘭南島的特卡波盆地和懷塔基河有相連的湖泊及河道。新西蘭政府的地理資料記錄，水力發電設施利用水庫、引水渠和河流發電，該流域是全國水力儲能的重要一部分。",
+    "sources": [
+      {
+        "label": "新西蘭文化及遺產部懷塔基水電資料",
+        "url": "https://teara.govt.nz/en/interactive/22468/waitaki-power-stations"
+      }
+    ]
+  },
+  "PLW": {
+    "title": "石灰岩群島與海洋旅遊",
+    "text": "帕勞洛克群島的石灰岩小島散布於由堡礁保護的潟湖。當地政府把珊瑚礁和島嶼列為旅遊資源，旅遊發展亦須考慮保育這些海陸環境。",
+    "sources": [
+      {
+        "label": "帕勞政府旅遊統計與發展方針",
+        "url": "https://www.palaugov.pw/executive-branch/ministries/finance/budgetandplanning/immigration-tourism-statistics/"
+      },
+      {
+        "label": "聯合國教科文組織洛克群島南部潟湖資料",
+        "url": "https://whc.unesco.org/en/list/1386/"
+      }
+    ]
+  },
+  "PNG": {
+    "title": "山區道路與農貨運輸",
+    "text": "巴布亞新幾內亞高地有多個內陸省份，主要公路把這些農區連往東岸萊城港。亞洲開發銀行記錄，大雨及山泥傾瀉令公路容易受損，路況會影響農貨送抵市場的時間和成本。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行巴布亞新幾內亞高地公路項目",
+        "url": "https://www.adb.org/multimedia/partnership-report2025/our-stories/building-bridges-to-the-highlands/"
+      }
+    ]
+  },
+  "PYF": {
+    "title": "群島分布與運輸樞紐",
+    "text": "法屬波利尼西亞的島嶼分散在南太平洋。當地政府資料指出，大溪地的機場和港口連接境外航線，區內其他群島則透過內部海空網絡與大溪地接駁，支持居民出行、旅遊和補給。",
+    "sources": [
+      {
+        "label": "法屬波利尼西亞政府地區概況",
+        "url": "https://www.service-public.pf/ade/en/french-polynesia-a-brief-overview/"
+      }
+    ]
+  },
+  "RWA": {
+    "title": "山丘耕作與水土保持",
+    "text": "盧旺達多山丘，農地包括斜坡。其生態系統帳目指出，土壤流失威脅農地生產，梯田等措施可減少雨水把表土沖走。",
+    "sources": [
+      {
+        "label": "盧旺達生態系統自然資產帳目",
+        "url": "https://documents1.worldbank.org/curated/en/832111581305068419/pdf/Rwanda-Natural-Capital-Accounts-Ecosystems.pdf#page=8"
+      }
+    ]
+  },
+  "SDN": {
+    "title": "青尼羅河與灌溉平原",
+    "text": "蘇丹傑濟拉一帶地勢平緩。世界銀行的灌溉分析指出，微斜的平原地形讓一部分青尼羅河水可借重力流入水渠及排水，為大範圍農地供水。",
+    "sources": [
+      {
+        "label": "世界銀行蘇丹傑濟拉平原灌溉研究",
+        "url": "https://documents1.worldbank.org/curated/en/539061468304195366/pdf/698730ESW0P0880emeReportSalmanBank2.pdf#page=6"
+      }
+    ]
+  },
+  "SEN": {
+    "title": "北部河谷與稻作",
+    "text": "塞內加爾北部的塞內加爾河谷是稻作區。聯合國糧農組織記錄，河谷部分稻田以灌溉供水，水渠及灌溉設施維護影響當區生產。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織塞內加爾稻作概況",
+        "url": "https://www.fao.org/4/y4347e/y4347e1k.htm"
+      }
+    ]
+  },
+  "SLB": {
+    "title": "分散島嶼與碼頭通達",
+    "text": "所羅門群島的居民和市場分布於眾多島嶼。亞洲開發銀行的交通項目結合碼頭改善和道路整修，為島嶼之間的人員及貨物往來提供接駁。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行所羅門群島陸路與海路項目",
+        "url": "https://www.adb.org/news/features/no-more-capsized-boats-adb-funded-project-upgrades-key-transport-links-solomon"
+      }
+    ]
+  },
+  "SLE": {
+    "title": "山海夾峙與城市擴展",
+    "text": "塞拉利昂首都弗里敦位於海岸半島，山地限制連片平地的範圍。世界銀行的城市研究發現，沿岸和陡坡上的擴建增加部分居民及設施遇到水浸和山泥傾瀉的風險。",
+    "sources": [
+      {
+        "label": "世界銀行弗里敦城市發展研究",
+        "url": "https://documents1.worldbank.org/curated/en/994221549486063300/pdf/127039-REVISED-PUBLIC2-14-19-Freetown-Report-Final-web2.pdf#page=27"
+      }
+    ]
+  },
+  "SOM": {
+    "title": "海岸漁獲與地方生計",
+    "text": "索馬里沿非洲之角有長海岸，沿岸社區可利用海洋漁場。聯合國糧農組織記錄，巴里區的哈博漁港改善漁獲處理，協助沿岸漁民把魚類供應給當地市場及學校膳食計劃。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織索馬里漁業及學校供應案例",
+        "url": "https://www.fao.org/somalia/news/details/from-somalia%27s-ocean-to-school-meals/en"
+      }
+    ]
+  },
+  "SSD": {
+    "title": "內陸油田與跨境出口",
+    "text": "南蘇丹位於內陸。世界銀行的公共財政報告指出，原油出口依靠穿過蘇丹的管道及紅海沿岸的蘇丹港，跨境管道運作直接影響油款收入。",
+    "sources": [
+      {
+        "label": "世界銀行南蘇丹公共財政報告",
+        "url": "https://documents1.worldbank.org/curated/en/099012926150542760/pdf/P500556-5b919a16-66fd-4467-b2c6-d9702bea7f7c.pdf#page=40"
+      }
+    ]
+  },
+  "STP": {
+    "title": "離岸群島與貿易成本",
+    "text": "聖多美和普林西比位於幾內亞灣。世界銀行指出，島嶼離主要市場較遠，貨物貿易成本較高，亦增加本地企業擴展市場的難度。",
+    "sources": [
+      {
+        "label": "世界銀行聖多美和普林西比概況",
+        "url": "https://www.worldbank.org/ext/en/country/saotome"
+      }
+    ]
+  },
+  "SWZ": {
+    "title": "內陸商貿與馬普托港",
+    "text": "斯威士蘭夾在南非及莫桑比克之間。世界銀行的貿易走廊資料列出，北部可經馬普托走廊及其公路、鐵路、口岸服務連往莫桑比克的海港。",
+    "sources": [
+      {
+        "label": "世界銀行貿易交通走廊指南",
+        "url": "https://documents1.worldbank.org/curated/en/719971468325781473/pdf/Trade-and-transport-corridor-management-toolkit.pdf#page=44"
+      }
+    ]
+  },
+  "SYC": {
+    "title": "島嶼距離與市場規模",
+    "text": "塞舌爾由印度洋島嶼組成，與主要海外市場有距離。世界銀行 2026 年分析指出，海運和物流成本影響供應，小型本地市場也限制企業擴張，旅遊及漁業仍是經濟的重要部分。",
+    "sources": [
+      {
+        "label": "世界銀行塞舌爾 2026 年生產力研究",
+        "url": "https://www.worldbank.org/en/brief/2026/09/17/modernize-utilize-digitalize-how-to-raise-productivity-to-deliver-growth-good-jobs"
+      }
+    ]
+  },
+  "TCD": {
+    "title": "海運入口與公鐵接駁",
+    "text": "內陸的乍得經喀麥隆杜阿拉港進出海運。世界銀行的路線評估記錄，部分貨物在喀麥隆恩岡代雷由鐵路轉公路，再向乍得運送，跨境路況和轉運安排影響貨運時間。",
+    "sources": [
+      {
+        "label": "世界銀行喀麥隆至乍得走廊評估",
+        "url": "https://documents1.worldbank.org/curated/en/622511645205438059/pdf/Western-Africa-Cameroon-Chad-Transport-Corridor-Project.pdf#page=19"
+      }
+    ]
+  },
+  "TGO": {
+    "title": "沿岸港口與薩赫勒市場",
+    "text": "多哥的洛美港位於西非沿岸，陸路走廊向北通往布基納法索首都瓦加杜古。世界銀行的區域項目把這條走廊列為沿海港口接駁薩赫勒市場的路線，並把道路及跨境程序列為改善重點。",
+    "sources": [
+      {
+        "label": "世界銀行洛美至瓦加杜古及尼亞美走廊項目",
+        "url": "https://www.worldbank.org/en/news/press-release/2021/07/15/a-new-us-470-million-project-to-advance-regional-connectivity-and-economic-opportunities-in-burkina-faso-niger-and-togo"
+      }
+    ]
+  },
+  "TON": {
+    "title": "外島距離與船班差異",
+    "text": "湯加的主要港口努庫阿洛法位於湯加塔布島。世界銀行整理的 2017 年資料顯示，部分外島有定期船班，最北端島群的服務則較有限，影響居民出行及貨物補給安排。",
+    "sources": [
+      {
+        "label": "世界銀行太平洋外島交通研究（2017 年資料）",
+        "url": "https://documents1.worldbank.org/curated/en/393371617257505753/pdf/Part-4-Spatial-Development-Policy-Options.pdf#page=77"
+      }
+    ]
+  },
+  "TUN": {
+    "title": "沿海及內陸發展差異",
+    "text": "突尼斯沿海有斯法克斯等經濟中心。世界銀行的區域分析記錄，經濟活動和私人投資較集中在沿岸，內陸部分地區有較少就業機會，改善道路連接是擴闊市場和服務可達性的措施之一。",
+    "sources": [
+      {
+        "label": "世界銀行突尼斯區域交通項目評估",
+        "url": "https://documents1.worldbank.org/curated/en/099022624170515460/pdf/BOSIB-e5fe922b-8586-4920-b11a-f82d10ba5e6f.pdf#page=14"
+      }
+    ]
+  },
+  "TUV": {
+    "title": "低窪島嶼與海岸適應",
+    "text": "圖瓦盧居民住在低窪島嶼，漲潮及風暴帶來的海浪可淹浸居住區和基建。聯合國開發計劃署的海岸適應項目在部分島嶼採用防護措施，並以地形測量協助評估風險。",
+    "sources": [
+      {
+        "label": "聯合國開發計劃署圖瓦盧海岸適應項目",
+        "url": "https://www.undp.org/pacific/tcap/tcap"
+      },
+      {
+        "label": "聯合國開發計劃署圖瓦盧地形測量項目",
+        "url": "https://www.undp.org/pacific/press-releases/advanced-topographic-and-bathymetric-survey-support-tuvalus-adaptation-efforts"
+      }
+    ]
+  },
+  "TZA": {
+    "title": "印度洋港口與區域商貿",
+    "text": "坦桑尼亞首要港口達累斯薩拉姆面向印度洋。世界銀行的港口研究指出，港口同時服務本國貨運，以及通往贊比亞、盧旺達、布隆迪等內陸市場的過境貨物。",
+    "sources": [
+      {
+        "label": "世界銀行達累斯薩拉姆港研究",
+        "url": "https://www.worldbank.org/en/country/tanzania/publication/opening-the-gates-how-the-port-of-dar-es-salaam-can-transform-tanzania-backup"
+      }
+    ]
+  },
+  "UGA": {
+    "title": "維多利亞湖與漁業就業",
+    "text": "烏干達位於維多利亞湖沿岸。聯合國糧農組織指出，維多利亞湖是烏干達最重要的內陸漁業水域，漁獲為捕撈、處理及銷售等工作提供生計。",
+    "sources": [
+      {
+        "label": "聯合國糧農組織烏干達小規模漁業概況",
+        "url": "https://ssflex.fao.org/?q=UGA"
+      }
+    ]
+  },
+  "VUT": {
+    "title": "島際航運與偏遠社區",
+    "text": "瓦努阿圖的社區分布在多個島嶼，外島靠客貨船接駁較大的市鎮。亞洲開發銀行的島際航運項目針對偏遠航線與碼頭，地區隔離和風災都會影響運輸服務。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行瓦努阿圖島際航運項目",
+        "url": "https://www.adb.org/multimedia/partnership-report2024/story-archives/bridging-island-communities/"
+      }
+    ]
+  },
+  "WSM": {
+    "title": "沿岸道路與風暴潮",
+    "text": "薩摩亞的社區多用沿海道路和橫跨島嶼的公路出行。亞洲開發銀行記錄，部分沿海路段容易受海浪、風暴潮及水浸影響，災害可中斷社區往來。",
+    "sources": [
+      {
+        "label": "亞洲開發銀行太平洋交通更新（薩摩亞）",
+        "url": "https://www.adb.org/sites/default/files/institutional-document/800836/pacific-transport-update-2022.pdf#page=35"
+      }
+    ]
+  },
+  "ZAF": {
+    "title": "礦床分布與採礦就業",
+    "text": "南非布殊維爾德一帶的岩體蘊藏鉑族金屬及鉻礦，為當地採礦和加工提供原料。美國地質調查局的 2024 年資料顯示，鉑族金屬開採是全國礦業就業的最大分項。",
+    "sources": [
+      {
+        "label": "南非政府布殊維爾德礦產說明",
+        "url": "https://www.gov.za/news/media-statements/mineral-resources-and-energy-clarifies-position-ongoing-dispute-between"
+      },
+      {
+        "label": "美國地質調查局南非礦業概況",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/south-africa"
+      }
+    ]
+  },
+  "ZMB": {
+    "title": "銅礦帶與輸送走廊",
+    "text": "贊比亞的銅鈷礦床集中在銅帶省和西北省。世界銀行列出礦區的交通走廊及跨境設備供應，運輸安排影響內陸礦產如何接駁加工及出口市場。",
+    "sources": [
+      {
+        "label": "世界銀行贊比亞礦業與物流分析",
+        "url": "https://documents1.worldbank.org/curated/en/099933510302510360/pdf/IDU-19e8c1c2-1928-4952-98e2-86e648417664.pdf#page=65"
+      }
+    ]
+  },
+  "ZWE": {
+    "title": "區域陸路與港口通達",
+    "text": "津巴布韋位於南部非洲內陸。世界銀行的區域研究記錄，南北走廊經津巴布韋連接贊比亞和南非，讓貨物可走陸路通往德班港，並連接沿線市場。",
+    "sources": [
+      {
+        "label": "世界銀行津巴布韋區域貿易走廊分析",
+        "url": "https://documents1.worldbank.org/curated/en/099535106262237088/pdf/P17506701de6f505e0b92c0bc9a2217fad9.pdf#page=52"
+      }
+    ]
+  }
+}

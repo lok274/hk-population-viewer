@@ -1,4 +1,4 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js';
+import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261202-geography';
 
 const economyByCode = new Map(worldEconomyCatalog.economies.map(economy => [economy.code, economy]));
 const continentNames = {
