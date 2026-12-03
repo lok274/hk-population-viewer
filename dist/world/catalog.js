@@ -1,11 +1,12 @@
-import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261203-development';
+import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261203-resource-data';
 
 export const {economies, aggregates, indicators, dataCheckedAt} = worldEconomyCatalog;
 
 export const indicatorTopics = [
   ['population', '人口'], ['economy', '經濟'], ['prices', '物價'], ['labour', '就業'],
   ['living', '民生'], ['education', '教育'], ['health', '健康'], ['fiscal', '公共財政'],
-  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源'], ['geography', '地理']
+  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源'],
+  ['resources', '自然資源'], ['geography', '地理']
 ];
 
 const economyByCode = new Map(economies.map(economy => [economy.code, economy]));

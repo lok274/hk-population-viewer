@@ -3,7 +3,7 @@ const sdgTopics = new Set(['labour', 'living', 'education', 'health', 'environme
 
 export async function loadWorldTopic(topic) {
   if (!snapshotCache.has(topic)) {
-    const pending = import('../world-economy-data/' + topic + '.js?v=20261203-development')
+    const pending = import('../world-economy-data/' + topic + '.js?v=20261203-resource-data')
       .then(module => {
         const snapshot = module.worldEconomyTopics;
         if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid topic snapshot: ' + topic);
@@ -18,13 +18,16 @@ export async function loadWorldTopic(topic) {
   return snapshotCache.get(topic);
 }
 
-export async function loadChapterSources(topic) {
+function defaultBundles(topic) {
   const bundles = topic === 'governance' ? [['development-wgi-governance', 'WGI']] : [[topic, 'WDI']];
   if (sdgTopics.has(topic)) bundles.push(['development-sdg-' + topic, '聯合國 SDG']);
+  return bundles;
+}
 
-  const results = await Promise.allSettled(bundles.map(async ([bundle]) => {
+export async function loadChapterSources({id: topic, bundles = defaultBundles(topic)}) {
+  const results = await Promise.allSettled(bundles.map(async ([bundle, , filter]) => {
     const snapshot = await loadWorldTopic(bundle);
-    const series = Object.values(snapshot.series).filter(item => item.topic === topic);
+    const series = Object.values(snapshot.series).filter(filter ?? (item => item.topic === topic));
     if (!series.length) throw new Error('Topic has no series: ' + topic);
     if (topic === 'geography') {
       const population = loadWorldTopic('population').then(data => data.series['pop-urban']);

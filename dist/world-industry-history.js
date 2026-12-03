@@ -1,4 +1,4 @@
-import {createLineChart} from './world-economy-ui.js?v=20261202-geography';
+import {createLineChart} from './world/line-chart.js?v=20261203-resource-data';
 
 function renderChart(card) {
   const plot = card.querySelector('[data-world-trend-plot]');

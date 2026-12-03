@@ -1,8 +1,12 @@
-import {continentName, indicatorTopics} from './catalog.js?v=20261203-modules';
-import {loadChapterSources} from './snapshots.js?v=20261203-modules';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-modules';
+import {continentName, indicatorTopics} from './catalog.js?v=20261203-resource-data';
+import {loadChapterSources} from './snapshots.js?v=20261203-resource-data';
+import {resourceChapter} from './resource-sections.js?v=20261203-resource-data';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-resource-data';
 
-const chapterTopics = [...indicatorTopics.filter(([topic]) => topic !== 'geography'), ['governance', '治理']];
+const chapterTopics = indicatorTopics
+  .filter(([id]) => id !== 'geography')
+  .map(([id, label]) => id === resourceChapter.id ? resourceChapter : {id, label});
+chapterTopics.push({id: 'governance', label: '治理'});
 
 function governanceIntro(hasEvents) {
   const intro = document.createElement('p');
@@ -23,7 +27,8 @@ export function mountEconomyChapters(root, economy) {
   const snapshotDate = root.querySelector('#snapshot-date');
   const geography = root.querySelector('#geography-indicators');
 
-  async function renderChapter(topic, label, details, panel) {
+  async function renderChapter(chapter, details, panel) {
+    const {id: topic, label, groupMissing, description} = chapter;
     if (details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
     details.dataset.loading = 'true';
     panel.textContent = '正在載入 ' + label + ' 指標…';
@@ -31,6 +36,8 @@ export function mountEconomyChapters(root, economy) {
     const grid = document.createElement('div');
     grid.className = 'state-grid';
     const messages = [];
+    const withoutValue = document.createElement('div');
+    withoutValue.className = 'state-grid';
 
     function reportFailure(text, error) {
       const notice = document.createElement('p');
@@ -41,7 +48,7 @@ export function mountEconomyChapters(root, economy) {
       console.error(error);
     }
 
-    for (const result of await loadChapterSources(topic)) {
+    for (const result of await loadChapterSources(chapter)) {
       const {provider} = result;
       if (result.status === 'rejected') {
         reportFailure(provider + ' 部分指標暫時未能載入。', result.reason);
@@ -50,7 +57,9 @@ export function mountEconomyChapters(root, economy) {
       const {series, databaseUpdatedAt} = result.value;
       for (const item of series) {
         try {
-          grid.append(createSeriesCard(item, economy.code, provider));
+          const hasValue = !groupMissing || item.data?.[economy.code]?.some(row => row[1] !== null);
+          const target = hasValue ? grid : withoutValue;
+          target.append(createSeriesCard(item, economy.code, provider));
         } catch (error) {
           reportFailure(item.label + '暫時未能載入。', error);
         }
@@ -60,35 +69,63 @@ export function mountEconomyChapters(root, economy) {
       }
     }
     panel.replaceChildren(...messages, grid);
+    if (withoutValue.childElementCount) {
+      const disclosure = document.createElement('details');
+      disclosure.className = 'world-topic-details';
+      const summary = document.createElement('summary');
+      summary.textContent = '查看缺數項目（' + withoutValue.childElementCount + '）';
+      disclosure.append(summary, withoutValue);
+      panel.append(disclosure);
+    }
     if (topic === 'governance') panel.prepend(governanceIntro(Boolean(root.querySelector('#major-events'))));
+    if (description) {
+      const intro = document.createElement('p');
+      intro.textContent = description;
+      panel.prepend(intro);
+    }
     details.dataset.loaded = String(messages.length === 0);
     details.dataset.loading = 'false';
   }
 
-  function bindChapter(topic, label, details, panel) {
+  function bindChapter(chapter, details, panel) {
     const renderIfOpen = () => {
-      if (details.open) renderChapter(topic, label, details, panel);
+      if (details.open) renderChapter(chapter, details, panel);
     };
     details.addEventListener('toggle', renderIfOpen);
     renderIfOpen();
   }
 
-  if (geography) bindChapter('geography', '地理', geography, geography.querySelector('.world-topic-panel'));
-  for (const [topic, label] of chapterTopics) {
+  if (geography) {
+    bindChapter({id: 'geography', label: '地理'}, geography, geography.querySelector('.world-topic-panel'));
+  }
+
+  function createChapter(chapter) {
+    const {id, label, description, sections} = chapter;
     const details = document.createElement('details');
     details.className = 'world-topic-details';
-    details.id = topic;
+    details.id = id;
     const summary = document.createElement('summary');
     summary.textContent = label;
     const panel = document.createElement('div');
     panel.className = 'world-topic-panel';
-    panel.textContent = '展開以載入本主題的十年趨勢、數據表及官方來源。';
     details.append(summary, panel);
-    bindChapter(topic, label, details, panel);
+    if (sections) {
+      const intro = document.createElement('p');
+      intro.textContent = description;
+      panel.append(intro, ...sections.map(createChapter));
+    } else {
+      panel.textContent = '展開以載入走勢、數據表及官方來源。';
+      bindChapter(chapter, details, panel);
+    }
+    return details;
+  }
+
+  for (const chapter of chapterTopics) {
+    const details = createChapter(chapter);
     content.append(details);
     const link = document.createElement('a');
-    link.href = '#' + topic;
-    link.textContent = label;
+    link.href = '#' + chapter.id;
+    link.textContent = chapter.label;
     link.addEventListener('click', () => { details.open = true; });
     nav.append(link);
   }
@@ -96,6 +133,8 @@ export function mountEconomyChapters(root, economy) {
   function openTopicFromHash() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.matches('details.world-topic-details')) return;
+    const parent = target.parentElement.closest('details.world-topic-details');
+    if (parent) parent.open = true;
     target.open = true;
     return target;
   }
