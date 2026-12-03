@@ -1,11 +1,12 @@
-import {continentName, indicatorTopics} from './catalog.js?v=20261203-development-profile';
-import {loadChapterSources} from './snapshots.js?v=20261203-development-profile';
-import {resourceChapter} from './resource-sections.js?v=20261203-development-profile';
-import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-profile';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-development-profile';
+import {continentName, indicatorTopics} from './catalog.js?v=20261203-development-depth';
+import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
+import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
+import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-depth';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-development-depth';
 
-const chapterTopics = [
-  ...developmentChapters,
+import {developmentDepthChapters} from './development-depth.js?v=20261203-development-depth';
+
+const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
     .map(([id, label]) => id === resourceChapter.id ? resourceChapter : {id, label}),
   {id: 'governance', label: '治理'}
@@ -136,6 +137,7 @@ export function mountEconomyChapters(root, economy) {
     return details;
   }
 
+  const chapterTopics = [...developmentChapters, ...developmentDepthChapters(economy.code), ...standardChapters];
   for (const chapter of chapterTopics) {
     const details = createChapter(chapter);
     content.append(details);

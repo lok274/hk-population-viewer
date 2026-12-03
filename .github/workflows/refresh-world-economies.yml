@@ -21,6 +21,11 @@ on:
       - 'scripts/world_growth_households.py'
       - 'scripts/world_trade_exposure.py'
       - 'scripts/world_trade_value_chain.py'
+      - 'scripts/world_enterprise_dynamics.py'
+      - 'scripts/world_enterprise_us.py'
+      - 'scripts/world_sector_debt.py'
+      - 'scripts/world_opportunity.py'
+      - 'scripts/world_long_term_wealth.py'
       - 'scripts/world_resource_wdi.py'
       - 'scripts/world_resource_energy_use.py'
       - 'scripts/world_resource_fuels.py'
@@ -93,6 +98,31 @@ jobs:
           if ! python scripts/world_trade_value_chain.py --write | tee "$RUNNER_TEMP/world-value-chain.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Refresh enterprise, debt, opportunity and wealth data
+        id: depth
+        shell: bash
+        run: |
+          if ! python scripts/world_enterprise_dynamics.py --write | tee "$RUNNER_TEMP/world-enterprise.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_enterprise_us.py --write | tee "$RUNNER_TEMP/world-enterprise-us.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_sector_debt.py --provider credit --write | tee "$RUNNER_TEMP/world-sector-credit.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_sector_debt.py --provider service --write | tee "$RUNNER_TEMP/world-sector-service.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_opportunity.py --provider regional --write | tee "$RUNNER_TEMP/world-regional-opportunity.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_opportunity.py --provider mobility --write | tee "$RUNNER_TEMP/world-intergenerational.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_long_term_wealth.py --write | tee "$RUNNER_TEMP/world-wealth.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh natural resource data
         id: resources
         shell: bash
@@ -113,7 +143,7 @@ jobs:
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,energy-use,fuels,fuel-reserves,minerals}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,enterprise,enterprise-us,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi
@@ -152,7 +182,7 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
           GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
-          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
@@ -195,7 +225,7 @@ jobs:
             exit 1
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
+        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1

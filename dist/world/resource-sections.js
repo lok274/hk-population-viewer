@@ -1,4 +1,4 @@
-import {resourceUseChapter} from './resource-use.js?v=20261203-development-profile';
+import {resourceUseChapter} from './resource-use.js?v=20261203-development-depth';
 
 const physicalResources = series => series.topic === 'resources';
 

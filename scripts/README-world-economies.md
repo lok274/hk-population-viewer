@@ -1,6 +1,6 @@
 # 全球經濟體資料與更新
 
-全球頁有 131 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 27 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
+全球頁有 132 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 28 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
 
 ## 程式結構
 
@@ -43,6 +43,15 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - 執行 `python scripts/world_growth_households.py --provider income --write` 或 `--provider housing --write` 獨立更新 OECD 收入與住屋負擔。收入以相同經濟體和年份的官方消費物價調整。住屋數據保留原表的收入組、居住形式、定義與註腳。原表缺數或口徑中斷時保留空白及相關註記。[OECD 收入](https://www.oecd.org/en/data/datasets/income-and-wealth-distribution-database.html) · [OECD 住屋負擔](https://www.oecd.org/en/data/datasets/oecd-affordable-housing-database.html)
 - `#trade-value-chain` 包含出口集中度、官方儲備相當於多少個月進口，以及本地及外地增加值各佔總出口比例。UNCTAD 商品集中度指數採 0 至 1，目的地集中度採按商品計算的 Theil 指數。增值按生產地歸屬；居民最終收入另有統計。執行 `python scripts/world_trade_exposure.py --write` 及 `python scripts/world_trade_value_chain.py --write` 分開驗證兩個來源。[UNCTAD 出口集中度](https://unctadstat.unctad.org/datacentre/dataviewer/metadata/dimension/US.ConcentDiversIndices/indicator) · [OECD TiVA](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html)
 - 同年讀數預設使用有較多項目的年份。各系列沿用原年份和單位，缺數保留空白。全球可比較系列使用現有比較選單。世界銀行官方匯總選單只採用 WDI 官方資料。
+
+## 企業存活、債務、機會與財富
+
+- `#enterprise-dynamics` 顯示 Eurostat 企業人口統計的成立、結業、新企業受薪僱員和從業人數，以及三年和五年存活率。表格以觀察年排列並標出成立批次。保留行業範圍和原表旗標。五年存活率覆蓋有限。執行 `python scripts/world_enterprise_dynamics.py --write`。[Eurostat 企業人口統計](https://ec.europa.eu/eurostat/cache/metadata/en/bd_sims.htm)
+- 美國同一章節使用 Census BDS，按統計企業及營業場所分開列開業、結業及開業場所職位。逐表保留兩者統計單位和期別。執行 `python scripts/world_enterprise_us.py --write`。美國專用系列不進入 Eurostat 的跨國比較。[美國 Census BDS](https://www.census.gov/programs-surveys/bds/data/data-tables.html)
+- `#sector-debt` 分開列 BIS 年末政府、住戶及非金融企業核心債務佔 GDP，住戶及企業還本付息佔收入，以及 WDI 中央政府利息開支佔收入。還本付息比率受貸款期限估計影響，宜用於同一經濟體的走勢。以 `python scripts/world_sector_debt.py --provider credit --write` 及 `--provider service --write` 獨立刷新 BIS 系列。WDI 財政系列沿用全球 WDI 更新器。[BIS 信貸](https://data.bis.org/topics/TOTAL_CREDIT) · [BIS 債務還本付息](https://data.bis.org/topics/DSR) · [世銀利息開支](https://data.worldbank.org/indicator/GC.XPN.INTP.RV.ZS)
+- `#opportunity` 下有 `#regional-opportunity` 及 `#intergenerational-mobility`。地區指標按同年已公布的 OECD 大區數值列出兩端和覆蓋。世銀 GDIM 按出生年代讀取教育流動，使用男女合計及父母中較高教育程度，與曆年表和年度跨國比較分開。執行 `python scripts/world_opportunity.py --provider regional --write` 及 `--provider mobility --write`。[OECD 地區數據](https://www.oecd.org/en/data/datasets/oecd-regional-database.html) · [世銀 GDIM](https://datacatalog.worldbank.org/search/dataset/0050771/global-database-on-intergenerational-mobility)
+- `#long-term-wealth` 使用世銀 Wealth Accounts（API source 59），列出人均綜合財富與生產、人力、可再生及不可再生自然資本。單位是連鎖 2019 年美元，分項不可直接相加。執行 `python scripts/world_long_term_wealth.py --write`；驗證價格基準、API 版本、分頁及覆蓋，保留 1995 年起的原有走勢。若官方更改價格基準，先人工核對新口徑。最新一版涵蓋 1995 至 2020 年，資產價值由世銀估算。[世銀財富帳戶](https://datacatalog.worldbank.org/search/dataset/0042066/wealth-accounting)
+- 每個來源獨立更新，使用自己的版本、參考期及缺值規則。驗證失敗的來源沿用現有快照。每日工作流在有有效新候選資料時建立待審 PR。
 
 ## 自然資源
 

@@ -1,9 +1,9 @@
-import {continentCodes, continentName} from './world/catalog.js?v=20261203-development-profile';
-import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-development-profile';
+import {continentCodes, continentName} from './world/catalog.js?v=20261203-development-depth';
+import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-development-depth';
 
-export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-development-profile';
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-development-depth';
 export {createLineChart};
-export {loadWorldTopic} from './world/snapshots.js?v=20261203-development-profile';
+export {loadWorldTopic} from './world/snapshots.js?v=20261203-development-depth';
 
 export function fillContinentSelect(select) {
   select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));
@@ -93,6 +93,11 @@ export function createObservationTable(series, rows, label = series.label, optio
 
 const sourceHosts = {
   '聯合國 SDG': ['unstats.un.org', 'www.who.int', 'databrowser.uis.unesco.org'],
+  BIS: ['www.bis.org', 'data.bis.org', 'stats.bis.org'],
+  Eurostat: ['ec.europa.eu'],
+  'U.S. Census Bureau': ['www.census.gov', 'www2.census.gov'],
+  CWON: ['api.worldbank.org', 'datacatalog.worldbank.org', 'datacatalogfiles.worldbank.org', 'www.worldbank.org'],
+  'World Bank GDIM': ['datacatalog.worldbank.org', 'datacatalogfiles.worldbank.org', 'www.worldbank.org'],
   EIA: ['www.eia.gov', 'eia.gov', 'api.eia.gov'],
   BGR: ['www.bgr.bund.de'],
   USGS: ['www.usgs.gov', 'pubs.usgs.gov', 'www.sciencebase.gov'],
@@ -104,6 +109,11 @@ const sourceHosts = {
 export function sourceLinkText(provider) {
   const labels = {
     UNSD: 'UNdata 聯合國能源統計',
+    BIS: '國際結算銀行 BIS 指標資料',
+    Eurostat: '歐盟統計局 Eurostat 指標資料',
+    'U.S. Census Bureau': '美國人口普查局企業動態統計',
+    CWON: '世界銀行 CWON 財富帳戶',
+    'World Bank GDIM': '世界銀行 GDIM 代際流動數據',
     OECD: 'OECD 指標資料',
     UNCTAD: '聯合國貿發會 UNCTAD 指標資料',
     WDI: '世界銀行 WDI 指標資料'
@@ -142,7 +152,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   heading.textContent = series.label;
   const value = document.createElement('p');
   value.className = 'state-value';
-  const formatValue = provider === 'WGI' ? scoreFormat.format : formatNumber;
+  const formatValue = ['WGI', 'CWON'].includes(provider) ? scoreFormat.format : formatNumber;
   value.textContent = latest ? formatValue(latest[1]) + ' ' + series.unit : '—';
   const detail = document.createElement('p');
   detail.textContent = latest

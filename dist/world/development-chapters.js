@@ -1,4 +1,4 @@
-import {formatNumber, observationNote} from '../world-economy-ui.js?v=20261203-development-profile';
+import {formatNumber, observationNote} from '../world-economy-ui.js?v=20261203-development-depth';
 
 const externalDevelopment = item => item.topic === 'development';
 
@@ -97,6 +97,7 @@ export function createYearReadings(series, code, label) {
       const note = observationNote(item, observation);
       const details = [
         /暫定|初步|估算|修訂|斷點/.test(status) ? status : '',
+        item.periodLabel ?? '',
         note === '—' ? '' : note
       ].filter(Boolean);
       if (details.length) {
