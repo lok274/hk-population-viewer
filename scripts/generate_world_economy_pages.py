@@ -36,6 +36,7 @@ def read_catalog():
 
 
 def render(template, economy, profile, geography, histories, studies, events, culture):
+    has_charts = bool(histories) or bool(culture and culture['series'])
     page = (template
             .replace('{{CODE}}', escape(economy['code'], quote=True))
             .replace('{{NAME}}', escape(economy['name'], quote=True))
@@ -47,7 +48,7 @@ def render(template, economy, profile, geography, histories, studies, events, cu
             .replace('{{EVENTS}}', render_events(events) if events else '')
             .replace('{{CULTURE_LINK}}', '<a href="#culture-development">文化與創意產業</a>' if culture else '')
             .replace('{{CULTURE}}', render_culture(culture) if culture else '')
-            .replace('{{HISTORY_SCRIPT}}', '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if histories or culture else ''))
+            .replace('{{HISTORY_SCRIPT}}', '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if has_charts else ''))
     return re.sub(r'(?m)^[ \t]+$', '', page)
 
 
@@ -57,6 +58,7 @@ def main():
     parser.add_argument('--require-profiles', action='store_true', help='Require one verified industry profile for every current economy')
     parser.add_argument('--require-geography', action='store_true', help='Require one sourced geography profile for every current economy')
     parser.add_argument('--require-events', action='store_true', help='Require one sourced development event for every current economy')
+    parser.add_argument('--require-culture', action='store_true', help='Require one sourced cultural profile for every current economy')
     args = parser.parse_args()
     template = TEMPLATE.read_text(encoding='utf-8')
     if any(template.count(field) == 0 for field in ('{{CODE}}', '{{NAME}}')):
@@ -89,6 +91,10 @@ def main():
     print(f'events_missing={",".join(missing_events)}')
     if args.require_events and missing_events:
         parser.error('Event dataset does not cover the current economy catalogue')
+    missing_culture = sorted(codes - cultures.keys())
+    print(f'culture_missing={",".join(missing_culture)}')
+    if args.require_culture and missing_culture:
+        parser.error('Cultural profiles do not cover the current economy catalogue')
     studies = read_studies(ROOT / 'scripts/world-industry-studies', codes, profiles)
     histories = {}
     related_studies = {}

@@ -46,9 +46,13 @@ def validate_events(events):
 def validate_culture(record):
     require_text(record, 'title', 'text')
     check_sources(record)
+    if not isinstance(record['cases'], list) or not record['cases']:
+        raise ValueError('Expected at least one sourced cultural case')
     for case in record['cases']:
         require_text(case, 'name', 'text')
         check_sources(case)
+    if not isinstance(record['series'], list):
+        raise ValueError('Expected a list of cultural series')
     for series in record['series']:
         require_text(series, 'label', 'unit', 'scope')
         years = []
@@ -58,6 +62,10 @@ def validate_culture(record):
             if not re.fullmatch(r'\d{4}', year) or not re.fullmatch(r'-?\d+(?:\.\d+)?', value):
                 raise ValueError('Expected a full year and exact reported decimal')
             check_source(observation['source'])
+            if 'note' in observation:
+                require_text(observation, 'note')
+            if not isinstance(observation.get('breakBefore', False), bool):
+                raise ValueError('Expected a boolean series break')
             years.append(year)
         if not years or sorted(set(years)) != years:
             raise ValueError('Expected distinct cultural observation years in ascending order')
@@ -90,25 +98,36 @@ def render_culture(record):
     ]
     cards = []
     for series in record['series']:
-        rows = [
-            f'<tr data-year="{row["year"]}" data-value="{row["value"]}"><th scope="row">{row["year"]}</th>'
-            f'<td>{number(row["value"])}</td><td>{escape(row["status"])}</td><td>{source_link(row["source"])}</td></tr>'
-            for row in series['observations']
-        ]
+        observations = series['observations']
+        headers = ['年份', '數值', '狀態']
+        has_notes = any('note' in row for row in observations)
+        if has_notes:
+            headers.append('來源註腳')
+        headers.append('來源')
+        rows = []
+        for row in observations:
+            footnote = f'<td class="sea-footnote">{escape(row.get("note", "—"))}</td>' if has_notes else ''
+            discontinuity = ' data-break="true"' if row.get('breakBefore') else ''
+            rows.append(
+                f'<tr data-year="{row["year"]}" data-value="{row["value"]}"{discontinuity}><th scope="row">{row["year"]}</th>'
+                f'<td>{number(row["value"])}</td><td>{escape(row["status"])}</td>{footnote}<td>{source_link(row["source"])}</td></tr>'
+            )
         unit = series['unit']
         label = f'{series["label"]}（{unit}）'
-        latest = series['observations'][-1]
+        latest = observations[-1]
         note = f'{latest["year"]} 年為 {number(latest["value"])} {unit}（{latest["status"]}）。{series["scope"]}'
+        if latest.get('note'):
+            note += f' 最新數值附原文註腳「{latest["note"]}」。'
         cards.append(chart_card(series['label'], unit,
-                                table(label, ['年份', '數值', '狀態', '來源'], rows), note))
+                                table(label, headers, rows), note))
+    series_panel = f'<h3>文化數據</h3><div class="state-grid">{"".join(cards)}</div>' if cards else ''
     return '\n    '.join([
         '<section class="us-topic world-context" id="culture-development" tabindex="-1">',
         '<h2>文化與創意產業</h2>',
         f'<h3>{escape(record["title"])}</h3>',
         f'<p>{escape(record["text"])}</p>',
         source_list(record['sources']),
-        '<h3>產業數據</h3>',
-        f'<div class="state-grid">{"".join(cards)}</div>',
+        series_panel,
         '<h3>文化案例</h3>',
         f'<div class="state-grid">{"".join(cases)}</div>',
         '</section>',

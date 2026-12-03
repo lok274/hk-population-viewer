@@ -1,0 +1,2839 @@
+{
+  "MAC": {
+    "title": "澳門土生葡人菜與美食創意城市",
+    "text": "澳門歷來是港口，來自不同地方的食材同烹調方法在此交流。土生葡人菜把葡式做法與亞洲食材結合，澳門將相關烹調技藝列入本地非物質文化遺產名錄。",
+    "sources": [
+      {
+        "label": "UNESCO 創意城市網絡 · 澳門",
+        "url": "https://www.unesco.org/en/creative-cities/macao"
+      }
+    ],
+    "cases": [
+      {
+        "name": "澳門美食創意城市",
+        "text": "澳門於 2017 年加入 UNESCO 創意城市網絡的美食組別；當地以策劃美食交流及整理土生葡人菜資料，向公眾傳承烹飪知識。",
+        "sources": [
+          {
+            "label": "UNESCO 創意城市網絡 · 澳門",
+            "url": "https://www.unesco.org/en/creative-cities/macao"
+          },
+          {
+            "label": "澳門文化及體育局 · 土生菜食譜徵集",
+            "url": "https://www.icm.gov.mo/mcrecipes/en/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PRK": {
+    "title": "朝鮮《阿里郎》民歌",
+    "text": "《阿里郎》在朝鮮各地有不同歌詞同旋律版本，常以傳唱方式流傳。作品記錄了地方生活、離別和親情等主題。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 朝鮮《阿里郎》演出",
+        "url": "https://ich.unesco.org/en/video/29709"
+      },
+      {
+        "label": "UNESCO · 2014 年名錄申報資料",
+        "url": "https://ich.unesco.org/en/10-representative-list-00748?id=00914&include=slideshow_inc.php"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《阿里郎》民歌傳統",
+        "text": "朝鮮的《阿里郎》民歌在 2014 年列入 UNESCO 人類非物質文化遺產代表作名錄。UNESCO 亦收錄現場演唱影像。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 朝鮮《阿里郎》演出",
+            "url": "https://ich.unesco.org/en/video/29709"
+          },
+          {
+            "label": "UNESCO · 2014 年名錄申報資料",
+            "url": "https://ich.unesco.org/en/10-representative-list-00748?id=00914&include=slideshow_inc.php"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PSE": {
+    "title": "巴勒斯坦 Dabkeh 群舞",
+    "text": "Dabkeh 可在婚禮、節慶同公共場合表演。舞者連成隊，以有節奏的踏步配合歌唱和伴奏。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 巴勒斯坦 Dabkeh",
+        "url": "https://ich.unesco.org/en/RL/dabkeh-traditional-dance-in-palestine-01998?RL=01998"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Dabkeh 舞蹈",
+        "text": "2023 年 UNESCO 收錄巴勒斯坦的 Dabkeh 傳統；公開節日及表演團體都有呈現，當地亦有由家庭和社區傳授舞步的做法。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 巴勒斯坦 Dabkeh",
+            "url": "https://ich.unesco.org/en/RL/dabkeh-traditional-dance-in-palestine-01998?RL=01998"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MNG": {
+    "title": "蒙古電影與馬頭琴",
+    "text": "蒙古影像創作者把當地題材帶入國際影展；歷史較長的馬頭琴音樂則有獨立的傳承計劃。兩者反映創作與傳承的不同途徑。",
+    "sources": [
+      {
+        "label": "康城影展 · 影片及主創",
+        "url": "https://www.festival-cannes.com/en/f/if-only-i-could-hibernate/"
+      },
+      {
+        "label": "UNESCO · 蒙古馬頭琴音樂保育計劃",
+        "url": "https://ich.unesco.org/en/projects/implementation-of-the-national-action-plan-for-the-safeguarding-of-traditional-morin-khuur-music-of-mongolia-00013"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《If Only I Could Hibernate》",
+        "text": "蒙古導演 Zoljargal Purevdash 的首部劇情長片以烏蘭巴托一名少年為主角，2023 年入選康城影展「一種注目」。",
+        "sources": [
+          {
+            "label": "康城影展 · 影片及主創",
+            "url": "https://www.festival-cannes.com/en/f/if-only-i-could-hibernate/"
+          },
+          {
+            "label": "UNESCO · 蒙古馬頭琴音樂保育計劃",
+            "url": "https://ich.unesco.org/en/projects/implementation-of-the-national-action-plan-for-the-safeguarding-of-traditional-morin-khuur-music-of-mongolia-00013"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "BGD": {
+    "title": "孟加拉獨立電影與織布工藝",
+    "text": "孟加拉電影曾經由康城影展接觸海外觀眾。達卡附近的 Jamdani 手織布亦展示另一種文化產出，由織工在細棉布上織出圖案。",
+    "sources": [
+      {
+        "label": "康城影展 · 《Rehana Maryam Noor》",
+        "url": "https://www.festival-cannes.com/en/f/rehana-maryam-noor/"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · Jamdani",
+        "url": "https://ich.unesco.org/en/RL/traditional-skills-of-weaving-jamdani-00879"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Rehana Maryam Noor》",
+        "text": "Abdullah Mohammad Saad 執導的電影以一名醫學院教師為主角，2021 年入選康城影展「一種注目」。",
+        "sources": [
+          {
+            "label": "康城影展 · 《Rehana Maryam Noor》",
+            "url": "https://www.festival-cannes.com/en/f/rehana-maryam-noor/"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · Jamdani",
+            "url": "https://ich.unesco.org/en/RL/traditional-skills-of-weaving-jamdani-00879"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "0.12302",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only;Does not include regional and local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2022",
+            "value": "0.14176",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government"
+          }
+        ]
+      }
+    ]
+  },
+  "BTN": {
+    "title": "不丹電影與海外發行",
+    "text": "不丹電影可透過影展、海外發行及電影獎項接觸觀眾。Pawo Choyning Dorji 的電影把故事設於不丹偏遠山村。",
+    "sources": [
+      {
+        "label": "美國電影藝術與科學學院 · 2022 年提名名單",
+        "url": "https://www.oscars.org/oscars/ceremonies/2022"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Lunana: A Yak in the Classroom》",
+        "text": "影片獲 2022 年第 94 屆奧斯卡最佳國際影片提名，為不丹故事提供一個海外放映與討論的窗口。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 2022 年提名名單",
+            "url": "https://www.oscars.org/oscars/ceremonies/2022"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MDV": {
+    "title": "馬爾代夫島嶼鼓樂與演出",
+    "text": "馬爾代夫居民會在島上慶典同節日表演歌舞，部分旅遊設施亦安排本地演出，讓訪客接觸這些傳統。",
+    "sources": [
+      {
+        "label": "馬爾代夫官方旅遊推廣機構 · 島嶼歌舞",
+        "url": "https://visitmaldives.com/en/experience/journeying-through-the-rhythm-of-the-islands-maldives-dance-and-musical-traditions"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Bodu Beru 大鼓歌舞",
+        "text": "Bodu Beru 演奏會由領唱及鼓手帶動；大鼓可用椰樹木製造。不同島嶼的表演者會在社區活動演出。",
+        "sources": [
+          {
+            "label": "馬爾代夫官方旅遊推廣機構 · 島嶼歌舞",
+            "url": "https://visitmaldives.com/en/experience/journeying-through-the-rhythm-of-the-islands-maldives-dance-and-musical-traditions"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "LKA": {
+    "title": "斯里蘭卡電影與牽線木偶",
+    "text": "斯里蘭卡的表演文化包括由木偶師操控的牽線木偶劇，也有以本地故事參與國際影展的電影創作。",
+    "sources": [
+      {
+        "label": "康城影展 · 《The Forsaken Land》",
+        "url": "https://www.festival-cannes.com/en/f/sulanga-enu-pinisa/"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · Rūkada Nātya 木偶戲",
+        "url": "https://ich.unesco.org/en/RL/rukada-natya-traditional-string-puppet-drama-in-sri-lanka-01370"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《The Forsaken Land》",
+        "text": "Vimukthi Jayasundara 執導的《The Forsaken Land》在 2005 年康城影展獲頒金攝影機獎，該獎項表揚首部長片。",
+        "sources": [
+          {
+            "label": "康城影展 · 《The Forsaken Land》",
+            "url": "https://www.festival-cannes.com/en/f/sulanga-enu-pinisa/"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · Rūkada Nātya 木偶戲",
+            "url": "https://ich.unesco.org/en/RL/rukada-natya-traditional-string-puppet-drama-in-sri-lanka-01370"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "8.45478",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local government;Includes only national expenditure on natural heritage"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "4.87033",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "PAK": {
+    "title": "巴基斯坦電影與國際影展",
+    "text": "巴基斯坦獨立電影創作者可從海外影展取得放映機會。Saim Sadiq 的首部長片以拉合爾一個家庭為主角。",
+    "sources": [
+      {
+        "label": "康城影展 · 《Joyland》及評審團獎",
+        "url": "https://www.festival-cannes.com/en/f/joyland/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Joyland》",
+        "text": "《Joyland》在 2022 年康城影展「一種注目」單元獲評審團獎，影展節目亦列出影片所用語言與主創。",
+        "sources": [
+          {
+            "label": "康城影展 · 《Joyland》及評審團獎",
+            "url": "https://www.festival-cannes.com/en/f/joyland/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2022",
+            "value": "0.09815",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  },
+  "AFG": {
+    "title": "阿富汗 Rubab 製作與演奏",
+    "text": "Rubab 是阿富汗傳統弦樂器；琴匠把製作技藝傳予學徒，演奏者在聚會和文化活動使用它。鄰近地區亦有同類傳統。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Rubab 製作與演奏",
+        "url": "https://ich.unesco.org/en/RL/art-of-crafting-and-playing-rubab-rabab-02143"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Rubab 跨境傳承",
+        "text": "阿富汗、伊朗、塔吉克和烏茲別克聯合申報 Rubab 製作與演奏。UNESCO 在 2024 年將此技藝列入人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Rubab 製作與演奏",
+            "url": "https://ich.unesco.org/en/RL/art-of-crafting-and-playing-rubab-rabab-02143"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "BRN": {
+    "title": "汶萊 Kebaya 服飾與裁縫",
+    "text": "Kebaya 是走在不同東南亞社群之間的上衣款式。製作可涉及剪裁同刺繡，穿用場合包括日常聚會及正式禮儀。",
+    "sources": [
+      {
+        "label": "UNESCO · Kebaya 非物質文化遺產列名決議",
+        "url": "https://ich.unesco.org/en/Decisions/19.COM/7.b.26"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Kebaya 共同申報",
+        "text": "汶萊與印尼、馬來西亞、新加坡同泰國共同申報，UNESCO 在 2024 年把 Kebaya 穿着及製作知識收錄入非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO · Kebaya 非物質文化遺產列名決議",
+            "url": "https://ich.unesco.org/en/Decisions/19.COM/7.b.26"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "KHM": {
+    "title": "柬埔寨宮廷舞蹈與表演",
+    "text": "柬埔寨皇家芭蕾以手勢、服裝、敲擊樂與歌唱講述故事。舞者多年練習，學習動作和角色程式。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 柬埔寨皇家芭蕾",
+        "url": "https://ich.unesco.org/en/RL/royal-ballet-of-cambodia-00060?RL=00060"
+      }
+    ],
+    "cases": [
+      {
+        "name": "柬埔寨皇家芭蕾",
+        "text": "這項古典舞蹈曾在王室及禮儀場合演出，並於 2008 年列入 UNESCO 人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 柬埔寨皇家芭蕾",
+            "url": "https://ich.unesco.org/en/RL/royal-ballet-of-cambodia-00060?RL=00060"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "LAO": {
+    "title": "老撾 Khaen 竹簧音樂",
+    "text": "Khaen 是用多支竹管組合而成的吹奏樂器，樂手以氣流帶動簧片發聲，能為歌唱舞蹈伴奏。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 老撾 Khaen 音樂",
+        "url": "https://ich.unesco.org/en/RL/music-of-the-khaen-01296"
+      }
+    ],
+    "cases": [
+      {
+        "name": "老撾 Khaen 演奏",
+        "text": "老撾的 Khaen 音樂在 2017 年列入 UNESCO 人類非物質文化遺產代表作名錄。演奏在社區節慶實踐，亦由家庭及樂手傳授。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 老撾 Khaen 音樂",
+            "url": "https://ich.unesco.org/en/RL/music-of-the-khaen-01296"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TLS": {
+    "title": "東帝汶 Tais 紡織與手工產品",
+    "text": "Tais 是東帝汶手織棉布，染製圖案與顏色會因社群而異，應用包括儀式服裝、禮物和日用製品。",
+    "sources": [
+      {
+        "label": "UNESCO · 東帝汶 Tais 織工培訓",
+        "url": "https://www.unesco.org/creativity/en/policy-monitoring-platform/building-capacity-local-weavers-product-diversification-and-promotion-tais-weaving"
+      },
+      {
+        "label": "UNESCO · Tais 保育決議",
+        "url": "https://ich.unesco.org/en/decisions/16.COM/8.A.6"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Tais 織工培訓",
+        "text": "東帝汶報告列出面向織工的產品多樣化培訓，讓織工把布料用於更多種類的製品。UNESCO 同時記錄 Tais 的傳承和市場挑戰。",
+        "sources": [
+          {
+            "label": "UNESCO · 東帝汶 Tais 織工培訓",
+            "url": "https://www.unesco.org/creativity/en/policy-monitoring-platform/building-capacity-local-weavers-product-diversification-and-promotion-tais-weaving"
+          },
+          {
+            "label": "UNESCO · Tais 保育決議",
+            "url": "https://ich.unesco.org/en/decisions/16.COM/8.A.6"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "IND": {
+    "title": "印度多語電影與歌曲",
+    "text": "印度電影以多種語言製作。歌曲同舞蹈本身亦可離開電影在頒獎典禮、舞台及其他媒介演出。",
+    "sources": [
+      {
+        "label": "美國電影藝術與科學學院 · 歌曲演出公告",
+        "url": "https://press.oscars.org/news/oscarr-nominated-song-naatu-naatu-be-performed-95th-oscarsr"
+      },
+      {
+        "label": "美國電影藝術與科學學院 · 奧斯卡得獎名單",
+        "url": "https://www.oscars.org/oscars/ceremonies/2023"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《RRR》與〈Naatu Naatu〉",
+        "text": "泰盧固語電影《RRR》的〈Naatu Naatu〉獲 2023 年奧斯卡最佳原創歌曲。歌曲亦在該屆頒獎典禮現場演出。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 歌曲演出公告",
+            "url": "https://press.oscars.org/news/oscarr-nominated-song-naatu-naatu-be-performed-95th-oscarsr"
+          },
+          {
+            "label": "美國電影藝術與科學學院 · 奧斯卡得獎名單",
+            "url": "https://www.oscars.org/oscars/ceremonies/2023"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "NPL": {
+    "title": "尼泊爾尼瓦爾藝術與收藏",
+    "text": "加德滿都谷地保留了尼瓦爾社群的宗教藝術。寺院收藏同現代博物館合作展示，令公眾可以在作品所處的社區了解其用途。",
+    "sources": [
+      {
+        "label": "魯賓喜馬拉雅藝術博物館 · 加德滿都館舍啟用",
+        "url": "https://rubinmuseum.org/itumbaha-museum-is-inaugurated-in-kathmandu-nepal/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "加德滿都 Itumbaha 博物館",
+        "text": "Itumbaha 佛教寺院的館舍於 2023 年啟用，展出本地社群保存的物件。魯賓喜馬拉雅藝術博物館參與項目，並協助把歸還尼泊爾的木雕物件重新安置。",
+        "sources": [
+          {
+            "label": "魯賓喜馬拉雅藝術博物館 · 加德滿都館舍啟用",
+            "url": "https://rubinmuseum.org/itumbaha-museum-is-inaugurated-in-kathmandu-nepal/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "IDN": {
+    "title": "印尼萬隆設計與創意社群",
+    "text": "萬隆的設計活動把大學、設計師和社區連起來。當地舉辦設計活動，讓工作室和年輕設計者展示作品。",
+    "sources": [
+      {
+        "label": "UNESCO 創意城市網絡 · 萬隆",
+        "url": "https://www.unesco.org/en/creative-cities/bandung"
+      }
+    ],
+    "cases": [
+      {
+        "name": "萬隆設計創意城市",
+        "text": "萬隆於 2015 年加入 UNESCO 創意城市網絡的設計組別。當地的 Bandung Creative City Forum 連結創作者及多個社群組織。",
+        "sources": [
+          {
+            "label": "UNESCO 創意城市網絡 · 萬隆",
+            "url": "https://www.unesco.org/en/creative-cities/bandung"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.2218",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  },
+  "MMR": {
+    "title": "緬甸 Thingyan 新年與表演",
+    "text": "Thingyan 在緬甸傳統新年舉行。節慶除了灑水，亦有音樂、舞蹈和社區集會。",
+    "sources": [
+      {
+        "label": "UNESCO · 緬甸 Atā Thingyan 名錄申報影像及資料",
+        "url": "https://ich.unesco.org/en/01370?call=slideshow&id=02085&include=slideshow_inc.php&mode=scroll&width=620"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Atā Thingyan 新年節",
+        "text": "UNESCO 在 2024 年收錄 Atā Thingyan；申報資料記錄各地慶祝方式，以及家庭、文化及宗教團體參與傳承的做法。",
+        "sources": [
+          {
+            "label": "UNESCO · 緬甸 Atā Thingyan 名錄申報影像及資料",
+            "url": "https://ich.unesco.org/en/01370?call=slideshow&id=02085&include=slideshow_inc.php&mode=scroll&width=620"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "0.0661",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include regional and local government;Includes only direct expenditure"
+          }
+        ]
+      }
+    ]
+  },
+  "MYS": {
+    "title": "馬來西亞喬治市藝術節",
+    "text": "檳城喬治市把市內部分歷史空間用作展覽和表演場地，藝術節亦邀請本地及外地創作者參與。",
+    "sources": [
+      {
+        "label": "George Town Festival · 主辦方介紹",
+        "url": "https://georgetownfestival.com/about/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "George Town Festival",
+        "text": "藝術節在 2010 年創辦，初期紀念喬治市列入世界遺產名錄；節目涵蓋舞蹈、劇場、音樂及視覺藝術。",
+        "sources": [
+          {
+            "label": "George Town Festival · 主辦方介紹",
+            "url": "https://georgetownfestival.com/about/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PHL": {
+    "title": "菲律賓獨立電影與創作扶持",
+    "text": "菲律賓的獨立電影節透過公開徵集、製作支援與放映，協助電影作品由提案發展至接觸觀眾。",
+    "sources": [
+      {
+        "label": "Cinemalaya · 電影節及製作支援",
+        "url": "https://www.cinemalaya.org/about/"
+      },
+      {
+        "label": "Cinemalaya · 2026 入圍影片",
+        "url": "https://www.cinemalaya.org/films/2026-finalists-list/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Cinemalaya 菲律賓獨立電影節",
+        "text": "Cinemalaya 由同名基金會與菲律賓文化中心合辦，選映獨立長片及短片，並公開發布入圍作品及節目。",
+        "sources": [
+          {
+            "label": "Cinemalaya · 電影節及製作支援",
+            "url": "https://www.cinemalaya.org/about/"
+          },
+          {
+            "label": "Cinemalaya · 2026 入圍影片",
+            "url": "https://www.cinemalaya.org/films/2026-finalists-list/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "4.73361",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes only national expenditure on natural heritage"
+          },
+          {
+            "year": "2021",
+            "value": "5.41053",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Overestimation: includes other cultural activities"
+          },
+          {
+            "year": "2022",
+            "value": "4.77679",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2023",
+            "value": "1.93361",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local government"
+          }
+        ]
+      }
+    ]
+  },
+  "SGP": {
+    "title": "新加坡熟食中心與飲食文化",
+    "text": "熟食中心讓小販透過相對集中的公共餐飲空間提供不同社群的食物，亦是街坊聚會、用餐和交流的場所。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 新加坡小販文化",
+        "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568"
+      }
+    ],
+    "cases": [
+      {
+        "name": "新加坡小販文化",
+        "text": "2020 年 UNESCO 把新加坡多元社群共餐同小販烹調實踐列入非物質文化遺產代表作名錄。小販之間亦有傳授食譜與經營經驗的做法。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 新加坡小販文化",
+            "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "THA": {
+    "title": "泰國 Khon 舞劇與工藝",
+    "text": "泰國 Khon 戴面具舞劇把舞蹈、唱誦、器樂合奏、服裝及面具製作結合起來。舞者以動作呈現角色。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 泰國 Khon 舞劇",
+        "url": "https://ich.unesco.org/en/RL/khon-masked-dance-drama-01385"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Khon 戴面具舞劇",
+        "text": "Khon 常用泰國史詩《Ramakien》的故事。UNESCO 在 2018 年將這項舞劇列入人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 泰國 Khon 舞劇",
+            "url": "https://ich.unesco.org/en/RL/khon-masked-dance-drama-01385"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "VNM": {
+    "title": "越南電影與城市創作網絡",
+    "text": "胡志明市的電影界涵蓋製作、放映和影展活動。市政府及文化機構透過創意城市合作讓電影工作者及觀眾接觸外地作品。",
+    "sources": [
+      {
+        "label": "UNESCO · 胡志明市加入電影創意城市網絡",
+        "url": "https://www.unesco.org/en/articles/ho-chi-minh-city-designated-unesco-creative-city-film?hub=80094"
+      }
+    ],
+    "cases": [
+      {
+        "name": "胡志明市電影創意城市",
+        "text": "胡志明市於 2025 年加入 UNESCO 創意城市網絡的電影組別。網絡以城市作單位，包括透過節目及交流支持本地電影生態。",
+        "sources": [
+          {
+            "label": "UNESCO · 胡志明市加入電影創意城市網絡",
+            "url": "https://www.unesco.org/en/articles/ho-chi-minh-city-designated-unesco-creative-city-film?hub=80094"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ARG": {
+    "title": "阿根廷探戈與拉普拉塔河音樂",
+    "text": "探戈在拉普拉塔河兩岸的城市環境發展，把器樂、歌唱和雙人舞結合。布宜諾斯艾利斯的演奏及舞蹈場地承載這項傳統。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 探戈",
+        "url": "https://ich.unesco.org/es/RL/el-tango-00258"
+      }
+    ],
+    "cases": [
+      {
+        "name": "阿根廷與烏拉圭探戈",
+        "text": "阿根廷與烏拉圭共同申報探戈，UNESCO 在 2009 年將它列入代表作名錄；其歷史涉及布宜諾斯艾利斯及蒙得維的亞。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 探戈",
+            "url": "https://ich.unesco.org/es/RL/el-tango-00258"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "BOL": {
+    "title": "玻利維亞安第斯題材與電影",
+    "text": "玻利維亞電影把高原社群、語言與環境變化帶到海外影展。由本地導演執導的作品亦可透過國際合製及影展接觸外地觀眾。",
+    "sources": [
+      {
+        "label": "辛丹斯電影節 · 2022 年得獎及影片介紹",
+        "url": "https://www.sundance.org/blogs/2022-sundance-film-festival-awards-announced/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Utama》",
+        "text": "Alejandro Loayza Grisi 的《Utama》以高原一對年長的克丘亞伴侶為主角，在 2022 年辛丹斯電影節獲世界電影劇情片評審團大獎。",
+        "sources": [
+          {
+            "label": "辛丹斯電影節 · 2022 年得獎及影片介紹",
+            "url": "https://www.sundance.org/blogs/2022-sundance-film-festival-awards-announced/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "296.95517",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  },
+  "BRA": {
+    "title": "巴西電影與巴伊亞森巴",
+    "text": "巴西的電影與音樂在不同渠道接觸觀眾。巴伊亞的圓圈森巴結合歌唱、舞蹈和鼓樂，當代影視則經海外院線和影展發行。",
+    "sources": [
+      {
+        "label": "美國電影藝術與科學學院 · 2025 年得獎名單",
+        "url": "https://www.oscars.org/oscars/ceremonies/2025"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · 巴伊亞圓圈森巴",
+        "url": "https://ich.unesco.org/en/RL/samba-de-roda-of-the-recncavo-of-bahia-00101"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《I'm Still Here》",
+        "text": "巴西導演 Walter Salles 執導的《I'm Still Here》獲 2025 年奧斯卡最佳國際影片。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 2025 年得獎名單",
+            "url": "https://www.oscars.org/oscars/ceremonies/2025"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · 巴伊亞圓圈森巴",
+            "url": "https://ich.unesco.org/en/RL/samba-de-roda-of-the-recncavo-of-bahia-00101"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "巴西院線放映的本國長片數",
+        "unit": "部",
+        "scope": "巴西國家電影局 2025 年院線報告表 4，按年統計有在巴西院線放映的巴西長片，涵蓋仍在放映的舊片。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "192",
+            "status": "官方統計",
+            "source": {
+              "label": "巴西國家電影局 · 2025 年電影市場表 4",
+              "url": "https://www.gov.br/ancine/pt-br/oca/publicacoes/mercado-audiovisual-brasileiro/cinema/arquivos-pdf/informe-mercado-cinematografico-2025.pdf/%40%40display-file/file"
+            }
+          },
+          {
+            "year": "2022",
+            "value": "246",
+            "status": "官方統計",
+            "source": {
+              "label": "巴西國家電影局 · 2025 年電影市場表 4",
+              "url": "https://www.gov.br/ancine/pt-br/oca/publicacoes/mercado-audiovisual-brasileiro/cinema/arquivos-pdf/informe-mercado-cinematografico-2025.pdf/%40%40display-file/file"
+            }
+          },
+          {
+            "year": "2023",
+            "value": "271",
+            "status": "官方統計",
+            "source": {
+              "label": "巴西國家電影局 · 2025 年電影市場表 4",
+              "url": "https://www.gov.br/ancine/pt-br/oca/publicacoes/mercado-audiovisual-brasileiro/cinema/arquivos-pdf/informe-mercado-cinematografico-2025.pdf/%40%40display-file/file"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "310",
+            "status": "官方統計",
+            "source": {
+              "label": "巴西國家電影局 · 2025 年電影市場表 4",
+              "url": "https://www.gov.br/ancine/pt-br/oca/publicacoes/mercado-audiovisual-brasileiro/cinema/arquivos-pdf/informe-mercado-cinematografico-2025.pdf/%40%40display-file/file"
+            }
+          },
+          {
+            "year": "2025",
+            "value": "367",
+            "status": "官方統計",
+            "source": {
+              "label": "巴西國家電影局 · 2025 年電影市場表 4",
+              "url": "https://www.gov.br/ancine/pt-br/oca/publicacoes/mercado-audiovisual-brasileiro/cinema/arquivos-pdf/informe-mercado-cinematografico-2025.pdf/%40%40display-file/file"
+            }
+          }
+        ]
+      },
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "7.87467",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2020",
+            "value": "8.66189",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "7.62126",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2022",
+            "value": "9.25029",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2023",
+            "value": "9.46949",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "20.4869",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "CHL": {
+    "title": "智利電影與跨國合製",
+    "text": "智利電影創作者可透過跨國合製及國際院線把故事帶給外地觀眾，電影獎項亦增加作品的可見度。",
+    "sources": [
+      {
+        "label": "美國電影藝術與科學學院 · 2018 年得獎名單",
+        "url": "https://www.oscars.org/es/oscars/ceremonies/2018/A--E"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《A Fantastic Woman》",
+        "text": "Sebastián Lelio 執導的《A Fantastic Woman》代表智利，在 2018 年奧斯卡獲最佳外語片。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 2018 年得獎名單",
+            "url": "https://www.oscars.org/es/oscars/ceremonies/2018/A--E"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "30.64727",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "13.36394",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local government;Break in series: change in methodology",
+            "breakBefore": true
+          },
+          {
+            "year": "2022",
+            "value": "12.95879",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local government"
+          },
+          {
+            "year": "2023",
+            "value": "12.50261",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local government"
+          },
+          {
+            "year": "2024",
+            "value": "12.96295",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local government"
+          }
+        ]
+      }
+    ]
+  },
+  "COL": {
+    "title": "哥倫比亞音樂與海外發行",
+    "text": "哥倫比亞有瓦耶納托等地方音樂傳統，也有在全球發行、表演的流行音樂。瓦耶納托在大馬格達萊納地區流傳，以手風琴、鼓及刮奏樂器伴奏。",
+    "sources": [
+      {
+        "label": "美國唱片學院 · 格林美最佳拉丁流行專輯",
+        "url": "https://www.grammy.com/awards/categories/best-latin-pop-album/2025/"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · 瓦耶納托",
+        "url": "https://ich.unesco.org/en/USL/traditional-vallenato-music-of-the-greater-magdalena-region-01095?USL=01095"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Shakira（莎奇拉）",
+        "text": "哥倫比亞歌手 Shakira 的《Las Mujeres Ya No Lloran》獲 2025 年格林美最佳拉丁流行專輯。",
+        "sources": [
+          {
+            "label": "美國唱片學院 · 格林美最佳拉丁流行專輯",
+            "url": "https://www.grammy.com/awards/categories/best-latin-pop-album/2025/"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · 瓦耶納托",
+            "url": "https://ich.unesco.org/en/USL/traditional-vallenato-music-of-the-greater-magdalena-region-01095?USL=01095"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2018",
+            "value": "20.09546",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local intergovernmental transfers;Does not include regional/local intergovernmental transfers for cultural heritage"
+          },
+          {
+            "year": "2019",
+            "value": "22.68485",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes only direct expenditure"
+          },
+          {
+            "year": "2020",
+            "value": "14.36864",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local intergovernmental transfers;Does not include regional/local intergovernmental transfers for cultural heritage"
+          },
+          {
+            "year": "2021",
+            "value": "16.72702",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local intergovernmental transfers;Does not include regional/local intergovernmental transfers for cultural heritage"
+          },
+          {
+            "year": "2022",
+            "value": "15.99449",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2023",
+            "value": "16.92632",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data"
+          },
+          {
+            "year": "2024",
+            "value": "14.1084",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government;Preliminary/Provisional data"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2018",
+            "value": "1.55501",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include private expenditure;Includes only direct expenditure"
+          },
+          {
+            "year": "2019",
+            "value": "1.6459",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include private expenditure;Includes only direct expenditure"
+          },
+          {
+            "year": "2020",
+            "value": "1.18382",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include private expenditure;Includes only direct expenditure"
+          },
+          {
+            "year": "2023",
+            "value": "1.71849",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include private expenditure on cultural heritage"
+          }
+        ]
+      }
+    ]
+  },
+  "ECU": {
+    "title": "厄瓜多爾 Toquilla 草帽",
+    "text": "厄瓜多爾沿岸社群會處理 Toquilla 棕櫚纖維並編成帽子。編織、整理和定型涉及不同工序。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 厄瓜多爾 Toquilla 草帽",
+        "url": "https://ich.unesco.org/en/RL/weaving-of-traditional-toquilla-straw-hats-of-ecuador-00729"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Toquilla 草帽編織技藝",
+        "text": "國際上常稱為巴拿馬帽的這類草帽，至今在厄瓜多爾生產。UNESCO 在 2012 年收錄厄瓜多爾 Toquilla 草帽編織技藝。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 厄瓜多爾 Toquilla 草帽",
+            "url": "https://ich.unesco.org/en/RL/weaving-of-traditional-toquilla-straw-hats-of-ecuador-00729"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "28.17122",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government;Includes only national expenditure on natural heritage;Includes only direct expenditure"
+          },
+          {
+            "year": "2020",
+            "value": "31.90542",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government;Includes only national expenditure on natural heritage;Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "33.6371",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government;Includes only national expenditure on natural heritage;Includes only direct expenditure"
+          },
+          {
+            "year": "2022",
+            "value": "39.33397",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local expenditure on cultural heritage;Includes only national expenditure on natural heritage"
+          },
+          {
+            "year": "2023",
+            "value": "40.58623",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local expenditure on natural heritage"
+          },
+          {
+            "year": "2024",
+            "value": "53.26329",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local expenditure on natural heritage"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "21.97868",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2020",
+            "value": "23.79881",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government;Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "25.7654",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government;Includes only direct expenditure"
+          },
+          {
+            "year": "2022",
+            "value": "29.34287",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data"
+          },
+          {
+            "year": "2023",
+            "value": "30.21682",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "26.49959",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "GUY": {
+    "title": "圭亞那 Mashramani 嘉年華設計",
+    "text": "圭亞那的 Mashramani 共和紀念活動集結服裝、音樂、舞蹈與花車。不同團隊為同一活動製作各有主題的道具和服裝。",
+    "sources": [
+      {
+        "label": "圭亞那公共資訊部 · 2025 年巡遊",
+        "url": "https://dpi.gov.gy/president-ali-joins-spectators-revellers-at-mash-2025-costume-float-parade/"
+      },
+      {
+        "label": "圭亞那公共資訊部 · 2024 年分項賽果",
+        "url": "https://dpi.gov.gy/mashramani-2024-costume-and-float-parade-results/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Mashramani 服裝與花車巡遊",
+        "text": "2025 年喬治敦巡遊有參加者穿着設計服裝、在花車上演出；政府亦公開公布以服裝與花車為類別的巡遊比賽結果。",
+        "sources": [
+          {
+            "label": "圭亞那公共資訊部 · 2025 年巡遊",
+            "url": "https://dpi.gov.gy/president-ali-joins-spectators-revellers-at-mash-2025-costume-float-parade/"
+          },
+          {
+            "label": "圭亞那公共資訊部 · 2024 年分項賽果",
+            "url": "https://dpi.gov.gy/mashramani-2024-costume-and-float-parade-results/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PER": {
+    "title": "秘魯塔基萊島紡織",
+    "text": "的的喀喀湖塔基萊島的居民以織造及編織製作服飾。居民亦將部分製品出售給遊客，讓工藝與本地生計相連。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 塔基萊島與紡織",
+        "url": "https://ich.unesco.org/en/RL/taquile-and-its-textile-art-00166"
+      }
+    ],
+    "cases": [
+      {
+        "name": "塔基萊島紡織藝術",
+        "text": "島上服飾有針織帽和織帶等，圖案及穿用方式與社區生活相關。2008 年列入 UNESCO 人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 塔基萊島與紡織",
+            "url": "https://ich.unesco.org/en/RL/taquile-and-its-textile-art-00166"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "13.565",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2020",
+            "value": "12.77588",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "11.80786",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes only direct expenditure"
+          },
+          {
+            "year": "2022",
+            "value": "13.50678",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2023",
+            "value": "13.97706",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "12.89864",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "PRY": {
+    "title": "巴拉圭音樂與獨立電影",
+    "text": "巴拉圭的 Guarania 音樂由 José Asunción Flores 創作發展，2024 年列入 UNESCO 非物質文化遺產代表作名錄。電影則是另一種面向國際的創作渠道。",
+    "sources": [
+      {
+        "label": "柏林影展 · 《Las Herederas》",
+        "url": "https://www.berlinale.de/en/2018/programme/201814226.html"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · Guarania",
+        "url": "https://ich.unesco.org/es/RL/guarania-sonido-del-alma-paraguaya-02128?RL=02128"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Las Herederas》",
+        "text": "Marcelo Martinessi 執導的《Las Herederas》在 2018 年柏林影展獲獎，包括主演 Ana Brun 所獲的最佳女演員銀熊獎。",
+        "sources": [
+          {
+            "label": "柏林影展 · 《Las Herederas》",
+            "url": "https://www.berlinale.de/en/2018/programme/201814226.html"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · Guarania",
+            "url": "https://ich.unesco.org/es/RL/guarania-sonido-del-alma-paraguaya-02128?RL=02128"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SUR": {
+    "title": "蘇里南莫恩戈當代藝術",
+    "text": "莫恩戈的藝術項目接連本地文化創作和海外藝術交流。參與者可利用工作空間製作作品，再透過活動與社群分享。",
+    "sources": [
+      {
+        "label": "Mondriaan Fonds · 莫恩戈駐場項目",
+        "url": "https://www.mondriaanfonds.nl/subsidie-aanvragen/regelingen/residency/tembe-art-studio-moengo-suriname/"
+      },
+      {
+        "label": "Marcel Pinas · 藝術家履歷",
+        "url": "https://marcelpinas.nl/curriculum-vitae-marcel-pinas/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Tembe Art Studio",
+        "text": "蘇里南藝術家 Marcel Pinas 在莫恩戈創辦 Tembe Art Studio。荷蘭 Mondriaan Fonds 的駐場項目曾與工作室合作，讓藝術家進到當地工作和交流。",
+        "sources": [
+          {
+            "label": "Mondriaan Fonds · 莫恩戈駐場項目",
+            "url": "https://www.mondriaanfonds.nl/subsidie-aanvragen/regelingen/residency/tembe-art-studio-moengo-suriname/"
+          },
+          {
+            "label": "Marcel Pinas · 藝術家履歷",
+            "url": "https://marcelpinas.nl/curriculum-vitae-marcel-pinas/"
+          },
+          {
+            "label": "Mondriaan Fonds · 2024 年駐場資助紀錄",
+            "url": "https://rapportages.mondriaanfonds.nl/toekenningen/toekenningen-2024/residency/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "URY": {
+    "title": "烏拉圭 Candombe 鼓樂與街區",
+    "text": "蒙得維的亞多個街區的非裔烏拉圭社群傳承 Candombe，鼓手以不同大小的鼓合奏，與舞蹈及街頭活動相連。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Candombe",
+        "url": "https://ich.unesco.org/en/RL/candombe-and-its-socio-cultural-space-a-community-practice-00182"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Candombe 社區實踐",
+        "text": "Candombe 的社區實踐在 2009 年列入 UNESCO 人類非物質文化遺產代表作名錄。準備鼓、合奏和巡遊都涉及街坊參與。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Candombe",
+            "url": "https://ich.unesco.org/en/RL/candombe-and-its-socio-cultural-space-a-community-practice-00182"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "VEN": {
+    "title": "委內瑞拉青年樂團與音樂教育",
+    "text": "委內瑞拉的 El Sistema 以樂團合奏作為青年音樂教育方式，地方樂團與合唱團讓學生由小組練習發展至公共演出。",
+    "sources": [
+      {
+        "label": "UNESCO · José Antonio Abreu 與青年音樂教育",
+        "url": "https://www.unesco.org/es/articles/jose-antonio-abreu-la-batuta-de-los-jovenes-desfavorecidos"
+      }
+    ],
+    "cases": [
+      {
+        "name": "El Sistema 與 José Antonio Abreu",
+        "text": "音樂教育家 José Antonio Abreu 於 1975 年創建 El Sistema。UNESCO 記錄了其以樂團為低收入家庭兒童提供音樂培訓的做法。",
+        "sources": [
+          {
+            "label": "UNESCO · José Antonio Abreu 與青年音樂教育",
+            "url": "https://www.unesco.org/es/articles/jose-antonio-abreu-la-batuta-de-los-jovenes-desfavorecidos"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ARE": {
+    "title": "阿聯酋沙迦當代藝術",
+    "text": "沙迦的展覽及製作機構為阿聯酋境內外藝術工作者提供委約、展出和公眾交流的場地。",
+    "sources": [
+      {
+        "label": "沙迦藝術基金會 · 第 16 屆雙年展",
+        "url": "https://www.sharjahart.org/en/press/details/sharjah-art-foundation-unveiled-the-16th-edition-of-sharjah-biennial/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "第 16 屆沙迦雙年展",
+        "text": "沙迦藝術基金會 2025 年舉行第 16 屆沙迦雙年展，邀請不同地方的藝術家及策展人，將展覽分布於酋長國多個場地。",
+        "sources": [
+          {
+            "label": "沙迦藝術基金會 · 第 16 屆雙年展",
+            "url": "https://www.sharjahart.org/en/press/details/sharjah-art-foundation-unveiled-the-16th-edition-of-sharjah-biennial/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ARM": {
+    "title": "亞美尼亞 Duduk 木管音樂",
+    "text": "Duduk 是一種雙簧木管，亞美尼亞的製作常用杏木。合奏時樂手可分別演奏旋律和延續的伴奏音。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Duduk 音樂",
+        "url": "https://ich.unesco.org/en/RL/duduk-and-its-music-00092"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Duduk 及其音樂",
+        "text": "Duduk 可在亞美尼亞的婚禮、喪禮或其他社交聚會演奏。此項音樂傳統於 2008 年列入 UNESCO 人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Duduk 音樂",
+            "url": "https://ich.unesco.org/en/RL/duduk-and-its-music-00092"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "19.94445",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2022",
+            "value": "21.71432",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Overestimation: includes other cultural activities"
+          },
+          {
+            "year": "2023",
+            "value": "25.23038",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Overestimation: includes other cultural activities;Does not include local expenditure on natural heritage"
+          },
+          {
+            "year": "2024",
+            "value": "20.92426",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "AZE": {
+    "title": "阿塞拜疆 Mugham 即興音樂",
+    "text": "Mugham 的歌唱與演奏以既有音樂結構為基礎，但容許樂手即興發展。傳統可用 Tar 等彈撥樂器伴奏。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Mugham",
+        "url": "https://ich.unesco.org/en/RL/azerbaijani-mugham-00039"
+      },
+      {
+        "label": "UNESCO · Mugham 傳承與保存計劃",
+        "url": "https://ich.unesco.org/en/projects/national-action-plan-for-the-safeguarding-of-the-mugam-of-azerbaijan-00054?projectID=00054"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Mugham 傳承計劃",
+        "text": "阿塞拜疆曾與 UNESCO 合作整理 Mugham 資料和錄音，並推動年輕樂手學習演奏。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Mugham",
+            "url": "https://ich.unesco.org/en/RL/azerbaijani-mugham-00039"
+          },
+          {
+            "label": "UNESCO · Mugham 傳承與保存計劃",
+            "url": "https://ich.unesco.org/en/projects/national-action-plan-for-the-safeguarding-of-the-mugam-of-azerbaijan-00054?projectID=00054"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.80209",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "16.33554",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local government;Includes only national expenditure on natural heritage"
+          },
+          {
+            "year": "2022",
+            "value": "20.02851",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2023",
+            "value": "30.58723",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include public expenditure on natural heritage;Includes cultural heritage only;Does not include local government"
+          },
+          {
+            "year": "2024",
+            "value": "22.03876",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include local government"
+          }
+        ]
+      }
+    ]
+  },
+  "CYP": {
+    "title": "塞浦路斯 Lefkara 刺繡與花邊",
+    "text": "Lefkara 的刺繡及花邊製作由當地工匠傳承，作品常以幾何圖形組合成家居紡織品或裝飾。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Lefkaritika",
+        "url": "https://ich.unesco.org/en/lists?RL=00255"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Lefkaritika 花邊",
+        "text": "工匠在布上運用鏤空、刺繡和線縫等技巧製作花邊。Lefkaritika 在 2009 年列入 UNESCO 人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Lefkaritika",
+            "url": "https://ich.unesco.org/en/lists?RL=00255"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "64.19111",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Overestimation: includes other cultural activities"
+          }
+        ]
+      }
+    ]
+  },
+  "GEO": {
+    "title": "格魯吉亞多聲部歌唱",
+    "text": "格魯吉亞各地有不同多聲部歌唱方式，歌手同時唱不同旋律或伴唱聲部，曲目可用於工作、聚會及禮儀。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 格魯吉亞多聲部歌唱",
+        "url": "https://ich.unesco.org/en/RL/georgian-polyphonic-singing-00008?RL=00008"
+      },
+      {
+        "label": "UNESCO · 歌唱傳統保育計劃",
+        "url": "https://ich.unesco.org/en/projects/safeguarding-and-promotion-of-georgian-traditional-polyphony-00005?projectID=00005"
+      }
+    ],
+    "cases": [
+      {
+        "name": "傳統多聲部歌唱保育",
+        "text": "在 UNESCO 的保育項目中，格魯吉亞的參與機構為不同地區的演唱風格製作記錄，並支持青年學習及公眾演出。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 格魯吉亞多聲部歌唱",
+            "url": "https://ich.unesco.org/en/RL/georgian-polyphonic-singing-00008?RL=00008"
+          },
+          {
+            "label": "UNESCO · 歌唱傳統保育計劃",
+            "url": "https://ich.unesco.org/en/projects/safeguarding-and-promotion-of-georgian-traditional-polyphony-00005?projectID=00005"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "6.14336",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only;Does not include regional and local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "16.30639",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government"
+          },
+          {
+            "year": "2022",
+            "value": "16.6153",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "11.93211",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include regional and local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2021",
+            "value": "5.88678",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include private expenditure;Does not include regional and local government"
+          }
+        ]
+      }
+    ]
+  },
+  "IRN": {
+    "title": "伊朗電影與古典音樂",
+    "text": "伊朗電影的國際發行有獨立影展及獎項渠道。伊朗古典音樂亦保留 Radif 曲庫，由師生共同傳承表演方法。",
+    "sources": [
+      {
+        "label": "美國電影藝術與科學學院 · 2012 年得獎名單",
+        "url": "https://www.oscars.org/zh/oscars/ceremonies/2012"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · 伊朗 Radif 音樂",
+        "url": "https://ich.unesco.org/en/RL/radif-of-iranian-music-00279?RL=00279"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《A Separation》",
+        "text": "伊朗導演 Asghar Farhadi 的《A Separation》獲 2012 年第 84 屆奧斯卡最佳外語片。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 2012 年得獎名單",
+            "url": "https://www.oscars.org/zh/oscars/ceremonies/2012"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · 伊朗 Radif 音樂",
+            "url": "https://ich.unesco.org/en/RL/radif-of-iranian-music-00279?RL=00279"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2022",
+            "value": "0.00022",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ISR": {
+    "title": "以色列當代舞與劇場巡演",
+    "text": "以色列的當代舞團可透過現場劇場、共同製作及巡演接觸海外觀眾。Batsheva 舞團在特拉維夫排練及表演。",
+    "sources": [
+      {
+        "label": "Batsheva Dance Company · 2024 年報海外巡演",
+        "url": "https://batsheva.co.il/wp-content/uploads/2024/10/Annual-Report-EN_2024.pdf#page=7"
+      },
+      {
+        "label": "Batsheva Dance Company · 演出日程",
+        "url": "https://batsheva.co.il/en/schedule/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Batsheva Dance Company",
+        "text": "舞團由常設舞團和青年團組成。其公開年報列出海外巡演，顯示同一舞作可經由不同城市的劇院及藝術節上映。",
+        "sources": [
+          {
+            "label": "Batsheva Dance Company · 2024 年報海外巡演",
+            "url": "https://batsheva.co.il/wp-content/uploads/2024/10/Annual-Report-EN_2024.pdf#page=7"
+          },
+          {
+            "label": "Batsheva Dance Company · 演出日程",
+            "url": "https://batsheva.co.il/en/schedule/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "27.28938",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;No regional governmental structure"
+          },
+          {
+            "year": "2020",
+            "value": "20.12062",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;No regional governmental structure"
+          },
+          {
+            "year": "2021",
+            "value": "21.65939",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;No regional governmental structure"
+          },
+          {
+            "year": "2022",
+            "value": "28.60714",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only;No regional governmental structure"
+          },
+          {
+            "year": "2023",
+            "value": "25.41385",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include public expenditure on natural heritage;No regional governmental structure"
+          },
+          {
+            "year": "2024",
+            "value": "34.10461",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include public expenditure on natural heritage;No regional governmental structure"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "59.27657",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2020",
+            "value": "43.28176",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; No regional governmental structure"
+          },
+          {
+            "year": "2021",
+            "value": "50.63792",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2022",
+            "value": "64.53758",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2023",
+            "value": "63.62262",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "68.58873",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "JOR": {
+    "title": "約旦電影與傳統歌舞",
+    "text": "約旦電影經國際放映接觸海外觀眾。本地的 As-Samer 則是社區表演，結合唱歌和列隊舞蹈，常見於婚禮。",
+    "sources": [
+      {
+        "label": "美國電影藝術與科學學院 · 2016 年提名名單",
+        "url": "https://www.oscars.org/oscars/ceremonies/2016"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · 約旦 As-Samer",
+        "url": "https://ich.unesco.org/en/decisions/13.COM/10.B.20"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Theeb》",
+        "text": "約旦電影《Theeb》獲 2016 年奧斯卡最佳外語片提名。作品以一名貝都因男孩的經歷展開沙漠故事。",
+        "sources": [
+          {
+            "label": "美國電影藝術與科學學院 · 2016 年提名名單",
+            "url": "https://www.oscars.org/oscars/ceremonies/2016"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · 約旦 As-Samer",
+            "url": "https://ich.unesco.org/en/decisions/13.COM/10.B.20"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "KAZ": {
+    "title": "哈薩克冬不拉與 Kuy 器樂",
+    "text": "哈薩克冬不拉通常是雙弦彈撥樂器，Kuy 是使用這類樂器演奏的短篇樂曲。表演者有時在演奏前講述樂曲背後的故事。",
+    "sources": [
+      {
+        "label": "UNESCO · 哈薩克冬不拉 Kuy 列名決議",
+        "url": "https://ich.unesco.org/en/decisions/9.COM/10.23"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Dombra Kuy 演奏",
+        "text": "冬不拉 Kuy 表演傳統於 2014 年列入 UNESCO 人類非物質文化遺產代表作名錄。樂曲與節慶、聚會和師徒教學相連。",
+        "sources": [
+          {
+            "label": "UNESCO · 哈薩克冬不拉 Kuy 列名決議",
+            "url": "https://ich.unesco.org/en/decisions/9.COM/10.23"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.74806",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2023",
+            "value": "0.07309",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  },
+  "KGZ": {
+    "title": "吉爾吉斯 Ak-kalpak 帽與羊毛氈技藝",
+    "text": "Ak-kalpak 是吉爾吉斯常見的男性傳統帽，工匠會將白色羊毛氈剪裁、組裝及裝飾。造型和圖案有不同地方變體。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Ak-kalpak 帽",
+        "url": "https://ich.unesco.org/en/RL/ak-kalpak-craftsmanship-traditional-knowledge-and-skills-in-making-and-wearing-kyrgyz-men-s-headwear-01496"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Ak-kalpak 製帽技藝",
+        "text": "製帽者透過師徒和工藝課程傳授技術。UNESCO 在 2019 年把製作與穿戴這種帽的知識列入代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Ak-kalpak 帽",
+            "url": "https://ich.unesco.org/en/RL/ak-kalpak-craftsmanship-traditional-knowledge-and-skills-in-making-and-wearing-kyrgyz-men-s-headwear-01496"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "KWT": {
+    "title": "科威特 Al Sadu 織造與培訓",
+    "text": "Al Sadu 傳統織造運用羊毛等材料，常用幾何圖案。科威特成立織造組織並設課程，讓新一代以不同方式接觸這種工藝。",
+    "sources": [
+      {
+        "label": "UNESCO · 科威特 Al Sadu 導師培訓",
+        "url": "https://ich.unesco.org/en/experiences/training-trainers-al-sadu-weaving-kuwait"
+      },
+      {
+        "label": "UNESCO · Al Sadu 共同名錄",
+        "url": "https://ich.unesco.org/en/RL/traditional-weaving-of-al-sadu-02158"
+      }
+    ],
+    "cases": [
+      {
+        "name": "科威特 Al Sadu 導師培訓",
+        "text": "培訓計劃讓教師學習織造技法，再以工作坊和學校課堂傳授予學生。UNESCO 有記錄這項在科威特推行的保育做法。",
+        "sources": [
+          {
+            "label": "UNESCO · 科威特 Al Sadu 導師培訓",
+            "url": "https://ich.unesco.org/en/experiences/training-trainers-al-sadu-weaving-kuwait"
+          },
+          {
+            "label": "UNESCO · Al Sadu 共同名錄",
+            "url": "https://ich.unesco.org/en/RL/traditional-weaving-of-al-sadu-02158"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "LBN": {
+    "title": "黎巴嫩電影與口述詩歌",
+    "text": "黎巴嫩創作涵蓋口述詩歌及當代影視。Al-Zajal 可由詩人以方言即興唱誦，電影則可經由影展與海外發行接觸觀眾。",
+    "sources": [
+      {
+        "label": "康城影展 · 2018 年得獎名單",
+        "url": "https://www.festival-cannes.com/en/2018/71st-festival-de-cannes-awards/"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · 黎巴嫩 Al-Zajal",
+        "url": "https://ich.unesco.org/en/RL/al-zajal-recited-or-sung-poetry-01000"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Capernaum》",
+        "text": "黎巴嫩導演 Nadine Labaki 的《Capernaum》在 2018 年康城影展主競賽獲評審團獎。",
+        "sources": [
+          {
+            "label": "康城影展 · 2018 年得獎名單",
+            "url": "https://www.festival-cannes.com/en/2018/71st-festival-de-cannes-awards/"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · 黎巴嫩 Al-Zajal",
+            "url": "https://ich.unesco.org/en/RL/al-zajal-recited-or-sung-poetry-01000"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SYR": {
+    "title": "敘利亞阿勒頗 Ghar 肥皂工藝",
+    "text": "阿勒頗的肥皂製作以橄欖油、月桂油等原料，將煮製的皂液倒入空間冷卻，再切割、蓋上印記及陳放。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 阿勒頗 Ghar 肥皂",
+        "url": "https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132?RL=02132"
+      }
+    ],
+    "cases": [
+      {
+        "name": "阿勒頗 Ghar 皂",
+        "text": "UNESCO 在 2024 年將阿勒頗 Ghar 皂製作技藝列入代表作名錄。製皂家庭的作坊提供傳授配方和製法的場所。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 阿勒頗 Ghar 肥皂",
+            "url": "https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132?RL=02132"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "0.00027",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "0.00031",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "TJK": {
+    "title": "塔吉克 Shashmaqom 古典樂",
+    "text": "Shashmaqom 在中亞城市發展，結合器樂、歌唱及詩詞。表演涉及有結構的不同曲式，演奏者向師傅學習。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · Shashmaqom",
+        "url": "https://ich.unesco.org/en/RL/shashmaqom-music-00089?RL=00089"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Shashmaqom 聲樂與器樂",
+        "text": "塔吉克與烏茲別克共同申報這項音樂。它於 2008 年列入 UNESCO 人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · Shashmaqom",
+            "url": "https://ich.unesco.org/en/RL/shashmaqom-music-00089?RL=00089"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TKM": {
+    "title": "土庫曼手織地氈",
+    "text": "土庫曼織工以不同顏色的紗線同幾何圖案製作地氈和壁掛，可以用作陳設或社交場合禮物。",
+    "sources": [
+      {
+        "label": "UNESCO · 2019 年地氈技藝列名決議",
+        "url": "https://ich.unesco.org/en/decisions/14.COM/10.B.39"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · 土庫曼地氈技藝",
+        "url": "https://ich.unesco.org/fr/RL/l-art-traditionnel-de-la-fabrication-des-tapis-turkmenes-au-turkmenistan-01486?RL=01486"
+      }
+    ],
+    "cases": [
+      {
+        "name": "傳統土庫曼地氈製作",
+        "text": "土庫曼的地氈技藝包括手工製作、圖案傳承及社群使用方式。2019 年 UNESCO 將其列入人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO · 2019 年地氈技藝列名決議",
+            "url": "https://ich.unesco.org/en/decisions/14.COM/10.B.39"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · 土庫曼地氈技藝",
+            "url": "https://ich.unesco.org/fr/RL/l-art-traditionnel-de-la-fabrication-des-tapis-turkmenes-au-turkmenistan-01486?RL=01486"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.03824",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Includes only national expenditure on cultural heritage"
+          },
+          {
+            "year": "2020",
+            "value": "0.03782",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Includes only national expenditure on cultural heritage"
+          },
+          {
+            "year": "2021",
+            "value": "0.03737",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Includes only national expenditure on cultural heritage"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.49195",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data"
+          },
+          {
+            "year": "2020",
+            "value": "0.67002",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data"
+          },
+          {
+            "year": "2021",
+            "value": "0.70675",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data"
+          }
+        ]
+      }
+    ]
+  },
+  "TUR": {
+    "title": "土耳其電影與紙上浮水印花",
+    "text": "土耳其電影創作者透過國際影展及跨國合作發行作品。Ebru 浮水印花則把浮在水面上的圖案轉印到紙上，可用於書籍裝飾及其他作品。",
+    "sources": [
+      {
+        "label": "康城影展 · 《Winter Sleep》",
+        "url": "https://www.festival-cannes.com/en/f/winter-sleep/"
+      },
+      {
+        "label": "UNESCO 非物質文化遺產 · Ebru",
+        "url": "https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Winter Sleep》",
+        "text": "Nuri Bilge Ceylan 的《Winter Sleep》於 2014 年獲康城影展金棕櫚獎，反映土耳其電影透過國際影展觸及外地觀眾的個案。",
+        "sources": [
+          {
+            "label": "康城影展 · 《Winter Sleep》",
+            "url": "https://www.festival-cannes.com/en/f/winter-sleep/"
+          },
+          {
+            "label": "UNESCO 非物質文化遺產 · Ebru",
+            "url": "https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2018",
+            "value": "29.95834",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2019",
+            "value": "17.15478",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2020",
+            "value": "12.13004",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2021",
+            "value": "8.88269",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2022",
+            "value": "3.61281",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2023",
+            "value": "1.62475",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "0.78856",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "BHR": {
+    "title": "巴林採珠歌樂與 Fjiri",
+    "text": "Fjiri 以歌唱和敲擊樂表達巴林採珠社群的海上工作。演出保留一部分與採珠航行及岸上聚會相關的曲目。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 巴林 Fjiri",
+        "url": "https://ich.unesco.org/en/RL/fjiri-01747?RL=01747"
+      }
+    ],
+    "cases": [
+      {
+        "name": "穆哈拉格 Fjiri 表演",
+        "text": "巴林的 Fjiri 於 2021 年列入 UNESCO 人類非物質文化遺產代表作名錄。傳統在穆哈拉格社區等地持續演出和傳習。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 巴林 Fjiri",
+            "url": "https://ich.unesco.org/en/RL/fjiri-01747?RL=01747"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "3.69131",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes expenditure from regional and local levels of government;Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  },
+  "IRQ": {
+    "title": "伊拉克 Maqam 聲樂",
+    "text": "伊拉克 Maqam 以規定的旋律模式唱誦詩詞，並容許歌手即興處理。樂手以弦樂和敲擊樂為歌聲伴奏。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 伊拉克 Maqam",
+        "url": "https://ich.unesco.org/en/RL/iraqi-maqam-00076?RL=00076"
+      }
+    ],
+    "cases": [
+      {
+        "name": "伊拉克 Maqam 演唱",
+        "text": "伊拉克 Maqam 在 2008 年列入 UNESCO 人類非物質文化遺產代表作名錄；曲目與巴格達等城市的音樂生活有關。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 伊拉克 Maqam",
+            "url": "https://ich.unesco.org/en/RL/iraqi-maqam-00076?RL=00076"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2024",
+            "value": "0.56441",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data"
+          }
+        ]
+      }
+    ]
+  },
+  "OMN": {
+    "title": "阿曼 Al ‘azi 詩歌與儀式表演",
+    "text": "Al ‘azi 以詩人領唱、群體回應為核心，在一些慶典以隊列方式演出。曲詞可頌揚社群並紀念地方事件。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 阿曼 Al ‘azi",
+        "url": "https://ich.unesco.org/en/RL/al-azi-elegy-processional-march-and-poetry-00850"
+      }
+    ],
+    "cases": [
+      {
+        "name": "阿曼 Al ‘azi 表演",
+        "text": "阿曼的 Al ‘azi 傳統於 2012 年列入 UNESCO 人類非物質文化遺產代表作名錄。表演把詩歌、吟唱及隊列結合。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 阿曼 Al ‘azi",
+            "url": "https://ich.unesco.org/en/RL/al-azi-elegy-processional-march-and-poetry-00850"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SAU": {
+    "title": "沙特紅海電影節與業界交流",
+    "text": "沙特電影活動包括本地作品放映、與外地製作人交流及電影業項目對接。吉達的紅海國際電影節提供其中一個平台。",
+    "sources": [
+      {
+        "label": "紅海國際電影節 · 2025 年官方節目資料",
+        "url": "https://redseafilmfest.com/en/festival-information-2025/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "紅海國際電影節",
+        "text": "2025 年影展在吉達舉行，展映來自沙特和其他地方的電影；電影節同時策劃與製作、發行及業界交流相關的項目。",
+        "sources": [
+          {
+            "label": "紅海國際電影節 · 2025 年官方節目資料",
+            "url": "https://redseafilmfest.com/en/festival-information-2025/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "UZB": {
+    "title": "烏茲別克 Askiya 機智對答",
+    "text": "Askiya 是以烏茲別克語即興對答的口頭藝術。表演者圍繞一個題目用雙關語和機智回應，觀眾亦可在聚會中參與。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 烏茲別克 Askiya",
+        "url": "https://ich.unesco.org/en/RL/askiya-the-art-of-wit-00971"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Askiya 公開表演",
+        "text": "這項口頭藝術可在社區聚會、節慶和家庭活動表演。2014 年列入 UNESCO 人類非物質文化遺產代表作名錄。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 烏茲別克 Askiya",
+            "url": "https://ich.unesco.org/en/RL/askiya-the-art-of-wit-00971"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "0.01781",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2022",
+            "value": "0.16595",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Break in series: change in methodology",
+            "breakBefore": true
+          }
+        ]
+      }
+    ]
+  },
+  "YEM": {
+    "title": "也門薩那歌樂與詩詞",
+    "text": "薩那歌樂結合歌唱、詩詞同樂器伴奏，在也門部分社會聚會演出。表演者可用不同曲調詮釋同一首詩。",
+    "sources": [
+      {
+        "label": "UNESCO 非物質文化遺產 · 薩那歌樂",
+        "url": "https://ich.unesco.org/en/lists?RL=00077"
+      },
+      {
+        "label": "UNESCO · 也門薩那歌樂保育計劃",
+        "url": "https://ich.unesco.org/en/projects/action-plan-for-the-safeguarding-of-the-song-of-saana-00059?projectID=00059&project_id=00059"
+      }
+    ],
+    "cases": [
+      {
+        "name": "薩那歌樂",
+        "text": "UNESCO 在 2008 年將薩那歌樂列入代表作名錄，記錄包括 qanbus 撥弦樂器及以敲擊銅盤伴奏的做法。",
+        "sources": [
+          {
+            "label": "UNESCO 非物質文化遺產 · 薩那歌樂",
+            "url": "https://ich.unesco.org/en/lists?RL=00077"
+          },
+          {
+            "label": "UNESCO · 也門薩那歌樂保育計劃",
+            "url": "https://ich.unesco.org/en/projects/action-plan-for-the-safeguarding-of-the-song-of-saana-00059?projectID=00059&project_id=00059"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "QAT": {
+    "title": "卡塔爾電影資助與跨境製作",
+    "text": "多哈電影學院透過資助、培訓同放映連結電影創作者。其資助計劃支援影片開發、製作或後期工作，並按批次公布入選項目。",
+    "sources": [
+      {
+        "label": "多哈電影學院 · 2025 年秋季資助名單",
+        "url": "https://www.dohafilm.com/en/press/press-releases/doha-film-institute-announces-57-projects-46-countries-2025-fall-grants-cycle"
+      },
+      {
+        "label": "多哈電影學院 · 資助計劃",
+        "url": "https://www.dohafilm.com/en/funding-industry/funding/grants?_grant=2"
+      }
+    ],
+    "cases": [
+      {
+        "name": "多哈電影學院電影資助",
+        "text": "學院公布 2025 年秋季資助批次選出 57 個來自 46 個國家及地區的項目。這是單一批次的獲選項目數，涵蓋卡塔爾及外地團隊。",
+        "sources": [
+          {
+            "label": "多哈電影學院 · 2025 年秋季資助名單",
+            "url": "https://www.dohafilm.com/en/press/press-releases/doha-film-institute-announces-57-projects-46-countries-2025-fall-grants-cycle"
+          },
+          {
+            "label": "多哈電影學院 · 資助計劃",
+            "url": "https://www.dohafilm.com/en/funding-industry/funding/grants?_grant=2"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2024",
+            "value": "23.36217",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  }
+}

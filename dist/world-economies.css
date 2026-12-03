@@ -113,7 +113,8 @@
 .world-study-table { border: 1px solid var(--world-border); border-radius: .6rem; }
 .world-study-table caption { text-align: left; padding: .55rem; color: var(--world-copy); font-weight: 700; }
 .world-study-table td { white-space: nowrap; }
-.world-study-table td:last-child { white-space: normal; }
+.world-study-table td:last-child,
+.world-study-table td.sea-footnote { white-space: normal; }
 .world-study-table small { display: block; color: var(--world-muted); }
 .world-study-table:focus-visible { outline: 3px solid var(--us-primary); outline-offset: 2px; }
 
