@@ -3,7 +3,6 @@ import argparse
 from datetime import date
 import json
 import math
-from pathlib import Path
 import re
 import sys
 import time
@@ -11,19 +10,14 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from update_southeast_asia import SPECS as SOUTHEAST_ASIA_SPECS
+from world_snapshot import ROOT, annual_window, read_catalog, read_js, read_topic, write_catalog, write_topic
 
-ROOT = Path(__file__).resolve().parents[1]
 API = 'https://api.worldbank.org/v2/'
-CATALOG_PATH = ROOT / 'dist/world-economies-catalog.js'
-DATA_DIR = ROOT / 'dist/world-economy-data'
 M49_PATH = ROOT / 'scripts/world-economy-continents.json'
 WDI_METADATA_PATH = ROOT / 'dist/southeast-asia-snapshot.js'
-CATALOG_PREFIX = 'export const worldEconomyCatalog = '
-DATA_PREFIX = 'export const worldEconomyTopics = '
 WDI_METADATA_PREFIX = 'export const southeastAsiaSnapshot = '
 PER_PAGE = 20000
 HISTORY_YEARS = 12
-WINDOW_YEARS = 10
 MAX_INDICATORS_PER_REQUEST = 5
 KNOWN_CONTINENTS = {'africa', 'asia', 'europe', 'north-america', 'south-america', 'oceania', 'antarctica'}
 GEOGRAPHY_SPECS = [
@@ -97,18 +91,6 @@ def api_records(path, params=None, report_pages=False):
                 raise ValueError(f'Incomplete World Bank API response: {path}')
             return first_meta, records
     raise ValueError(f'Too many World Bank API pages: {path}')
-
-
-def read_js(path, prefix):
-    if not path.exists():
-        return {}
-    raw = path.read_text(encoding='utf-8').strip()
-    if not raw.startswith(prefix) or not raw.endswith(';'):
-        raise ValueError(f'Unexpected snapshot format: {path.name}')
-    value = json.loads(raw[len(prefix):-1])
-    if not isinstance(value, dict):
-        raise ValueError(f'Invalid snapshot value: {path.name}')
-    return value
 
 
 def read_continent_map():
@@ -226,7 +208,7 @@ def prepare_series(spec, metadata, raw, target_codes):
     if not valid_periods:
         raise ValueError(f'{key}: no observations for any World Bank economy or aggregate')
     latest = max(valid_periods)
-    periods = [str(year) for year in range(latest - WINDOW_YEARS + 1, latest + 1)]
+    periods = [str(year) for year in annual_window(latest)]
     data = {
         code: [[period, *(raw.get(code, {}).get(period, [None, '', '']))] for period in periods]
         for code in sorted(target_codes)
@@ -313,9 +295,9 @@ def main():
     args = parser.parse_args()
     today = date.today()
     continent_map = read_continent_map()
-    old_catalog = read_js(CATALOG_PATH, CATALOG_PREFIX)
+    old_catalog = read_catalog()
     topic_names = sorted({spec[1] for spec in SPECS})
-    old_topics = {topic: read_js(DATA_DIR / f'{topic}.js', DATA_PREFIX) for topic in topic_names}
+    old_topics = {topic: read_topic(topic) for topic in topic_names}
     catalogue = fetch_catalog(continent_map)
     new_catalog = {
         'source': 'https://api.worldbank.org/v2/country',
@@ -463,10 +445,9 @@ def main():
     for error in errors:
         print(error, file=sys.stderr)
     if changed and args.write:
-        CATALOG_PATH.write_text(CATALOG_PREFIX + json.dumps(final_catalog, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        write_catalog(final_catalog)
         for topic, snapshot in topics.items():
-            (DATA_DIR / f'{topic}.js').write_text(DATA_PREFIX + json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+            write_topic(topic, snapshot)
     return int(bool(errors))
 
 

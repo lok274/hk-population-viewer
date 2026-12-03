@@ -1,29 +1,27 @@
 """Generate one static HTML entry point for each World Bank economy."""
 import argparse
 from html import escape
-import json
-from pathlib import Path
 import re
 
 from world_industry_profiles import read_profiles, render_profile
 from world_geography_profiles import read_geography_profiles, render_geography
 from world_industry_studies import history, read_studies, render_study
 from world_development_context import read_sections, render_culture, render_events, validate_culture, validate_events
+from world_snapshot import ROOT, read_catalog as read_catalog_snapshot
 
-ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / 'dist/world-economies-catalog.js'
 TEMPLATE = ROOT / 'scripts/world-economy-template.html'
 STUDY_TEMPLATE = ROOT / 'scripts/world-industry-studies-template.html'
 STUDY_PAGE = ROOT / 'dist/world-industry-studies.html'
-PREFIX = 'export const worldEconomyCatalog = '
+SECTION_LINKS = {
+    'GEOGRAPHY': ('geography-development', '地理與發展'),
+    'PROFILE': ('industry-profile', '特色產業與企業'),
+    'EVENTS': ('major-events', '近期事件與政策'),
+    'CULTURE': ('culture-development', '文化與創意產業'),
+}
 
 
 def read_catalog():
-    raw = CATALOG.read_text(encoding='utf-8').strip()
-    if not raw.startswith(PREFIX) or not raw.endswith(';'):
-        raise ValueError('Unexpected global economy catalogue format')
-    obj = json.loads(raw[len(PREFIX):-1])
-    economies = obj.get('economies')
+    economies = read_catalog_snapshot().get('economies')
     if not isinstance(economies, list) or len(economies) < 200:
         raise ValueError('Global economy catalogue is missing entries')
     seen = set()
@@ -37,18 +35,18 @@ def read_catalog():
 
 def render(template, economy, profile, geography, histories, studies, events, culture):
     has_charts = bool(histories) or bool(culture and culture['series'])
-    page = (template
-            .replace('{{CODE}}', escape(economy['code'], quote=True))
-            .replace('{{NAME}}', escape(economy['name'], quote=True))
-            .replace('{{GEOGRAPHY_LINK}}', '<a href="#geography-development">地理與發展</a>' if geography else '')
-            .replace('{{GEOGRAPHY}}', render_geography(geography, studies) if geography else '')
-            .replace('{{PROFILE_LINK}}', '<a href="#industry-profile">特色產業與企業</a>' if profile else '')
-            .replace('{{PROFILE}}', render_profile(economy, profile, histories) if profile else '')
-            .replace('{{EVENTS_LINK}}', '<a href="#major-events">近期事件與政策</a>' if events else '')
-            .replace('{{EVENTS}}', render_events(events) if events else '')
-            .replace('{{CULTURE_LINK}}', '<a href="#culture-development">文化與創意產業</a>' if culture else '')
-            .replace('{{CULTURE}}', render_culture(culture) if culture else '')
-            .replace('{{HISTORY_SCRIPT}}', '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if has_charts else ''))
+    fields = {
+        'CODE': escape(economy['code'], quote=True),
+        'NAME': escape(economy['name'], quote=True),
+        'GEOGRAPHY': render_geography(geography, studies) if geography else '',
+        'PROFILE': render_profile(economy, profile, histories) if profile else '',
+        'EVENTS': render_events(events) if events else '',
+        'CULTURE': render_culture(culture) if culture else '',
+        'HISTORY_SCRIPT': '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if has_charts else '',
+    }
+    for section, (anchor, label) in SECTION_LINKS.items():
+        fields[section + '_LINK'] = f'<a href="#{anchor}">{label}</a>' if fields[section] else ''
+    page = re.sub(r'\{\{([A-Z_]+)\}\}', lambda token: fields.get(token[1], token[0]), template)
     return re.sub(r'(?m)^[ \t]+$', '', page)
 
 
@@ -63,8 +61,7 @@ def main():
     template = TEMPLATE.read_text(encoding='utf-8')
     if any(template.count(field) == 0 for field in ('{{CODE}}', '{{NAME}}')):
         raise ValueError('Economy page template is missing placeholders')
-    sections = ('PROFILE', 'GEOGRAPHY', 'EVENTS', 'CULTURE')
-    tokens = ['{{' + name + suffix + '}}' for name in sections for suffix in ('', '_LINK')]
+    tokens = ['{{' + name + suffix + '}}' for name in SECTION_LINKS for suffix in ('', '_LINK')]
     if any(template.count(token) != 1 for token in [*tokens, '{{HISTORY_SCRIPT}}']):
         raise ValueError('Economy page template must include each section placeholder once')
     economies = read_catalog()
