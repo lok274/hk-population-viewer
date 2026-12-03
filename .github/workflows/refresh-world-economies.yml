@@ -18,6 +18,10 @@ on:
       - 'scripts/world_development_context.py'
       - 'scripts/world_development_sdg.py'
       - 'scripts/world_development_wgi.py'
+      - 'scripts/world_resource_wdi.py'
+      - 'scripts/world_resource_fuels.py'
+      - 'scripts/world_resource_fuel_reserves.py'
+      - 'scripts/world_resource_minerals.py'
       - 'scripts/world-development-events/**'
       - 'scripts/world-culture-profiles/**'
       - 'scripts/world-economy-continents.json'
@@ -69,17 +73,30 @@ jobs:
              ! python scripts/world_development_wgi.py --write | tee "$RUNNER_TEMP/world-wgi.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Summarize development data changes
+      - name: Refresh natural resource data
+        id: resources
+        shell: bash
+        run: |
+          if ! python scripts/world_resource_fuels.py --write | tee "$RUNNER_TEMP/world-fuels.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_resource_fuel_reserves.py --write | tee "$RUNNER_TEMP/world-fuel-reserves.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_resource_minerals.py --write | tee "$RUNNER_TEMP/world-minerals.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Summarize development and resource data changes
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,fuels,fuel-reserves,minerals}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi
           done
           if [[ -s "$review" ]]; then
-            printf '## 發展指標核對\n\n' >> "$GITHUB_STEP_SUMMARY"
+            printf '## 發展與自然資源指標核對\n\n' >> "$GITHUB_STEP_SUMMARY"
             cat "$review" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Generate static economy pages
@@ -112,7 +129,7 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
           GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
-          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
@@ -132,13 +149,13 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           body="$RUNNER_TEMP/world-economy-pr.md"
-          printf '%s\n' '更新候選來自世界銀行 WDI、聯合國 SDG 和世界銀行 WGI。請核對各系列的來源版本、定義、首末期、缺值及狀態。' > "$body"
+          printf '%s\n' '更新候選來自全球經濟體頁的官方資料來源。請核對各系列的來源版本、定義、首末期、缺值及狀態。' > "$body"
           if [[ "$SOURCE_FAILED" == 'true' ]]; then
             printf '\n部分來源更新失敗。候選資料沿用受影響系列的現有快照，詳見工作流記錄。\n' >> "$body"
           fi
           review="$RUNNER_TEMP/world-development-review.md"
           if [[ -s "$review" ]]; then
-            printf '\n## 發展指標核對\n\n' >> "$body"
+            printf '\n## 發展與自然資源指標核對\n\n' >> "$body"
             cat "$review" >> "$body"
           fi
           if [[ -n "$PROFILES_MISSING" ]]; then
@@ -155,7 +172,7 @@ jobs:
             exit 1
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true'
+        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1

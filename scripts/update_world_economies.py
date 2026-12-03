@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from update_southeast_asia import SPECS as SOUTHEAST_ASIA_SPECS
+from world_resource_wdi import RESOURCE_WDI_GROUP_BY_ID, RESOURCE_WDI_SPECS, RESOURCE_WDI_UNITS
 from world_snapshot import ROOT, annual_window, read_catalog, read_js, read_topic, write_catalog, write_topic
 
 API = 'https://api.worldbank.org/v2/'
@@ -33,7 +34,7 @@ DEVELOPMENT_WDI_SPECS = [
     ('employment-to-population', 'labour', '15 歲或以上人口就業比率（ILO 模型估計）', 'SL.EMP.TOTL.SP.ZS', '%', '15 歲或以上就業人士佔同齡人口比例，分母包括未參與勞動市場的人士。'),
     ('water-stress', 'environment', '淡水使用壓力', 'ER.H2O.FWST.ZS', '%', '淡水取用量佔可用可再生淡水資源比例。可用量扣除環境所需水量，比例可以超過 100%。'),
 ]
-SPECS = [*SOUTHEAST_ASIA_SPECS, *GEOGRAPHY_SPECS, *DEVELOPMENT_WDI_SPECS]
+SPECS = [*SOUTHEAST_ASIA_SPECS, *GEOGRAPHY_SPECS, *DEVELOPMENT_WDI_SPECS, *RESOURCE_WDI_SPECS]
 ECONOMY_ONLY_WDI_INDICATORS = {'income-share-bottom-20', 'income-share-top-20'}
 CONSTANT_2021_PPP_INDICATORS = {'NY.GDP.PCAP.PP.KD', 'NE.CON.PCAP.PP.KD'}
 
@@ -173,12 +174,14 @@ def read_wdi_metadata():
     series = snapshot.get('series')
     if not isinstance(series, dict):
         raise ValueError('Southeast Asia WDI metadata snapshot is unavailable')
-    for key, _, _, indicator, _, _ in [*GEOGRAPHY_SPECS, *DEVELOPMENT_WDI_SPECS]:
+    for key, topic, _, indicator, unit, _ in [*GEOGRAPHY_SPECS, *DEVELOPMENT_WDI_SPECS, *RESOURCE_WDI_SPECS]:
         _, rows = api_records('indicator/' + indicator, {'source': 2})
         if len(rows) != 1 or rows[0].get('id') != indicator or str((rows[0].get('source') or {}).get('id')) != '2':
             raise ValueError(f'{indicator}: unexpected WDI indicator metadata')
         if indicator in CONSTANT_2021_PPP_INDICATORS and 'constant 2021 international $' not in str(rows[0].get('name', '')):
             raise ValueError(f'{indicator}: WDI purchasing-power parity base year changed; review the unit before updating')
+        if topic == 'resources' and not str(rows[0].get('name', '')).endswith(RESOURCE_WDI_UNITS[unit]):
+            raise ValueError(f'{indicator}: WDI resources unit changed; review the unit before updating')
         series[key] = {
             'indicator': indicator,
             'source': f'https://data.worldbank.org/indicator/{indicator}',
@@ -199,6 +202,8 @@ def read_wdi_metadata():
             'unit': unit, 'description': description, 'source': source,
             'sourceNote': item['sourceNote'], 'sourceOrganization': item['sourceOrganization'],
         }
+        if key in RESOURCE_WDI_GROUP_BY_ID:
+            result[indicator]['resourceGroup'] = RESOURCE_WDI_GROUP_BY_ID[key]
     return result
 
 
@@ -281,7 +286,7 @@ def report_development_changes(old_topics, topics, economies):
         codes, years = zip(*points)
         return f'有值經濟體 {len(set(codes))}，年份 {min(years)}–{max(years)}'
 
-    for key, topic, label, indicator, _, _ in DEVELOPMENT_WDI_SPECS:
+    for key, topic, label, indicator, _, _ in [*DEVELOPMENT_WDI_SPECS, *RESOURCE_WDI_SPECS]:
         old = values(old_topics, topic, key)
         new = values(topics, topic, key)
         added = len(new.keys() - old.keys())
