@@ -56,6 +56,15 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - `#long-term-wealth` 使用世銀 Wealth Accounts（API source 59），列出人均綜合財富與生產、人力、可再生及不可再生自然資本。單位是連鎖 2019 年美元，分項不可直接相加。執行 `python scripts/world_long_term_wealth.py --write`；驗證價格基準、API 版本、分頁及覆蓋，保留 1995 年起的原有走勢。若官方更改價格基準，先人工核對新口徑。最新一版涵蓋 1995 至 2020 年，資產價值由世銀估算。[世銀財富帳戶](https://datacatalog.worldbank.org/search/dataset/0042066/wealth-accounting)
 - 每個來源獨立更新，使用自己的版本、參考期及缺值規則。驗證失敗的來源沿用現有快照。每日工作流在有有效新候選資料時建立待審 PR。
 
+## 企業存活細分
+
+- 歐洲行業使用 Eurostat `bd_size` 的統計企業、全部僱員規模，分開列 NACE Rev. 2 的 18 個行業組別及三年／五年成立批次存活率。觀察年是存活年，成立年是觀察年減三或五。執行 `python scripts/world_europe_enterprise_survival_detail.py --write`；更新器同時重建輕量覆蓋清單，只在有官方數值的經濟體顯示細分入口。官方率高於 100% 的異常觀測保留原值於註記，數值留空待人工核對。[Eurostat 行業原表](https://ec.europa.eu/eurostat/databrowser/view/bd_size/default/table?lang=en)
+- 歐洲地區使用 Eurostat `bd_size_r` 的三年存活率，按 NUTS 2 地區及各國分開呈現。執行 `python scripts/world_europe_enterprise_survival_regions.py --write`。目前多數地區只得 2024 年數值，不能當作多年走勢；保留官方地區名稱、`b` 統計斷點等旗標及成立批次。[Eurostat 地區原表](https://ec.europa.eu/eurostat/databrowser/view/bd_size_r/default/table?lang=en)
+- 英國使用 ONS `Business demography` 參考工作簿的 Table 4.1 地區及 Table 4.2 行業，另從全國 Total 行建立頁面主系列。涵蓋有 VAT 或 PAYE 登記的企業，包含沒有僱員的企業。執行 `python scripts/world_uk_enterprise_survival_detail.py --scope industry --write` 和 `--scope region --write`；更新器從 ONS 官方目錄尋找現行工作簿並核對版次、發布日、兩表全國數字及舊觀測修訂。原表 `:` 表示未有觀測，留空。[ONS 原表](https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/businessdemographyreferencetable) · [ONS 方法](https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/methodologies/businessdemographyqmi)
+- 澳洲使用 ABS `Counts of Australian Businesses, including Entries and Exits` Data cube 1 的 Table 3（全國按行業）及 Table 6（州／領地），連同兩表相同的澳洲全國數字。數字按 6 月結束的財年「進入統計範圍」批次追蹤一至三年，包含沒有僱員而有營運紀錄的市場業務。「進入」同時包括新設業務、重新活躍及重新符合統計範圍的業務，不能稱為純新創企業存活率。執行 `python scripts/world_australia_enterprise_survival.py --write`；更新器從官方最新發布頁找工作簿，並重讀最近三版的已公布觀測與歷史修訂。各年度表格只用其已公布年期，原表以後才公布的 Cube 5 不會被當成零。[ABS 最新發布](https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/latest-release) · [ABS 方法](https://www.abs.gov.au/methodologies/counts-australian-businesses-including-entries-and-exits-methodology)
+- 其他已公布經濟體使用 OECD `DF_BD_EMP_S` 的有僱員企業存活率。全國商業經濟總體（BTN）有巴西、加拿大、哥倫比亞、以色列及韓國的一／二／三／五年分項，但每地年期覆蓋不同；行業三年率另有瑞士、哥倫比亞、哥斯達黎加、英國、以色列及韓國。英國頁優先使用 ONS 全企業表，OECD 行業系列仍留在獨立快照以保留其口徑。加拿大最近觀察年只到 2017 年，哥斯達黎加行業最近只到 2010 年，頁面按原年顯示。執行 `python scripts/world_oecd_enterprise_survival.py --scope national --write` 及 `--scope industry --write`；更新器固定官方 SDMX 資料集與維度，重新核對完整窗口、狀態及修訂，超過 100% 或被抑制觀測留空並註明原表。[OECD 僱主企業存活原表](https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.SDD.TPS&df%5Bid%5D=DSD_SDBSBD_ISIC4%40DF_BD_EMP_S&df%5Bvs%5D=1.0&lc=en) · [OECD SDMX API 說明](https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html)
+- 各來源對「企業／業務／營業場所」、是否需要僱員、行業分類、地區邊界及出生批次有不同定義。頁面分開展示，同一來源內觀察走勢；跨來源百分比不能視為同口徑排名。行業及地區是兩張獨立表，沒有相乘得出的交叉資料。每次更新重讀官方原表，核對系列、期間、首末期、缺值及修訂，只有有效候選才建立待審 PR。
+
 ## 自然資源
 
 逐經濟體頁的 `#resources` 含資源用途及原有五組資料。各組只在展開時載入所需的快照。世銀自然資源系列可在全球同年比較選取。
