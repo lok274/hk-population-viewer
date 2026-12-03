@@ -2,9 +2,9 @@ import {continentName, indicatorTopics} from './catalog.js?v=20261203-developmen
 import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-depth';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-development-depth';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-us-bed-survival';
 
-import {developmentDepthChapters} from './development-depth.js?v=20261203-development-depth';
+import {developmentDepthChapters} from './development-depth.js?v=20261203-us-bed-survival';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
