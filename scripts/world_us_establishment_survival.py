@@ -14,6 +14,7 @@ from world_snapshot import read_topic, write_topic
 
 SNAPSHOT = 'development-us-establishment-survival'
 SOURCE = 'https://www.bls.gov/bdm/us_age_naics_00_table7.txt'
+MIRROR = 'https://www.bls.gov/bed/us_age_naics_00_table7.txt'
 METHOD = 'https://www.bls.gov/bdm/bdagefaq.htm'
 TITLE = 'Table 7. Survival of private sector establishments by opening year'
 FIRST_COHORT = 1994
@@ -30,15 +31,15 @@ HEADINGS = (
 )
 
 
-def download_table():
-    request = Request(SOURCE, headers={
+def download_table(url):
+    request = Request(url, headers={
         'User-Agent': 'Global-Economy-Statistics-Viewer/1.0',
         'Accept': 'text/plain, text/html;q=0.8',
     })
     for attempt in range(3):
         try:
             with urlopen(request, timeout=30) as response:
-                if response.geturl() != SOURCE or response.headers.get_content_type() != 'text/plain':
+                if response.geturl() not in (SOURCE, MIRROR) or response.headers.get_content_type() != 'text/plain':
                     raise ValueError('Unexpected source URL or response type for BLS BED Table 7')
                 data = response.read(250_001)
                 if len(data) > 250_000:
@@ -105,6 +106,19 @@ def read_table(raw):
     return latest, cohorts
 
 
+def fetch_official_table():
+    failures = []
+    for url in (SOURCE, MIRROR):
+        try:
+            table = read_table(download_table(url))
+        except (OSError, ValueError) as error:
+            failures.append(f'{url}: {error}')
+            continue
+        print(f'BLS BED Table 7 downloaded from {url}.')
+        return table
+    raise ValueError('No current BLS Table 7 download. ' + ' | '.join(failures))
+
+
 def build_snapshot(latest, cohorts):
     version = f'{latest}-03'
     series = {}
@@ -164,8 +178,8 @@ def main():
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     try:
-        raw = args.source_file.read_bytes() if args.source_file else download_table()
-        snapshot = build_snapshot(*read_table(raw))
+        table = read_table(args.source_file.read_bytes()) if args.source_file else fetch_official_table()
+        snapshot = build_snapshot(*table)
         previous = read_topic(SNAPSHOT)
         review(snapshot, previous)
         if snapshot == previous:
