@@ -31,23 +31,26 @@ HEADINGS = (
 )
 
 
-def download_table(url):
+def download_table(url, *, allowed_urls=(SOURCE, MIRROR), request_pause=0):
     request = Request(url, headers={
         'User-Agent': 'Global-Economy-Statistics-Viewer/1.0',
         'Accept': 'text/plain, text/html;q=0.8',
     })
     for attempt in range(3):
+        if request_pause:
+            time.sleep(request_pause)
         try:
             with urlopen(request, timeout=30) as response:
-                if response.geturl() not in (SOURCE, MIRROR) or response.headers.get_content_type() != 'text/plain':
+                if response.geturl() not in allowed_urls or response.headers.get_content_type() != 'text/plain':
                     raise ValueError('Unexpected source URL or response type for BLS BED Table 7')
                 data = response.read(250_001)
                 if len(data) > 250_000:
                     raise ValueError('BLS BED Table 7 exceeded its expected size')
                 return data
         except (URLError, TimeoutError) as error:
-            if isinstance(error, HTTPError) and error.code not in (429, 500, 502, 503, 504):
-                raise
+            if isinstance(error, HTTPError):
+                if error.code not in (429, 500, 502, 503, 504) or (request_pause and error.code == 429):
+                    raise
             if attempt == 2:
                 raise
             time.sleep(2 ** attempt)
@@ -68,12 +71,24 @@ def read_row(line):
     return int(year), (value, status)
 
 
-def read_table(raw):
+def normalize_scope(value):
+    return re.sub(r'[^a-z0-9]', '', value.casefold())
+
+
+def read_table(raw, *, scope_headings=None):
     text = raw.decode('utf-8-sig').replace('\r\n', '\n')
     parts = re.split(r'^[ \t]*Annual openings[ \t]*$', text, flags=re.MULTILINE)
     header = tuple(' '.join(line.split()) for line in parts[0].splitlines() if line.strip())
-    if header != HEADINGS or len(parts) == 1:
-        raise ValueError('Unexpected BLS BED Table 7 title, scope or columns')
+    if scope_headings is None:
+        matches_header = header == HEADINGS
+    else:
+        matches_header = (
+            header[:1] == HEADINGS[:1]
+            and header[-3:] == HEADINGS[-3:]
+            and tuple(map(normalize_scope, header[1:-3])) == tuple(map(normalize_scope, scope_headings))
+        )
+    if not matches_header or len(parts) == 1:
+        raise ValueError(f'Unexpected BLS BED Table 7 title, scope or columns: {header[:6]!r}')
     blocks, last = parts[1:-1], parts[-1]
     last, note, footer = last.partition('NOTE:')
     if not note or any(marker not in footer for marker in ("'_'", "'N'", 'disclosure standards', 'not available')):
@@ -119,16 +134,22 @@ def fetch_official_table():
     raise ValueError('No current BLS Table 7 download. ' + ' | '.join(failures))
 
 
+def survival_rows(cohorts, age):
+    latest = max(cohorts)
+    rows = []
+    for cohort in range(FIRST_COHORT, latest - age + 1):
+        year = cohort + age
+        value, status = cohorts[cohort][year]
+        rows.append([str(year), value, status, f'開業批次為截至 {cohort} 年 3 月的 12 個月。'])
+    return rows
+
+
 def build_snapshot(latest, cohorts):
     version = f'{latest}-03'
     series = {}
     for age, time_label in HORIZONS.items():
         series_id = f'us-establishment-survival-{age}y'
-        rows = []
-        for cohort in range(FIRST_COHORT, latest - age + 1):
-            year = cohort + age
-            value, status = cohorts[cohort][year]
-            rows.append([str(year), value, status, f'開業批次為截至 {cohort} 年 3 月的 12 個月。'])
+        rows = survival_rows(cohorts, age)
         if not any(row[1] is not None for row in rows):
             raise ValueError(f'Missing all published observations for {series_id}')
         series[series_id] = {
