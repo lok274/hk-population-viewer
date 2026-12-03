@@ -1,0 +1,2365 @@
+{
+  "AGO": {
+    "title": "安哥拉都市音樂與 Semba 舞蹈",
+    "text": "Semba 是從 masemba 節奏及雙人舞發展出的都市音樂和舞蹈。它的表演歷史和工人社區的文化生活相連。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Semba 提名與表演",
+        "url": "https://ich.unesco.org/en/RL/semba-music-and-dance-in-angola-02420"
+      },
+      {
+        "label": "聯合國教科文組織 · Semba 保育計劃決議",
+        "url": "https://ich.unesco.org/en/decisions/19.COM%202.BUR/3.1"
+      }
+    ],
+    "cases": [
+      {
+        "name": "安哥拉國家文化遺產研究所的 Semba 計劃",
+        "text": "研究所獲聯合國教科文組織支持，於 2025 至 2027 年推行承傳及收入機會計劃。計劃期與實際成效須分開理解。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Semba 提名與表演",
+            "url": "https://ich.unesco.org/en/RL/semba-music-and-dance-in-angola-02420"
+          },
+          {
+            "label": "聯合國教科文組織 · Semba 保育計劃決議",
+            "url": "https://ich.unesco.org/en/decisions/19.COM%202.BUR/3.1"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ASM": {
+    "title": "美屬薩摩亞的樹皮布與編織",
+    "text": "薩摩亞群島的 siapo 以樹皮製成。紐西蘭國家博物館保存來自美屬薩摩亞的實物，讓海外讀者可查閱這項工藝的材料和圖紋。",
+    "sources": [
+      {
+        "label": "紐西蘭國家博物館 · 美屬薩摩亞 siapo",
+        "url": "https://collections.tepapa.govt.nz/topic/2293"
+      },
+      {
+        "label": "Jean P. Haydon 博物館 · 館舍與藏品",
+        "url": "https://haydonmuseumamericansamoa.org/about-us/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "法加托戈的 Jean P. Haydon 博物館",
+        "text": "位於法加托戈的博物館收藏薩摩亞細編蓆等工藝，並設有傳統薩摩亞屋形的工藝活動空間。",
+        "sources": [
+          {
+            "label": "紐西蘭國家博物館 · 美屬薩摩亞 siapo",
+            "url": "https://collections.tepapa.govt.nz/topic/2293"
+          },
+          {
+            "label": "Jean P. Haydon 博物館 · 館舍與藏品",
+            "url": "https://haydonmuseumamericansamoa.org/about-us/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "AUS": {
+    "title": "澳洲銀幕製作與國際發行",
+    "text": "Screen Australia 的作品目錄收錄澳洲電影和合拍作品，並記錄片名、製作人員及海外影展和獎項資訊。",
+    "sources": [
+      {
+        "label": "Screen Australia · 影片及獎項",
+        "url": "https://www.screenaustralia.gov.au/screen-guide/mad-max-fury-road-18718/"
+      },
+      {
+        "label": "澳洲基建部 · 澳洲製作的認定與外景資料",
+        "url": "https://www.infrastructure.gov.au/sites/default/files/documents/foi-25-105-documents.pdf#page=30"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《末日先鋒：戰甲飛車》",
+        "text": "澳洲導演佐治・米勒拍攝的《Mad Max: Fury Road》於 2016 年獲多項奧斯卡技術獎。外景拍攝在納米比亞進行，是跨國製作的案例。",
+        "sources": [
+          {
+            "label": "Screen Australia · 影片及獎項",
+            "url": "https://www.screenaustralia.gov.au/screen-guide/mad-max-fury-road-18718/"
+          },
+          {
+            "label": "澳洲基建部 · 澳洲製作的認定與外景資料",
+            "url": "https://www.infrastructure.gov.au/sites/default/files/documents/foi-25-105-documents.pdf#page=30"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "55.41588",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include local expenditure on cultural heritage"
+          },
+          {
+            "year": "2021",
+            "value": "45.46656",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only;Does not include local government"
+          },
+          {
+            "year": "2022",
+            "value": "65.14175",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes cultural heritage only"
+          },
+          {
+            "year": "2024",
+            "value": "56.90504",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include local government"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2020",
+            "value": "43.58126",
+            "status": "估算",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Does not include private expenditure;Does not include local government"
+          }
+        ]
+      }
+    ]
+  },
+  "BDI": {
+    "title": "布隆迪王室鼓舞與鼓藝",
+    "text": "布隆迪的王室鼓舞將鼓樂、舞蹈、詩詞和歌唱合成一場表演。不同鼓手分工，一部分保持節奏，其他人配合中央大鼓。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 布隆迪王室鼓舞",
+        "url": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-00989"
+      }
+    ],
+    "cases": [
+      {
+        "name": "王室鼓儀式舞",
+        "text": "鼓舞在國家或地方慶典和迎賓時表演。演奏、舞蹈和造鼓技術透過練習及教學傳承，2014 年列入聯合國教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 布隆迪王室鼓舞",
+            "url": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-00989"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "BEN": {
+    "title": "貝寧口述表演與跨國流行音樂",
+    "text": "貝寧有約魯巴—納戈社群以面具、音樂和舞蹈傳承的 Gèlèdè，也有歌手透過國際錄音市場發行作品。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Gèlèdè 口述傳統",
+        "url": "https://ich.unesco.org/en/projects/action-plan-for-the-safeguarding-and-promotion-of-the-oral-tradition-of-gelede-00006"
+      },
+      {
+        "label": "美國錄音學院 · 2022 最佳全球音樂專輯",
+        "url": "https://www.grammy.com/awards/categories/best-global-music-album/2022/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Angélique Kidjo《Mother Nature》",
+        "text": "貝寧歌手 Angélique Kidjo 的《Mother Nature》於 2022 年獲美國錄音學院格林美最佳全球音樂專輯獎。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Gèlèdè 口述傳統",
+            "url": "https://ich.unesco.org/en/projects/action-plan-for-the-safeguarding-and-promotion-of-the-oral-tradition-of-gelede-00006"
+          },
+          {
+            "label": "美國錄音學院 · 2022 最佳全球音樂專輯",
+            "url": "https://www.grammy.com/awards/categories/best-global-music-album/2022/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "BFA": {
+    "title": "布基納法索電影與泛非影展",
+    "text": "瓦加杜古的泛非電影及電視節 FESPACO 讓非洲電影在同一影展展映和競賽。布基納法索政府公布各屆本地與海外得獎作品。",
+    "sources": [
+      {
+        "label": "布基納法索政府 · 第 29 屆 FESPACO 賽果",
+        "url": "https://gouvernement.gov.bf/actualites/fespaco2025-katanga-la-danse-des-scorpions-de-dani-kouyate-remporte-letalon-dor-de-yennenga/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Katanga, la danse des scorpions》",
+        "text": "布基納法索導演 Dani Kouyaté 的電影於 2025 年第 29 屆 FESPACO 獲最高獎金駿馬。",
+        "sources": [
+          {
+            "label": "布基納法索政府 · 第 29 屆 FESPACO 賽果",
+            "url": "https://gouvernement.gov.bf/actualites/fespaco2025-katanga-la-danse-des-scorpions-de-dani-kouyate-remporte-letalon-dor-de-yennenga/"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.02819",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include regional and local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2023",
+            "value": "2.20959",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include regional and local government"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "0.03169",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government;Includes only direct expenditure"
+          }
+        ]
+      }
+    ]
+  },
+  "BWA": {
+    "title": "博茨瓦納卡特倫陶器工藝",
+    "text": "博茨瓦納東南部的 Bakgatla ba Kgafela 社群用黏土和風化砂岩等本地材料製陶。造型和用途與社群生活相連。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 卡特倫陶器",
+        "url": "https://ich.unesco.org/en/USL/earthenware-pottery-making-skills-in-botswana-s-kgatleng-district-00753"
+      },
+      {
+        "label": "聯合國教科文組織 · 卡特倫陶藝保育計劃",
+        "url": "https://ich.unesco.org/en/assistances/promotion-of-earthen-ware-pottery-making-skills-in-kgatleng-district-01153"
+      }
+    ],
+    "cases": [
+      {
+        "name": "卡特倫陶器技藝",
+        "text": "女性陶工透過實作向女兒及孫輩傳授技巧。這項工藝於 2012 年列入聯合國教科文組織急需保護清單。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 卡特倫陶器",
+            "url": "https://ich.unesco.org/en/USL/earthenware-pottery-making-skills-in-botswana-s-kgatleng-district-00753"
+          },
+          {
+            "label": "聯合國教科文組織 · 卡特倫陶藝保育計劃",
+            "url": "https://ich.unesco.org/en/assistances/promotion-of-earthen-ware-pottery-making-skills-in-kgatleng-district-01153"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "1.90218",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government"
+          }
+        ]
+      }
+    ]
+  },
+  "CAF": {
+    "title": "中非共和國的阿卡多聲部歌唱",
+    "text": "中非共和國西南部的阿卡社群有四聲部歌唱傳統。歌手在演出中即興變化，各個聲部相互配合。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 阿卡多聲部歌唱",
+        "url": "https://ich.unesco.org/en/RL/polyphonic-singing-of-the-aka-pygmies-of-central-africa-00082"
+      }
+    ],
+    "cases": [
+      {
+        "name": "阿卡多聲部歌唱",
+        "text": "歌唱和舞蹈用於社群儀式，並由長輩在實際表演中傳授。聯合國教科文組織在 2008 年將這項傳統納入代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 阿卡多聲部歌唱",
+            "url": "https://ich.unesco.org/en/RL/polyphonic-singing-of-the-aka-pygmies-of-central-africa-00082"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "CIV": {
+    "title": "科特迪瓦的 Zaouli 歌舞與造型工藝",
+    "text": "布阿夫萊及祖埃努拉一帶的古羅社群在 Zaouli 演出結合音樂、舞蹈、面具雕刻和服裝編織。不同工藝師在同一演出傳統中分工。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 科特迪瓦 Zaouli",
+        "url": "https://ich.unesco.org/en/RL/zaouli-popular-music-and-dance-of-the-guro-communities-in-cote-d-ivoire-01255"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Zaouli 面具舞",
+        "text": "Zaouli 面具依故事塑造不同角色。古羅社群的村際比賽與節日為演出和傳承提供場合，2017 年列入聯合國教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 科特迪瓦 Zaouli",
+            "url": "https://ich.unesco.org/en/RL/zaouli-popular-music-and-dance-of-the-guro-communities-in-cote-d-ivoire-01255"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2022",
+            "value": "3.3246",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Includes only national expenditure on natural heritage"
+          },
+          {
+            "year": "2023",
+            "value": "3.5017",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional government"
+          }
+        ]
+      }
+    ]
+  },
+  "CMR": {
+    "title": "喀麥隆薩瓦社群的 Ngondo",
+    "text": "喀麥隆薩瓦社群的 Ngondo 圍繞水域信仰和文化實踐。活動包含與水上生活相關的集體表演。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Ngondo",
+        "url": "https://ich.unesco.org/en/RL/ngondo-worship-of-water-oracles-and-associated-cultural-traditions-among-the-sawa-02140"
+      },
+      {
+        "label": "薩瓦傳統議會 · 展覽項目",
+        "url": "https://www.ngondo.cm/culture/musee"
+      }
+    ],
+    "cases": [
+      {
+        "name": "薩瓦傳統議會的 Ngondo 展覽",
+        "text": "喀麥隆薩瓦傳統議會以獨木舟、影像和物件說明 Ngondo 的歷史，也展示薩瓦海外社群的連繫。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Ngondo",
+            "url": "https://ich.unesco.org/en/RL/ngondo-worship-of-water-oracles-and-associated-cultural-traditions-among-the-sawa-02140"
+          },
+          {
+            "label": "薩瓦傳統議會 · 展覽項目",
+            "url": "https://www.ngondo.cm/culture/musee"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2022",
+            "value": "0.31111",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include private expenditure on natural heritage"
+          },
+          {
+            "year": "2024",
+            "value": "1.45238",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local expenditure on natural heritage"
+          }
+        ]
+      }
+    ]
+  },
+  "COD": {
+    "title": "金沙薩的剛果倫巴與錄音",
+    "text": "剛果倫巴在金沙薩與布拉柴維爾發展，當地音樂人吸收透過錄音與廣播流通的古巴音樂，加入本地節奏和演出方式。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 剛果倫巴",
+        "url": "https://ich.unesco.org/fr/RL/la-rumba-congolaise-01711"
+      },
+      {
+        "label": "聯合國教科文組織 · 金沙薩與布拉柴維爾聯合提名",
+        "url": "https://www.unesco.org/fr/articles/vers-linscription-de-la-rumba-au-patrimoine-de-lhumanite"
+      }
+    ],
+    "cases": [
+      {
+        "name": "金沙薩的剛果倫巴",
+        "text": "2021 年，剛果民主共和國和剛果共和國共同將倫巴列入聯合國教科文組織非物質文化遺產代表名錄。錄音與舞台表演讓這個舞曲流派在兩地流傳。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 剛果倫巴",
+            "url": "https://ich.unesco.org/fr/RL/la-rumba-congolaise-01711"
+          },
+          {
+            "label": "聯合國教科文組織 · 金沙薩與布拉柴維爾聯合提名",
+            "url": "https://www.unesco.org/fr/articles/vers-linscription-de-la-rumba-au-patrimoine-de-lhumanite"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "COG": {
+    "title": "布拉柴維爾的剛果倫巴及樂隊",
+    "text": "倫巴是兩個剛果的都市音樂，於 2021 年由兩國協作列入聯合國教科文組織代表名錄。布拉柴維爾的樂團以錄音方式延續這個流派。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 兩國剛果倫巴",
+        "url": "https://ich.unesco.org/fr/RL/la-rumba-congolaise-01711"
+      },
+      {
+        "label": "Les Bantous de la Capitale · 《Bakolo Mboka》",
+        "url": "https://bantousdelacapitale.cg/nouvel-album/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Les Bantous de la Capitale",
+        "text": "布拉柴維爾的 Les Bantous de la Capitale 透過唱片發行倫巴。樂團官網記錄與唱片品牌 World Numeric Media 合作製作《Bakolo Mboka》。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 兩國剛果倫巴",
+            "url": "https://ich.unesco.org/fr/RL/la-rumba-congolaise-01711"
+          },
+          {
+            "label": "Les Bantous de la Capitale · 《Bakolo Mboka》",
+            "url": "https://bantousdelacapitale.cg/nouvel-album/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "COM": {
+    "title": "科摩羅與印度洋的斯瓦希里音樂",
+    "text": "科摩羅同坦桑尼亞的溫古賈及奔巴島分享部分斯瓦希里音樂傳統。聯合國教科文組織曾以跨地區項目保存相關表演。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Songs of the Moon 音樂保育",
+        "url": "https://ich.unesco.org/en/projects/safeguarding-the-songs-of-the-moon-traditional-swahili-music-from-tanzania-unguja-and-pemba-and-the-comoros-00101"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Songs of the Moon 音樂計劃",
+        "text": "項目有科摩羅及坦桑尼亞參與，記錄當地音樂和傳承者的知識，為跨島嶼的文化記錄提供例子。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Songs of the Moon 音樂保育",
+            "url": "https://ich.unesco.org/en/projects/safeguarding-the-songs-of-the-moon-traditional-swahili-music-from-tanzania-unguja-and-pemba-and-the-comoros-00101"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "CPV": {
+    "title": "佛得角的 morna 音樂與海外錄音市場",
+    "text": "Morna 是佛得角的音樂與舞蹈傳統。歌手 Cesária Évora 的演出及唱片是這個曲風接觸海外聽眾的具體例子。",
+    "sources": [
+      {
+        "label": "佛得角政府 · Cesária Évora 與 morna",
+        "url": "https://www.governo.cv/partiu-cesaria-evora-a-rainha-da-morna/"
+      },
+      {
+        "label": "美國錄音學院 · 2004 專輯獎項",
+        "url": "https://www.grammy.com/awards/categories/best-contemporary-world-music-album/2004/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Cesária Évora《Voz d’Amor》",
+        "text": "佛得角作曲及演唱傳統的代表歌手 Cesária Évora 以《Voz d’Amor》獲 2004 年格林美最佳當代世界音樂專輯獎。",
+        "sources": [
+          {
+            "label": "佛得角政府 · Cesária Évora 與 morna",
+            "url": "https://www.governo.cv/partiu-cesaria-evora-a-rainha-da-morna/"
+          },
+          {
+            "label": "美國錄音學院 · 2004 專輯獎項",
+            "url": "https://www.grammy.com/awards/categories/best-contemporary-world-music-album/2004/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "DJI": {
+    "title": "吉布提婚俗中的 Xeedho 工藝",
+    "text": "吉布提部分索馬里社群用 Xeedho 作婚禮贈禮，將食物製作、器皿裝飾和口頭表達結合。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Xeedho 婚俗",
+        "url": "https://www.unesco.org/en/articles/xeedho-first-intangible-cultural-heritage-treasure-djibouti-be-inscribed-unescos-world-heritage-list"
+      },
+      {
+        "label": "吉布提文化遺產定期報告",
+        "url": "https://ich.unesco.org/doc/src/Rapport%20p%C3%A9riodique%20sign%C3%A9%20-%20Rapport%20p%C3%A9riodique-62597.pdf#page=4"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Xeedho 婚禮贈禮",
+        "text": "Xeedho 由新娘母親送給女婿，與女兒婚後首周的慶祝有關。聯合國教科文組織記錄了包裹器皿的工藝和相關謎語。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Xeedho 婚俗",
+            "url": "https://www.unesco.org/en/articles/xeedho-first-intangible-cultural-heritage-treasure-djibouti-be-inscribed-unescos-world-heritage-list"
+          },
+          {
+            "label": "吉布提文化遺產定期報告",
+            "url": "https://ich.unesco.org/doc/src/Rapport%20p%C3%A9riodique%20sign%C3%A9%20-%20Rapport%20p%C3%A9riodique-62597.pdf#page=4"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "DZA": {
+    "title": "阿爾及利亞 raï 與海外流行音樂",
+    "text": "Raï 從阿爾及利亞的民間歌唱和婚慶演出走到文化節、唱片及海外舞台。這個曲風讓歌手以音樂評論日常生活。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 阿爾及利亞 raï",
+        "url": "https://ich.unesco.org/fr/RL/le-rai-chant-populaire-d-algerie-01894"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Khaled 與 raï 的國際傳播",
+        "text": "聯合國教科文組織以 Khaled 和 Mami 為將 raï 帶到海外的歌手例子，並於 2022 年將 raï 列入非物質文化遺產代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 阿爾及利亞 raï",
+            "url": "https://ich.unesco.org/fr/RL/le-rai-chant-populaire-d-algerie-01894"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "EGY": {
+    "title": "埃及電影與開羅影展",
+    "text": "開羅國際電影節讓本地及海外作品在埃及放映。主辦方的檔案保存各屆節目，讓讀者追查影片進入影展的渠道。",
+    "sources": [
+      {
+        "label": "開羅國際電影節 · 歷屆節目",
+        "url": "https://ciff.org.eg/en/program/archive"
+      }
+    ],
+    "cases": [
+      {
+        "name": "開羅國際電影節",
+        "text": "電影節檔案列出 1976 年首屆電影節及 2025 年第 46 屆節目。影展把埃及電影文化與國際放映及交流接連起來。",
+        "sources": [
+          {
+            "label": "開羅國際電影節 · 歷屆節目",
+            "url": "https://ciff.org.eg/en/program/archive"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ERI": {
+    "title": "厄立特里亞首都的現代主義設計",
+    "text": "阿斯馬拉保存多個殖民時期的戲院、公共建築和商店。城市的建築和街道結合意大利現代主義、當地地形及本地施工技藝。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 阿斯馬拉現代主義城區",
+        "url": "https://whc.unesco.org/en/list/1550/"
+      },
+      {
+        "label": "聯合國教科文組織 · 阿斯馬拉文化遺產報告",
+        "url": "https://whc.unesco.org/document/6856#page=44"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Fiat Tagliero 建築",
+        "text": "這座原為服務站的建築是阿斯馬拉現代主義設計的例子。阿斯馬拉的現代主義城區於 2017 年列入世界遺產名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 阿斯馬拉現代主義城區",
+            "url": "https://whc.unesco.org/en/list/1550/"
+          },
+          {
+            "label": "聯合國教科文組織 · 阿斯馬拉文化遺產報告",
+            "url": "https://whc.unesco.org/document/6856#page=44"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ETH": {
+    "title": "埃塞俄比亞的 Timkat 歌唱與儀式表演",
+    "text": "埃塞俄比亞的 Timkat 主顯節把宗教樂曲、唱詠及遊行結合。不同教區參加，部分隊伍使用傳統弦樂器或號角。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 埃塞俄比亞主顯節",
+        "url": "https://ich.unesco.org/en/RL/timkat-epiphany-in-ethiopia-01491"
+      },
+      {
+        "label": "埃塞俄比亞文化主管機構 · 音樂遊行影像",
+        "url": "https://ich.unesco.org/en/10b-representative-list-01098?call=slideshow&id=01491&include=slideshow_inc.php&mode=scroll"
+      }
+    ],
+    "cases": [
+      {
+        "name": "主顯節的 Begena 豎琴",
+        "text": "埃塞俄比亞文化主管機構記錄了青年歌手在節慶隊伍中以十弦 Begena 豎琴伴奏的情況。Timkat 於 2019 年列入教科文組織非物質文化遺產代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 埃塞俄比亞主顯節",
+            "url": "https://ich.unesco.org/en/RL/timkat-epiphany-in-ethiopia-01491"
+          },
+          {
+            "label": "埃塞俄比亞文化主管機構 · 音樂遊行影像",
+            "url": "https://ich.unesco.org/en/10b-representative-list-01098?call=slideshow&id=01491&include=slideshow_inc.php&mode=scroll"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "FJI": {
+    "title": "斐濟 meke 舞蹈與社群紀錄",
+    "text": "Meke 有多種地方形式。斐濟的原住民事務部門、 UNESCO 和社群協作試行文化紀錄，讓傳承者提供故事、動作及錄影資料。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 斐濟田野紀錄",
+        "url": "https://ich.unesco.org/en/events/field-survey-and-inventorying-of-ich-elements-in-fiji-00751"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Yanuya 島的 Vakamalolo 坐舞",
+        "text": "UNESCO 工作坊以 Yanuya 島 Tui Lawa 社群的 Vakamalolo 坐式 meke 作保育案例，並由實踐者分享相關知識。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 斐濟田野紀錄",
+            "url": "https://ich.unesco.org/en/events/field-survey-and-inventorying-of-ich-elements-in-fiji-00751"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "FSM": {
+    "title": "密克羅尼西亞聯邦的傳統航海",
+    "text": "部分密克羅尼西亞社群沿用本地木材造帆舟，並以自然線索導航。這項海上知識由領航員及造舟師經師徒制度傳授。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 卡羅琳式航海與造舟",
+        "url": "https://ich.unesco.org/en/USL/carolinian-wayfinding-and-canoe-making-01735"
+      }
+    ],
+    "cases": [
+      {
+        "name": "卡羅琳式航海與造舟",
+        "text": "這項實踐於 2021 年列入聯合國教科文組織急需保護的非物質文化遺產清單。提名涵蓋密克羅尼西亞聯邦的傳承。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 卡羅琳式航海與造舟",
+            "url": "https://ich.unesco.org/en/USL/carolinian-wayfinding-and-canoe-making-01735"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "GAB": {
+    "title": "加蓬的 Ekang 故事唱奏",
+    "text": "Mvet Oyeng 是 Ekang 社群的唱奏、故事與造樂器技藝，流傳於加蓬、喀麥隆及剛果共和國。演出以弦樂配合敘事。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Mvet Oyeng 共同提名決議",
+        "url": "https://ich.unesco.org/en/decisions/20.COM/7.B.19"
+      },
+      {
+        "label": "加蓬駐美國使館 · Mvet Oyeng",
+        "url": "https://amba-usa.ga/en/cooperation-bilaterale/tourisme-et-decouverte/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Mvet Oyeng",
+        "text": "加蓬參與三地共同提名。聯合國教科文組織於 2025 年將這項音樂、表演及製作技藝列入代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Mvet Oyeng 共同提名決議",
+            "url": "https://ich.unesco.org/en/decisions/20.COM/7.B.19"
+          },
+          {
+            "label": "加蓬駐美國使館 · Mvet Oyeng",
+            "url": "https://amba-usa.ga/en/cooperation-bilaterale/tourisme-et-decouverte/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "GHA": {
+    "title": "加納 Highlife 音樂與舞蹈",
+    "text": "Highlife 以節奏、歌詞和舞步講述生活，演出可採用結他或管樂等不同編制。加納在 2025 年把這項傳統提名列入教科文組織代表名錄。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 加納 Highlife",
+        "url": "https://ich.unesco.org/en/RL/highlife-music-and-dance-02141"
+      },
+      {
+        "label": "加納提交的 Highlife 圖像資料",
+        "url": "https://ich.unesco.org/en/7b-representative-list-01412?call=slideshow&id=02141&include=slideshow_inc.php&mode=scroll"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Legon Palmwine Band",
+        "text": "加納提名資料記錄 Legon Palmwine Band 在加納大學接受 Highlife 音樂及舞蹈訓練，是將演出技巧帶入院校的案例。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 加納 Highlife",
+            "url": "https://ich.unesco.org/en/RL/highlife-music-and-dance-02141"
+          },
+          {
+            "label": "加納提交的 Highlife 圖像資料",
+            "url": "https://ich.unesco.org/en/7b-representative-list-01412?call=slideshow&id=02141&include=slideshow_inc.php&mode=scroll"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "GIN": {
+    "title": "幾內亞的巴拉豐演奏與故事",
+    "text": "Sosso-Bala 是木片敲擊樂器的一種，在幾內亞北部的曼丁文化傳統中與歷史故事和演出相連。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Sosso-Bala 文化空間",
+        "url": "https://ich.unesco.org/en/RL/cultural-space-of-sosso-bala-00009"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Nyagassola 的 Sosso-Bala",
+        "text": "教科文組織記錄原有的 Sosso-Bala 由 Nyagassola 村的 Dökala 家族保管，並與相關口述歷史和演奏技藝一同傳承。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Sosso-Bala 文化空間",
+            "url": "https://ich.unesco.org/en/RL/cultural-space-of-sosso-bala-00009"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "GMB": {
+    "title": "岡比亞的曼丁面具工藝與表演",
+    "text": "Kankurang 在岡比亞及塞內加爾的曼丁社群流傳，技藝涉及面具服飾製作以及歌曲、舞蹈和集體儀式。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 岡比亞 Kankurang",
+        "url": "https://www.unesco.org/en/intangible-cultural-heritage/list?fq%5Bsm_unsc_field_ref_countries_label%5D%5B0%5D=Gambie"
+      },
+      {
+        "label": "日本駐聯合國教科文組織代表團 · 兩國保育計劃",
+        "url": "https://www.unesco.emb-japan.go.jp/htm/d_ich_kankurang.htm"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Kankurang 的跨境保育",
+        "text": "岡比亞和塞內加爾與聯合國教科文組織合作保護這項表演及禮俗，顯示文化傳承跨越現代國界。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 岡比亞 Kankurang",
+            "url": "https://www.unesco.org/en/intangible-cultural-heritage/list?fq%5Bsm_unsc_field_ref_countries_label%5D%5B0%5D=Gambie"
+          },
+          {
+            "label": "日本駐聯合國教科文組織代表團 · 兩國保育計劃",
+            "url": "https://www.unesco.emb-japan.go.jp/htm/d_ich_kankurang.htm"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2022",
+            "value": "0.02323",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2022",
+            "value": "0.10887",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "GNB": {
+    "title": "幾內亞比紹的工藝與棕櫚材料",
+    "text": "棕櫚在幾內亞比紹既是食材也是工藝材料。聯合國開發計劃署的實地記錄連結棕櫚、社區知識及小型創意經濟。",
+    "sources": [
+      {
+        "label": "聯合國開發計劃署 · 奧容棕櫚、文化與創意經濟",
+        "url": "https://www.undp.org/guinea-bissau/blog/culture-and-creative-economy-ojon-palm-tree-life-cycle"
+      },
+      {
+        "label": "聯合國開發計劃署 · 幾內亞比紹創意產業交流活動",
+        "url": "https://www.undp.org/guinea-bissau/news/role-creative-industries-development-guinea-bissau"
+      }
+    ],
+    "cases": [
+      {
+        "name": "奧容棕櫚的在地利用",
+        "text": "聯合國開發計劃署在 Boé 走訪並記錄以奧容棕櫚油製作的 Chabéu，以及從植物資源連接飲食、手藝與經濟的地方例子。",
+        "sources": [
+          {
+            "label": "聯合國開發計劃署 · 奧容棕櫚、文化與創意經濟",
+            "url": "https://www.undp.org/guinea-bissau/blog/culture-and-creative-economy-ojon-palm-tree-life-cycle"
+          },
+          {
+            "label": "聯合國開發計劃署 · 幾內亞比紹創意產業交流活動",
+            "url": "https://www.undp.org/guinea-bissau/news/role-creative-industries-development-guinea-bissau"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "GNQ": {
+    "title": "赤道幾內亞的傳統舞蹈紀錄",
+    "text": "赤道幾內亞文化主管部門與聯合國教科文組織合作，以社群紀錄和培訓整理本地非物質文化遺產。傳統舞蹈是首批調查主題。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 赤道幾內亞舞蹈試行清冊計劃",
+        "url": "https://ich.unesco.org/en/assistances/implementation-of-a-plan-for-the-safeguarding-of-the-intangible-cultural-heritage-in-equatorial-guinea-training-and-pilot-inventory-of-traditional-dances-02147"
+      }
+    ],
+    "cases": [
+      {
+        "name": "傳統舞蹈試行清冊",
+        "text": "文化遺產部門的計劃將舞蹈調查和保育培訓結合，目標是建立試行清冊，為表演者和社群留下可用的紀錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 赤道幾內亞舞蹈試行清冊計劃",
+            "url": "https://ich.unesco.org/en/assistances/implementation-of-a-plan-for-the-safeguarding-of-the-intangible-cultural-heritage-in-equatorial-guinea-training-and-pilot-inventory-of-traditional-dances-02147"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "GUM": {
+    "title": "關島查莫羅植物編織",
+    "text": "查莫羅編織使用露兜樹葉、椰葉等在地植物，製成籃具和帽。關島的文化園區把這些技巧帶入公眾示範。",
+    "sources": [
+      {
+        "label": "關島總督辦公室 · 編織師 Floren Meno Paulino",
+        "url": "https://governor.guam.gov/press_release/statement-on-the-passing-of-master-chamoru-weaver-floren-meno-paulino/"
+      },
+      {
+        "label": "關島法例彙編 · 傳統編織示範",
+        "url": "https://kumisionchamoru.guam.gov/wp-content/uploads/2024/07/ch_8_kumision_i_fino_chamoru_-_gca_place_names_chapter_8.pdf#page=42"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Floren Meno Paulino 的編織教學",
+        "text": "編織師 Paulino 在 Gef Pa’go 文化村向學生及旅客示範，將從家人承傳的籃具及帽製作方法教給訪客。",
+        "sources": [
+          {
+            "label": "關島總督辦公室 · 編織師 Floren Meno Paulino",
+            "url": "https://governor.guam.gov/press_release/statement-on-the-passing-of-master-chamoru-weaver-floren-meno-paulino/"
+          },
+          {
+            "label": "關島法例彙編 · 傳統編織示範",
+            "url": "https://kumisionchamoru.guam.gov/wp-content/uploads/2024/07/ch_8_kumision_i_fino_chamoru_-_gca_place_names_chapter_8.pdf#page=42"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "KEN": {
+    "title": "肯尼亞西部的 Isukuti 鼓舞",
+    "text": "Isukha 和 Idakho 社群的 Isukuti 是節慶表演，舞步、歌聲與鼓點相互配合，並由社群中的熟練演奏者傳授。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 肯尼亞 Isukuti",
+        "url": "https://ich.unesco.org/en/RL/isukuti-dance-of-isukha-and-idakho-communities-of-western-kenya-00981"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Isukuti 鼓舞",
+        "text": "這個肯尼亞西部表演傳統於 2014 年列入聯合國教科文組織急需保護名錄，相關文件記錄了鼓手、歌手和舞者的角色。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 肯尼亞 Isukuti",
+            "url": "https://ich.unesco.org/en/RL/isukuti-dance-of-isukha-and-idakho-communities-of-western-kenya-00981"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "6.72832",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government;Includes only direct expenditure"
+          },
+          {
+            "year": "2024",
+            "value": "4.17889",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include regional and local government"
+          }
+        ]
+      }
+    ]
+  },
+  "KIR": {
+    "title": "基里巴斯的舞蹈與博物館收藏",
+    "text": "基里巴斯將本地傳統舞蹈稱為 te Mwaie。塔拉瓦的政府文化及博物館部門透過國家博物館展示島上的藝術與物質文化。",
+    "sources": [
+      {
+        "label": "基里巴斯文化及內政部 · 文化與博物館",
+        "url": "https://internalaffairs.gov.ki/cmd2/"
+      },
+      {
+        "label": "基里巴斯文化及博物館部 · 展藏",
+        "url": "https://internalaffairs.gov.ki/cmd/index.php"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Te Umanibong 國家文化中心及博物館",
+        "text": "位於 Bikenibeu 的 Te Umanibong 收藏及展示傳統藝術和物件。Umanibong 是基里巴斯語對博物館的稱呼。",
+        "sources": [
+          {
+            "label": "基里巴斯文化及內政部 · 文化與博物館",
+            "url": "https://internalaffairs.gov.ki/cmd2/"
+          },
+          {
+            "label": "基里巴斯文化及博物館部 · 展藏",
+            "url": "https://internalaffairs.gov.ki/cmd/index.php"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "LBR": {
+    "title": "利比里亞的面具雕刻與公共展覽",
+    "text": "利比里亞多個社群把雕刻面具用於舞蹈、民間表演及社群組織。面具製作的形式和用途按社群及場合而異。",
+    "sources": [
+      {
+        "label": "利比里亞國家旅遊局 · 十六族群面具",
+        "url": "https://lnta.gov.lr/16-tribal-masks/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "利比里亞國家旅遊局的面具介紹",
+        "text": "國家旅遊局以十六個群體的面具為主題，向公眾解釋雕刻和表演與傳統社群組織的關係。",
+        "sources": [
+          {
+            "label": "利比里亞國家旅遊局 · 十六族群面具",
+            "url": "https://lnta.gov.lr/16-tribal-masks/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "LBY": {
+    "title": "利比亞加達梅斯的綠洲建築",
+    "text": "加達梅斯位於跨撒哈拉的路線上。古城利用土造房屋、屋頂空間和有遮蔽的通道，配合綠洲的炎熱環境。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 加達梅斯古城列名決議",
+        "url": "https://whc.unesco.org/en/decisions/3788/"
+      },
+      {
+        "label": "聯合國教科文組織 · 加達梅斯土造建築",
+        "url": "https://whc.unesco.org/document/126549#page=127"
+      }
+    ],
+    "cases": [
+      {
+        "name": "加達梅斯古城",
+        "text": "古城的連續房屋與通道呈現沙漠城鎮的建造工藝，並於 1986 年列入聯合國教科文組織世界遺產名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 加達梅斯古城列名決議",
+            "url": "https://whc.unesco.org/en/decisions/3788/"
+          },
+          {
+            "label": "聯合國教科文組織 · 加達梅斯土造建築",
+            "url": "https://whc.unesco.org/document/126549#page=127"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "LSO": {
+    "title": "萊索托的巴索托毯與服飾設計",
+    "text": "巴索托毯以色彩、質地及圖案表達身份，並用於慶典及日常場合。博物館以公共展覽呈現這個服飾傳統。",
+    "sources": [
+      {
+        "label": "萊索托新聞社 · Nanabolele 毯展",
+        "url": "https://www.lena.gov.ls/nanabolele-blanket-exhibition-returns/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Morija 博物館 Nanabolele 毯展",
+        "text": "Morija 博物館及檔案館的 Nanabolele 展覽集中展示巴索托毯，讓訪客比較圖紋和物料，了解服飾的歷史和社會用途。",
+        "sources": [
+          {
+            "label": "萊索托新聞社 · Nanabolele 毯展",
+            "url": "https://www.lena.gov.ls/nanabolele-blanket-exhibition-returns/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MAR": {
+    "title": "摩洛哥的阿甘油手藝",
+    "text": "摩洛哥西南部社群以阿甘樹果實製油，技藝包含採集、處理果實、磨製及萃取。製成品可用於飲食及身體護理。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 摩洛哥阿甘樹技藝",
+        "url": "https://ich.unesco.org/en/RL/argan-practices-and-know-how-concerning-the-argan-tree-00955"
+      }
+    ],
+    "cases": [
+      {
+        "name": "阿甘油的手工製作",
+        "text": "聯合國教科文組織於 2014 年將和阿甘樹相關的技藝列入代表名錄。摩洛哥的提名資料記錄社群如何在實作中傳授處理、研磨和製油技術。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 摩洛哥阿甘樹技藝",
+            "url": "https://ich.unesco.org/en/RL/argan-practices-and-know-how-concerning-the-argan-tree-00955"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MDG": {
+    "title": "馬達加斯加中部高地的 Hiragasy",
+    "text": "Hiragasy 將歌唱、舞蹈和口頭演說結合，使用音樂表達社會與日常題材。這項表演傳統可在農村或城市的社群聚會出現。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 馬達加斯加 Hiragasy",
+        "url": "https://ich.unesco.org/en/RL/hiragasy-a-performing-art-of-the-central-highlands-of-madagascar-01740"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Hiragasy 表演團體",
+        "text": "表演者以歌曲、動作和對答傳遞內容。這項中部高地的表演藝術於 2023 年列入教科文組織非物質文化遺產代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 馬達加斯加 Hiragasy",
+            "url": "https://ich.unesco.org/en/RL/hiragasy-a-performing-art-of-the-central-highlands-of-madagascar-01740"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MHL": {
+    "title": "馬紹爾群島的帆舟與海浪圖",
+    "text": "馬紹爾群島的航海圖以木條呈現海浪和島嶼的關係。當地組織透過造舟、航行及展覽延續這套知識。",
+    "sources": [
+      {
+        "label": "Waan Aelõñ in Majel · 帆舟中心",
+        "url": "https://www.canoesmarshallislands.com/"
+      },
+      {
+        "label": "美國國會圖書館 · 馬紹爾群島航海圖",
+        "url": "https://blogs.loc.gov/maps/2021/11/the-unique-seafaring-charts-of-the-marshall-islands/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Waan Aelõñ in Majel",
+        "text": "這個帆舟計劃的訪客中心介紹航舟歷史，並展示模型和航海圖。美國國會圖書館也保存馬紹爾木條圖實物。",
+        "sources": [
+          {
+            "label": "Waan Aelõñ in Majel · 帆舟中心",
+            "url": "https://www.canoesmarshallislands.com/"
+          },
+          {
+            "label": "美國國會圖書館 · 馬紹爾群島航海圖",
+            "url": "https://blogs.loc.gov/maps/2021/11/the-unique-seafaring-charts-of-the-marshall-islands/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MLI": {
+    "title": "馬里音樂的跨國錄製",
+    "text": "馬里的音樂人透過海外合作、唱片和獎項接觸國際聽眾。馬里結他手 Ali Farka Touré 的專輯是這種跨國合作的例子。",
+    "sources": [
+      {
+        "label": "美國錄音學院 · 非洲歌手與跨國錄音合作",
+        "url": "https://www.grammy.com/news/african-grammy-winners-in-history-2024-grammys/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Ali Farka Touré 與 Ry Cooder《Talking Timbuktu》",
+        "text": "馬里結他手與美國結他手合作的唱片獲美國錄音學院世界音樂專輯獎。唱片把本地結他和聲樂傳統帶到跨國發行渠道。",
+        "sources": [
+          {
+            "label": "美國錄音學院 · 非洲歌手與跨國錄音合作",
+            "url": "https://www.grammy.com/news/african-grammy-winners-in-history-2024-grammys/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MNP": {
+    "title": "塞班島的查莫羅與卡羅琳帆舟",
+    "text": "查莫羅與卡羅琳帆舟的復修和航行需要木工、帆具和航海技術。塞班島的社區組織將這些技能帶入訓練和對外體驗。",
+    "sources": [
+      {
+        "label": "500 Sails · 帆舟文化和訓練",
+        "url": "https://500sails.org/ver2/index.php"
+      },
+      {
+        "label": "美國國家人文基金會 · 北馬里亞納群島",
+        "url": "https://www.neh.gov/sites/default/files/2024-08/Northern%20Mariana%20Islands.pdf#page=1"
+      }
+    ],
+    "cases": [
+      {
+        "name": "500 Sails 的工場與水上活動",
+        "text": "500 Sails 在塞班島設有帆舟工場，與北馬里亞納學院合作提供航海職業訓練，亦安排訪客體驗傳統帆舟。",
+        "sources": [
+          {
+            "label": "500 Sails · 帆舟文化和訓練",
+            "url": "https://500sails.org/ver2/index.php"
+          },
+          {
+            "label": "美國國家人文基金會 · 北馬里亞納群島",
+            "url": "https://www.neh.gov/sites/default/files/2024-08/Northern%20Mariana%20Islands.pdf#page=1"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MOZ": {
+    "title": "莫桑比克的 Chopi 木琴樂團",
+    "text": "莫桑比克南部伊尼揚巴內省的 Chopi 社群以不同音域的木琴合奏，製作樂器、作曲、唱詞及舞步相互配合。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Chopi Timbila",
+        "url": "https://ich.unesco.org/en/lists?RL=00133"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Chopi Timbila",
+        "text": "Timbila 同時指木琴及其表演傳統。樂團以多件木琴演出，並因應演出創作新曲。這項傳統於 2008 年納入教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Chopi Timbila",
+            "url": "https://ich.unesco.org/en/lists?RL=00133"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MRT": {
+    "title": "毛里塔尼亞的哈桑尼亞語史詩",
+    "text": "毛里塔尼亞的 T’heydinn 把口述詩詞與弦樂結合。演出以哈桑尼亞語記述人物和歷史，用於社群聚會或典禮。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 毛里塔尼亞 T’heydinn",
+        "url": "https://ich.unesco.org/en/USL/moorish-epic-t-heydinn-00524"
+      }
+    ],
+    "cases": [
+      {
+        "name": "T’heydinn 史詩唱奏",
+        "text": "傳承者以唱誦和伴奏表演史詩，後輩在練習中學習曲調及文本。這項傳統於 2011 年列入教科文組織急需保護名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 毛里塔尼亞 T’heydinn",
+            "url": "https://ich.unesco.org/en/USL/moorish-epic-t-heydinn-00524"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "MUS": {
+    "title": "毛里求斯克里奧爾歌舞 Sega Tipik",
+    "text": "Sega Tipik 是毛里求斯克里奧爾社群的表演形式，在家庭場合和公共空間演出。歌唱與鼓和其他敲擊樂器配合。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Traditional Mauritian Sega",
+        "url": "https://ich.unesco.org/en/RL/traditional-mauritian-sega-01003"
+      }
+    ],
+    "cases": [
+      {
+        "name": "傳統毛里求斯 Sega",
+        "text": "演出透過歌詞敘述日常生活，節奏漸快時舞者配合踏步和身體動作。這項傳統於 2014 年列入聯合國教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Traditional Mauritian Sega",
+            "url": "https://ich.unesco.org/en/RL/traditional-mauritian-sega-01003"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "14.97313",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2020",
+            "value": "14.98551",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2021",
+            "value": "11.52198",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2022",
+            "value": "13.08363",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2023",
+            "value": "13.25895",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local expenditure on natural heritage"
+          },
+          {
+            "year": "2024",
+            "value": "13.75007",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Does not include local expenditure on natural heritage"
+          }
+        ]
+      },
+      {
+        "label": "文化遺產人均開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整保育文化遺產的公共及私人開支，按人口和 2017 年購買力平價換算。包括博物館、文物及歷史建築等保育活動。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2021",
+            "value": "9.08942",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Only includes museums;No regional governmental structure"
+          },
+          {
+            "year": "2022",
+            "value": "12.65263",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "No regional governmental structure"
+          },
+          {
+            "year": "2023",
+            "value": "13.85915",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          },
+          {
+            "year": "2024",
+            "value": "15.09688",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MWI": {
+    "title": "馬拉維的切瓦面具舞",
+    "text": "切瓦社群以木製面具、服裝、歌曲和舞步表達不同角色。這項表演亦見於毗鄰的莫桑比克和贊比亞。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 切瓦面具舞保育項目",
+        "url": "https://ich.unesco.org/en/projects/safeguarding-of-the-gulu-wamkulu-the-great-dance-of-the-chewa-people-00027"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Gule Wamkulu",
+        "text": "Gule Wamkulu 會在成人禮、婚禮及其他社群儀式演出。馬拉維與鄰國參與相關表演和面具工藝的聯合保育。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 切瓦面具舞保育項目",
+            "url": "https://ich.unesco.org/en/projects/safeguarding-of-the-gulu-wamkulu-the-great-dance-of-the-chewa-people-00027"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "NAM": {
+    "title": "納米比亞的 Nama 音樂知識",
+    "text": "Nama 社群以歌唱、演奏和自製樂器傳承本地音樂。社群表演及導師指導讓年輕人學習與歌舞相連的故事和技巧。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Nama 音樂列名決議",
+        "url": "https://ich.unesco.org/en/Decisions/15.COM/8.a.4"
+      },
+      {
+        "label": "聯合國教科文組織 · 納米比亞 Nama 音樂計劃",
+        "url": "https://ich.unesco.org/en/assistances/aixan-gana-obans-tsi-khasigu-ancestral-musical-sound-knowledge-and-skills-international-assistance-01639"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Nama 傳統音樂保育計劃",
+        "text": "納米比亞全國教科文委員會推行計劃，讓青年和社群有機會學習及展示傳統音樂。聯合國教科文組織於 2020 年把這項音樂知識列入急需保護名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Nama 音樂列名決議",
+            "url": "https://ich.unesco.org/en/Decisions/15.COM/8.a.4"
+          },
+          {
+            "label": "聯合國教科文組織 · 納米比亞 Nama 音樂計劃",
+            "url": "https://ich.unesco.org/en/assistances/aixan-gana-obans-tsi-khasigu-ancestral-musical-sound-knowledge-and-skills-international-assistance-01639"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2023",
+            "value": "2.57634",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only"
+          }
+        ]
+      }
+    ]
+  },
+  "NCL": {
+    "title": "卡納克藝術與現代建築",
+    "text": "新喀里多尼亞的卡納克文化發展機構透過展覽及交流呈現卡納克與大洋洲藝術。努美阿的文化中心亦是意大利建築師與當地機構的合作案例。",
+    "sources": [
+      {
+        "label": "卡納克文化發展機構 · 中心歷史",
+        "url": "https://centretjibaou.nc/index.php/histoire"
+      },
+      {
+        "label": "Renzo Piano 基金會 · 建築項目",
+        "url": "https://fondazionerenzopiano.org/en/project/centre-culturel-jean-marie-tjibaou/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "讓–馬里・吉巴烏文化中心",
+        "text": "卡納克文化發展機構與 Renzo Piano 合作設計中心，以當代建築語彙回應卡納克文化。中心用於展覽和社群文化活動。",
+        "sources": [
+          {
+            "label": "卡納克文化發展機構 · 中心歷史",
+            "url": "https://centretjibaou.nc/index.php/histoire"
+          },
+          {
+            "label": "Renzo Piano 基金會 · 建築項目",
+            "url": "https://fondazionerenzopiano.org/en/project/centre-culturel-jean-marie-tjibaou/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "NER": {
+    "title": "尼日爾圖阿雷格社群的 Imzad 音樂",
+    "text": "尼日爾、馬里和阿爾及利亞的圖阿雷格社群有 Imzad 音樂傳統。女性演奏者用單弦拉弦樂器伴隨詩歌和聲樂。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 三國 Imzad 音樂",
+        "url": "https://ich.unesco.org/en/RL/imzad-music-of-the-tuareg-communities-00891"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Imzad 單弦樂器",
+        "text": "演奏技巧和以木材、葫蘆等物料製作樂器的知識同屬傳承內容。尼日爾參與三國提名，2013 年列入教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 三國 Imzad 音樂",
+            "url": "https://ich.unesco.org/en/RL/imzad-music-of-the-tuareg-communities-00891"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "NRU": {
+    "title": "瑙魯的編織、口述歷史與公共展示",
+    "text": "瑙魯在提交聯合國教科文組織的文化遺產報告記錄校園活動、編織及口述歷史。國家博物館讓公眾接觸工藝與島上歷史。",
+    "sources": [
+      {
+        "label": "瑙魯政府 · Naoero Museum",
+        "url": "https://www.nauru.gov.nr/government/departments/nauru-museum.aspx"
+      },
+      {
+        "label": "瑙魯提交聯合國教科文組織的文化遺產報告 · 第 41 頁",
+        "url": "https://ich.unesco.org/doc/src/Signed%20periodic%20report%20-%20Periodic%20report-67269.pdf#page=41"
+      }
+    ],
+    "cases": [
+      {
+        "name": "雅倫的 Naoero Museum",
+        "text": "博物館位於雅倫，於 2019 年 1 月正式開放。瑙魯提交的文化遺產報告列出以藝術、歷史和傳統工藝為題的博物館活動。",
+        "sources": [
+          {
+            "label": "瑙魯政府 · Naoero Museum",
+            "url": "https://www.nauru.gov.nr/government/departments/nauru-museum.aspx"
+          },
+          {
+            "label": "瑙魯提交聯合國教科文組織的文化遺產報告 · 第 41 頁",
+            "url": "https://ich.unesco.org/doc/src/Signed%20periodic%20report%20-%20Periodic%20report-67269.pdf#page=41"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "NZL": {
+    "title": "紐西蘭電影與毛利故事",
+    "text": "本地小說可透過改編和影展接觸海外觀眾。紐西蘭電影委員會的影片資料記錄以毛利社群為題材的國際發行案例。",
+    "sources": [
+      {
+        "label": "紐西蘭電影委員會 · Whale Rider",
+        "url": "https://www.nzfilm.co.nz/films/whale-rider"
+      },
+      {
+        "label": "NZ On Screen · 影片與觀眾獎",
+        "url": "https://www.nzonscreen.com/videos/whale-rider-2003/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《鯨騎士》",
+        "text": "Niki Caro 改編毛利作家 Witi Ihimaera 的小說，故事以紐西蘭沿岸社群為背景。影片曾獲多倫多及辛丹斯影展的觀眾獎。",
+        "sources": [
+          {
+            "label": "紐西蘭電影委員會 · Whale Rider",
+            "url": "https://www.nzfilm.co.nz/films/whale-rider"
+          },
+          {
+            "label": "NZ On Screen · 影片與觀眾獎",
+            "url": "https://www.nzonscreen.com/videos/whale-rider-2003/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PLW": {
+    "title": "帕勞傳統會堂與展覽",
+    "text": "帕勞的 bai 是傳統會堂。博物館用建築和物件展覽展示本地社會組織、造舟及日常生活，讓公眾能接觸這些工藝的脈絡。",
+    "sources": [
+      {
+        "label": "Belau National Museum · 展覽",
+        "url": "https://palaunationalmuseum.pw/exhibits/"
+      },
+      {
+        "label": "日本駐帕勞使館 · 博物館會堂修繕",
+        "url": "https://www.palau.emb-japan.go.jp/itpr_en/11_000001_02599.html"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Belau National Museum 的 bai",
+        "text": "博物館以 bai 為展覽主題之一，並保存實體會堂。日本駐帕勞使館亦記錄曾支援會堂修繕。",
+        "sources": [
+          {
+            "label": "Belau National Museum · 展覽",
+            "url": "https://palaunationalmuseum.pw/exhibits/"
+          },
+          {
+            "label": "日本駐帕勞使館 · 博物館會堂修繕",
+            "url": "https://www.palau.emb-japan.go.jp/itpr_en/11_000001_02599.html"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PNG": {
+    "title": "巴布亞新畿內亞的高地文化表演",
+    "text": "地方表演隊在文化節展演歌曲、舞蹈和裝飾藝術。這類活動能讓不同社群在同一場地分享表演。",
+    "sources": [
+      {
+        "label": "巴布亞新畿內亞外交部 · 文化活動",
+        "url": "https://www.dfa.gov.pg/cultural-events/"
+      },
+      {
+        "label": "巴布亞新畿內亞國家文化委員會 · 2025 年日程",
+        "url": "https://www.ncc.gov.pg/wp-content/uploads/2025/04/National-Cultural-Events-Calendar-2025.pdf"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Goroka Show",
+        "text": "巴布亞新畿內亞外交部把 Goroka Show 列作東高地省的主要文化活動。國家文化委員會的 2025 年日程亦列出該展。",
+        "sources": [
+          {
+            "label": "巴布亞新畿內亞外交部 · 文化活動",
+            "url": "https://www.dfa.gov.pg/cultural-events/"
+          },
+          {
+            "label": "巴布亞新畿內亞國家文化委員會 · 2025 年日程",
+            "url": "https://www.ncc.gov.pg/wp-content/uploads/2025/04/National-Cultural-Events-Calendar-2025.pdf"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "PYF": {
+    "title": "大溪地舞蹈、合唱與創作",
+    "text": "法屬波利尼西亞的 Heiva 把舞蹈和合唱帶到公眾舞台。舞蹈比賽要求參賽團隊就共同文化傳統創作新節目。",
+    "sources": [
+      {
+        "label": "Heiva i Tahiti · 主辦方賽果",
+        "url": "https://www.heiva.org/fr/accueil-heiva/"
+      },
+      {
+        "label": "Te Fare Tauhiti Nui · 2026 年舞蹈規則",
+        "url": "https://www.heiva.org/cms/wp-content/uploads/2025/09/HEIVA-I-TAHITI-Reglement-en-danse-2026.pdf#page=3"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Heiva i Tahiti 歌舞比賽",
+        "text": "文化機構 Te Fare Tauhiti Nui 組織比賽。主辦方公布 2026 年有 11 支合唱隊及 11 支舞蹈隊參演，數量限於該屆比賽。",
+        "sources": [
+          {
+            "label": "Heiva i Tahiti · 主辦方賽果",
+            "url": "https://www.heiva.org/fr/accueil-heiva/"
+          },
+          {
+            "label": "Te Fare Tauhiti Nui · 2026 年舞蹈規則",
+            "url": "https://www.heiva.org/cms/wp-content/uploads/2025/09/HEIVA-I-TAHITI-Reglement-en-danse-2026.pdf#page=3"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "RWA": {
+    "title": "盧旺達舞台傳統與跨國電影",
+    "text": "盧旺達有 Intore 團體舞，並有本地電影製作單位參與國際合拍。傳統表演與當代銀幕作品各自有不同的公開傳播渠道。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 盧旺達 Intore",
+        "url": "https://ich.unesco.org/en/RL/intore-02129"
+      },
+      {
+        "label": "康城導演雙周 · Neptune Frost",
+        "url": "https://www.quinzaine-cineastes.fr/en/film/neptune-frost"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Neptune Frost》",
+        "text": "由盧旺達出身的 Anisia Uzeyman 與 Saul Williams 聯合執導，盧旺達 JMK Films 參與製作。影片於 2021 年在康城導演雙周世界首映。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 盧旺達 Intore",
+            "url": "https://ich.unesco.org/en/RL/intore-02129"
+          },
+          {
+            "label": "康城導演雙周 · Neptune Frost",
+            "url": "https://www.quinzaine-cineastes.fr/en/film/neptune-frost"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SDN": {
+    "title": "蘇丹電影的保存與國際展映",
+    "text": "蘇丹電影人透過紀錄片回顧本地戲院和電影歷史。跨國製作、修復舊片以及影展，是作品接觸海外觀眾的渠道。",
+    "sources": [
+      {
+        "label": "柏林影展 · Talking About Trees 節目資料",
+        "url": "https://www.berlinale.de/en/2019/programme/201918539.html"
+      },
+      {
+        "label": "柏林影展 · 2019 觀眾獎公告",
+        "url": "https://www.berlinale.de/media/download/presse/pressemitteilungen/69_berlinale/72_pressrelease_panorama_publikums_preis_2019_02_16.pdf#page=1"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《Talking About Trees》",
+        "text": "蘇丹導演 Suhaib Gasmelbari 拍攝電影人嘗試重開戲院的故事。這部跨國合拍片在 2019 年柏林影展獲電影大觀單元紀錄片觀眾獎。",
+        "sources": [
+          {
+            "label": "柏林影展 · Talking About Trees 節目資料",
+            "url": "https://www.berlinale.de/en/2019/programme/201918539.html"
+          },
+          {
+            "label": "柏林影展 · 2019 觀眾獎公告",
+            "url": "https://www.berlinale.de/media/download/presse/pressemitteilungen/69_berlinale/72_pressrelease_panorama_publikums_preis_2019_02_16.pdf#page=1"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SEN": {
+    "title": "塞內加爾電影與國際影展",
+    "text": "塞內加爾導演奧斯曼・塞姆班以電影處理遷移、勞動以及殖民歷史。國際修復和重映使早期作品仍有機會接觸新觀眾。",
+    "sources": [
+      {
+        "label": "康城影展 · La Noire de… 修復版",
+        "url": "https://www.festival-cannes.com/en/2015/cannes-classics-la-noire-deblack-girl-a-look-back-at-the-origins-of-african-film/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "《La Noire de…》",
+        "text": "塞姆班的 1966 年電影以從達喀爾到法國工作的女子為主角。世界電影計劃修復版本於 2015 年在康城經典單元放映。",
+        "sources": [
+          {
+            "label": "康城影展 · La Noire de… 修復版",
+            "url": "https://www.festival-cannes.com/en/2015/cannes-classics-la-noire-deblack-girl-a-look-back-at-the-origins-of-african-film/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SLB": {
+    "title": "所羅門群島工藝與手作市場",
+    "text": "木雕、露兜樹葉編織和貝殼工藝在首都的國家藝術館及手作市集展示。本地工藝師可在市集租用空間製作及銷售作品。",
+    "sources": [
+      {
+        "label": "所羅門群島政府 · 國家藝術館和工藝市集",
+        "url": "https://solomons.gov.sb/ministry-of-culture-and-tourism/national-art-gallery/"
+      },
+      {
+        "label": "所羅門群島政府 · 太平洋島國論壇工藝展示",
+        "url": "https://piflm54.sig.gov.sb/index.php/for-media/news-updates/spouses-visit-national-art-gallery"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Langa Langa 潟湖的貝殼錢工藝",
+        "text": "2025 年太平洋島國論壇會議期間，所羅門群島國家藝術館向到訪代表展示馬萊塔島的貝殼錢製作。",
+        "sources": [
+          {
+            "label": "所羅門群島政府 · 國家藝術館和工藝市集",
+            "url": "https://solomons.gov.sb/ministry-of-culture-and-tourism/national-art-gallery/"
+          },
+          {
+            "label": "所羅門群島政府 · 太平洋島國論壇工藝展示",
+            "url": "https://piflm54.sig.gov.sb/index.php/for-media/news-updates/spouses-visit-national-art-gallery"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SLE": {
+    "title": "塞拉利昂木雕面具和舞蹈",
+    "text": "塞拉利昂部分社群的木雕頭盔面具由舞者在社群表演中佩戴，雕紋可以模擬髮式及面部造型。",
+    "sources": [
+      {
+        "label": "史密森尼國家非洲藝術博物館 · Sowei 面具藏品",
+        "url": "https://africa.si.edu/collection/object/nmafa_77-22-1"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Sowei 頭盔面具藏品",
+        "text": "美國史密森尼國家非洲藝術博物館收藏的木雕面具具有多層髮飾造型。館藏資料記錄 Sowei 面具在塞拉利昂 Sande 女性社群的舞蹈脈絡。",
+        "sources": [
+          {
+            "label": "史密森尼國家非洲藝術博物館 · Sowei 面具藏品",
+            "url": "https://africa.si.edu/collection/object/nmafa_77-22-1"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SOM": {
+    "title": "索馬里社群的口述表達",
+    "text": "索馬里傳統表演包括口述故事、詩歌及舞蹈。部分文化知識透過詩詞、諺語和故事而非文字傳授，社群演出亦可為其提供公開場合。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 索馬里傳統表演保育",
+        "url": "https://ich.unesco.org/en/projects/safeguarding-traditional-somali-performing-arts-00102"
+      },
+      {
+        "label": "聯合國教科文組織 · Xeer Ciise 口述傳承",
+        "url": "https://ich.unesco.org/en/RL/xeer-ciise-oral-customary-laws-of-somali-issa-communities-in-ethiopia-djibouti-and-somalia-02087"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Xeer Ciise 的詩詞與故事",
+        "text": "索馬里、埃塞俄比亞和吉布提的 Somali-Issa 社群透過詩歌、諺語及故事傳授這套口述習慣法。三地於 2024 年共同列入教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 索馬里傳統表演保育",
+            "url": "https://ich.unesco.org/en/projects/safeguarding-traditional-somali-performing-arts-00102"
+          },
+          {
+            "label": "聯合國教科文組織 · Xeer Ciise 口述傳承",
+            "url": "https://ich.unesco.org/en/RL/xeer-ciise-oral-customary-laws-of-somali-issa-communities-in-ethiopia-djibouti-and-somalia-02087"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SSD": {
+    "title": "南蘇丹社群文化紀錄",
+    "text": "南蘇丹的社群及文化團體參與記錄口述表達、歌舞和其他文化實踐。當地的 Likikiri Collective 協作推動民間調查。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 南蘇丹社群文化清冊",
+        "url": "https://ich.unesco.org/en/news/community-based-inventorying-in-south-sudan-project-launch-13501"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Likikiri Collective 社群清冊計劃",
+        "text": "2023 年，Likikiri Collective 與南蘇丹文化主管部門及聯合國教科文組織朱巴辦事處啟動社群清冊計劃，讓文化實踐者參與收集資料。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 南蘇丹社群文化清冊",
+            "url": "https://ich.unesco.org/en/news/community-based-inventorying-in-south-sudan-project-launch-13501"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "STP": {
+    "title": "聖多美和普林西比的 Tchiloli 劇場",
+    "text": "Tchiloli 將音樂、舞蹈、角色表演及對白結合，社群演員經排練把流傳的劇目帶上公開舞台。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Tchiloli 劇場",
+        "url": "https://ich.unesco.org/en/RL/tchiloli-living-theatre-of-sao-tome-and-principe-in-the-quest-of-justice-02309"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Tchiloli 活劇場",
+        "text": "劇目圍繞一宗命案和追求公義的過程。這項聖多美和普林西比劇場傳統於 2025 年列入教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Tchiloli 劇場",
+            "url": "https://ich.unesco.org/en/RL/tchiloli-living-theatre-of-sao-tome-and-principe-in-the-quest-of-justice-02309"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SWZ": {
+    "title": "史瓦帝尼的集體歌舞與文化活動",
+    "text": "史瓦帝尼的 Umhlanga 在王室儀式場地舉行，蘆葦採集和公開的歌舞演出是活動的一部分。",
+    "sources": [
+      {
+        "label": "史瓦帝尼國家檔案館 · Umhlanga 儀式",
+        "url": "https://ena.gov.sz/visit/umhlanga.php"
+      },
+      {
+        "label": "史瓦帝尼旅遊局 · 蘆葦舞",
+        "url": "https://www.thekingdomofeswatini.com/eswatini-experiences/events/umhlanga-reed-dance/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Umhlanga 蘆葦舞",
+        "text": "史瓦帝尼國家檔案館記錄這項儀式的歷史。旅遊局向訪客提供進入公開活動場地的安排。",
+        "sources": [
+          {
+            "label": "史瓦帝尼國家檔案館 · Umhlanga 儀式",
+            "url": "https://ena.gov.sz/visit/umhlanga.php"
+          },
+          {
+            "label": "史瓦帝尼旅遊局 · 蘆葦舞",
+            "url": "https://www.thekingdomofeswatini.com/eswatini-experiences/events/umhlanga-reed-dance/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "SYC": {
+    "title": "塞舌爾的 Moutya 鼓舞",
+    "text": "Moutya 把歌曲、鼓樂與舞蹈結合，歷史與早期被販運到群島的非洲人有關。歌詞和節奏在演出場合傳承。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 塞舌爾 Moutya 影像與列名",
+        "url": "https://www.unesco.org/archives/multimedia/document-4933"
+      },
+      {
+        "label": "塞舌爾國家非物質文化遺產清冊 · Moutya 鼓",
+        "url": "https://ich.unesco.org/doc/src/40463-EN.pdf#page=17"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Moutya 夜間表演",
+        "text": "Moutya 傳統會在戶外演出，表演者會在火旁加熱鼓面，令鼓皮繃緊。這項表演於 2021 年列入教科文組織代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 塞舌爾 Moutya 影像與列名",
+            "url": "https://www.unesco.org/archives/multimedia/document-4933"
+          },
+          {
+            "label": "塞舌爾國家非物質文化遺產清冊 · Moutya 鼓",
+            "url": "https://ich.unesco.org/doc/src/40463-EN.pdf#page=17"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TCD": {
+    "title": "乍得馬薩社群的集體技藝傳承",
+    "text": "Guruna 是乍得與喀麥隆交界地區馬薩社群的集體活動。參與者透過口傳及觀察，學習放牧、音樂和表演等知識。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 乍得及喀麥隆 Guruna 決議",
+        "url": "https://ich.unesco.org/en/decisions/20.COM/7.B.10"
+      }
+    ],
+    "cases": [
+      {
+        "name": "洛貢河流域的 Guruna",
+        "text": "乍得和喀麥隆在 2025 年共同將 Guruna 列入教科文組織非物質文化遺產代表名錄。乍得已在 2024 年將此項收入特別清冊。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 乍得及喀麥隆 Guruna 決議",
+            "url": "https://ich.unesco.org/en/decisions/20.COM/7.B.10"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TGO": {
+    "title": "多哥傳統舞蹈與跨境口述藝術",
+    "text": "多哥的舞蹈記錄計劃按社群整理舞步、節奏、服裝及演出情境。部分表演跨越現代國界，例如多哥的約魯巴—納戈社群也有 Gèlèdè 傳統。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 多哥傳統舞蹈記錄計劃",
+        "url": "https://ich.unesco.org/en/assistances/identification-capacity-building-safeguarding-and-promotion-of-traditional-dances-of-togo-as-a-vector-of-sustainable-cultural-development-02072"
+      },
+      {
+        "label": "聯合國教科文組織 · Gèlèdè 口述傳統",
+        "url": "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00002"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Gèlèdè 面具表演",
+        "text": "多哥與貝寧、尼日利亞共有的 Gèlèdè 將口述、音樂、舞蹈和面具雕刻聚在一起。在祭典及社群場合，表演以歌詞和造型傳遞故事。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 多哥傳統舞蹈記錄計劃",
+            "url": "https://ich.unesco.org/en/assistances/identification-capacity-building-safeguarding-and-promotion-of-traditional-dances-of-togo-as-a-vector-of-sustainable-cultural-development-02072"
+          },
+          {
+            "label": "聯合國教科文組織 · Gèlèdè 口述傳統",
+            "url": "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00002"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TON": {
+    "title": "東加的 Lakalaka 歌舞",
+    "text": "Lakalaka 把舞步、詩詞和多聲部歌唱結合。團體按場合編排和演出，詩詞與動作一同承載作品的內容。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 東加 Lakalaka",
+        "url": "https://ich.unesco.org/en/RL/lakalaka-dances-and-sung-speeches-of-tonga-00072"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Lakalaka 歌舞演出",
+        "text": "聯合國教科文組織將 Lakalaka 列入非物質文化遺產代表名錄。演出會出現在公共慶典及重要儀式。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 東加 Lakalaka",
+            "url": "https://ich.unesco.org/en/RL/lakalaka-dances-and-sung-speeches-of-tonga-00072"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TUN": {
+    "title": "突尼斯塞杰納內的手塑陶藝",
+    "text": "塞杰納內女工藝師以本地黏土手塑器皿和小型人物、動物造型，再燒製和繪飾。工藝技術由家庭和社群承傳。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 塞杰納內女性陶藝",
+        "url": "https://ich.unesco.org/en/RL/pottery-skills-of-the-women-of-sejnane-01406"
+      }
+    ],
+    "cases": [
+      {
+        "name": "塞杰納內陶器",
+        "text": "塞杰納內的手工陶器由女性工藝師製作，並透過地方渠道銷售。2018 年列入教科文組織非物質文化遺產代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 塞杰納內女性陶藝",
+            "url": "https://ich.unesco.org/en/RL/pottery-skills-of-the-women-of-sejnane-01406"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TUV": {
+    "title": "圖瓦盧的 fatele 歌舞",
+    "text": "Fatele 集團體歌唱、節奏和舞步於一身，是圖瓦盧的表演形式。太平洋地區博物館透過教材向島外學習者介紹表演。",
+    "sources": [
+      {
+        "label": "紐西蘭國家博物館 · 圖瓦盧文化活動冊",
+        "url": "https://www.tepapa.govt.nz/assets/76067/1693436488-tuvalu-activity-book.pdf#page=13"
+      },
+      {
+        "label": "聯合國教科文組織 · 圖瓦盧遺產工作坊紀錄",
+        "url": "https://ich.unesco.org/doc/src/44473-EN.pdf#page=12"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Te Papa 的 fatele 教學資源",
+        "text": "紐西蘭國家博物館的圖瓦盧語言文化教材用 fatele 作例子，展現歌曲和舞蹈如何一同構成表演。",
+        "sources": [
+          {
+            "label": "紐西蘭國家博物館 · 圖瓦盧文化活動冊",
+            "url": "https://www.tepapa.govt.nz/assets/76067/1693436488-tuvalu-activity-book.pdf#page=13"
+          },
+          {
+            "label": "聯合國教科文組織 · 圖瓦盧遺產工作坊紀錄",
+            "url": "https://ich.unesco.org/doc/src/44473-EN.pdf#page=12"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "TZA": {
+    "title": "桑給巴爾的泛非音樂演出",
+    "text": "坦桑尼亞的桑給巴爾有以現場演出連接本地及其他非洲地區音樂人的活動。節目讓不同音樂傳統共享舞台。",
+    "sources": [
+      {
+        "label": "Busara Promotions · 組織與音樂節",
+        "url": "https://busaramusic.org/about-busara/"
+      },
+      {
+        "label": "Busara Promotions · 2026 年活動資料",
+        "url": "https://busaramusic.org/press-kit/"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Sauti za Busara 音樂節",
+        "text": "桑給巴爾非牟利組織 Busara Promotions 策劃音樂節，並以活動聯繫東非與區外音樂人。主辦方資料列出 2026 年第 23 屆節目。",
+        "sources": [
+          {
+            "label": "Busara Promotions · 組織與音樂節",
+            "url": "https://busaramusic.org/about-busara/"
+          },
+          {
+            "label": "Busara Promotions · 2026 年活動資料",
+            "url": "https://busaramusic.org/press-kit/"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "UGA": {
+    "title": "烏干達布干達樹皮布工藝",
+    "text": "布干達的巴甘達工藝師剝取 Mutuba 樹樹皮，以木槌反覆敲打成布。布料用於慶典、禮俗和工藝製作。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 烏干達樹皮布",
+        "url": "https://ich.unesco.org/en/RL/barkcloth-making-in-uganda-00139"
+      }
+    ],
+    "cases": [
+      {
+        "name": "布干達樹皮布",
+        "text": "樹皮布技藝結合對栽植、取材和敲製的認識。聯合國教科文組織於 2008 年將這項烏干達工藝納入代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 烏干達樹皮布",
+            "url": "https://ich.unesco.org/en/RL/barkcloth-making-in-uganda-00139"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "VUT": {
+    "title": "瓦努阿圖沙畫與口述知識",
+    "text": "瓦努阿圖中北部島嶼有以沙畫傳遞故事、歌曲和工藝知識的傳統。畫師用一條連續線在沙、火山灰或黏土上構圖。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 瓦努阿圖沙畫",
+        "url": "https://ich.unesco.org/en/RL/vanuatu-sand-drawings-00073"
+      }
+    ],
+    "cases": [
+      {
+        "name": "瓦努阿圖沙畫",
+        "text": "聯合國教科文組織在 2008 年將瓦努阿圖沙畫納入非物質文化遺產代表名錄。圖案可配合敘事、教學及社群交流。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 瓦努阿圖沙畫",
+            "url": "https://ich.unesco.org/en/RL/vanuatu-sand-drawings-00073"
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "label": "文化及自然遺產人均公共開支",
+        "unit": "2017 年購買力平價美元／人",
+        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
+        "observations": [
+          {
+            "year": "2019",
+            "value": "1.92312",
+            "status": "各地申報",
+            "source": {
+              "label": "UNESCO 統計研究所 · SDG 11.4.1",
+              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
+            },
+            "note": "Partial data; Includes cultural heritage only;Does not include regional and local government;Includes only direct expenditure"
+          }
+        ]
+      }
+    ]
+  },
+  "WSM": {
+    "title": "薩摩亞精細編蓆",
+    "text": "薩摩亞的細蓆以窄露兜樹葉條手工編織，製作技術長期由女工藝師傳授。細蓆用於多種社群儀式和禮物交換。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · ‘Ie Samoa 細蓆",
+        "url": "https://ich.unesco.org/en/RL/ie-samoa-fine-mat-and-its-cultural-value-01499"
+      },
+      {
+        "label": "薩摩亞文化遺產清冊 · 細蓆技藝",
+        "url": "https://ich.unesco.org/doc/src/40548-EN.pdf#page=1"
+      }
+    ],
+    "cases": [
+      {
+        "name": "‘Ie Samoa 細蓆",
+        "text": "這種細蓆以幼細編紋和飾邊著稱，於 2019 年列入聯合國教科文組織非物質文化遺產代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · ‘Ie Samoa 細蓆",
+            "url": "https://ich.unesco.org/en/RL/ie-samoa-fine-mat-and-its-cultural-value-01499"
+          },
+          {
+            "label": "薩摩亞文化遺產清冊 · 細蓆技藝",
+            "url": "https://ich.unesco.org/doc/src/40548-EN.pdf#page=1"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ZAF": {
+    "title": "南非 Ndebele 彩繪與現代設計",
+    "text": "南非藝術家 Esther Mahlangu 以 Ndebele 建築彩繪的色彩與幾何圖案創作，將作品延伸至車身設計和海外展覽。",
+    "sources": [
+      {
+        "label": "BMW · Esther Mahlangu 車身設計及紐約展覽",
+        "url": "https://www.press.bmwgroup.com/south-africa/article/detail/T0129547EN/bmw-art-car-by-esther-mahlangu-at-museum-of-arts-and-design-in-new-york-city"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Esther Mahlangu 的 BMW Art Car",
+        "text": "Mahlangu 於 1991 年在 BMW 525i 車身創作圖案。作品曾在紐約藝術及設計博物館展出，展示地方視覺傳統如何進入國際設計展場。",
+        "sources": [
+          {
+            "label": "BMW · Esther Mahlangu 車身設計及紐約展覽",
+            "url": "https://www.press.bmwgroup.com/south-africa/article/detail/T0129547EN/bmw-art-car-by-esther-mahlangu-at-museum-of-arts-and-design-in-new-york-city"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ZMB": {
+    "title": "贊比亞的 Makishi 面具造型與舞蹈",
+    "text": "贊比亞西部和西北部一些社群透過 Makishi 舞蹈、服裝和面具演出表達角色故事。舞蹈與社群承傳及成年儀式相連。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · 贊比亞 Makishi",
+        "url": "https://ich.unesco.org/en/lists?RL=00140"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Makishi 假面表演",
+        "text": "表演者以不同面具代表人物，並在儀式中公開舞蹈。2008 年列入聯合國教科文組織非物質文化遺產代表名錄。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · 贊比亞 Makishi",
+            "url": "https://ich.unesco.org/en/lists?RL=00140"
+          }
+        ]
+      }
+    ],
+    "series": []
+  },
+  "ZWE": {
+    "title": "津巴布韋 Mbira 樂器與錄音傳播",
+    "text": "Mbira 是以手指撥動金屬簧片發聲的樂器。津巴布韋和馬拉維共有相關製作和演奏傳統，技藝亦透過學校和錄音傳播。",
+    "sources": [
+      {
+        "label": "聯合國教科文組織 · Mbira/Sansi 製作和演奏",
+        "url": "https://ich.unesco.org/en/RL/art-of-crafting-and-playing-mbira-sansi-the-finger-plucking-traditional-musical-instrument-in-malawi-and-zimbabwe-01541"
+      },
+      {
+        "label": "馬拉維及津巴布韋 · 共同提名文件",
+        "url": "https://ich.unesco.org/doc/src/45711-EN.pdf#page=5"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Stella Chiweshe 與 Mbira",
+        "text": "津巴布韋提交的提名資料把演奏家 Stella Chiweshe 列為推廣 Mbira 的藝人之一。聯合國教科文組織於 2020 年收錄相關樂器實踐。",
+        "sources": [
+          {
+            "label": "聯合國教科文組織 · Mbira/Sansi 製作和演奏",
+            "url": "https://ich.unesco.org/en/RL/art-of-crafting-and-playing-mbira-sansi-the-finger-plucking-traditional-musical-instrument-in-malawi-and-zimbabwe-01541"
+          },
+          {
+            "label": "馬拉維及津巴布韋 · 共同提名文件",
+            "url": "https://ich.unesco.org/doc/src/45711-EN.pdf#page=5"
+          }
+        ]
+      }
+    ],
+    "series": []
+  }
+}

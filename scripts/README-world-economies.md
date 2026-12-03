@@ -50,7 +50,13 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 ## 文化與創意產業
 
-`scripts/world-culture-profiles/` 保存各地選題、作品及藝人案例，逐年列原本單位、統計範圍、狀態及原始來源。市場消費、銷售、出口、增加值、總產出及受訪者偏好分開說明。抽樣調查須保留地區、期間與受訪對象。文化補充採人工核對及更新；全球 WDI 工作流重建經濟體頁時會讀取這些資料。
+`scripts/world-culture-profiles/` 保存各地選題、作品及藝人案例，逐年列原本單位、統計範圍、狀態及原始來源。市場消費、銷售、出口、增加值、總產出及受訪者偏好分開說明。抽樣調查須保留地區、期間與受訪對象。文化補充採人工核對及更新；全球 WDI 工作流重建經濟體頁時會讀取這些資料。各經濟體至少有一個可由第一手資料核對的在地案例。跨境傳統按來源交代參與地區及活動範圍。當地數字未有可核對資料時，頁面仍顯示有來源的案例。發布前用 `--require-culture` 核對文化資料與目錄的完整對應。
+
+補充數據來自 [UNESCO 統計研究所 SDG 11.4.1](https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4) 2026 年 2 月發布，全球資料庫記錄為 2 月 26 日擷取。按聯合國 M49 數字代碼及 ISO 三位代碼對應經濟體，只取國際報告（`G`）和政府層級合計（`_T`）的觀測。只用官方合計，不把不同政府層級自行加總。採 2017 年購買力平價美元／人，保留原有期間、資料性質、數值和英文註腳。原表標明統計口徑中斷時，折線會在該期斷開。兩個系列涵蓋的用途及資金來源不同，按各自口徑閱讀。
+
+- [文化及自然遺產人均公共開支 GB_XPD_CULNAT_PB](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=GB_XPD_CULNAT_PB&page=1&pageSize=500) 記錄公共資金。另有[第二頁原始記錄](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=GB_XPD_CULNAT_PB&page=2&pageSize=500)。
+- [文化遺產人均開支 GB_XPD_CUL_PBPV](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=GB_XPD_CUL_PBPV&page=1&pageSize=500) 涵蓋文化遺產保育的公共和私人開支。
+- [統計方法及來源註腳](https://download.uis.unesco.org/bdds/202602/UIS-CLT-Database-Background-Information%20SDG%2011.4.1-EN-Feb-2026.pdf) 說明各地調查範圍、預算分類差異及部分覆蓋的限制。
 
 官方參考：
 
