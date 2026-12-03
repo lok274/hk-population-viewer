@@ -21,6 +21,14 @@ _RESOURCE_WDI_GROUPS = {
         ('capture-fisheries', 'resources', '捕撈漁業產量', 'ER.FSH.CAPT.MT', '公噸', 'FAO 統計按經濟體記錄的漁獲卸岸量，包括商業、工業、康樂及維生捕撈。'),
         ('aquaculture-production', 'resources', '水產養殖產量', 'ER.FSH.AQUA.MT', '公噸', 'FAO 統計供最終消費收成的養殖產量，包括魚類、軟體動物、甲殼類及水生植物。'),
     ],
+    'water-use': [
+        ('agricultural-freshwater-withdrawal-share', 'resources', '農業淡水取用比例',
+         'ER.H2O.FWAG.ZS', '佔淡水取用總量 %', '農作物灌溉及畜牧業取用量佔全年淡水取用總量的比例。'),
+        ('domestic-freshwater-withdrawal-share', 'resources', '生活淡水取用比例',
+         'ER.H2O.FWDM.ZS', '佔淡水取用總量 %', '飲用、市政供水、公共服務、商業及住戶取用量佔全年淡水取用總量的比例。'),
+        ('industrial-freshwater-withdrawal-share', 'resources', '工業淡水取用比例',
+         'ER.H2O.FWIN.ZS', '佔淡水取用總量 %', '直接工業取用量佔全年淡水取用總量的比例，包括火力發電廠的冷卻用水。'),
+    ],
 }
 RESOURCE_WDI_SPECS = [spec for specs in _RESOURCE_WDI_GROUPS.values() for spec in specs]
 RESOURCE_WDI_GROUP_BY_ID = {spec[0]: group for group, specs in _RESOURCE_WDI_GROUPS.items() for spec in specs}
@@ -33,4 +41,5 @@ RESOURCE_WDI_UNITS = {
     '佔土地面積 %': '(% of land area)',
     '佔農業用地 %': '(% of total agricultural land)',
     '公噸': '(metric tons)',
+    '佔淡水取用總量 %': '(% of total freshwater withdrawal)',
 }

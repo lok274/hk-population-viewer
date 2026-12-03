@@ -1,6 +1,6 @@
 # 全球經濟體資料與更新
 
-全球頁有 127 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 23 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
+全球頁有 130 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 26 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
 
 ## 程式結構
 
@@ -39,7 +39,7 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 ## 自然資源
 
-逐經濟體頁的 `#resources` 下有五組資料。各組只在展開時載入所需的快照。世銀的 14 個新系列可在全球同年比較選取。
+逐經濟體頁的 `#resources` 含資源用途及原有五組資料。各組只在展開時載入所需的快照。世銀自然資源系列可在全球同年比較選取。
 
 - 土地、森林與淡水系列保留原始面積、比例或水量。可更新內部淡水是本地降水形成的長期平均資源量。跨境流入及實際年度降雨另有口徑。捕撈及水產養殖各用官方產量。[FAO AQUASTAT 水資源定義](https://www.fao.org/aquastat/en/overview/methodology/water-resources/index.html)
 - 資源收益列整體、石油、天然氣、煤、礦產與森林租值，單位為 GDP 比例。資源耗減採國民總收入比例，保留自己的分母。[世銀資源租值](https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS)
@@ -47,6 +47,13 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - 安裝 `openpyxl==3.1.5` 後，執行 `python scripts/world_resource_fuel_reserves.py --write`。德國 BGR《Energiedaten 2025》A-8 及 A-15 表分別列截至 2024 年末石油與天然氣儲量，保留常規及非常規資源的統計範圍。每版只提供該參考年的儲量，歷年舊版數字按原有參考年保存。工作簿連線中斷時，更新器會重試 BGR 的官方下載網址。[BGR 官方工作簿](https://doi.org/10.25928/es-2025-tab)
 - 執行 `python scripts/world_resource_minerals.py --write`，核對 USGS 最新公開版礦產年報數據。逐項保留礦山產量、儲量參考年、原始單位及註記。保密、未報和下限按原狀態顯示。儲量是來源估計在當時技術和市場條件下可經濟開採的部分。[USGS 礦產報告](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries/)
 - WDI、EIA、BGR 及 USGS 分開驗證及更新。世界和地區匯總只採用來源直接公布的數值。來源異常時保留受影響的快照。工作流在有候選資料時建立待審 PR。
+
+## 資源用途
+
+- `#resources-use` 下有原油、天然氣、電力和取水分組。只有打開分組或選擇比較指標時才讀取相應快照。同年比較預設選擇覆蓋經濟體較多的年份。各地觀測年份、覆蓋及快照核對日期分開列明。
+- 執行 `python scripts/world_resource_energy_use.py --write`，核對 UNdata 能源流量。常規原油使用千公噸，天然氣使用太焦耳，電力使用吉瓦時。保留官方估算標記及十年窗口內的缺值。入口、出口、煉油、發電供熱投入及最終用途各依原表定義。各流程按原表獨立呈現。比較只涵蓋可按 UN M49 核對的經濟體。[UNdata 能源統計 API](https://unstats.un.org/unsd/energystats/api/)
+- WDI 的農業、生活及工業取水是各類用途佔總淡水取用量的比率。保留原表的缺項、註腳及大於 100% 的數值，並標出原表異常。生活用途涵蓋住戶、市政及部分商業用水。只有 WDI 官方匯總可從世界銀行匯總選單查看。[FAO AQUASTAT 取水定義](https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html)
+- 文字案例在 `dist/world/resource-use-cases.js` 依經濟體代碼維護，逐段連到支持事實的第一手來源。統計數字與個案說明各自保留其年份、範圍及來源，經人工覆核再發佈。
 
 ## 特色產業及企業介紹
 

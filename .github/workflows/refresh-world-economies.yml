@@ -19,6 +19,7 @@ on:
       - 'scripts/world_development_sdg.py'
       - 'scripts/world_development_wgi.py'
       - 'scripts/world_resource_wdi.py'
+      - 'scripts/world_resource_energy_use.py'
       - 'scripts/world_resource_fuels.py'
       - 'scripts/world_resource_fuel_reserves.py'
       - 'scripts/world_resource_minerals.py'
@@ -77,6 +78,9 @@ jobs:
         id: resources
         shell: bash
         run: |
+          if ! python scripts/world_resource_energy_use.py --write | tee "$RUNNER_TEMP/world-energy-use.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
           if ! python scripts/world_resource_fuels.py --write | tee "$RUNNER_TEMP/world-fuels.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
@@ -90,7 +94,7 @@ jobs:
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,fuels,fuel-reserves,minerals}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,energy-use,fuels,fuel-reserves,minerals}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi

@@ -4005,6 +4005,33 @@ export const worldEconomyCatalog = {
       "unit": "公噸",
       "description": "FAO 統計供最終消費收成的養殖產量，包括魚類、軟體動物、甲殼類及水生植物。",
       "source": "https://data.worldbank.org/indicator/ER.FSH.AQUA.MT"
+    },
+    {
+      "id": "agricultural-freshwater-withdrawal-share",
+      "topic": "resources",
+      "label": "農業淡水取用比例",
+      "indicator": "ER.H2O.FWAG.ZS",
+      "unit": "佔淡水取用總量 %",
+      "description": "農作物灌溉及畜牧業取用量佔全年淡水取用總量的比例。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.FWAG.ZS"
+    },
+    {
+      "id": "domestic-freshwater-withdrawal-share",
+      "topic": "resources",
+      "label": "生活淡水取用比例",
+      "indicator": "ER.H2O.FWDM.ZS",
+      "unit": "佔淡水取用總量 %",
+      "description": "飲用、市政供水、公共服務、商業及住戶取用量佔全年淡水取用總量的比例。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.FWDM.ZS"
+    },
+    {
+      "id": "industrial-freshwater-withdrawal-share",
+      "topic": "resources",
+      "label": "工業淡水取用比例",
+      "indicator": "ER.H2O.FWIN.ZS",
+      "unit": "佔淡水取用總量 %",
+      "description": "直接工業取用量佔全年淡水取用總量的比例，包括火力發電廠的冷卻用水。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.FWIN.ZS"
     }
   ],
   "checkedAt": "2026-12-03",
