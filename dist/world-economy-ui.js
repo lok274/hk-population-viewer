@@ -97,6 +97,8 @@ const sourceHosts = {
   BLS: ['www.bls.gov'],
   ONS: ['www.ons.gov.uk', 'download.ons.gov.uk'],
   ABS: ['www.abs.gov.au'],
+  'Stats NZ': ['www.stats.govt.nz', 'stats.govt.nz', 'datainfoplus.stats.govt.nz'],
+  DOSM: ['www.dosm.gov.my', 'dosm.gov.my'],
   Eurostat: ['ec.europa.eu'],
   'U.S. Census Bureau': ['www.census.gov', 'www2.census.gov'],
   CWON: ['api.worldbank.org', 'datacatalog.worldbank.org', 'datacatalogfiles.worldbank.org', 'www.worldbank.org'],
@@ -116,6 +118,8 @@ export function sourceLinkText(provider) {
     BLS: '美國勞工統計局 BLS 營業場所存活統計',
     ONS: '英國國家統計局 ONS 企業人口統計',
     ABS: '澳洲統計局 ABS 企業人口統計',
+    'Stats NZ': '紐西蘭統計局 Stats NZ 企業人口統計',
+    DOSM: '馬來西亞統計局 DOSM 企業人口統計',
     Eurostat: '歐盟統計局 Eurostat 指標資料',
     'U.S. Census Bureau': '美國人口普查局企業動態統計',
     CWON: '世界銀行 CWON 財富帳戶',
@@ -198,12 +202,21 @@ export function createSeriesCard(series, code, provider = 'WDI') {
     extra.textContent = label + ' ↗';
     source.append(' · ', extra);
   }
+  for (const version of Array.isArray(series.sourceVersions) ? series.sourceVersions : []) {
+    if (!version || version.url === series.sourceDownload || !/^\d{4} 年版$/.test(version.label)) continue;
+    const versionUrl = safeSourceUrl(version.url, provider);
+    if (!versionUrl) continue;
+    const extra = document.createElement('a');
+    extra.href = versionUrl;
+    extra.textContent = '下載 ' + version.label + '原表 ↗';
+    source.append(' · ', extra);
+  }
   const upstream = document.createElement('p');
   upstream.textContent = '資料機構：' + (series.sourceOrganization || '未提供') + '。' + (series.sourceVersionLabel || '來源版本') + '：' +
     (series.databaseUpdatedAt || '未提供') + '。';
   const description = document.createElement('details');
   const noteSummary = document.createElement('summary');
-  noteSummary.textContent = '查看原文定義';
+  noteSummary.textContent = '查看定義及口徑';
   const note = document.createElement('p');
   note.lang = series.sourceNoteLanguage || 'en';
   note.textContent = series.sourceNote || '未提供';

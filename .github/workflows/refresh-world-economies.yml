@@ -26,6 +26,8 @@ on:
       - 'scripts/world_europe_enterprise_survival_regions.py'
       - 'scripts/world_uk_enterprise_survival_detail.py'
       - 'scripts/world_australia_enterprise_survival.py'
+      - 'scripts/world_new_zealand_enterprise_survival.py'
+      - 'scripts/world_malaysia_enterprise_survival.py'
       - 'scripts/world_oecd_enterprise_survival.py'
       - 'scripts/world_enterprise_us.py'
       - 'scripts/world_us_establishment_survival.py'
@@ -148,7 +150,7 @@ jobs:
           elif ! /usr/bin/python3 scripts/world_us_establishment_survival_detail.py --scope state --write | tee "$RUNNER_TEMP/world-us-survival-states.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Refresh European, UK and Australian enterprise survival detail
+      - name: Refresh official enterprise survival detail
         id: other_survival
         shell: bash
         run: |
@@ -165,6 +167,12 @@ jobs:
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
           if ! python scripts/world_australia_enterprise_survival.py --write | tee "$RUNNER_TEMP/world-australia-survival.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_new_zealand_enterprise_survival.py --write | tee "$RUNNER_TEMP/world-new-zealand-survival.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_malaysia_enterprise_survival.py --write | tee "$RUNNER_TEMP/world-malaysia-survival.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
           if ! python scripts/world_oecd_enterprise_survival.py --scope national --write | tee "$RUNNER_TEMP/world-oecd-survival-national.log"; then
@@ -193,7 +201,7 @@ jobs:
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,oecd-survival-national,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-national,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi

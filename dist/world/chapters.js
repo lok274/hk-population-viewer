@@ -1,10 +1,10 @@
 import {continentName, indicatorTopics} from './catalog.js?v=20261203-development-depth';
 import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
-import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-depth';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-other-survival';
+import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-more-survival';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-more-survival';
 
-import {developmentDepthChapters} from './development-depth.js?v=20261203-other-survival';
+import {developmentDepthChapters} from './development-depth.js?v=20261203-more-survival';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
@@ -74,7 +74,8 @@ export function mountEconomyChapters(root, economy) {
         snapshotDate.textContent = 'WDI 資料庫版本：' + databaseUpdatedAt + ' · 本經濟體位於' + continentName(economy.continent);
       }
     }
-    const readings = showYearReadings ? createYearReadings(readingSeries, economy.code, label) : null;
+    const readings = showYearReadings
+      ? createYearReadings(readingSeries, economy.code, label, chapter.readingsLabel) : null;
     panel.replaceChildren(...messages);
     if (readings) panel.append(readings);
     panel.append(grid);

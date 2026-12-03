@@ -31,7 +31,7 @@ export const developmentChapters = [
   }
 ];
 
-export function createYearReadings(series, code, label) {
+export function createYearReadings(series, code, label, chooserLabel = '同年讀數') {
   const observations = series.map(item => ({
     item,
     byYear: new Map((item.data?.[code] ?? []).map(row => [row[0], row]))
@@ -47,7 +47,7 @@ export function createYearReadings(series, code, label) {
   const section = document.createElement('div');
   const chooser = document.createElement('label');
   chooser.className = 'world-year-readings-label';
-  chooser.textContent = '同年讀數';
+  chooser.textContent = chooserLabel;
   const yearSelect = document.createElement('select');
   const years = [...coverage.keys()].sort((a, b) => b.localeCompare(a));
   yearSelect.replaceChildren(...years.map(year => new Option(year + ' 年', year)));
