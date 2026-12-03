@@ -52,7 +52,7 @@
           {
             "year": "2021",
             "value": "26.29947",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -93,7 +93,7 @@
           {
             "year": "2021",
             "value": "499.73114",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他文化活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -103,7 +103,7 @@
           {
             "year": "2022",
             "value": "635.46416",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他文化活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -113,7 +113,7 @@
           {
             "year": "2023",
             "value": "578.17987",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他文化活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -139,7 +139,7 @@
           {
             "year": "2023",
             "value": "458.59245",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他文化活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -288,7 +288,7 @@
           {
             "year": "2023",
             "value": "368.80479",
-            "status": "各地申報",
+            "status": "各地申報 · 政府間撥款或重複計算 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -427,7 +427,7 @@
           {
             "year": "2019",
             "value": "52.55574",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -437,7 +437,7 @@
           {
             "year": "2020",
             "value": "50.57976",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -447,7 +447,7 @@
           {
             "year": "2021",
             "value": "52.2313",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -552,7 +552,7 @@
           {
             "year": "2023",
             "value": "59.31282",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -750,7 +750,7 @@
           {
             "year": "2022",
             "value": "205.69734",
-            "status": "各地申報",
+            "status": "各地申報 · 政府間撥款或重複計算",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -760,7 +760,7 @@
           {
             "year": "2023",
             "value": "218.22437",
-            "status": "各地申報",
+            "status": "各地申報 · 政府間撥款或重複計算 · 包括其他文化活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -770,7 +770,7 @@
           {
             "year": "2024",
             "value": "212.26366",
-            "status": "各地申報",
+            "status": "各地申報 · 政府間撥款或重複計算 · 包括其他文化活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -980,7 +980,7 @@
           {
             "year": "2020",
             "value": "4.42983",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -990,7 +990,7 @@
           {
             "year": "2021",
             "value": "23.43547",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1124,7 +1124,7 @@
           {
             "year": "2018",
             "value": "113.89277",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1134,7 +1134,7 @@
           {
             "year": "2019",
             "value": "123.96557",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1144,7 +1144,7 @@
           {
             "year": "2020",
             "value": "131.88336",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1154,7 +1154,7 @@
           {
             "year": "2021",
             "value": "117.01699",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1164,7 +1164,7 @@
           {
             "year": "2022",
             "value": "101.9486",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1174,7 +1174,7 @@
           {
             "year": "2023",
             "value": "93.42295",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1191,7 +1191,7 @@
           {
             "year": "2018",
             "value": "177.2899",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1201,7 +1201,7 @@
           {
             "year": "2019",
             "value": "188.29989",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1211,7 +1211,7 @@
           {
             "year": "2020",
             "value": "179.96213",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1378,7 +1378,7 @@
           {
             "year": "2019",
             "value": "129.05429",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1388,7 +1388,7 @@
           {
             "year": "2020",
             "value": "132.55841",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1398,7 +1398,7 @@
           {
             "year": "2021",
             "value": "130.2704",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1408,7 +1408,7 @@
           {
             "year": "2022",
             "value": "130.59089",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1434,7 +1434,7 @@
           {
             "year": "2019",
             "value": "178.20614",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1444,7 +1444,7 @@
           {
             "year": "2020",
             "value": "165.05642",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1454,7 +1454,7 @@
           {
             "year": "2021",
             "value": "162.04772",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1464,7 +1464,7 @@
           {
             "year": "2022",
             "value": "166.43634",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1599,7 +1599,7 @@
           {
             "year": "2017",
             "value": "43.40216",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1609,7 +1609,7 @@
           {
             "year": "2018",
             "value": "43.57579",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1619,7 +1619,7 @@
           {
             "year": "2019",
             "value": "51.04095",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1629,7 +1629,7 @@
           {
             "year": "2020",
             "value": "49.41597",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1639,7 +1639,7 @@
           {
             "year": "2021",
             "value": "55.34559",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1649,7 +1649,7 @@
           {
             "year": "2022",
             "value": "59.17692",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1659,7 +1659,7 @@
           {
             "year": "2023",
             "value": "60.76154",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1676,7 +1676,7 @@
           {
             "year": "2017",
             "value": "61.4337",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1686,7 +1686,7 @@
           {
             "year": "2018",
             "value": "63.63288",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1706,7 +1706,7 @@
           {
             "year": "2020",
             "value": "60.85364",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1774,7 +1774,7 @@
           {
             "year": "2021",
             "value": "31.21922",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1791,7 +1791,7 @@
           {
             "year": "2021",
             "value": "14.65849",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1832,7 +1832,7 @@
           {
             "year": "2017",
             "value": "163.05047",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1842,7 +1842,7 @@
           {
             "year": "2018",
             "value": "171.7453",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1852,7 +1852,7 @@
           {
             "year": "2019",
             "value": "176.73007",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1862,7 +1862,7 @@
           {
             "year": "2020",
             "value": "203.93004",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1872,7 +1872,7 @@
           {
             "year": "2021",
             "value": "228.14784",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1882,7 +1882,7 @@
           {
             "year": "2022",
             "value": "216.36311",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1892,7 +1892,7 @@
           {
             "year": "2023",
             "value": "265.14328",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1909,7 +1909,7 @@
           {
             "year": "2017",
             "value": "194.81902",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1919,7 +1919,7 @@
           {
             "year": "2018",
             "value": "195.3471",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -1929,7 +1929,7 @@
           {
             "year": "2019",
             "value": "204.41335",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2059,7 +2059,7 @@
           {
             "year": "2018",
             "value": "107.32639",
-            "status": "各地申報",
+            "status": "各地申報 · 初步數字 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2069,7 +2069,7 @@
           {
             "year": "2019",
             "value": "130.13443",
-            "status": "各地申報",
+            "status": "各地申報 · 初步數字 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2079,7 +2079,7 @@
           {
             "year": "2020",
             "value": "150.86157",
-            "status": "各地申報",
+            "status": "各地申報 · 初步數字 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2089,7 +2089,7 @@
           {
             "year": "2021",
             "value": "160.56946",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2126,7 +2126,7 @@
           {
             "year": "2018",
             "value": "88.9749",
-            "status": "各地申報",
+            "status": "各地申報 · 未涵蓋私人開支 · 初步數字 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2136,7 +2136,7 @@
           {
             "year": "2019",
             "value": "110.74463",
-            "status": "各地申報",
+            "status": "各地申報 · 未涵蓋私人開支 · 初步數字 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2146,7 +2146,7 @@
           {
             "year": "2020",
             "value": "120.58997",
-            "status": "各地申報",
+            "status": "各地申報 · 未涵蓋私人開支 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2156,7 +2156,7 @@
           {
             "year": "2021",
             "value": "120.11263",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2166,7 +2166,7 @@
           {
             "year": "2022",
             "value": "116.55891",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2263,7 +2263,7 @@
           {
             "year": "2020",
             "value": "10.87113",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2280,7 +2280,7 @@
           {
             "year": "2020",
             "value": "11.31949",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2413,7 +2413,7 @@
           {
             "year": "2023",
             "value": "245.28271",
-            "status": "各地申報",
+            "status": "各地申報 · 可靠度較低",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2730,25 +2730,7 @@
         ]
       }
     ],
-    "series": [
-      {
-        "label": "文化及自然遺產人均公共開支",
-        "unit": "2017 年購買力平價美元／人",
-        "scope": "UNESCO UIS 彙整各地政府以公共資金保育文化及自然遺產的開支，按人口和 2017 年購買力平價換算。範圍可包括博物館、歷史建築、動植物園及自然保護區。數據取自 2026 年 2 月的發布，按原表保留來源註腳。",
-        "observations": [
-          {
-            "year": "2020",
-            "value": "15.91033",
-            "status": "各地申報",
-            "source": {
-              "label": "UNESCO 統計研究所 · SDG 11.4.1",
-              "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
-            },
-            "note": "Partial data; Includes natural heritage only;Does not include local government;Includes only direct expenditure;No regional governmental structure"
-          }
-        ]
-      }
-    ]
+    "series": []
   },
   "LIE": {
     "title": "列支敦士登的現代與當代藝術收藏",
@@ -2803,7 +2785,7 @@
           {
             "year": "2017",
             "value": "36.58444",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2813,7 +2795,7 @@
           {
             "year": "2018",
             "value": "38.40346",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2823,7 +2805,7 @@
           {
             "year": "2019",
             "value": "50.25984",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2833,7 +2815,7 @@
           {
             "year": "2020",
             "value": "45.00599",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2843,7 +2825,7 @@
           {
             "year": "2021",
             "value": "49.52465",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2911,7 +2893,7 @@
           {
             "year": "2019",
             "value": "218.25764",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2921,7 +2903,7 @@
           {
             "year": "2020",
             "value": "217.82797",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2941,7 +2923,7 @@
           {
             "year": "2022",
             "value": "226.8563",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2961,7 +2943,7 @@
           {
             "year": "2024",
             "value": "230.89077",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2978,7 +2960,7 @@
           {
             "year": "2020",
             "value": "191.99928",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2988,7 +2970,7 @@
           {
             "year": "2021",
             "value": "200.00625",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -2998,7 +2980,7 @@
           {
             "year": "2022",
             "value": "198.98818",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3113,7 +3095,7 @@
           {
             "year": "2022",
             "value": "12.9696",
-            "status": "估算",
+            "status": "估算 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3174,7 +3156,7 @@
           {
             "year": "2019",
             "value": "6.82905",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3184,7 +3166,7 @@
           {
             "year": "2020",
             "value": "5.86746",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3194,7 +3176,7 @@
           {
             "year": "2021",
             "value": "7.87536",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3204,7 +3186,7 @@
           {
             "year": "2022",
             "value": "3.95683",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3214,7 +3196,7 @@
           {
             "year": "2023",
             "value": "2.82197",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3284,7 +3266,7 @@
           {
             "year": "2018",
             "value": "13.24141",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3294,7 +3276,7 @@
           {
             "year": "2019",
             "value": "11.03003",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3304,7 +3286,7 @@
           {
             "year": "2020",
             "value": "8.61197",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3324,7 +3306,7 @@
           {
             "year": "2022",
             "value": "10.08257",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3334,7 +3316,7 @@
           {
             "year": "2023",
             "value": "10.27597",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3361,7 +3343,7 @@
           {
             "year": "2017",
             "value": "39.17966",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3371,7 +3353,7 @@
           {
             "year": "2018",
             "value": "37.06669",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3381,7 +3363,7 @@
           {
             "year": "2019",
             "value": "32.83138",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3391,7 +3373,7 @@
           {
             "year": "2020",
             "value": "24.73092",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3421,7 +3403,7 @@
           {
             "year": "2023",
             "value": "29.99529",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3431,7 +3413,7 @@
           {
             "year": "2024",
             "value": "28.70342",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3495,7 +3477,7 @@
           {
             "year": "2020",
             "value": "349.66073",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3505,7 +3487,7 @@
           {
             "year": "2021",
             "value": "356.74003",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3515,7 +3497,7 @@
           {
             "year": "2022",
             "value": "344.43354",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3525,7 +3507,7 @@
           {
             "year": "2023",
             "value": "350.48304",
-            "status": "各地申報",
+            "status": "各地申報 · 包括其他活動，可能高估",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3589,7 +3571,7 @@
           {
             "year": "2019",
             "value": "0.43005",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3599,7 +3581,7 @@
           {
             "year": "2020",
             "value": "0.73405",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3640,7 +3622,7 @@
           {
             "year": "2020",
             "value": "75.1754",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋博物館",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3681,7 +3663,7 @@
           {
             "year": "2020",
             "value": "24.26634",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3691,7 +3673,7 @@
           {
             "year": "2021",
             "value": "24.03693",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3701,7 +3683,7 @@
           {
             "year": "2022",
             "value": "21.73273",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3711,7 +3693,7 @@
           {
             "year": "2023",
             "value": "20.73222",
-            "status": "各地申報",
+            "status": "各地申報 · 可靠度較低 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3721,7 +3703,7 @@
           {
             "year": "2024",
             "value": "21.60196",
-            "status": "各地申報",
+            "status": "各地申報 · 可靠度較低",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3738,7 +3720,7 @@
           {
             "year": "2020",
             "value": "26.42471",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3748,7 +3730,7 @@
           {
             "year": "2021",
             "value": "25.50166",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3776,7 +3758,7 @@
           {
             "year": "2024",
             "value": "22.75191",
-            "status": "各地申報",
+            "status": "各地申報 · 可靠度較低",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3817,7 +3799,7 @@
           {
             "year": "2022",
             "value": "3.4926",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3858,7 +3840,7 @@
           {
             "year": "2019",
             "value": "78.55327",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3868,7 +3850,7 @@
           {
             "year": "2020",
             "value": "74.00366",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3878,7 +3860,7 @@
           {
             "year": "2021",
             "value": "74.87971",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3898,7 +3880,7 @@
           {
             "year": "2023",
             "value": "62.24457",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3908,7 +3890,7 @@
           {
             "year": "2024",
             "value": "78.90847",
-            "status": "各地申報",
+            "status": "各地申報 · 政府間撥款或重複計算 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -3992,7 +3974,7 @@
           {
             "year": "2020",
             "value": "37.00232",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4167,7 +4149,7 @@
           {
             "year": "2021",
             "value": "0.09048",
-            "status": "各地申報",
+            "status": "各地申報 · 可靠度較低 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4231,7 +4213,7 @@
           {
             "year": "2021",
             "value": "39.29021",
-            "status": "各地申報",
+            "status": "各地申報 · 政府間撥款或重複計算 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4290,7 +4272,7 @@
           {
             "year": "2018",
             "value": "44.53782",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4300,7 +4282,7 @@
           {
             "year": "2022",
             "value": "84.11633",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4310,7 +4292,7 @@
           {
             "year": "2023",
             "value": "76.0819",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4320,7 +4302,7 @@
           {
             "year": "2024",
             "value": "72.30204",
-            "status": "各地申報",
+            "status": "各地申報 · 只涵蓋文化遺產",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4384,7 +4366,7 @@
           {
             "year": "2018",
             "value": "83.77564",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4394,7 +4376,7 @@
           {
             "year": "2019",
             "value": "78.36525",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4404,7 +4386,7 @@
           {
             "year": "2020",
             "value": "95.90487",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4414,7 +4396,7 @@
           {
             "year": "2021",
             "value": "116.08993",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4433,7 +4415,7 @@
           {
             "year": "2023",
             "value": "82.326",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4443,7 +4425,7 @@
           {
             "year": "2024",
             "value": "89.64795",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4460,7 +4442,7 @@
           {
             "year": "2018",
             "value": "67.93184",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4470,7 +4452,7 @@
           {
             "year": "2019",
             "value": "71.22524",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4480,7 +4462,7 @@
           {
             "year": "2020",
             "value": "72.82874",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
@@ -4490,7 +4472,7 @@
           {
             "year": "2021",
             "value": "74.52401",
-            "status": "各地申報",
+            "status": "各地申報 · 部分涵蓋",
             "source": {
               "label": "UNESCO 統計研究所 · SDG 11.4.1",
               "url": "https://databrowser.uis.unesco.org/browser/CULTURE/UIS-SDG11Monitoring/global/t11.4"
