@@ -3,7 +3,7 @@ const sdgTopics = new Set(['labour', 'living', 'education', 'health', 'environme
 
 export async function loadWorldTopic(topic) {
   if (!snapshotCache.has(topic)) {
-    const pending = import('../world-economy-data/' + topic + '.js?v=20261203-resource-uses')
+    const pending = import('../world-economy-data/' + topic + '.js?v=20261203-development-profile')
       .then(module => {
         const snapshot = module.worldEconomyTopics;
         if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid topic snapshot: ' + topic);

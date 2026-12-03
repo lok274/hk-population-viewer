@@ -1,12 +1,15 @@
-import {continentName, indicatorTopics} from './catalog.js?v=20261203-resource-uses';
-import {loadChapterSources} from './snapshots.js?v=20261203-resource-uses';
-import {resourceChapter} from './resource-sections.js?v=20261203-resource-uses';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-resource-uses';
+import {continentName, indicatorTopics} from './catalog.js?v=20261203-development-profile';
+import {loadChapterSources} from './snapshots.js?v=20261203-development-profile';
+import {resourceChapter} from './resource-sections.js?v=20261203-development-profile';
+import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-profile';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-development-profile';
 
-const chapterTopics = indicatorTopics
-  .filter(([id]) => id !== 'geography')
-  .map(([id, label]) => id === resourceChapter.id ? resourceChapter : {id, label});
-chapterTopics.push({id: 'governance', label: '治理'});
+const chapterTopics = [
+  ...developmentChapters,
+  ...indicatorTopics.filter(([id]) => id !== 'geography')
+    .map(([id, label]) => id === resourceChapter.id ? resourceChapter : {id, label}),
+  {id: 'governance', label: '治理'}
+];
 
 function governanceIntro(hasEvents) {
   const intro = document.createElement('p');
@@ -28,7 +31,7 @@ export function mountEconomyChapters(root, economy) {
   const geography = root.querySelector('#geography-indicators');
 
   async function renderChapter(chapter, details, panel) {
-    const {id: topic, label, groupMissing, description} = chapter;
+    const {id: topic, label, groupMissing, description, showYearReadings} = chapter;
     if (details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
     details.dataset.loading = 'true';
     panel.textContent = '正在載入 ' + label + ' 指標…';
@@ -36,6 +39,7 @@ export function mountEconomyChapters(root, economy) {
     const grid = document.createElement('div');
     grid.className = 'state-grid';
     const messages = [];
+    const readingSeries = [];
     const withoutValue = document.createElement('div');
     withoutValue.className = 'state-grid';
 
@@ -60,6 +64,7 @@ export function mountEconomyChapters(root, economy) {
           const hasValue = !groupMissing || item.data?.[economy.code]?.some(row => row[1] !== null);
           const target = hasValue ? grid : withoutValue;
           target.append(createSeriesCard(item, economy.code, provider));
+          if (showYearReadings) readingSeries.push(item);
         } catch (error) {
           reportFailure(item.label + '暫時未能載入。', error);
         }
@@ -68,7 +73,10 @@ export function mountEconomyChapters(root, economy) {
         snapshotDate.textContent = 'WDI 資料庫版本：' + databaseUpdatedAt + ' · 本經濟體位於' + continentName(economy.continent);
       }
     }
-    panel.replaceChildren(...messages, grid);
+    const readings = showYearReadings ? createYearReadings(readingSeries, economy.code, label) : null;
+    panel.replaceChildren(...messages);
+    if (readings) panel.append(readings);
+    panel.append(grid);
     if (withoutValue.childElementCount) {
       if (!grid.childElementCount) {
         const noValues = document.createElement('p');

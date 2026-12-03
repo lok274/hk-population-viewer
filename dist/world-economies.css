@@ -94,6 +94,15 @@
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
+.world-year-readings { margin-block: .6rem 1.1rem; }
+.world-year-readings table { min-width: 0; }
+.world-year-readings th,
+.world-year-readings td { padding: .55rem; overflow-wrap: anywhere; }
+.world-year-readings tbody th { white-space: normal; }
+.world-year-readings td:nth-child(2) { white-space: nowrap; }
+.world-year-readings small { display: block; }
+.world-year-readings-label { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+.world-year-readings-label select { min-height: 44px; padding-inline: .55rem; border: 1px solid var(--world-border); border-radius: .5rem; background: var(--world-panel); color: var(--world-copy); font: inherit; }
 #resources-use .world-topic-panel { padding: clamp(.5rem, 2vw, 1rem); }
 #resources-use .state-card li + li { margin-block-start: .6rem; }
 .world-wdi-source { overflow-wrap: anywhere; }

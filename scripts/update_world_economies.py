@@ -27,6 +27,7 @@ GEOGRAPHY_SPECS = [
     ('agricultural-land', 'geography', '農業用地比例', 'AG.LND.AGRI.ZS', '佔土地面積 %', '包括耕地、永久作物用地及永久牧地。'),
 ]
 DEVELOPMENT_WDI_SPECS = [
+    ('reserves-months-of-imports', 'economy', '總儲備相當於進口月數', 'FI.RES.TOTL.MO', '月', '按全年貨品及服務進口平均月額，換算官方總儲備相當於多少個月的進口。總儲備包括貨幣黃金。'),
     ('gdp-per-capita-ppp-real', 'economy', '實質人均 GDP（購買力平價）', 'NY.GDP.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按固定價格及購買力平價計算每人平均經濟產出。居民所得由收入指標另行衡量。'),
     ('household-consumption-per-capita-ppp-real', 'living', '實質人均住戶及相關非牟利機構消費（購買力平價）', 'NE.CON.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按人口平均計算住戶及服務住戶的非牟利機構最終消費，並扣除物價變動。'),
     ('income-share-bottom-20', 'living', '最低五分之一人口的收入或消費份額', 'SI.DST.FRST.20', '%', '按住戶調查的收入或消費排序，顯示最低 20% 人口在調查總額所佔份額。口徑以來源註記為準。'),
