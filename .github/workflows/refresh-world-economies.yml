@@ -1,50 +1,11 @@
-name: Refresh global economy data
+name: Verify BLS survival data PR (isolated)
 
 on:
   push:
-    branches: [main]
-    paths:
-      - '.github/workflows/refresh-world-economies.yml'
-      - 'scripts/update_world_economies.py'
-      - 'scripts/world_snapshot.py'
-      - 'scripts/generate_world_economy_pages.py'
-      - 'scripts/world_industry_profiles.py'
-      - 'scripts/world-industry-profiles/**'
-      - 'scripts/world_geography_profiles.py'
-      - 'scripts/world-geography-profiles/**'
-      - 'scripts/world_industry_studies.py'
-      - 'scripts/world-industry-studies/**'
-      - 'scripts/world-industry-studies-template.html'
-      - 'scripts/world_development_context.py'
-      - 'scripts/world_development_sdg.py'
-      - 'scripts/world_development_wgi.py'
-      - 'scripts/world_growth_households.py'
-      - 'scripts/world_trade_exposure.py'
-      - 'scripts/world_trade_value_chain.py'
-      - 'scripts/world_enterprise_dynamics.py'
-      - 'scripts/world_enterprise_us.py'
-      - 'scripts/world_us_establishment_survival.py'
-      - 'scripts/world_sector_debt.py'
-      - 'scripts/world_opportunity.py'
-      - 'scripts/world_long_term_wealth.py'
-      - 'scripts/world_resource_wdi.py'
-      - 'scripts/world_resource_energy_use.py'
-      - 'scripts/world_resource_fuels.py'
-      - 'scripts/world_resource_fuel_reserves.py'
-      - 'scripts/world_resource_minerals.py'
-      - 'scripts/world-development-events/**'
-      - 'scripts/world-culture-profiles/**'
-      - 'scripts/world-economy-continents.json'
-      - 'dist/southeast-asia-snapshot.js'
-      - 'dist/world-economies-catalog.js'
-      - 'dist/world-economy-data/**'
-      - 'scripts/world-economy-template.html'
-  schedule:
-    - cron: '19 4 * * *'
-  workflow_dispatch:
+    branches: [codex/verify-us-bed-pr-20261203]
 
 concurrency:
-  group: refresh-world-economies
+  group: verify-us-bed-pr-20261203
   cancel-in-progress: false
 
 permissions:
@@ -52,7 +13,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/verify-us-bed-pr-20261203'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -65,82 +26,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - name: Refresh official WDI data
-        id: refresh
-        shell: bash
-        run: |
-          if ! python scripts/update_world_economies.py --write | tee "$RUNNER_TEMP/world-wdi.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Refresh official SDG and WGI data
-        id: development
-        shell: bash
-        run: |
-          if ! python scripts/world_development_sdg.py --write | tee "$RUNNER_TEMP/world-sdg.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python -m pip install openpyxl==3.1.5 ||
-             ! python scripts/world_development_wgi.py --write | tee "$RUNNER_TEMP/world-wgi.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Refresh growth, household and trade data
-        id: profile
-        shell: bash
-        run: |
-          if ! python scripts/world_growth_households.py --provider income --write | tee "$RUNNER_TEMP/world-household-income.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_growth_households.py --provider housing --write | tee "$RUNNER_TEMP/world-housing-burden.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_trade_exposure.py --write | tee "$RUNNER_TEMP/world-trade-exposure.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_trade_value_chain.py --write | tee "$RUNNER_TEMP/world-value-chain.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Refresh enterprise, debt, opportunity and wealth data
+      - name: Refresh official BLS establishment survival
         id: depth
         shell: bash
         run: |
-          if ! python scripts/world_enterprise_dynamics.py --write | tee "$RUNNER_TEMP/world-enterprise.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_enterprise_us.py --write | tee "$RUNNER_TEMP/world-enterprise-us.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
           if ! python scripts/world_us_establishment_survival.py --write | tee "$RUNNER_TEMP/world-us-establishment-survival.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_sector_debt.py --provider credit --write | tee "$RUNNER_TEMP/world-sector-credit.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_sector_debt.py --provider service --write | tee "$RUNNER_TEMP/world-sector-service.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_opportunity.py --provider regional --write | tee "$RUNNER_TEMP/world-regional-opportunity.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_opportunity.py --provider mobility --write | tee "$RUNNER_TEMP/world-intergenerational.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_long_term_wealth.py --write | tee "$RUNNER_TEMP/world-wealth.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Refresh natural resource data
-        id: resources
-        shell: bash
-        run: |
-          if ! python scripts/world_resource_energy_use.py --write | tee "$RUNNER_TEMP/world-energy-use.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_resource_fuels.py --write | tee "$RUNNER_TEMP/world-fuels.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_resource_fuel_reserves.py --write | tee "$RUNNER_TEMP/world-fuel-reserves.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
-          if ! python scripts/world_resource_minerals.py --write | tee "$RUNNER_TEMP/world-minerals.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Summarize development and resource data changes
@@ -183,14 +73,14 @@ jobs:
         if: steps.candidate.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE_BRANCH: codex/verify-us-bed-pr-20261203
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
           GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
-          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
+          SOURCE_FAILED: ${{ steps.depth.outputs.source_failed == 'true' }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
-            --jq '.[] | select(.head.ref | startswith("automation/world-economies/")) | .html_url'); then
+            --jq '.[] | select(.head.ref | startswith("automation/us-bed-test-20261203/")) | .html_url'); then
             echo '::error::Unable to check existing PRs; candidate retained as artifact.'
             exit 1
           fi
@@ -198,7 +88,7 @@ jobs:
             printf 'A global economy data PR is already open: %s\n' "$existing"
             exit 0
           fi
-          branch="automation/world-economies/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          branch="automation/us-bed-test-20261203/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html dist/world-industry-studies.html
@@ -206,7 +96,7 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           body="$RUNNER_TEMP/world-economy-pr.md"
-          printf '%s\n' '更新候選來自全球經濟體頁的官方資料來源。請核對各系列的來源版本、定義、首末期、缺值及狀態。' > "$body"
+          printf '%s\n' '隔離驗證，請勿合併。此 PR 把測試分支的美國 BLS 存活率還原為官方資料。' > "$body"
           if [[ "$SOURCE_FAILED" == 'true' ]]; then
             printf '\n部分來源更新失敗。候選資料沿用受影響系列的現有快照，詳見工作流記錄。\n' >> "$body"
           fi
@@ -222,14 +112,14 @@ jobs:
             printf '\n尚待核對地理解說的經濟體：%s。\n' "$GEOGRAPHY_MISSING" >> "$body"
           fi
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '核對全球經濟體數據更新' \
+            --title '[隔離測試] 核對美國營業場所存活率' \
             --body-file "$body"
           then
             echo '::error::無法建立待審 PR，候選保留於 artifact。'
             exit 1
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
+        if: steps.depth.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1
