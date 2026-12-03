@@ -1,12 +1,12 @@
-import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-resource-uses';
-import {loadIndicator} from './snapshots.js?v=20261203-resource-uses';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, statusLabel} from '../world-economy-ui.js?v=20261203-resource-uses';
+import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-development-profile';
+import {loadIndicator} from './snapshots.js?v=20261203-development-profile';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261203-development-profile';
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);
 
 function fillIndicatorSelect(select, available) {
   select.replaceChildren();
-  for (const [topic, label] of indicatorTopics) {
+  for (const [topic, label] of [...indicatorTopics, ['development', '對外依賴與價值鏈']]) {
     const group = document.createElement('optgroup');
     group.label = label;
     for (const item of available.filter(indicator => indicator.topic === topic)) {
@@ -109,7 +109,7 @@ export function mountWorldIndicators(root) {
       if (url) {
         const source = document.createElement('a');
         source.href = url;
-        source.textContent = provider === 'UNSD' ? 'UNdata 聯合國能源統計 ↗' : '世界銀行 WDI 指標資料 ↗';
+        source.textContent = sourceLinkText(provider);
         comparisonSummary.append(' ', source);
       }
       renderComparisonTable(item, year, subset, provider);
@@ -174,18 +174,26 @@ export function mountWorldIndicators(root) {
   renderComparison(true);
   renderAggregate();
 
-  import('../world-economy-data/resource-energy-use-catalog.js?v=20261203-resource-uses').then(({resourceEnergyIndicators}) => {
-    const selected = comparisonIndicator.value;
-    for (const item of resourceEnergyIndicators) comparableIndicators.set(item.id, item);
-    fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()]);
-    comparisonIndicator.value = selected;
-  }).catch(error => {
-    const notice = document.createElement('p');
-    notice.className = 'us-notice';
-    notice.textContent = '聯合國能源比較選項暫時未能載入。';
-    comparisonSummary.before(notice);
-    console.error(error);
-  });
+  function addIndicators(load, key, label) {
+    load.then(module => {
+      const selected = comparisonIndicator.value;
+      for (const item of module[key]) comparableIndicators.set(item.id, item);
+      fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()]);
+      comparisonIndicator.value = selected;
+    }).catch(error => {
+      const notice = document.createElement('p');
+      notice.className = 'us-notice';
+      notice.textContent = label + '比較選項暫時未能載入。';
+      comparisonSummary.before(notice);
+      console.error(error);
+    });
+  }
+  addIndicators(import('../world-economy-data/resource-energy-use-catalog.js?v=20261203-development-profile'),
+    'resourceEnergyIndicators', '聯合國能源');
+  addIndicators(import('../world-economy-data/development-trade-exposure-catalog.js?v=20261203-development-profile'),
+    'tradeExposureIndicators', '出口集中度');
+  addIndicators(import('../world-economy-data/development-value-chain-catalog.js?v=20261203-development-profile'),
+    'valueChainIndicators', '貿易增加值');
 
   return function selectComparisonContinent(code) {
     comparisonContinent.value = code;

@@ -1,9 +1,9 @@
-import {continentCodes, continentName} from './world/catalog.js?v=20261203-resource-uses';
-import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-resource-uses';
+import {continentCodes, continentName} from './world/catalog.js?v=20261203-development-profile';
+import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-development-profile';
 
-export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-resource-uses';
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-development-profile';
 export {createLineChart};
-export {loadWorldTopic} from './world/snapshots.js?v=20261203-resource-uses';
+export {loadWorldTopic} from './world/snapshots.js?v=20261203-development-profile';
 
 export function fillContinentSelect(select) {
   select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));
@@ -96,8 +96,20 @@ const sourceHosts = {
   EIA: ['www.eia.gov', 'eia.gov', 'api.eia.gov'],
   BGR: ['www.bgr.bund.de'],
   USGS: ['www.usgs.gov', 'pubs.usgs.gov', 'www.sciencebase.gov'],
-  UNSD: ['data.un.org', 'unstats.un.org']
+  UNSD: ['data.un.org', 'unstats.un.org'],
+  OECD: ['www.oecd.org', 'sdmx.oecd.org', 'data-explorer.oecd.org', 'webfs.oecd.org', 'data.worldbank.org'],
+  UNCTAD: ['unctad.org', 'unctadstat.unctad.org', 'unctadstat-api.unctad.org', 'unctadstat2.unctad.org']
 };
+
+export function sourceLinkText(provider) {
+  const labels = {
+    UNSD: 'UNdata 聯合國能源統計',
+    OECD: 'OECD 指標資料',
+    UNCTAD: '聯合國貿發會 UNCTAD 指標資料',
+    WDI: '世界銀行 WDI 指標資料'
+  };
+  return (labels[provider] ?? provider + ' 指標資料') + ' ↗';
+}
 
 export function safeSourceUrl(source, provider) {
   if (!source) return '';
@@ -157,7 +169,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   const link = document.createElement('a');
   if (url) {
     link.href = url;
-    link.textContent = (provider === 'UNSD' ? 'UNdata 聯合國能源統計' : provider + ' 指標資料') + ' ↗';
+    link.textContent = sourceLinkText(provider);
     source.append(link);
   } else {
     source.textContent = '來源連結未能驗證';
