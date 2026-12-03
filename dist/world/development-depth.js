@@ -1,9 +1,18 @@
 import {createUsSurvivalBreakdown} from './us-establishment-survival.js?v=20261203-us-bed-breakdown';
+import {createOtherSurvivalBreakdown} from './enterprise-survival-breakdown.js?v=20261203-other-survival';
+import {coveredEconomies} from '../world-economy-data/europe-enterprise-survival-coverage.js?v=20261203-other-survival';
+import {oecdSurvivalEconomies} from '../world-economy-data/oecd-enterprise-survival-coverage.js?v=20261203-other-survival';
+import {oecdIndustrySurvivalEconomies} from '../world-economy-data/oecd-industry-survival-coverage.js?v=20261203-other-survival';
 
 const developmentSeries = item => item.topic === 'development';
 
 export function developmentDepthChapters(code) {
   const usa = code === 'USA';
+  const uk = code === 'GBR';
+  const australia = code === 'AUS';
+  const eurostat = coveredEconomies.includes(code);
+  const oecdNational = oecdSurvivalEconomies.includes(code);
+  const oecdIndustry = oecdIndustrySurvivalEconomies.includes(code);
   const governmentDebtNote = {
     HKG: ' 香港的 BIS 政府債務口徑包括外匯基金。',
     CHN: ' 中國的一般政府債務用 IMF 估算，涵蓋範圍見註腳。'
@@ -14,16 +23,30 @@ export function developmentDepthChapters(code) {
       label: '企業存活與職位',
       description: usa
         ? '美國人口普查局按企業及營業場所分開統計。一間已有的企業可以開設多個新場所。列出的新增職位只計指定類別開業時的職位，整體職位淨變化還要計及其他增聘、裁員及結業。勞工統計局另按開業批次追蹤有僱員的私人營業場所，顯示開業後仍有營運的比例。單一企業可以擁有多個場所，因此場所存活率與企業存活率口徑不同。'
-        : '歐盟統計局追蹤真正開始營運及結業的企業。新企業的受薪僱員與從業人數顯示新企業帶來的就業規模。整體淨職位變化還要計及原有企業增聘、裁員和結業。存活率按企業成立批次計算，資料表列明成立年份。',
+        : uk
+          ? '英國國家統計局追蹤有 VAT 或 PAYE 登記的企業，按成立批次公布一至五年存活率。企業可以開設多個營業場所，英國企業數字與美國場所數字口徑不同。'
+          : australia
+            ? '澳洲統計局按財政年度追蹤進入統計範圍的市場業務，進入包括新設及重新活躍；公布全國、行業及州／領地存活率。澳洲業務、英國企業與美國營業場所的統計對象各有不同。'
+          : eurostat
+            ? '歐盟統計局追蹤真正開始營運及結業的企業。新企業的受薪僱員與從業人數顯示新企業帶來的就業規模。整體淨職位變化還要計及原有企業增聘、裁員和結業。存活率按企業成立批次計算，資料表列明成立年份。'
+            : oecdNational || oecdIndustry
+              ? 'OECD 追蹤有僱員企業的成立批次；數據只涵蓋有申報的經濟體、年期和行業。各地最新觀察年不同，須按每項卡片的實際期間閱讀。'
+            : '暫未取得此經濟體可核對的官方企業存活率；此章節保留資料缺口，日後有可靠來源才會加入。',
       groupMissing: true,
       showYearReadings: true,
-      createSupplement: usa ? createUsSurvivalBreakdown : undefined,
+      createSupplement: usa ? createUsSurvivalBreakdown : () => createOtherSurvivalBreakdown(code),
       bundles: usa
         ? [
           ['development-enterprise-us', 'U.S. Census Bureau', developmentSeries],
           ['development-us-establishment-survival', 'BLS', developmentSeries]
         ]
-        : [['development-enterprise', 'Eurostat', developmentSeries]]
+        : uk
+          ? [['development-enterprise-uk', 'ONS', developmentSeries]]
+          : australia
+            ? [['development-enterprise-au', 'ABS', developmentSeries]]
+          : eurostat
+            ? [['development-enterprise', 'Eurostat', developmentSeries]]
+            : oecdNational ? [['development-enterprise-oecd-survival', 'OECD', developmentSeries]] : []
     },
     {
       id: 'sector-debt',

@@ -2,9 +2,9 @@ import {continentName, indicatorTopics} from './catalog.js?v=20261203-developmen
 import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-depth';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-us-bed-survival';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-other-survival';
 
-import {developmentDepthChapters} from './development-depth.js?v=20261203-us-bed-breakdown';
+import {developmentDepthChapters} from './development-depth.js?v=20261203-other-survival';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
@@ -123,7 +123,8 @@ export function mountEconomyChapters(root, economy) {
     const panel = document.createElement('div');
     panel.className = 'world-topic-panel';
     details.append(summary);
-    if (createSupplement) details.append(createSupplement());
+    const supplement = createSupplement?.();
+    if (supplement) details.append(supplement);
     details.append(panel);
     if (sections) {
       const intro = document.createElement('p');
