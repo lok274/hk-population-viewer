@@ -17,6 +17,7 @@ export function createLineChart(series, rows, label = series.label) {
   const dots = [];
   const commands = [];
   const distribution = isIncomeDistribution(series);
+  const yearStep = series.yearStep ?? 1;
   let previous = null;
   let previousBasis;
   rows.forEach(([period, value, status, note], index) => {
@@ -28,7 +29,8 @@ export function createLineChart(series, rows, label = series.label) {
     const y = 82 - (value - min) * 64 / range;
     const basis = distribution ? /unit-record (income|consumption) data/i.exec(note)?.[1] : undefined;
     const basisChanged = distribution && (!basis || basis !== previousBasis);
-    const broken = previous === null || Number(period) - Number(previous) !== 1 || /(^|[;, ])B($|[;, ])/.test(status || '') || basisChanged;
+    const sourceBreak = /(^|[;, ])B($|[;, ])|統計斷點|時間序列斷點/.test(status || '');
+    const broken = previous === null || Number(period) - Number(previous) !== yearStep || sourceBreak || basisChanged;
     commands.push((broken ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
     previous = period;
     previousBasis = basis;

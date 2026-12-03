@@ -27,6 +27,7 @@ GEOGRAPHY_SPECS = [
     ('agricultural-land', 'geography', '農業用地比例', 'AG.LND.AGRI.ZS', '佔土地面積 %', '包括耕地、永久作物用地及永久牧地。'),
 ]
 DEVELOPMENT_WDI_SPECS = [
+    ('government-interest-revenue-share', 'fiscal', '中央政府利息開支佔收入', 'GC.XPN.INTP.RV.ZS', '佔政府收入 %', '當期中央政府利息開支佔收入的比例，未計本金。部分經濟體只涵蓋中央政府預算帳目。世界銀行公布的匯總值採用中位數。'),
     ('reserves-months-of-imports', 'economy', '總儲備相當於進口月數', 'FI.RES.TOTL.MO', '月', '按全年貨品及服務進口平均月額，換算官方總儲備相當於多少個月的進口。總儲備包括貨幣黃金。'),
     ('gdp-per-capita-ppp-real', 'economy', '實質人均 GDP（購買力平價）', 'NY.GDP.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按固定價格及購買力平價計算每人平均經濟產出。居民所得由收入指標另行衡量。'),
     ('household-consumption-per-capita-ppp-real', 'living', '實質人均住戶及相關非牟利機構消費（購買力平價）', 'NE.CON.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按人口平均計算住戶及服務住戶的非牟利機構最終消費，並扣除物價變動。'),
@@ -181,6 +182,8 @@ def read_wdi_metadata():
             raise ValueError(f'{indicator}: unexpected WDI indicator metadata')
         if indicator in CONSTANT_2021_PPP_INDICATORS and 'constant 2021 international $' not in str(rows[0].get('name', '')):
             raise ValueError(f'{indicator}: WDI purchasing-power parity base year changed; review the unit before updating')
+        if indicator == 'GC.XPN.INTP.RV.ZS' and rows[0].get('name') != 'Interest payments (% of revenue)':
+            raise ValueError(f'{indicator}: WDI government interest metric changed; review the unit before updating')
         if topic == 'resources' and not str(rows[0].get('name', '')).endswith(RESOURCE_WDI_UNITS[unit]):
             raise ValueError(f'{indicator}: WDI resources unit changed; review the unit before updating')
         series[key] = {
@@ -203,6 +206,10 @@ def read_wdi_metadata():
             'unit': unit, 'description': description, 'source': source,
             'sourceNote': item['sourceNote'], 'sourceOrganization': item['sourceOrganization'],
         }
+        if key == 'government-interest-revenue-share':
+            result[indicator]['methodology'] = (
+                'https://databank.worldbank.org/metadataglossary/world-development-indicators/series/GC.XPN.INTP.RV.ZS'
+            )
         if key in RESOURCE_WDI_GROUP_BY_ID:
             result[indicator]['resourceGroup'] = RESOURCE_WDI_GROUP_BY_ID[key]
     return result

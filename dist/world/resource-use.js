@@ -1,4 +1,4 @@
-import {resourceUseCases} from './resource-use-cases.js?v=20261203-development-profile';
+import {resourceUseCases} from './resource-use-cases.js?v=20261203-development-depth';
 
 function energySection(id, label, description, group) {
   return {

@@ -1,15 +1,17 @@
-import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-development-profile';
-import {loadIndicator} from './snapshots.js?v=20261203-development-profile';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261203-development-profile';
+import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-development-depth';
+import {loadIndicator} from './snapshots.js?v=20261203-development-depth';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261203-development-depth';
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);
 
 function fillIndicatorSelect(select, available) {
   select.replaceChildren();
-  for (const [topic, label] of [...indicatorTopics, ['development', '對外依賴與價值鏈']]) {
+  const topics = new Map([...indicatorTopics, ['development', '對外依賴與價值鏈']]);
+  for (const label of ['企業存活與職位', '各部門債務壓力', '長期財富']) topics.set(label, label);
+  for (const [topic, label] of topics) {
     const group = document.createElement('optgroup');
     group.label = label;
-    for (const item of available.filter(indicator => indicator.topic === topic)) {
+    for (const item of available.filter(indicator => (indicator.comparisonGroup ?? indicator.topic) === topic)) {
       group.append(new Option(item.label + '（' + item.unit + '）', item.id));
     }
     if (group.children.length) select.append(group);
@@ -60,7 +62,8 @@ export function mountWorldIndicators(root) {
     });
     const table = document.createElement('table');
     const caption = document.createElement('caption');
-    caption.textContent = item.label + '（' + (year || '未有年份') + '，' + item.unit + '）';
+    const period = year ? [year, item.periodLabel].filter(Boolean).join(' · ') : '未有年份';
+    caption.textContent = item.label + '（' + period + '，' + item.unit + '）';
     const thead = document.createElement('thead'), header = document.createElement('tr');
     for (const [label, scope] of [['經濟體', 'col'], ['洲別', 'col'], ['收入組別', 'col'], ['數值', 'col'], ['來源狀態', 'col'], ['來源註記', 'col']]) {
       const th = document.createElement('th');
@@ -177,7 +180,9 @@ export function mountWorldIndicators(root) {
   function addIndicators(load, key, label) {
     load.then(module => {
       const selected = comparisonIndicator.value;
-      for (const item of module[key]) comparableIndicators.set(item.id, item);
+      for (const item of module[key]) {
+        if (item.comparable !== false) comparableIndicators.set(item.id, item);
+      }
       fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()]);
       comparisonIndicator.value = selected;
     }).catch(error => {
@@ -188,12 +193,18 @@ export function mountWorldIndicators(root) {
       console.error(error);
     });
   }
-  addIndicators(import('../world-economy-data/resource-energy-use-catalog.js?v=20261203-development-profile'),
+  addIndicators(import('../world-economy-data/resource-energy-use-catalog.js?v=20261203-development-depth'),
     'resourceEnergyIndicators', '聯合國能源');
-  addIndicators(import('../world-economy-data/development-trade-exposure-catalog.js?v=20261203-development-profile'),
+  addIndicators(import('../world-economy-data/development-trade-exposure-catalog.js?v=20261203-development-depth'),
     'tradeExposureIndicators', '出口集中度');
-  addIndicators(import('../world-economy-data/development-value-chain-catalog.js?v=20261203-development-profile'),
+  addIndicators(import('../world-economy-data/development-value-chain-catalog.js?v=20261203-development-depth'),
     'valueChainIndicators', '貿易增加值');
+  addIndicators(import('../world-economy-data/development-enterprise-catalog.js?v=20261203-development-depth'),
+    'enterpriseIndicators', '企業存活與職位');
+  addIndicators(import('../world-economy-data/development-sector-debt-catalog.js?v=20261203-development-depth'),
+    'sectorDebtIndicators', '各部門債務壓力');
+  addIndicators(import('../world-economy-data/development-wealth-catalog.js?v=20261203-development-depth'),
+    'wealthIndicators', '長期財富');
 
   return function selectComparisonContinent(code) {
     comparisonContinent.value = code;

@@ -3825,6 +3825,15 @@ export const worldEconomyCatalog = {
       "source": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
     },
     {
+      "id": "government-interest-revenue-share",
+      "topic": "fiscal",
+      "label": "中央政府利息開支佔收入",
+      "indicator": "GC.XPN.INTP.RV.ZS",
+      "unit": "佔政府收入 %",
+      "description": "當期中央政府利息開支佔收入的比例，未計本金。部分經濟體只涵蓋中央政府預算帳目。世界銀行公布的匯總值採用中位數。",
+      "source": "https://data.worldbank.org/indicator/GC.XPN.INTP.RV.ZS"
+    },
+    {
       "id": "reserves-months-of-imports",
       "topic": "economy",
       "label": "總儲備相當於進口月數",

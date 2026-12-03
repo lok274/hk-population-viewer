@@ -1,0 +1,65 @@
+const developmentSeries = item => item.topic === 'development';
+
+export function developmentDepthChapters(code) {
+  const usa = code === 'USA';
+  const governmentDebtNote = {
+    HKG: ' 香港的 BIS 政府債務口徑包括外匯基金。',
+    CHN: ' 中國的一般政府債務用 IMF 估算，涵蓋範圍見註腳。'
+  }[code] ?? '';
+  return [
+    {
+      id: 'enterprise-dynamics',
+      label: '企業存活與職位',
+      description: usa
+        ? '美國人口普查局按企業及營業場所分開統計。一間已有的企業可以開設多個新場所。列出的新增職位只計指定類別開業時的職位，整體職位淨變化還要計及其他增聘、裁員及結業。此來源提供企業與場所的開業、結業及職位數。'
+        : '歐盟統計局追蹤真正開始營運及結業的企業。新企業的受薪僱員與從業人數顯示新企業帶來的就業規模。整體淨職位變化還要計及原有企業增聘、裁員和結業。存活率按企業成立批次計算，資料表列明成立年份。',
+      groupMissing: true,
+      showYearReadings: true,
+      bundles: usa
+        ? [['development-enterprise-us', 'U.S. Census Bureau', developmentSeries]]
+        : [['development-enterprise', 'Eurostat', developmentSeries]]
+    },
+    {
+      id: 'sector-debt',
+      label: '各部門債務壓力',
+      description: '債務佔 GDP 反映政府、住戶或企業借了幾多。還本付息佔收入反映每期供款壓力，宜跟同一經濟體過往比較。BIS 採用第四季數據。中央政府利息開支佔收入則按世界銀行所列財政年度。' + governmentDebtNote,
+      groupMissing: true,
+      showYearReadings: true,
+      bundles: [
+        ['development-sector-debt', 'BIS', developmentSeries],
+        ['development-sector-debt-service', 'BIS', developmentSeries],
+        ['fiscal', 'WDI', item => item.id === 'government-interest-revenue-share']
+      ]
+    },
+    {
+      id: 'opportunity',
+      label: '地區及代際機會',
+      description: '地區指標顯示同一經濟體內各地的機會差距。代際指標追蹤不同出生年代的人，觀察父母教育程度和子女教育成果的關係。',
+      sections: [
+        {
+          id: 'regional-opportunity',
+          label: '地區機會差距',
+          description: '按同年已公布的 OECD 大區資料，比較最高和最低地區的收入、就業及寬頻接達。資料表列出兩端的地區、數值和覆蓋數目。地域邊界及資料覆蓋會影響差距。',
+          groupMissing: true,
+          showYearReadings: true,
+          bundles: [['development-regional-opportunity', 'OECD', developmentSeries]]
+        },
+        {
+          id: 'intergenerational-mobility',
+          label: '代際教育流動',
+          description: '例如 1980 代表 1980 至 1989 年出生的一組人。資料按父母兩人中教育程度較高的一方衡量家庭背景，並合併男女。',
+          groupMissing: true,
+          bundles: [['development-intergenerational', 'World Bank GDIM', developmentSeries]]
+        }
+      ]
+    },
+    {
+      id: 'long-term-wealth',
+      label: '長期財富',
+      description: 'GDP 量度一年內的產出。這裏的財富按全國資產及負債估算，再換算成人均。用世界銀行的連鎖 2019 年美元看實質長期走勢，各分項應獨立閱讀。資料亦有別於家庭的資產淨值分布。',
+      groupMissing: true,
+      showYearReadings: true,
+      bundles: [['development-wealth', 'CWON', developmentSeries]]
+    }
+  ];
+}

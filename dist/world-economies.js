@@ -1,6 +1,6 @@
-import {dataCheckedAt} from './world/catalog.js?v=20261203-development-profile';
-import {mountWorldDirectory} from './world/directory.js?v=20261203-development-profile';
-import {mountWorldIndicators} from './world/indicators.js?v=20261203-development-profile';
+import {dataCheckedAt} from './world/catalog.js?v=20261203-development-depth';
+import {mountWorldDirectory} from './world/directory.js?v=20261203-development-depth';
+import {mountWorldIndicators} from './world/indicators.js?v=20261203-development-depth';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');
