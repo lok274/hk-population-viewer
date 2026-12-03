@@ -1,4 +1,4 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261202-geography';
+import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261203-development';
 
 const economyByCode = new Map(worldEconomyCatalog.economies.map(economy => [economy.code, economy]));
 const continentNames = {
@@ -19,6 +19,8 @@ const aggregateNames = {
   SSF: '撒哈拉以南非洲'
 };
 const numberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 8});
+const tinyNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 6});
+const scoreFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 const displayNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['zh-Hant'], {type: 'region'}) : null;
 const topicCache = new Map();
 
@@ -48,20 +50,21 @@ export function aggregateName(group) {
 }
 
 export function formatNumber(value) {
-  return value === null || value === undefined ? '缺數' : numberFormat.format(value);
+  if (value === null || value === undefined) return '缺數';
+  return value !== 0 && Math.abs(value) < 1e-8 ? tinyNumberFormat.format(value) : numberFormat.format(value);
 }
 
-export function statusLabel(row) {
+export function statusLabel(row, provider = 'WDI') {
   if (!row || row[1] === null) return '缺數';
-  return row[2] || 'WDI 未提供狀態旗標';
+  return row[2] || provider + ' 未提供狀態旗標';
 }
 
 export async function loadWorldTopic(topic) {
   if (!topicCache.has(topic)) {
-    const pending = import('./world-economy-data/' + topic + '.js?v=20261202-world')
+    const pending = import('./world-economy-data/' + topic + '.js?v=20261203-development')
       .then(module => {
         const snapshot = module.worldEconomyTopics;
-        if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid WDI topic snapshot: ' + topic);
+        if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid topic snapshot: ' + topic);
         return snapshot;
       })
       .catch(error => {
@@ -73,11 +76,15 @@ export async function loadWorldTopic(topic) {
   return topicCache.get(topic);
 }
 
+function isIncomeDistribution(series) {
+  return series.id === 'income-share-bottom-20' || series.id === 'income-share-top-20';
+}
+
 export function createLineChart(series, rows, label = series.label) {
   const valid = rows.filter(row => row[1] !== null);
   if (!valid.length) return null;
   const values = valid.map(row => row[1]);
-  const min = Math.min(...values, 0), max = Math.max(...values, 0), range = max - min || 1;
+  const min = Math.min(...values, 0), max = Math.max(...values, series.bounds ? 100 : 0), range = max - min || 1;
   const svgNs = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNs, 'svg');
   svg.setAttribute('class', 'state-chart aggregate-chart');
@@ -87,17 +94,22 @@ export function createLineChart(series, rows, label = series.label) {
   const path = document.createElementNS(svgNs, 'path');
   const dots = [];
   const commands = [];
+  const distribution = isIncomeDistribution(series);
   let previous = null;
-  rows.forEach(([period, value, status], index) => {
+  let previousBasis;
+  rows.forEach(([period, value, status, note], index) => {
     if (value === null) {
       previous = null;
       return;
     }
     const x = 9 + index * 282 / Math.max(rows.length - 1, 1);
     const y = 82 - (value - min) * 64 / range;
-    const broken = previous === null || Number(period) - Number(previous) !== 1 || /(^|[;, ])B($|[;, ])/.test(status || '');
+    const basis = distribution ? /unit-record (income|consumption) data/i.exec(note)?.[1] : undefined;
+    const basisChanged = distribution && (!basis || basis !== previousBasis);
+    const broken = previous === null || Number(period) - Number(previous) !== 1 || /(^|[;, ])B($|[;, ])/.test(status || '') || basisChanged;
     commands.push((broken ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
     previous = period;
+    previousBasis = basis;
     const dot = document.createElementNS(svgNs, 'circle');
     dot.setAttribute('cx', x.toFixed(1));
     dot.setAttribute('cy', y.toFixed(1));
@@ -119,7 +131,11 @@ export function createLineChart(series, rows, label = series.label) {
   return svg;
 }
 
-export function createObservationTable(series, rows, label = series.label) {
+function formatConfidenceInterval(bounds, format = formatNumber) {
+  return bounds ? format(bounds[0]) + ' 至 ' + format(bounds[1]) : '—';
+}
+
+export function createObservationTable(series, rows, label = series.label, {provider = 'WDI', bounds} = {}) {
   const wrapper = document.createElement('div');
   wrapper.className = 'sea-table state-table';
   wrapper.setAttribute('role', 'region');
@@ -130,7 +146,10 @@ export function createObservationTable(series, rows, label = series.label) {
   caption.textContent = label + '（' + series.unit + '）';
   const thead = document.createElement('thead');
   const header = document.createElement('tr');
-  for (const title of ['年份', '數值', '來源狀態', '來源註記']) {
+  const headers = ['年份', '數值'];
+  if (bounds) headers.push('90% 信賴區間');
+  headers.push('來源狀態', '來源註記');
+  for (const title of headers) {
     const th = document.createElement('th');
     th.scope = 'col';
     th.textContent = title;
@@ -146,11 +165,17 @@ export function createObservationTable(series, rows, label = series.label) {
     const amount = document.createElement('td');
     amount.textContent = formatNumber(value);
     const state = document.createElement('td');
-    state.textContent = statusLabel([period, value, status, note]);
+    state.textContent = statusLabel([period, value, status, note], provider);
     const footnote = document.createElement('td');
     footnote.className = 'sea-footnote';
     footnote.textContent = note || '—';
-    tr.append(year, amount, state, footnote);
+    tr.append(year, amount);
+    if (bounds) {
+      const interval = document.createElement('td');
+      interval.textContent = formatConfidenceInterval(bounds[period]);
+      tr.append(interval);
+    }
+    tr.append(state, footnote);
     tbody.append(tr);
   }
   table.append(caption, thead, tbody);
@@ -158,16 +183,20 @@ export function createObservationTable(series, rows, label = series.label) {
   return wrapper;
 }
 
-function safeWdiUrl(source) {
+function safeSourceUrl(source, provider) {
+  if (!source) return '';
   try {
     const url = new URL(source);
-    if (url.protocol === 'https:' && (url.hostname === 'worldbank.org' || url.hostname.endsWith('.worldbank.org'))) return url.href;
+    const trustedHost = provider === '聯合國 SDG'
+      ? ['unstats.un.org', 'www.who.int', 'databrowser.uis.unesco.org'].includes(url.hostname)
+      : url.hostname === 'worldbank.org' || url.hostname.endsWith('.worldbank.org');
+    if (url.protocol === 'https:' && trustedHost) return url.href;
   } catch {}
   return '';
 }
 
-export function createSeriesCard(series, code) {
-  const rows = series.data?.[code];
+export function createSeriesCard(series, code, provider = 'WDI') {
+  const rows = series.data?.[code] ?? (provider === 'WDI' ? null : []);
   if (!Array.isArray(rows)) throw new Error('Missing observations for ' + code + ': ' + series.id);
   let previous = '';
   for (const row of rows) {
@@ -178,40 +207,57 @@ export function createSeriesCard(series, code) {
     previous = row[0];
   }
   const latest = [...rows].reverse().find(row => row[1] !== null);
+  const bounds = series.bounds ? (series.bounds[code] ?? {}) : undefined;
   const article = document.createElement('article');
   article.className = 'state-card';
   const heading = document.createElement('h3');
   heading.textContent = series.label;
   const value = document.createElement('p');
   value.className = 'state-value';
-  value.textContent = formatNumber(latest?.[1]) + ' ' + series.unit;
+  const formatValue = provider === 'WGI' ? scoreFormat.format : formatNumber;
+  value.textContent = latest ? formatValue(latest[1]) + ' ' + series.unit : '—';
   const detail = document.createElement('p');
   detail.textContent = latest
-    ? '所列期間最新：' + latest[0] + ' · ' + statusLabel(latest) + '。' + series.description
+    ? '所列期間最新：' + latest[0] + ' · ' + statusLabel(latest, provider) + '。' + series.description
     : '所列期間沒有數據。' + series.description;
+  if (latest && isIncomeDistribution(series)) detail.append(' 折線只連接有註明相同口徑的相鄰年份。');
   article.append(heading, value, detail);
+  if (latest && bounds?.[latest[0]]) {
+    const interval = document.createElement('p');
+    interval.textContent = '90% 信賴區間：' + formatConfidenceInterval(bounds[latest[0]], formatValue) + ' ' + series.unit;
+    article.append(interval);
+  }
   const chart = createLineChart(series, rows);
   if (chart) article.append(chart);
   const disclosure = document.createElement('details');
   const summary = document.createElement('summary');
-  summary.textContent = '查看完整十年數據及來源';
-  disclosure.append(summary, createObservationTable(series, rows));
+  summary.textContent = rows.length ? '查看十年數據及來源' : '查看資料定義及來源';
+  disclosure.append(summary);
+  if (rows.length) disclosure.append(createObservationTable(series, rows, series.label, {provider, bounds}));
   const source = document.createElement('div');
   source.className = 'world-wdi-source';
-  const url = safeWdiUrl(series.source);
+  const url = safeSourceUrl(series.source, provider);
   const link = document.createElement('a');
   if (url) {
     link.href = url;
-    link.textContent = '世界銀行 WDI 指標資料 ↗';
+    link.textContent = provider + ' 指標資料 ↗';
     source.append(link);
   } else {
-    source.textContent = '世界銀行來源連結未能驗證';
+    source.textContent = '來源連結未能驗證';
+  }
+  for (const [address, label] of [[series.sourceDownload, '下載原始工作簿'], [series.methodology, '統計方法']]) {
+    const extraUrl = safeSourceUrl(address, provider);
+    if (!extraUrl) continue;
+    const extra = document.createElement('a');
+    extra.href = extraUrl;
+    extra.textContent = label + ' ↗';
+    source.append(' · ', extra);
   }
   const upstream = document.createElement('p');
-  upstream.textContent = 'WDI 上游資料機構：' + (series.sourceOrganization || '未提供') + '。資料庫版本：' + (series.databaseUpdatedAt || '未提供') + '。';
+  upstream.textContent = '資料機構：' + (series.sourceOrganization || '未提供') + '。來源版本：' + (series.databaseUpdatedAt || '未提供') + '。';
   const description = document.createElement('details');
   const noteSummary = document.createElement('summary');
-  noteSummary.textContent = '查看 WDI 原文定義';
+  noteSummary.textContent = '查看原文定義';
   const note = document.createElement('p');
   note.lang = 'en';
   note.textContent = series.sourceNote || '未提供';
