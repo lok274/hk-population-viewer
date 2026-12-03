@@ -3823,8 +3823,64 @@ export const worldEconomyCatalog = {
       "unit": "佔土地面積 %",
       "description": "包括耕地、永久作物用地及永久牧地。",
       "source": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
+    },
+    {
+      "id": "gdp-per-capita-ppp-real",
+      "topic": "economy",
+      "label": "實質人均 GDP（購買力平價）",
+      "indicator": "NY.GDP.PCAP.PP.KD",
+      "unit": "2021 年不變購買力平價國際元／人",
+      "description": "按固定價格及購買力平價計算每人平均經濟產出。居民所得由收入指標另行衡量。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+    },
+    {
+      "id": "household-consumption-per-capita-ppp-real",
+      "topic": "living",
+      "label": "實質人均住戶及相關非牟利機構消費（購買力平價）",
+      "indicator": "NE.CON.PCAP.PP.KD",
+      "unit": "2021 年不變購買力平價國際元／人",
+      "description": "按人口平均計算住戶及服務住戶的非牟利機構最終消費，並扣除物價變動。",
+      "source": "https://data.worldbank.org/indicator/NE.CON.PCAP.PP.KD"
+    },
+    {
+      "id": "income-share-bottom-20",
+      "topic": "living",
+      "label": "最低五分之一人口的收入或消費份額",
+      "indicator": "SI.DST.FRST.20",
+      "unit": "%",
+      "description": "按住戶調查的收入或消費排序，顯示最低 20% 人口在調查總額所佔份額。口徑以來源註記為準。",
+      "source": "https://data.worldbank.org/indicator/SI.DST.FRST.20",
+      "comparable": false
+    },
+    {
+      "id": "income-share-top-20",
+      "topic": "living",
+      "label": "最高五分之一人口的收入或消費份額",
+      "indicator": "SI.DST.05TH.20",
+      "unit": "%",
+      "description": "按住戶調查的收入或消費排序，顯示最高 20% 人口在調查總額所佔份額。口徑以來源註記為準。",
+      "source": "https://data.worldbank.org/indicator/SI.DST.05TH.20",
+      "comparable": false
+    },
+    {
+      "id": "employment-to-population",
+      "topic": "labour",
+      "label": "15 歲或以上人口就業比率（ILO 模型估計）",
+      "indicator": "SL.EMP.TOTL.SP.ZS",
+      "unit": "%",
+      "description": "15 歲或以上就業人士佔同齡人口比例，分母包括未參與勞動市場的人士。",
+      "source": "https://data.worldbank.org/indicator/SL.EMP.TOTL.SP.ZS"
+    },
+    {
+      "id": "water-stress",
+      "topic": "environment",
+      "label": "淡水使用壓力",
+      "indicator": "ER.H2O.FWST.ZS",
+      "unit": "%",
+      "description": "淡水取用量佔可用可再生淡水資源比例。可用量扣除環境所需水量，比例可以超過 100%。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS"
     }
   ],
-  "checkedAt": "2026-12-02",
-  "dataCheckedAt": "2026-12-02"
+  "checkedAt": "2026-12-03",
+  "dataCheckedAt": "2026-12-03"
 };
