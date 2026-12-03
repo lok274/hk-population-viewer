@@ -14,6 +14,11 @@
   --us-primary: #78d4a2;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-data-page details {
+  color-scheme: dark;
+  color: var(--world-copy);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .world-data-page {
     --us-paper: #1a3028;
@@ -22,6 +27,11 @@
     --us-line: #3a594b;
     --us-mint: #274338;
     --us-primary: #78d4a2;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .world-data-page details {
+    color-scheme: dark;
+    color: var(--world-copy);
   }
 }
 

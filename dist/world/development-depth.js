@@ -1,5 +1,5 @@
 import {createUsSurvivalBreakdown} from './us-establishment-survival.js?v=20261203-us-bed-breakdown';
-import {createOtherSurvivalBreakdown} from './enterprise-survival-breakdown.js?v=20261203-other-survival';
+import {createOtherSurvivalBreakdown} from './enterprise-survival-breakdown.js?v=20261203-more-survival';
 import {coveredEconomies} from '../world-economy-data/europe-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdSurvivalEconomies} from '../world-economy-data/oecd-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdIndustrySurvivalEconomies} from '../world-economy-data/oecd-industry-survival-coverage.js?v=20261203-other-survival';
@@ -10,6 +10,8 @@ export function developmentDepthChapters(code) {
   const usa = code === 'USA';
   const uk = code === 'GBR';
   const australia = code === 'AUS';
+  const newZealand = code === 'NZL';
+  const malaysia = code === 'MYS';
   const eurostat = coveredEconomies.includes(code);
   const oecdNational = oecdSurvivalEconomies.includes(code);
   const oecdIndustry = oecdIndustrySurvivalEconomies.includes(code);
@@ -21,7 +23,10 @@ export function developmentDepthChapters(code) {
     {
       id: 'enterprise-dynamics',
       label: '企業存活與職位',
-      description: usa
+      description: ({
+        NZL: '紐西蘭統計局按官方認定的企業出生批次，追蹤其後仍在統計範圍內的企業，並公布行業分項。數字按出生年份排列，資料表列明實際存活觀察年；全部數值屬暫定，可在往後發布時修訂。同批次表預設選有最多已公布年期的一批；各卡顯示該年期最新一批。',
+        MYS: '馬來西亞統計局追蹤在公司委員會登記的公司；成立指當年新註冊，存活指仍未解散。個體商戶等未以公司形式註冊的業務不在範圍內。行業和州份分開公布，不能相加成兩維交叉數據。同批次表預設選有最多已公布年期的一批；各卡顯示該年期最新一批。'
+      })[code] ?? (usa
         ? '美國人口普查局按企業及營業場所分開統計。一間已有的企業可以開設多個新場所。列出的新增職位只計指定類別開業時的職位，整體職位淨變化還要計及其他增聘、裁員及結業。勞工統計局另按開業批次追蹤有僱員的私人營業場所，顯示開業後仍有營運的比例。單一企業可以擁有多個場所，因此場所存活率與企業存活率口徑不同。'
         : uk
           ? '英國國家統計局追蹤有 VAT 或 PAYE 登記的企業，按成立批次公布一至五年存活率。企業可以開設多個營業場所，英國企業數字與美國場所數字口徑不同。'
@@ -31,9 +36,10 @@ export function developmentDepthChapters(code) {
             ? '歐盟統計局追蹤真正開始營運及結業的企業。新企業的受薪僱員與從業人數顯示新企業帶來的就業規模。整體淨職位變化還要計及原有企業增聘、裁員和結業。存活率按企業成立批次計算，資料表列明成立年份。'
             : oecdNational || oecdIndustry
               ? 'OECD 追蹤有僱員企業的成立批次；數據只涵蓋有申報的經濟體、年期和行業。各地最新觀察年不同，須按每項卡片的實際期間閱讀。'
-            : '暫未取得此經濟體可核對的官方企業存活率；此章節保留資料缺口，日後有可靠來源才會加入。',
+            : '暫未取得此經濟體可核對的官方企業存活率；此章節保留資料缺口，日後有可靠來源才會加入。'),
       groupMissing: true,
       showYearReadings: true,
+      readingsLabel: newZealand || malaysia ? '同一出生批次' : '同年讀數',
       createSupplement: usa ? createUsSurvivalBreakdown : () => createOtherSurvivalBreakdown(code),
       bundles: usa
         ? [
@@ -44,6 +50,10 @@ export function developmentDepthChapters(code) {
           ? [['development-enterprise-uk', 'ONS', developmentSeries]]
           : australia
             ? [['development-enterprise-au', 'ABS', developmentSeries]]
+          : newZealand
+            ? [['development-enterprise-nz', 'Stats NZ', developmentSeries]]
+          : malaysia
+            ? [['development-malaysia-enterprise-survival', 'DOSM', developmentSeries]]
           : eurostat
             ? [['development-enterprise', 'Eurostat', developmentSeries]]
             : oecdNational ? [['development-enterprise-oecd-survival', 'OECD', developmentSeries]] : []
