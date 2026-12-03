@@ -94,6 +94,7 @@ export function createObservationTable(series, rows, label = series.label, optio
 const sourceHosts = {
   '聯合國 SDG': ['unstats.un.org', 'www.who.int', 'databrowser.uis.unesco.org'],
   BIS: ['www.bis.org', 'data.bis.org', 'stats.bis.org'],
+  BLS: ['www.bls.gov'],
   Eurostat: ['ec.europa.eu'],
   'U.S. Census Bureau': ['www.census.gov', 'www2.census.gov'],
   CWON: ['api.worldbank.org', 'datacatalog.worldbank.org', 'datacatalogfiles.worldbank.org', 'www.worldbank.org'],
@@ -110,6 +111,7 @@ export function sourceLinkText(provider) {
   const labels = {
     UNSD: 'UNdata 聯合國能源統計',
     BIS: '國際結算銀行 BIS 指標資料',
+    BLS: '美國勞工統計局 BLS 營業場所存活統計',
     Eurostat: '歐盟統計局 Eurostat 指標資料',
     'U.S. Census Bureau': '美國人口普查局企業動態統計',
     CWON: '世界銀行 CWON 財富帳戶',

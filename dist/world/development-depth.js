@@ -11,12 +11,15 @@ export function developmentDepthChapters(code) {
       id: 'enterprise-dynamics',
       label: '企業存活與職位',
       description: usa
-        ? '美國人口普查局按企業及營業場所分開統計。一間已有的企業可以開設多個新場所。列出的新增職位只計指定類別開業時的職位，整體職位淨變化還要計及其他增聘、裁員及結業。此來源提供企業與場所的開業、結業及職位數。'
+        ? '美國人口普查局按企業及營業場所分開統計。一間已有的企業可以開設多個新場所。列出的新增職位只計指定類別開業時的職位，整體職位淨變化還要計及其他增聘、裁員及結業。勞工統計局另按開業批次追蹤有僱員的私人營業場所，顯示開業後仍有營運的比例。單一企業可以擁有多個場所，因此場所存活率與企業存活率口徑不同。'
         : '歐盟統計局追蹤真正開始營運及結業的企業。新企業的受薪僱員與從業人數顯示新企業帶來的就業規模。整體淨職位變化還要計及原有企業增聘、裁員和結業。存活率按企業成立批次計算，資料表列明成立年份。',
       groupMissing: true,
       showYearReadings: true,
       bundles: usa
-        ? [['development-enterprise-us', 'U.S. Census Bureau', developmentSeries]]
+        ? [
+          ['development-enterprise-us', 'U.S. Census Bureau', developmentSeries],
+          ['development-us-establishment-survival', 'BLS', developmentSeries]
+        ]
         : [['development-enterprise', 'Eurostat', developmentSeries]]
     },
     {

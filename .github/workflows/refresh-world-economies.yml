@@ -23,6 +23,7 @@ on:
       - 'scripts/world_trade_value_chain.py'
       - 'scripts/world_enterprise_dynamics.py'
       - 'scripts/world_enterprise_us.py'
+      - 'scripts/world_us_establishment_survival.py'
       - 'scripts/world_sector_debt.py'
       - 'scripts/world_opportunity.py'
       - 'scripts/world_long_term_wealth.py'
@@ -108,6 +109,9 @@ jobs:
           if ! python scripts/world_enterprise_us.py --write | tee "$RUNNER_TEMP/world-enterprise-us.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
+          if ! python scripts/world_us_establishment_survival.py --write | tee "$RUNNER_TEMP/world-us-establishment-survival.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
           if ! python scripts/world_sector_debt.py --provider credit --write | tee "$RUNNER_TEMP/world-sector-credit.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
@@ -143,7 +147,7 @@ jobs:
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,enterprise,enterprise-us,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,enterprise,enterprise-us,us-establishment-survival,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi
