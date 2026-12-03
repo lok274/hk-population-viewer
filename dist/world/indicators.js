@@ -1,0 +1,172 @@
+import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-modules';
+import {loadIndicator} from './snapshots.js?v=20261203-modules';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, statusLabel} from '../world-economy-ui.js?v=20261203-modules';
+
+const comparableIndicators = new Map(indicators.filter(item => item.comparable !== false).map(item => [item.id, item]));
+
+function fillIndicatorSelect(select) {
+  select.replaceChildren();
+  for (const [topic, label] of indicatorTopics) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const item of [...comparableIndicators.values()].filter(indicator => indicator.topic === topic)) {
+      group.append(new Option(item.label + '（' + item.unit + '）', item.id));
+    }
+    if (group.children.length) select.append(group);
+  }
+}
+
+export function mountWorldIndicators(root) {
+  const comparisonIndicator = root.querySelector('#comparison-indicator');
+  const comparisonPeriod = root.querySelector('#comparison-period');
+  const comparisonContinent = root.querySelector('#comparison-continent');
+  const comparisonTable = root.querySelector('#comparison-table');
+  const comparisonSummary = root.querySelector('[data-comparison-summary]');
+  const aggregateIndicator = root.querySelector('#aggregate-indicator');
+  const aggregateGroup = root.querySelector('#aggregate-group');
+  const aggregateSummary = root.querySelector('[data-aggregate-summary]');
+  const aggregateChart = root.querySelector('[data-aggregate-chart]');
+  const aggregateTable = root.querySelector('[data-aggregate-table]');
+  const dataError = root.querySelector('#data-error');
+  let comparisonRequest = 0;
+  let aggregateRequest = 0;
+
+  function optionForYear(item, countrySubset, chooseBest = false) {
+    const coverage = new Map();
+    for (const country of countrySubset) {
+      for (const row of item.data[country.code] || []) {
+        if (row[1] !== null) coverage.set(row[0], (coverage.get(row[0]) || 0) + 1);
+      }
+    }
+    const years = [...coverage.keys()].sort((a, b) => b.localeCompare(a));
+    const selectedYear = comparisonPeriod.value;
+    comparisonPeriod.replaceChildren(...years.map(year => new Option(year, year)));
+    if (!years.length) return;
+    let best = years[0];
+    for (const year of years) if (coverage.get(year) > coverage.get(best)) best = year;
+    comparisonPeriod.value = chooseBest || !years.includes(selectedYear) ? best : selectedYear;
+  }
+
+  function renderComparisonTable(item, year, subset) {
+    const data = subset.map(country => {
+      const row = (item.data[country.code] || []).find(entry => entry[0] === year);
+      return {country, row};
+    }).sort((a, b) => {
+      const av = a.row?.[1], bv = b.row?.[1];
+      if (av === null || av === undefined) return bv === null || bv === undefined ? compareEconomies(a.country, b.country) : 1;
+      if (bv === null || bv === undefined) return -1;
+      return bv - av;
+    });
+    const table = document.createElement('table');
+    const caption = document.createElement('caption');
+    caption.textContent = item.label + '（' + (year || '未有年份') + '，' + item.unit + '）';
+    const thead = document.createElement('thead'), header = document.createElement('tr');
+    for (const [label, scope] of [['經濟體', 'col'], ['洲別', 'col'], ['收入組別', 'col'], ['數值', 'col'], ['來源狀態', 'col'], ['來源註記', 'col']]) {
+      const th = document.createElement('th');
+      th.scope = scope;
+      th.textContent = label;
+      header.append(th);
+    }
+    thead.append(header);
+    const tbody = document.createElement('tbody');
+    for (const {country, row} of data) {
+      const tr = document.createElement('tr');
+      const name = document.createElement('th');
+      name.scope = 'row';
+      const link = document.createElement('a');
+      link.href = economyHref(country.code);
+      link.textContent = economyName(country.code);
+      name.append(link);
+      const continent = document.createElement('td'); continent.textContent = continentName(country.continent);
+      const income = document.createElement('td'); income.textContent = incomeName(country.income);
+      const value = document.createElement('td'); value.textContent = formatNumber(row?.[1]);
+      const status = document.createElement('td'); status.textContent = statusLabel(row);
+      const footnote = document.createElement('td'); footnote.className = 'sea-footnote'; footnote.textContent = row?.[3] || '—';
+      tr.append(name, continent, income, value, status, footnote);
+      tbody.append(tr);
+    }
+    table.append(caption, thead, tbody);
+    comparisonTable.replaceChildren(table);
+  }
+
+  async function renderComparison(chooseBestYear = false) {
+    const version = ++comparisonRequest;
+    const meta = comparableIndicators.get(comparisonIndicator.value);
+    if (!meta) return;
+    const continent = comparisonContinent.value;
+    const subset = economies.filter(country => continent === 'all' || country.continent === continent);
+    comparisonSummary.textContent = '正在載入 ' + meta.label + '…';
+    try {
+      const {item} = await loadIndicator(meta);
+      if (version !== comparisonRequest) return;
+      optionForYear(item, subset, chooseBestYear);
+      const year = comparisonPeriod.value;
+      const count = subset.filter(country => (item.data[country.code] || []).some(row => row[0] === year && row[1] !== null)).length;
+      comparisonSummary.textContent = meta.label + ' · ' + (year || '未有年份') + ' · ' + count + ' / ' + subset.length + ' 個經濟體有值。' + item.description;
+      renderComparisonTable(item, year, subset);
+    } catch (error) {
+      if (version !== comparisonRequest) return;
+      dataError.hidden = false;
+      comparisonSummary.textContent = '此指標暫時未能載入。';
+      console.error(error);
+    }
+  }
+
+  function populateAggregateControls() {
+    for (const group of aggregates) {
+      const type = group.kind === 'income' ? '收入組別' : '世界銀行地區';
+      aggregateGroup.add(new Option(aggregateName(group) + ' · ' + type, group.code));
+    }
+    aggregateGroup.value = aggregates.some(group => group.code === 'WLD') ? 'WLD' : aggregates[0]?.code;
+  }
+
+  async function renderAggregate() {
+    const version = ++aggregateRequest;
+    const meta = comparableIndicators.get(aggregateIndicator.value);
+    const code = aggregateGroup.value;
+    if (!meta || !code) return;
+    aggregateSummary.textContent = '正在載入官方匯總…';
+    try {
+      const {item, databaseUpdatedAt} = await loadIndicator(meta);
+      if (version !== aggregateRequest) return;
+      const rows = item.data[code] || [];
+      const name = aggregateName(aggregates.find(group => group.code === code) || {code});
+      aggregateSummary.textContent = name + ' · ' + item.label + ' · WDI 資料庫版本 ' + databaseUpdatedAt + '。' + item.description;
+      const chart = createLineChart(item, rows, name + ' ' + item.label);
+      aggregateChart.replaceChildren();
+      if (chart) aggregateChart.append(chart);
+      const table = createObservationTableElement(item, rows, name + ' · ' + item.label);
+      const source = document.createElement('p');
+      const link = document.createElement('a');
+      link.href = item.source;
+      link.textContent = '世界銀行 WDI 指標資料 ↗';
+      source.append(link);
+      aggregateTable.replaceChildren(table, source);
+    } catch (error) {
+      if (version !== aggregateRequest) return;
+      dataError.hidden = false;
+      aggregateSummary.textContent = '此官方匯總暫時未能載入。';
+      console.error(error);
+    }
+  }
+
+  fillContinentSelect(comparisonContinent);
+  fillIndicatorSelect(comparisonIndicator);
+  fillIndicatorSelect(aggregateIndicator);
+  populateAggregateControls();
+  if (comparableIndicators.has('population')) comparisonIndicator.value = 'population';
+  if (comparableIndicators.has('gdp-growth')) aggregateIndicator.value = 'gdp-growth';
+
+  comparisonIndicator.addEventListener('change', () => renderComparison(true));
+  comparisonPeriod.addEventListener('change', () => renderComparison());
+  comparisonContinent.addEventListener('change', () => renderComparison());
+  aggregateIndicator.addEventListener('change', renderAggregate);
+  aggregateGroup.addEventListener('change', renderAggregate);
+  renderComparison(true);
+  renderAggregate();
+
+  return function selectComparisonContinent(code) {
+    comparisonContinent.value = code;
+    renderComparison();
+  };
+}

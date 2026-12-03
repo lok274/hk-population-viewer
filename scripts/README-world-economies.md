@@ -2,6 +2,12 @@
 
 全球頁有 113 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有九項全球專用 WDI 系列。全球工作流直接核對九項專用系列的上游機構和原文定義。逐經濟體頁另有九項聯合國 SDG 指標和三項世界銀行 WGI 指標。
 
+## 程式結構
+
+`dist/world-economies.js` 是全球總覽入口，`dist/world-economy.js` 是逐經濟體頁入口。兩個入口把畫面交給 `dist/world/` 的模組。地圖及目錄、同年比較及官方匯總、逐頁章節各自管理自己的畫面和操作。`catalog.js` 提供經濟體名稱、導覽網址和指標分類。`snapshots.js` 將章節對應到資料來源，按需讀取本地快照。圖表、表格和官方來源卡片沿用 `dist/world-economy-ui.js`。
+
+各來源的 Python 更新程式負責各自的下載和驗證。`scripts/world_snapshot.py` 共用快照路徑、讀寫格式和十年期間計算。`scripts/generate_world_economy_pages.py` 讀取共用目錄，並組合地理、產業、事件和文化的各自輸出。新增來源時，在對應更新程式加入定義，再在 `snapshots.js` 登記章節的快照。GitHub Pages 直接發布 `dist/`。
+
 ## 經濟體與洲別
 
 世界銀行 /country 端點列出各經濟體和匯總類別。全球逐國頁只包括有官方區域分類的 217 個經濟體；不把匯總組別當作國家。洲別依聯合國 M49 地理區域表：非洲、亞洲、歐洲、大洋洲、北美洲、南美洲和南極洲。中美洲及加勒比地區歸入北美洲。世界銀行的 Channel Islands 及 Kosovo 代碼分別用 CHI、XKX；因 M49 沒有相同的合併代碼，在對照表內明確歸入歐洲。新增的世界銀行經濟體若沒有 M49 對照，更新會失敗並保留舊資料，須先核對官方地理分類。

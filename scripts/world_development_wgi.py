@@ -16,13 +16,13 @@ from zipfile import BadZipFile
 from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
-from update_world_economies import CATALOG_PATH, CATALOG_PREFIX, DATA_DIR, DATA_PREFIX, WINDOW_YEARS, read_js
+from world_snapshot import annual_window, read_catalog, read_topic, write_topic
 
 
 CATALOG_API = 'https://ddh-openapi.worldbank.org/resources?dataset_unique_id=0038026'
 SOURCE = 'https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators'
 METHODOLOGY = 'https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation'
-TARGET = DATA_DIR / 'development-wgi-governance.js'
+TOPIC = 'development-wgi-governance'
 EDITIONS = re.compile(r'WGI (\d{4}): Governance Estimates and Scores \((\d{4})-(\d{4})\) \(Excel\)')
 COLUMNS = (
     'Economy (code)', 'Year', 'Governance dimension', 'Number of sources', 'Governance score (0-100)',
@@ -138,7 +138,7 @@ def parse_dimension(sheet, dimension, codes, first, last):
         raise ValueError(f'{dimension}: missing WGI latest year {last}')
     data = {}
     bounds = {}
-    window = range(last - WINDOW_YEARS + 1, last + 1)
+    window = annual_window(last)
     for code, points in sorted(observed.items()):
         if not any(year in points for year in window):
             continue
@@ -169,7 +169,7 @@ def report_change(old, current, codes):
     previous = valid_points(old, codes)
     received = valid_points(current, codes)
     newest = max(int(year) for _, year in received)
-    if valid_points(old, codes, newest - WINDOW_YEARS + 1).keys() - received.keys():
+    if valid_points(old, codes, annual_window(newest).start).keys() - received.keys():
         raise ValueError(f'{current["id"]}: previously published results disappeared')
     revised = sum(previous[key] != received[key] for key in previous.keys() & received.keys())
     former_last = max((year for _, year in previous), default='none')
@@ -184,8 +184,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='Write the validated candidate snapshot.')
     args = parser.parse_args()
-    old = read_js(TARGET, DATA_PREFIX)
-    catalogue = read_js(CATALOG_PATH, CATALOG_PREFIX)
+    old = read_topic(TOPIC)
+    catalogue = read_catalog()
     codes = {item['code'] for item in catalogue['economies']}
     edition, release_date, first, last, workbook_url, expected_size = latest_release()
     workbook = download(workbook_url, expected_size)
@@ -209,10 +209,7 @@ def main():
     finally:
         book.close()
     if args.write and old != snapshot:
-        content = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-        temporary = TARGET.with_suffix('.js.tmp')
-        temporary.write_text(DATA_PREFIX + content + ';\n', encoding='utf-8')
-        temporary.replace(TARGET)
+        write_topic(TOPIC, snapshot)
 
 
 if __name__ == '__main__':

@@ -1,53 +1,15 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261203-development';
+import {continentCodes, continentName} from './world/catalog.js?v=20261203-modules';
 
-const economyByCode = new Map(worldEconomyCatalog.economies.map(economy => [economy.code, economy]));
-const continentNames = {
-  africa: '非洲', asia: '亞洲', europe: '歐洲', 'north-america': '北美洲',
-  'south-america': '南美洲', oceania: '大洋洲', antarctica: '南極洲'
-};
-const incomeNames = {
-  HIC: '高收入經濟體', LIC: '低收入經濟體', LMC: '中低收入經濟體',
-  UMC: '中高收入經濟體', MIC: '中等收入經濟體', LMY: '低及中等收入經濟體'
-};
-const aggregateNames = {
-  WLD: '世界', AFR: '非洲', AFE: '非洲東部和南部', AFW: '非洲西部和中部',
-  ARB: '阿拉伯世界', EAP: '東亞及太平洋（不含高收入經濟體）', EAS: '東亞及太平洋',
-  ECA: '歐洲及中亞（不含高收入經濟體）', ECS: '歐洲及中亞', EUU: '歐盟', EMU: '歐元區',
-  LAC: '拉丁美洲及加勒比（不含高收入經濟體）', LCN: '拉丁美洲及加勒比',
-  MNA: '中東及北非（不含高收入經濟體）', MEA: '中東、北非、阿富汗及巴基斯坦',
-  NAC: '北美洲', SAS: '南亞', SSA: '撒哈拉以南非洲（不含高收入經濟體）',
-  SSF: '撒哈拉以南非洲'
-};
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-modules';
+export {loadWorldTopic} from './world/snapshots.js?v=20261203-modules';
+
+export function fillContinentSelect(select) {
+  select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));
+}
+
 const numberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 8});
 const tinyNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 6});
 const scoreFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
-const displayNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['zh-Hant'], {type: 'region'}) : null;
-const topicCache = new Map();
-
-export function continentName(code) {
-  return continentNames[code] || '未分類';
-}
-
-export function incomeName(code) {
-  return incomeNames[code] || code || '未分類';
-}
-
-export function economyName(code) {
-  const economy = economyByCode.get(code);
-  if (!economy) return code;
-  if (code === 'HKG') return '香港';
-  if (code === 'CHI') return '海峽群島';
-  try {
-    if (!displayNames) return economy.name;
-    const name = displayNames.of(economy.iso2);
-    if (name && name.toUpperCase() !== economy.iso2) return name;
-  } catch {}
-  return economy.name;
-}
-
-export function aggregateName(group) {
-  return aggregateNames[group.code] || group.name || group.code;
-}
 
 export function formatNumber(value) {
   if (value === null || value === undefined) return '缺數';
@@ -57,23 +19,6 @@ export function formatNumber(value) {
 export function statusLabel(row, provider = 'WDI') {
   if (!row || row[1] === null) return '缺數';
   return row[2] || provider + ' 未提供狀態旗標';
-}
-
-export async function loadWorldTopic(topic) {
-  if (!topicCache.has(topic)) {
-    const pending = import('./world-economy-data/' + topic + '.js?v=20261203-development')
-      .then(module => {
-        const snapshot = module.worldEconomyTopics;
-        if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid topic snapshot: ' + topic);
-        return snapshot;
-      })
-      .catch(error => {
-        topicCache.delete(topic);
-        throw error;
-      });
-    topicCache.set(topic, pending);
-  }
-  return topicCache.get(topic);
 }
 
 function isIncomeDistribution(series) {
@@ -135,12 +80,7 @@ function formatConfidenceInterval(bounds, format = formatNumber) {
   return bounds ? format(bounds[0]) + ' 至 ' + format(bounds[1]) : '—';
 }
 
-export function createObservationTable(series, rows, label = series.label, {provider = 'WDI', bounds} = {}) {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'sea-table state-table';
-  wrapper.setAttribute('role', 'region');
-  wrapper.setAttribute('aria-label', label + '數據表');
-  wrapper.tabIndex = 0;
+export function createObservationTableElement(series, rows, label = series.label, {provider = 'WDI', bounds} = {}) {
   const table = document.createElement('table');
   const caption = document.createElement('caption');
   caption.textContent = label + '（' + series.unit + '）';
@@ -179,7 +119,16 @@ export function createObservationTable(series, rows, label = series.label, {prov
     tbody.append(tr);
   }
   table.append(caption, thead, tbody);
-  wrapper.append(table);
+  return table;
+}
+
+export function createObservationTable(series, rows, label = series.label, options) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'sea-table state-table';
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', label + '數據表');
+  wrapper.tabIndex = 0;
+  wrapper.append(createObservationTableElement(series, rows, label, options));
   return wrapper;
 }
 

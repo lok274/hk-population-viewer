@@ -12,7 +12,7 @@ import time
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
-from update_world_economies import CATALOG_PATH, CATALOG_PREFIX, DATA_DIR, DATA_PREFIX, read_js
+from world_snapshot import annual_window, read_catalog, read_topic, write_topic
 
 M49 = 'https://unstats.un.org/unsd/methodology/m49/overview/'
 API = 'https://unstats.un.org/SDGAPI/v1/sdg/Series/'
@@ -149,7 +149,7 @@ def pack_series(spec, by_economy, release, source_note, provider):
     if not by_economy:
         raise ValueError('No applicable current economy rows')
     latest = max(int(period) for points in by_economy.values() for period in points)
-    periods = [str(year) for year in range(latest - 9, latest + 1)]
+    periods = [str(year) for year in annual_window(latest)]
     data = {
         iso3: [points.get(year, [year, None, '', '']) for year in periods]
         for iso3, points in sorted(by_economy.items()) if any(year in points for year in periods)
@@ -301,12 +301,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    catalogue = read_js(CATALOG_PATH, CATALOG_PREFIX)
+    catalogue = read_catalog()
     codes = {entry['code'] for entry in catalogue['economies']}
     today = date.today()
     topics = sorted({spec[1] for spec in SPECS})
-    paths = {topic: DATA_DIR / f'development-sdg-{topic}.js' for topic in topics}
-    old_files = {topic: read_js(path, DATA_PREFIX) for topic, path in paths.items()}
+    snapshot_names = {topic: f'development-sdg-{topic}' for topic in topics}
+    old_files = {topic: read_topic(name) for topic, name in snapshot_names.items()}
     series = {topic: dict(old_files[topic].get('series', {})) for topic in topics}
     errors = []
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -344,10 +344,7 @@ def main():
         releases = {item['databaseUpdatedAt'] for item in series[topic].values()}
         result = {'databaseUpdatedAt': ' / '.join(sorted(releases)), 'series': series[topic]}
         if args.write and result != old_files[topic]:
-            path = paths[topic]
-            temporary = path.with_suffix('.tmp')
-            temporary.write_text(DATA_PREFIX + json.dumps(result, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + ';\n', encoding='utf-8')
-            temporary.replace(path)
+            write_topic(snapshot_names[topic], result)
     return int(bool(errors))
 
 

@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/refresh-world-economies.yml'
       - 'scripts/update_world_economies.py'
+      - 'scripts/world_snapshot.py'
       - 'scripts/generate_world_economy_pages.py'
       - 'scripts/world_industry_profiles.py'
       - 'scripts/world-industry-profiles/**'
