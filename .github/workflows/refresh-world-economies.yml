@@ -30,7 +30,7 @@ jobs:
         id: depth
         shell: bash
         run: |
-          if ! python scripts/world_us_establishment_survival.py --write | tee "$RUNNER_TEMP/world-us-establishment-survival.log"; then
+          if ! /usr/bin/python3 scripts/world_us_establishment_survival.py --write | tee "$RUNNER_TEMP/world-us-establishment-survival.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Summarize development and resource data changes
