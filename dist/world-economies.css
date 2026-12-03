@@ -94,6 +94,8 @@
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
+#resources-use .world-topic-panel { padding: clamp(.5rem, 2vw, 1rem); }
+#resources-use .state-card li + li { margin-block-start: .6rem; }
 .world-wdi-source { overflow-wrap: anywhere; }
 .world-geography h3,
 .world-context h3,

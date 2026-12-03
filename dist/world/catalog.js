@@ -1,4 +1,4 @@
-import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261203-resource-data';
+import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261203-resource-uses';
 
 export const {economies, aggregates, indicators, dataCheckedAt} = worldEconomyCatalog;
 

@@ -1,15 +1,15 @@
-import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-resource-data';
-import {loadIndicator} from './snapshots.js?v=20261203-resource-data';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, statusLabel} from '../world-economy-ui.js?v=20261203-resource-data';
+import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-resource-uses';
+import {loadIndicator} from './snapshots.js?v=20261203-resource-uses';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, statusLabel} from '../world-economy-ui.js?v=20261203-resource-uses';
 
-const comparableIndicators = new Map(indicators.filter(item => item.comparable !== false).map(item => [item.id, item]));
+const wdiIndicators = indicators.filter(item => item.comparable !== false);
 
-function fillIndicatorSelect(select) {
+function fillIndicatorSelect(select, available) {
   select.replaceChildren();
   for (const [topic, label] of indicatorTopics) {
     const group = document.createElement('optgroup');
     group.label = label;
-    for (const item of [...comparableIndicators.values()].filter(indicator => indicator.topic === topic)) {
+    for (const item of available.filter(indicator => indicator.topic === topic)) {
       group.append(new Option(item.label + '（' + item.unit + '）', item.id));
     }
     if (group.children.length) select.append(group);
@@ -17,6 +17,7 @@ function fillIndicatorSelect(select) {
 }
 
 export function mountWorldIndicators(root) {
+  const comparableIndicators = new Map(wdiIndicators.map(item => [item.id, item]));
   const comparisonIndicator = root.querySelector('#comparison-indicator');
   const comparisonPeriod = root.querySelector('#comparison-period');
   const comparisonContinent = root.querySelector('#comparison-continent');
@@ -47,7 +48,7 @@ export function mountWorldIndicators(root) {
     comparisonPeriod.value = chooseBest || !years.includes(selectedYear) ? best : selectedYear;
   }
 
-  function renderComparisonTable(item, year, subset) {
+  function renderComparisonTable(item, year, subset, provider) {
     const data = subset.map(country => {
       const row = (item.data[country.code] || []).find(entry => entry[0] === year);
       return {country, row};
@@ -80,8 +81,8 @@ export function mountWorldIndicators(root) {
       const continent = document.createElement('td'); continent.textContent = continentName(country.continent);
       const income = document.createElement('td'); income.textContent = incomeName(country.income);
       const value = document.createElement('td'); value.textContent = formatNumber(row?.[1]);
-      const status = document.createElement('td'); status.textContent = statusLabel(row);
-      const footnote = document.createElement('td'); footnote.className = 'sea-footnote'; footnote.textContent = row?.[3] || '—';
+      const status = document.createElement('td'); status.textContent = statusLabel(row, provider);
+      const footnote = document.createElement('td'); footnote.className = 'sea-footnote'; footnote.textContent = observationNote(item, row);
       tr.append(name, continent, income, value, status, footnote);
       tbody.append(tr);
     }
@@ -103,7 +104,15 @@ export function mountWorldIndicators(root) {
       const year = comparisonPeriod.value;
       const count = subset.filter(country => (item.data[country.code] || []).some(row => row[0] === year && row[1] !== null)).length;
       comparisonSummary.textContent = meta.label + ' · ' + (year || '未有年份') + ' · ' + count + ' / ' + subset.length + ' 個經濟體有值。' + item.description;
-      renderComparisonTable(item, year, subset);
+      const provider = meta.provider ?? 'WDI';
+      const url = safeSourceUrl(item.source, provider);
+      if (url) {
+        const source = document.createElement('a');
+        source.href = url;
+        source.textContent = provider === 'UNSD' ? 'UNdata 聯合國能源統計 ↗' : '世界銀行 WDI 指標資料 ↗';
+        comparisonSummary.append(' ', source);
+      }
+      renderComparisonTable(item, year, subset, provider);
     } catch (error) {
       if (version !== comparisonRequest) return;
       dataError.hidden = false;
@@ -151,8 +160,8 @@ export function mountWorldIndicators(root) {
   }
 
   fillContinentSelect(comparisonContinent);
-  fillIndicatorSelect(comparisonIndicator);
-  fillIndicatorSelect(aggregateIndicator);
+  fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()]);
+  fillIndicatorSelect(aggregateIndicator, wdiIndicators);
   populateAggregateControls();
   if (comparableIndicators.has('population')) comparisonIndicator.value = 'population';
   if (comparableIndicators.has('gdp-growth')) aggregateIndicator.value = 'gdp-growth';
@@ -164,6 +173,19 @@ export function mountWorldIndicators(root) {
   aggregateGroup.addEventListener('change', renderAggregate);
   renderComparison(true);
   renderAggregate();
+
+  import('../world-economy-data/resource-energy-use-catalog.js?v=20261203-resource-uses').then(({resourceEnergyIndicators}) => {
+    const selected = comparisonIndicator.value;
+    for (const item of resourceEnergyIndicators) comparableIndicators.set(item.id, item);
+    fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()]);
+    comparisonIndicator.value = selected;
+  }).catch(error => {
+    const notice = document.createElement('p');
+    notice.className = 'us-notice';
+    notice.textContent = '聯合國能源比較選項暫時未能載入。';
+    comparisonSummary.before(notice);
+    console.error(error);
+  });
 
   return function selectComparisonContinent(code) {
     comparisonContinent.value = code;
