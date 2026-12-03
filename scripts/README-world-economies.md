@@ -1,12 +1,12 @@
 # 全球經濟體資料與更新
 
-全球頁有 113 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有九項全球專用 WDI 系列。全球工作流直接核對九項專用系列的上游機構和原文定義。逐經濟體頁另有九項聯合國 SDG 指標和三項世界銀行 WGI 指標。
+全球頁有 127 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 23 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
 
 ## 程式結構
 
-`dist/world-economies.js` 是全球總覽入口，`dist/world-economy.js` 是逐經濟體頁入口。兩個入口把畫面交給 `dist/world/` 的模組。地圖及目錄、同年比較及官方匯總、逐頁章節各自管理自己的畫面和操作。`catalog.js` 提供經濟體名稱、導覽網址和指標分類。`snapshots.js` 將章節對應到資料來源，按需讀取本地快照。圖表、表格和官方來源卡片沿用 `dist/world-economy-ui.js`。
+`dist/world-economies.js` 是全球總覽入口，`dist/world-economy.js` 是逐經濟體頁入口。兩個入口把畫面交給 `dist/world/` 的模組。地圖及目錄、同年比較及官方匯總、逐頁章節各自管理自己的畫面和操作。`catalog.js` 提供經濟體名稱、導覽網址和指標分類。`resource-sections.js` 集中定義自然資源章節的名稱、說明、資料來源及缺數顯示。`snapshots.js` 按需讀取本地快照。表格和官方來源卡片由 `dist/world-economy-ui.js` 繪製。`line-chart.js` 獨立繪製折線圖，全球數據頁和產業專題頁共用。
 
-各來源的 Python 更新程式負責各自的下載和驗證。`scripts/world_snapshot.py` 共用快照路徑、讀寫格式和十年期間計算。`scripts/generate_world_economy_pages.py` 讀取共用目錄，並組合地理、產業、事件和文化的各自輸出。新增來源時，在對應更新程式加入定義，再在 `snapshots.js` 登記章節的快照。GitHub Pages 直接發布 `dist/`。
+各來源的 Python 更新程式負責各自的下載和驗證。`scripts/world_snapshot.py` 共用快照路徑、讀寫格式和十年期間計算。`scripts/generate_world_economy_pages.py` 讀取共用目錄，並組合地理、產業、事件和文化的各自輸出。世界銀行自然資源系列定義集中在 `scripts/world_resource_wdi.py`，由 WDI 更新器統一驗證及擷取。新增自然資源來源時，在對應更新程式加入定義，再在 `resource-sections.js` 登記快照。GitHub Pages 直接發布 `dist/`。
 
 ## 經濟體與洲別
 
@@ -22,7 +22,7 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 ## 更新與審核
 
-執行 `python scripts/update_world_economies.py --write`，讀取 WDI 並寫入已驗證的候選快照。執行 `python scripts/generate_world_economy_pages.py --write`，按目錄及共用模板重建靜態經濟體頁面。每日 GitHub Actions 會更新三個來源再重建頁面。只有快照或頁面改變時才建立待審 PR。已存在同類 PR 時，工作流會保存新的候選檔案。
+執行 `python scripts/update_world_economies.py --write`，讀取 WDI 並寫入已驗證的候選快照。執行 `python scripts/generate_world_economy_pages.py --write`，按目錄及共用模板重建靜態經濟體頁面。每日 GitHub Actions 依次核對各官方來源再重建頁面。只有快照或頁面改變時才建立待審 PR。已存在同類 PR 時，工作流會保存新的候選檔案。
 
 更新器核對 217 個經濟體、M49 洲別對照、官方區域及收入組別、WDI 指標身份、API 分頁、單一資料庫版本、年份、單位、數值、狀態和腳註。若舊快照中非空的觀測在新回應中消失，受影響系列沿用舊值並令工作流失敗；其他已核實變更仍可產生候選 PR。任何沒有舊快照的設定系列若無法取得有效來源，拒絕寫入不完整初始快照。
 
@@ -36,6 +36,17 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - 各來源分開驗證並保存版本。新資料須通過系列、年份、地區、維度、單位和缺值檢查。工作流列出首末期、經濟體覆蓋、觀測新增及修訂。來源異常時保留受影響的快照，並在工作流報告。
 
 [聯合國 SDG API](https://unstats.un.org/SDGAPI/swagger/) · [世界銀行 WGI 資料目錄](https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators)
+
+## 自然資源
+
+逐經濟體頁的 `#resources` 下有五組資料。各組只在展開時載入所需的快照。世銀的 14 個新系列可在全球同年比較選取。
+
+- 土地、森林與淡水系列保留原始面積、比例或水量。可更新內部淡水是本地降水形成的長期平均資源量。跨境流入及實際年度降雨另有口徑。捕撈及水產養殖各用官方產量。[FAO AQUASTAT 水資源定義](https://www.fao.org/aquastat/en/overview/methodology/water-resources/index.html)
+- 資源收益列整體、石油、天然氣、煤、礦產與森林租值，單位為 GDP 比例。資源耗減採國民總收入比例，保留自己的分母。[世銀資源租值](https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS)
+- 執行 `python scripts/world_resource_fuels.py --write`，核對 EIA 國際能源資料的原油、乾天然氣及煤的產量，以及煤的已探明儲量。產量是統計期間的流量，儲量按該系列的參考期顯示。原始單位、估計狀態和缺值隨資料列保存。[EIA 國際能源數據](https://www.eia.gov/international/data/)
+- 安裝 `openpyxl==3.1.5` 後，執行 `python scripts/world_resource_fuel_reserves.py --write`。德國 BGR《Energiedaten 2025》A-8 及 A-15 表分別列截至 2024 年末石油與天然氣儲量，保留常規及非常規資源的統計範圍。每版只提供該參考年的儲量，歷年舊版數字按原有參考年保存。[BGR 官方工作簿](https://doi.org/10.25928/es-2025-tab)
+- 執行 `python scripts/world_resource_minerals.py --write`，核對 USGS 最新公開版礦產年報數據。逐項保留礦山產量、儲量參考年、原始單位及註記。保密、未報和下限按原狀態顯示。儲量是來源估計在當時技術和市場條件下可經濟開採的部分。[USGS 礦產報告](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries/)
+- WDI、EIA、BGR 及 USGS 分開驗證及更新。世界和地區匯總只採用來源直接公布的數值。來源異常時保留受影響的快照。工作流在有候選資料時建立待審 PR。
 
 ## 特色產業及企業介紹
 

@@ -1,5 +1,5 @@
-import {continentName, economies, economyName, localDetail} from './world/catalog.js?v=20261203-modules';
-import {mountEconomyChapters} from './world/chapters.js?v=20261203-modules';
+import {continentName, economies, economyName, localDetail} from './world/catalog.js?v=20261203-resource-data';
+import {mountEconomyChapters} from './world/chapters.js?v=20261203-resource-data';
 
 const code = document.body.dataset.economyCode;
 const economy = economies.find(item => item.code === code);

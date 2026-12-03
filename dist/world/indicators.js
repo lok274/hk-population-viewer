@@ -1,6 +1,6 @@
-import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-modules';
-import {loadIndicator} from './snapshots.js?v=20261203-modules';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, statusLabel} from '../world-economy-ui.js?v=20261203-modules';
+import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-resource-data';
+import {loadIndicator} from './snapshots.js?v=20261203-resource-data';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, statusLabel} from '../world-economy-ui.js?v=20261203-resource-data';
 
 const comparableIndicators = new Map(indicators.filter(item => item.comparable !== false).map(item => [item.id, item]));
 

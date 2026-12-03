@@ -42,7 +42,7 @@ def render(template, economy, profile, geography, histories, studies, events, cu
         'PROFILE': render_profile(economy, profile, histories) if profile else '',
         'EVENTS': render_events(events) if events else '',
         'CULTURE': render_culture(culture) if culture else '',
-        'HISTORY_SCRIPT': '<script type="module" src="./world-industry-history.js?v=20261202"></script>' if has_charts else '',
+        'HISTORY_SCRIPT': '<script type="module" src="./world-industry-history.js?v=20261203-resource-data"></script>' if has_charts else '',
     }
     for section, (anchor, label) in SECTION_LINKS.items():
         fields[section + '_LINK'] = f'<a href="#{anchor}">{label}</a>' if fields[section] else ''

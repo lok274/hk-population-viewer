@@ -3879,6 +3879,132 @@ export const worldEconomyCatalog = {
       "unit": "%",
       "description": "淡水取用量佔可用可再生淡水資源比例。可用量扣除環境所需水量，比例可以超過 100%。",
       "source": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS"
+    },
+    {
+      "id": "total-natural-resource-rents",
+      "topic": "resources",
+      "label": "自然資源租值總額",
+      "indicator": "NY.GDP.TOTL.RT.ZS",
+      "unit": "佔 GDP %",
+      "description": "世銀估算原油、天然氣、硬煤和軟煤、指定礦產及林木的租值總和。租值反映資源生產價值扣除相關成本後的回報。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS"
+    },
+    {
+      "id": "oil-rents",
+      "topic": "resources",
+      "label": "石油租值",
+      "indicator": "NY.GDP.PETR.RT.ZS",
+      "unit": "佔 GDP %",
+      "description": "以地區價格估算的原油產值扣除總生產成本，再除以 GDP。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+    },
+    {
+      "id": "natural-gas-rents",
+      "topic": "resources",
+      "label": "天然氣租值",
+      "indicator": "NY.GDP.NGAS.RT.ZS",
+      "unit": "佔 GDP %",
+      "description": "以地區價格估算的天然氣產值扣除總生產成本，再除以 GDP。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.NGAS.RT.ZS"
+    },
+    {
+      "id": "coal-rents",
+      "topic": "resources",
+      "label": "煤炭租值",
+      "indicator": "NY.GDP.COAL.RT.ZS",
+      "unit": "佔 GDP %",
+      "description": "以世界價格估算的硬煤及軟煤產值扣除總生產成本，再除以 GDP。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.COAL.RT.ZS"
+    },
+    {
+      "id": "mineral-rents",
+      "topic": "resources",
+      "label": "礦產租值",
+      "indicator": "NY.GDP.MINR.RT.ZS",
+      "unit": "佔 GDP %",
+      "description": "世銀按世界價格及生產成本估算十類礦產，包括錫、金、鉛、鋅、鐵、銅、鎳、銀、鋁土礦及磷酸鹽。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.MINR.RT.ZS"
+    },
+    {
+      "id": "forest-rents",
+      "topic": "resources",
+      "label": "林木租值",
+      "indicator": "NY.GDP.FRST.RT.ZS",
+      "unit": "佔 GDP %",
+      "description": "以圓木採伐量乘以地區價格和租值率估算，再除以 GDP。",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.FRST.RT.ZS"
+    },
+    {
+      "id": "natural-resource-depletion",
+      "topic": "resources",
+      "label": "自然資源耗減",
+      "indicator": "NY.ADJ.DRES.GN.ZS",
+      "unit": "佔 GNI %",
+      "description": "按世銀調整後儲蓄方法估算能源、礦產和森林資源耗減的貨幣價值。分母為國民總收入。",
+      "source": "https://data.worldbank.org/indicator/NY.ADJ.DRES.GN.ZS"
+    },
+    {
+      "id": "renewable-freshwater",
+      "topic": "resources",
+      "label": "境內可再生淡水資源總量",
+      "indicator": "ER.H2O.INTR.K3",
+      "unit": "十億立方米",
+      "description": "FAO 估算由境內降水形成的河流徑流和地下水可再生流量，以長期年平均表示。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.INTR.K3"
+    },
+    {
+      "id": "renewable-freshwater-per-capita",
+      "topic": "resources",
+      "label": "人均境內可再生淡水資源",
+      "indicator": "ER.H2O.INTR.PC",
+      "unit": "立方米／人",
+      "description": "以境內可再生淡水的長期年平均流量除以世銀估算人口。人均值亦會隨人口改變。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.INTR.PC"
+    },
+    {
+      "id": "freshwater-withdrawals",
+      "topic": "resources",
+      "label": "全年淡水取用總量",
+      "indicator": "ER.H2O.FWTL.K3",
+      "unit": "十億立方米",
+      "description": "按全年農業、工業及生活等取用量計算。在淡化水用量較大的地方亦計入其用量。",
+      "source": "https://data.worldbank.org/indicator/ER.H2O.FWTL.K3"
+    },
+    {
+      "id": "arable-land-share",
+      "topic": "resources",
+      "label": "耕地面積比例",
+      "indicator": "AG.LND.ARBL.ZS",
+      "unit": "佔土地面積 %",
+      "description": "按 FAO 定義計入臨時作物用地、臨時草地、菜園及暫時休耕地。同一地塊一年種植兩造只計一次。",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.ZS"
+    },
+    {
+      "id": "irrigated-agricultural-land",
+      "topic": "resources",
+      "label": "灌溉農地比例",
+      "indicator": "AG.LND.IRIG.AG.ZS",
+      "unit": "佔農業用地 %",
+      "description": "以有供水安排的農地計算，包括受控淹灌地區。",
+      "source": "https://data.worldbank.org/indicator/AG.LND.IRIG.AG.ZS"
+    },
+    {
+      "id": "capture-fisheries",
+      "topic": "resources",
+      "label": "捕撈漁業產量",
+      "indicator": "ER.FSH.CAPT.MT",
+      "unit": "公噸",
+      "description": "FAO 統計按經濟體記錄的漁獲卸岸量，包括商業、工業、康樂及維生捕撈。",
+      "source": "https://data.worldbank.org/indicator/ER.FSH.CAPT.MT"
+    },
+    {
+      "id": "aquaculture-production",
+      "topic": "resources",
+      "label": "水產養殖產量",
+      "indicator": "ER.FSH.AQUA.MT",
+      "unit": "公噸",
+      "description": "FAO 統計供最終消費收成的養殖產量，包括魚類、軟體動物、甲殼類及水生植物。",
+      "source": "https://data.worldbank.org/indicator/ER.FSH.AQUA.MT"
     }
   ],
   "checkedAt": "2026-12-03",
