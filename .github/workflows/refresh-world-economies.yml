@@ -109,7 +109,8 @@ jobs:
           if ! python scripts/world_enterprise_us.py --write | tee "$RUNNER_TEMP/world-enterprise-us.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
-          if ! python scripts/world_us_establishment_survival.py --write | tee "$RUNNER_TEMP/world-us-establishment-survival.log"; then
+          # BLS downloads were verified with the Ubuntu system Python.
+          if ! /usr/bin/python3 scripts/world_us_establishment_survival.py --write | tee "$RUNNER_TEMP/world-us-establishment-survival.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
           if ! python scripts/world_sector_debt.py --provider credit --write | tee "$RUNNER_TEMP/world-sector-credit.log"; then
