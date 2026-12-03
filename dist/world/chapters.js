@@ -1,7 +1,7 @@
-import {continentName, indicatorTopics} from './catalog.js?v=20261203-resource-data';
-import {loadChapterSources} from './snapshots.js?v=20261203-resource-data';
-import {resourceChapter} from './resource-sections.js?v=20261203-resource-data';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-resource-data';
+import {continentName, indicatorTopics} from './catalog.js?v=20261203-resource-uses';
+import {loadChapterSources} from './snapshots.js?v=20261203-resource-uses';
+import {resourceChapter} from './resource-sections.js?v=20261203-resource-uses';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-resource-uses';
 
 const chapterTopics = indicatorTopics
   .filter(([id]) => id !== 'geography')
@@ -70,6 +70,11 @@ export function mountEconomyChapters(root, economy) {
     }
     panel.replaceChildren(...messages, grid);
     if (withoutValue.childElementCount) {
+      if (!grid.childElementCount) {
+        const noValues = document.createElement('p');
+        noValues.textContent = '所列期間暫無這個經濟體的數值。';
+        panel.append(noValues);
+      }
       const disclosure = document.createElement('details');
       disclosure.className = 'world-topic-details';
       const summary = document.createElement('summary');
@@ -100,7 +105,7 @@ export function mountEconomyChapters(root, economy) {
   }
 
   function createChapter(chapter) {
-    const {id, label, description, sections} = chapter;
+    const {id, label, description, sections, createCase} = chapter;
     const details = document.createElement('details');
     details.className = 'world-topic-details';
     details.id = id;
@@ -112,7 +117,10 @@ export function mountEconomyChapters(root, economy) {
     if (sections) {
       const intro = document.createElement('p');
       intro.textContent = description;
-      panel.append(intro, ...sections.map(createChapter));
+      panel.append(intro);
+      const example = createCase?.(economy.code);
+      if (example) panel.append(example);
+      panel.append(...sections.map(createChapter));
     } else {
       panel.textContent = '展開以載入走勢、數據表及官方來源。';
       bindChapter(chapter, details, panel);
@@ -133,11 +141,11 @@ export function mountEconomyChapters(root, economy) {
   function openTopicFromHash() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.matches('details.world-topic-details')) return;
-    const parent = target.parentElement.closest('details.world-topic-details');
-    if (parent) parent.open = true;
-    target.open = true;
-    return target;
+    for (let chapter = target; chapter; chapter = chapter.parentElement.closest('details.world-topic-details')) {
+      chapter.open = true;
+    }
+    target.scrollIntoView();
   }
-  openTopicFromHash()?.scrollIntoView();
+  openTopicFromHash();
   window.addEventListener('hashchange', openTopicFromHash);
 }

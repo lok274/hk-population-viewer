@@ -1,9 +1,9 @@
-import {continentCodes, continentName} from './world/catalog.js?v=20261203-resource-data';
-import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-resource-data';
+import {continentCodes, continentName} from './world/catalog.js?v=20261203-resource-uses';
+import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-resource-uses';
 
-export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-resource-data';
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-resource-uses';
 export {createLineChart};
-export {loadWorldTopic} from './world/snapshots.js?v=20261203-resource-data';
+export {loadWorldTopic} from './world/snapshots.js?v=20261203-resource-uses';
 
 export function fillContinentSelect(select) {
   select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));
@@ -21,6 +21,18 @@ export function formatNumber(value) {
 export function statusLabel(row, provider = 'WDI') {
   if (!row || row[1] === null) return row?.[2] || '缺數';
   return row[2] || provider + ' 未提供狀態旗標';
+}
+
+const freshwaterShareWarning = '原表比例高於 100%。';
+
+function highFreshwaterShare(series, row) {
+  return series.resourceGroup === 'water-use' && row?.[1] > 100;
+}
+
+export function observationNote(series, row) {
+  const note = row?.[3] || '';
+  if (!highFreshwaterShare(series, row)) return note || '—';
+  return note ? note + ' ' + freshwaterShareWarning : freshwaterShareWarning;
 }
 
 function formatConfidenceInterval(bounds, format = formatNumber) {
@@ -55,7 +67,7 @@ export function createObservationTableElement(series, rows, label = series.label
     state.textContent = statusLabel([period, value, status, note], provider);
     const footnote = document.createElement('td');
     footnote.className = 'sea-footnote';
-    footnote.textContent = note || '—';
+    footnote.textContent = observationNote(series, [period, value, status, note]);
     tr.append(year, amount);
     if (bounds) {
       const interval = document.createElement('td');
@@ -83,10 +95,11 @@ const sourceHosts = {
   '聯合國 SDG': ['unstats.un.org', 'www.who.int', 'databrowser.uis.unesco.org'],
   EIA: ['www.eia.gov', 'eia.gov', 'api.eia.gov'],
   BGR: ['www.bgr.bund.de'],
-  USGS: ['www.usgs.gov', 'pubs.usgs.gov', 'www.sciencebase.gov']
+  USGS: ['www.usgs.gov', 'pubs.usgs.gov', 'www.sciencebase.gov'],
+  UNSD: ['data.un.org', 'unstats.un.org']
 };
 
-function safeSourceUrl(source, provider) {
+export function safeSourceUrl(source, provider) {
   if (!source) return '';
   try {
     const url = new URL(source);
@@ -123,6 +136,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   detail.textContent = latest
     ? (series.periodLabel || '所列期間最新') + '：' + latest[0] + ' · ' + statusLabel(latest, provider) + '。' + series.description
     : '所列期間沒有數據。' + series.description;
+  if (highFreshwaterShare(series, latest)) detail.append(' ' + freshwaterShareWarning);
   if (latest && isIncomeDistribution(series)) detail.append(' 折線只連接有註明相同口徑的相鄰年份。');
   article.append(heading, value, detail);
   if (latest && bounds?.[latest[0]]) {
@@ -143,7 +157,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   const link = document.createElement('a');
   if (url) {
     link.href = url;
-    link.textContent = provider + ' 指標資料 ↗';
+    link.textContent = (provider === 'UNSD' ? 'UNdata 聯合國能源統計' : provider + ' 指標資料') + ' ↗';
     source.append(link);
   } else {
     source.textContent = '來源連結未能驗證';
@@ -157,7 +171,8 @@ export function createSeriesCard(series, code, provider = 'WDI') {
     source.append(' · ', extra);
   }
   const upstream = document.createElement('p');
-  upstream.textContent = '資料機構：' + (series.sourceOrganization || '未提供') + '。來源版本：' + (series.databaseUpdatedAt || '未提供') + '。';
+  upstream.textContent = '資料機構：' + (series.sourceOrganization || '未提供') + '。' + (series.sourceVersionLabel || '來源版本') + '：' +
+    (series.databaseUpdatedAt || '未提供') + '。';
   const description = document.createElement('details');
   const noteSummary = document.createElement('summary');
   noteSummary.textContent = '查看原文定義';

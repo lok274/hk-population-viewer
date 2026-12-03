@@ -1,3 +1,5 @@
+import {resourceUseChapter} from './resource-use.js?v=20261203-resource-uses';
+
 const physicalResources = series => series.topic === 'resources';
 
 export const resourceChapter = {
@@ -5,6 +7,7 @@ export const resourceChapter = {
   label: '自然資源',
   description: '展開下列分項，可查看當地有哪些資源、開採量和資源收益。每項會列明統計範圍、實際期間和官方來源。缺數表示收錄來源未有可用數字。',
   sections: [
+    resourceUseChapter,
     {
       id: 'resources-land-water', label: '土地、森林與淡水',
       description: '可更新淡水資源是長期水量估計。取水量和用水壓力衡量用水需求及環境負擔。',

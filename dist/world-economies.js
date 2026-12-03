@@ -1,6 +1,6 @@
-import {dataCheckedAt} from './world/catalog.js?v=20261203-resource-data';
-import {mountWorldDirectory} from './world/directory.js?v=20261203-resource-data';
-import {mountWorldIndicators} from './world/indicators.js?v=20261203-resource-data';
+import {dataCheckedAt} from './world/catalog.js?v=20261203-resource-uses';
+import {mountWorldDirectory} from './world/directory.js?v=20261203-resource-uses';
+import {mountWorldIndicators} from './world/indicators.js?v=20261203-resource-uses';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');

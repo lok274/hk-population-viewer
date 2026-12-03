@@ -3,7 +3,7 @@ const sdgTopics = new Set(['labour', 'living', 'education', 'health', 'environme
 
 export async function loadWorldTopic(topic) {
   if (!snapshotCache.has(topic)) {
-    const pending = import('../world-economy-data/' + topic + '.js?v=20261203-resource-data')
+    const pending = import('../world-economy-data/' + topic + '.js?v=20261203-resource-uses')
       .then(module => {
         const snapshot = module.worldEconomyTopics;
         if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid topic snapshot: ' + topic);
@@ -40,8 +40,8 @@ export async function loadChapterSources({id: topic, bundles = defaultBundles(to
 }
 
 export async function loadIndicator(meta) {
-  const snapshot = await loadWorldTopic(meta.topic);
+  const snapshot = await loadWorldTopic(meta.snapshot ?? meta.topic);
   const item = snapshot.series[meta.id];
-  if (!item) throw new Error('WDI series missing: ' + meta.id);
+  if (!item) throw new Error('Series missing: ' + meta.id);
   return {item, databaseUpdatedAt: snapshot.databaseUpdatedAt};
 }
