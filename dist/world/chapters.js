@@ -4,7 +4,7 @@ import {resourceChapter} from './resource-sections.js?v=20261203-development-dep
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-development-depth';
 import {createSeriesCard} from '../world-economy-ui.js?v=20261203-us-bed-survival';
 
-import {developmentDepthChapters} from './development-depth.js?v=20261203-us-bed-survival';
+import {developmentDepthChapters} from './development-depth.js?v=20261203-us-bed-breakdown';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
@@ -114,7 +114,7 @@ export function mountEconomyChapters(root, economy) {
   }
 
   function createChapter(chapter) {
-    const {id, label, description, sections, createCase} = chapter;
+    const {id, label, description, sections, createCase, createSupplement} = chapter;
     const details = document.createElement('details');
     details.className = 'world-topic-details';
     details.id = id;
@@ -122,7 +122,9 @@ export function mountEconomyChapters(root, economy) {
     summary.textContent = label;
     const panel = document.createElement('div');
     panel.className = 'world-topic-panel';
-    details.append(summary, panel);
+    details.append(summary);
+    if (createSupplement) details.append(createSupplement());
+    details.append(panel);
     if (sections) {
       const intro = document.createElement('p');
       intro.textContent = description;

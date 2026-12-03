@@ -103,6 +103,9 @@
 .world-year-readings small { display: block; }
 .world-year-readings-label { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
 .world-year-readings-label select { min-height: 44px; padding-inline: .55rem; border: 1px solid var(--world-border); border-radius: .5rem; background: var(--world-panel); color: var(--world-copy); font: inherit; }
+#us-survival-breakdown { margin-inline: .75rem; }
+#us-survival-breakdown .sea-controls > label,
+#us-survival-breakdown .sea-controls select { min-width: 0; max-width: 100%; }
 #resources-use .world-topic-panel { padding: clamp(.5rem, 2vw, 1rem); }
 #resources-use .state-card li + li { margin-block-start: .6rem; }
 .world-wdi-source { overflow-wrap: anywhere; }

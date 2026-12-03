@@ -1,3 +1,5 @@
+import {createUsSurvivalBreakdown} from './us-establishment-survival.js?v=20261203-us-bed-breakdown';
+
 const developmentSeries = item => item.topic === 'development';
 
 export function developmentDepthChapters(code) {
@@ -15,6 +17,7 @@ export function developmentDepthChapters(code) {
         : '歐盟統計局追蹤真正開始營運及結業的企業。新企業的受薪僱員與從業人數顯示新企業帶來的就業規模。整體淨職位變化還要計及原有企業增聘、裁員和結業。存活率按企業成立批次計算，資料表列明成立年份。',
       groupMissing: true,
       showYearReadings: true,
+      createSupplement: usa ? createUsSurvivalBreakdown : undefined,
       bundles: usa
         ? [
           ['development-enterprise-us', 'U.S. Census Bureau', developmentSeries],
