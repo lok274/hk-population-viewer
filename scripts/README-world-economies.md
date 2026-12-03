@@ -1,6 +1,6 @@
 # 全球經濟體資料與更新
 
-全球頁有 130 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 26 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
+全球頁有 131 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 27 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
 
 ## 程式結構
 
@@ -36,6 +36,13 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - 各來源分開驗證並保存版本。新資料須通過系列、年份、地區、維度、單位和缺值檢查。工作流列出首末期、經濟體覆蓋、觀測新增及修訂。來源異常時保留受影響的快照，並在工作流報告。
 
 [聯合國 SDG API](https://unstats.un.org/SDGAPI/swagger/) · [世界銀行 WGI 資料目錄](https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators)
+
+## 增長與民生、對外依賴與價值鏈
+
+- `#growth-living` 並排顯示實質人均 GDP、每名就業者實質 GDP、實質人均住戶消費、住戶實質可支配收入中位數及住屋負擔。各項有獨立單位及期間。實質中位收入以 2019 年或最早有收入與 CPI 配對值的年份為 100，供同一經濟體內比較。
+- 執行 `python scripts/world_growth_households.py --provider income --write` 或 `--provider housing --write` 獨立更新 OECD 收入與住屋負擔。收入以相同經濟體和年份的官方消費物價調整。住屋數據保留原表的收入組、居住形式、定義與註腳。原表缺數或口徑中斷時保留空白及相關註記。[OECD 收入](https://www.oecd.org/en/data/datasets/income-and-wealth-distribution-database.html) · [OECD 住屋負擔](https://www.oecd.org/en/data/datasets/oecd-affordable-housing-database.html)
+- `#trade-value-chain` 包含出口集中度、官方儲備相當於多少個月進口，以及本地及外地增加值各佔總出口比例。UNCTAD 商品集中度指數採 0 至 1，目的地集中度採按商品計算的 Theil 指數。增值按生產地歸屬；居民最終收入另有統計。執行 `python scripts/world_trade_exposure.py --write` 及 `python scripts/world_trade_value_chain.py --write` 分開驗證兩個來源。[UNCTAD 出口集中度](https://unctadstat.unctad.org/datacentre/dataviewer/metadata/dimension/US.ConcentDiversIndices/indicator) · [OECD TiVA](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html)
+- 同年讀數預設使用有較多項目的年份。各系列沿用原年份和單位，缺數保留空白。全球可比較系列使用現有比較選單。世界銀行官方匯總選單只採用 WDI 官方資料。
 
 ## 自然資源
 

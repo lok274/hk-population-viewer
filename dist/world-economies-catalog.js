@@ -3825,6 +3825,15 @@ export const worldEconomyCatalog = {
       "source": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
     },
     {
+      "id": "reserves-months-of-imports",
+      "topic": "economy",
+      "label": "總儲備相當於進口月數",
+      "indicator": "FI.RES.TOTL.MO",
+      "unit": "月",
+      "description": "按全年貨品及服務進口平均月額，換算官方總儲備相當於多少個月的進口。總儲備包括貨幣黃金。",
+      "source": "https://data.worldbank.org/indicator/FI.RES.TOTL.MO"
+    },
+    {
       "id": "gdp-per-capita-ppp-real",
       "topic": "economy",
       "label": "實質人均 GDP（購買力平價）",
