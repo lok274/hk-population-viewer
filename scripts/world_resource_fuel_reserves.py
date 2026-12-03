@@ -18,6 +18,7 @@ from world_snapshot import annual_window, read_catalog, read_topic, write_topic
 
 BGR_TOPIC_FILE = 'physical-fuel-reserves'
 BGR_HOST = 'www.bgr.bund.de'
+BGR_ALTERNATE_HOST = 'bgr.bund.de'
 BGR_DOI_PREFIX = '10.25928'
 BGR_SERIES = {
     'Erdöl': ('bgr-oil-reserves', '石油儲量', '百萬公噸', 'Mt',
@@ -262,17 +263,41 @@ def read_workbook(content, doi, economy_codes):
             workbook.close()
 
 
+def download_workbook(download):
+    official = urlsplit(download)
+    attempts = (
+        (download, ()),
+        (official._replace(netloc=BGR_ALTERNATE_HOST).geturl(), ('--http1.1',)),
+        (official._replace(query='__blob=publicationFile').geturl(),
+         ('--http1.1', '--tlsv1.2', '--tls-max', '1.2')),
+    )
+    failures = []
+    for address, connection_options in attempts:
+        reply = subprocess.run(
+            ['curl', '--fail', '--silent', '--show-error', '--proto', '=https', '--proto-redir', '=https',
+             '--location', '--max-redirs', '6', '--cookie', '', '--connect-timeout', '12', '--max-time', '45',
+             '--max-filesize', '5000000', '--write-out', '\n%{url_effective}', *connection_options, address],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        host = urlsplit(address).netloc
+        if reply.returncode:
+            failures.append(f'{host}: {reply.stderr.decode("utf-8", errors="replace").strip() or reply.returncode}')
+            continue
+        workbook, _, effective_url = reply.stdout.rpartition(b'\n')
+        final = urlsplit(effective_url.decode('ascii'))
+        if final.scheme != 'https' or final.netloc not in (BGR_HOST, BGR_ALTERNATE_HOST):
+            raise ValueError('BGR download redirected away from the official hosts')
+        if workbook.startswith(b'PK\x03\x04'):
+            if failures:
+                print(f'BGR workbook recovered through {host} after {len(failures)} unsuccessful download attempt(s).')
+            return workbook
+        failures.append(f'{host}: response is not an XLSX file')
+    raise RuntimeError('Unable to download the official BGR workbook: ' + ' | '.join(failures))
+
+
 def refresh_reserves(economy_codes, write):
     edition, doi, published, accession, download = discover_workbook()
-    reply = subprocess.run(
-        ['curl', '--fail', '--silent', '--show-error', '--proto', '=https', '--proto-redir', '=https',
-         '--location', '--max-redirs', '6', '--cookie', '', '--retry', '2', '--max-time', '60',
-         '--max-filesize', '5000000', '--write-out', '\n%{url_effective}', download],
-        check=True, stdout=subprocess.PIPE,
-    )
-    workbook, _, effective_url = reply.stdout.rpartition(b'\n')
-    if urlsplit(effective_url.decode('ascii')).netloc != BGR_HOST or not workbook.startswith(b'PK\x03\x04'):
-        raise ValueError('BGR did not return a workbook from the official host')
+    workbook = download_workbook(download)
     year, tables = read_workbook(workbook, doi, economy_codes)
     previous = read_topic(BGR_TOPIC_FILE)
     if previous.get('databaseUpdatedAt', '') > accession:

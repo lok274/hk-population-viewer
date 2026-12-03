@@ -44,7 +44,7 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - 土地、森林與淡水系列保留原始面積、比例或水量。可更新內部淡水是本地降水形成的長期平均資源量。跨境流入及實際年度降雨另有口徑。捕撈及水產養殖各用官方產量。[FAO AQUASTAT 水資源定義](https://www.fao.org/aquastat/en/overview/methodology/water-resources/index.html)
 - 資源收益列整體、石油、天然氣、煤、礦產與森林租值，單位為 GDP 比例。資源耗減採國民總收入比例，保留自己的分母。[世銀資源租值](https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS)
 - 執行 `python scripts/world_resource_fuels.py --write`，核對 EIA 國際能源資料的原油、乾天然氣及煤的產量，以及煤的已探明儲量。產量是統計期間的流量，儲量按該系列的參考期顯示。原始單位、估計狀態和缺值隨資料列保存。[EIA 國際能源數據](https://www.eia.gov/international/data/)
-- 安裝 `openpyxl==3.1.5` 後，執行 `python scripts/world_resource_fuel_reserves.py --write`。德國 BGR《Energiedaten 2025》A-8 及 A-15 表分別列截至 2024 年末石油與天然氣儲量，保留常規及非常規資源的統計範圍。每版只提供該參考年的儲量，歷年舊版數字按原有參考年保存。[BGR 官方工作簿](https://doi.org/10.25928/es-2025-tab)
+- 安裝 `openpyxl==3.1.5` 後，執行 `python scripts/world_resource_fuel_reserves.py --write`。德國 BGR《Energiedaten 2025》A-8 及 A-15 表分別列截至 2024 年末石油與天然氣儲量，保留常規及非常規資源的統計範圍。每版只提供該參考年的儲量，歷年舊版數字按原有參考年保存。工作簿連線中斷時，更新器會重試 BGR 的官方下載網址。[BGR 官方工作簿](https://doi.org/10.25928/es-2025-tab)
 - 執行 `python scripts/world_resource_minerals.py --write`，核對 USGS 最新公開版礦產年報數據。逐項保留礦山產量、儲量參考年、原始單位及註記。保密、未報和下限按原狀態顯示。儲量是來源估計在當時技術和市場條件下可經濟開採的部分。[USGS 礦產報告](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries/)
 - WDI、EIA、BGR 及 USGS 分開驗證及更新。世界和地區匯總只採用來源直接公布的數值。來源異常時保留受影響的快照。工作流在有候選資料時建立待審 PR。
 
