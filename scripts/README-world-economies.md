@@ -1,6 +1,6 @@
 # 全球經濟體資料與更新
 
-全球頁使用世界銀行 World Development Indicators（WDI）公開 Indicators API。指標清單沿用 update_southeast_asia.py 的 104 項 WDI 系列及原有中文說明；上游機構和原文定義沿用該頁已核對的 WDI 快照，該檔案更新時全球工作流亦會觸發。東南亞專用的 WITS、ADB、Global Findex 和其他非 WDI 系列不納入全球共同指標。部分 WDI 系列引用各國、聯合國、ILO、WHO 或國際估算，並非每項都由各國統計機構直接發布。
+全球頁有 113 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有九項全球專用 WDI 系列。全球工作流直接核對九項專用系列的上游機構和原文定義。逐經濟體頁另有九項聯合國 SDG 指標和三項世界銀行 WGI 指標。
 
 ## 經濟體與洲別
 
@@ -16,11 +16,20 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 ## 更新與審核
 
-手動執行 python scripts/update_world_economies.py --write 讀取及驗證 WDI，並寫入本地候選快照。執行 python scripts/generate_world_economy_pages.py --write 會按目錄及共用模板建立缺少的靜態經濟體頁面。每日 GitHub Actions 依次執行兩項更新；只有快照或頁面改變時才建立待審 PR。已存在同類 PR 時保留新的候選 artifact，不重複開 PR。
+執行 `python scripts/update_world_economies.py --write`，讀取 WDI 並寫入已驗證的候選快照。執行 `python scripts/generate_world_economy_pages.py --write`，按目錄及共用模板重建靜態經濟體頁面。每日 GitHub Actions 會更新三個來源再重建頁面。只有快照或頁面改變時才建立待審 PR。已存在同類 PR 時，工作流會保存新的候選檔案。
 
 更新器核對 217 個經濟體、M49 洲別對照、官方區域及收入組別、WDI 指標身份、API 分頁、單一資料庫版本、年份、單位、數值、狀態和腳註。若舊快照中非空的觀測在新回應中消失，受影響系列沿用舊值並令工作流失敗；其他已核實變更仍可產生候選 PR。任何沒有舊快照的設定系列若無法取得有效來源，拒絕寫入不完整初始快照。
 
-合併 PR 前應查看差異並對照各指標的 WDI 原始頁和上游定義；只有合併後才由既有 GitHub Pages 工作流程發布。網站不直接從瀏覽器呼叫 WDI API。
+合併 PR 前，對照各指標的發布版本、原始值和上游定義。GitHub Pages 在合併後發布。瀏覽器只讀取本地快照。
+
+## 發展指標
+
+- 全球同年比較新增實質人均 GDP、實質人均住戶及相關非牟利機構消費、就業人口比率及用水壓力。兩項實質金額採 2021 年不變購買力平價。收入分位只在逐經濟體頁顯示，保留調查的收入或消費口徑及原有註腳。
+- 執行 `python scripts/world_development_sdg.py --write`。八項系列來自同一版聯合國 SDG 資料。初中完成率來自 UNESCO 統計研究所的 SDG 4.1.2 發布。保留符合經濟體範圍及指定人口組別的官方合計，逐年列出上游來源和註腳。未就業亦未接受教育或培訓的青年比率採 15 至 24 歲。非正式就業及青年指標採 ICLS 19。醫療覆蓋和醫療費財務困難採 2025 年修訂定義。災害系列保留官方比率。
+- 安裝 `openpyxl==3.1.5` 後，執行 `python scripts/world_development_wgi.py --write`。更新器從世界銀行資料目錄找出最新的 WGI Excel。政府效能、法治與公民發聲及問責採同一版本的官方 0–100 分數和 90% 信賴區間。分數綜合調查及專家評估，小幅變動可能落在估計誤差內。
+- 各來源分開驗證並保存版本。新資料須通過系列、年份、地區、維度、單位和缺值檢查。工作流列出首末期、經濟體覆蓋、觀測新增及修訂。來源異常時保留受影響的快照，並在工作流報告。
+
+[聯合國 SDG API](https://unstats.un.org/SDGAPI/swagger/) · [世界銀行 WGI 資料目錄](https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators)
 
 ## 特色產業及企業介紹
 

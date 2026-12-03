@@ -89,7 +89,7 @@
 .aggregate-chart circle { fill: var(--us-primary); }
 .aggregate-chart text { fill: var(--world-muted); font: 12px sans-serif; }
 .aggregate-row-link { display: inline-block; min-height: 44px; padding-block: .6rem; }
-.world-topic-details { margin-block: .8rem; }
+.world-topic-details { margin-block: .8rem; scroll-margin-top: 90px; }
 .world-topic-details > summary { min-height: 44px; padding: .75rem; border: 1px solid var(--world-border); border-radius: .7rem; background: var(--world-panel); color: var(--world-copy); cursor: pointer; font-weight: 700; }
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
@@ -136,6 +136,7 @@
 .world-company-details > .world-wdi-source { font-size: .9rem; }
 
 @media (max-width: 700px) {
+  .world-topic-details,
   .world-company-card { scroll-margin-top: 135px; }
 }
 

@@ -15,6 +15,8 @@ on:
       - 'scripts/world-industry-studies/**'
       - 'scripts/world-industry-studies-template.html'
       - 'scripts/world_development_context.py'
+      - 'scripts/world_development_sdg.py'
+      - 'scripts/world_development_wgi.py'
       - 'scripts/world-development-events/**'
       - 'scripts/world-culture-profiles/**'
       - 'scripts/world-economy-continents.json'
@@ -50,13 +52,34 @@ jobs:
           python-version: '3.13'
       - name: Refresh official WDI data
         id: refresh
+        shell: bash
         run: |
-          set +e
-          python scripts/update_world_economies.py --write
-          result=$?
-          set -e
-          if [[ $result -ne 0 ]]; then
+          if ! python scripts/update_world_economies.py --write | tee "$RUNNER_TEMP/world-wdi.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh official SDG and WGI data
+        id: development
+        shell: bash
+        run: |
+          if ! python scripts/world_development_sdg.py --write | tee "$RUNNER_TEMP/world-sdg.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python -m pip install openpyxl==3.1.5 ||
+             ! python scripts/world_development_wgi.py --write | tee "$RUNNER_TEMP/world-wgi.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Summarize development data changes
+        shell: bash
+        run: |
+          review="$RUNNER_TEMP/world-development-review.md"
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi}.log; do
+            if [[ -f "$log" ]]; then
+              sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
+            fi
+          done
+          if [[ -s "$review" ]]; then
+            printf '## 發展指標核對\n\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$review" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Generate static economy pages
         id: pages
@@ -88,6 +111,7 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
           GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
@@ -103,25 +127,34 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html dist/world-industry-studies.html
-          git commit -m 'Refresh global World Bank economy data'
+          git commit -m 'Refresh global economy data'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
-          body='更新候選來自世界銀行 WDI。請核對來源版本、指標定義、首末期、缺值及狀態後再合併。'
+          body="$RUNNER_TEMP/world-economy-pr.md"
+          printf '%s\n' '更新候選來自世界銀行 WDI、聯合國 SDG 和世界銀行 WGI。請核對各系列的來源版本、定義、首末期、缺值及狀態。' > "$body"
+          if [[ "$SOURCE_FAILED" == 'true' ]]; then
+            printf '\n部分來源更新失敗。候選資料沿用受影響系列的現有快照，詳見工作流記錄。\n' >> "$body"
+          fi
+          review="$RUNNER_TEMP/world-development-review.md"
+          if [[ -s "$review" ]]; then
+            printf '\n## 發展指標核對\n\n' >> "$body"
+            cat "$review" >> "$body"
+          fi
           if [[ -n "$PROFILES_MISSING" ]]; then
-            body=$(printf '%s\n\n尚待核對特色產業介紹的經濟體：%s。' "$body" "$PROFILES_MISSING")
+            printf '\n尚待核對特色產業介紹的經濟體：%s。\n' "$PROFILES_MISSING" >> "$body"
           fi
           if [[ -n "$GEOGRAPHY_MISSING" ]]; then
-            body=$(printf '%s\n\n尚待核對地理解說的經濟體：%s。' "$body" "$GEOGRAPHY_MISSING")
+            printf '\n尚待核對地理解說的經濟體：%s。\n' "$GEOGRAPHY_MISSING" >> "$body"
           fi
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title '核對全球經濟體數據更新' \
-            --body "$body"
+            --body-file "$body"
           then
             echo '::error::無法建立待審 PR，候選保留於 artifact。'
             exit 1
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true'
+        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1

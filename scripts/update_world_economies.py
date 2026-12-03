@@ -31,7 +31,17 @@ GEOGRAPHY_SPECS = [
     ('population-density', 'geography', '人口密度', 'EN.POP.DNST', '每平方公里土地人口', '以年中人口除以土地面積。數字是整個經濟體的平均密度。'),
     ('agricultural-land', 'geography', '農業用地比例', 'AG.LND.AGRI.ZS', '佔土地面積 %', '包括耕地、永久作物用地及永久牧地。'),
 ]
-SPECS = [*SOUTHEAST_ASIA_SPECS, *GEOGRAPHY_SPECS]
+DEVELOPMENT_WDI_SPECS = [
+    ('gdp-per-capita-ppp-real', 'economy', '實質人均 GDP（購買力平價）', 'NY.GDP.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按固定價格及購買力平價計算每人平均經濟產出。居民所得由收入指標另行衡量。'),
+    ('household-consumption-per-capita-ppp-real', 'living', '實質人均住戶及相關非牟利機構消費（購買力平價）', 'NE.CON.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按人口平均計算住戶及服務住戶的非牟利機構最終消費，並扣除物價變動。'),
+    ('income-share-bottom-20', 'living', '最低五分之一人口的收入或消費份額', 'SI.DST.FRST.20', '%', '按住戶調查的收入或消費排序，顯示最低 20% 人口在調查總額所佔份額。口徑以來源註記為準。'),
+    ('income-share-top-20', 'living', '最高五分之一人口的收入或消費份額', 'SI.DST.05TH.20', '%', '按住戶調查的收入或消費排序，顯示最高 20% 人口在調查總額所佔份額。口徑以來源註記為準。'),
+    ('employment-to-population', 'labour', '15 歲或以上人口就業比率（ILO 模型估計）', 'SL.EMP.TOTL.SP.ZS', '%', '15 歲或以上就業人士佔同齡人口比例，分母包括未參與勞動市場的人士。'),
+    ('water-stress', 'environment', '淡水使用壓力', 'ER.H2O.FWST.ZS', '%', '淡水取用量佔可用可再生淡水資源比例。可用量扣除環境所需水量，比例可以超過 100%。'),
+]
+SPECS = [*SOUTHEAST_ASIA_SPECS, *GEOGRAPHY_SPECS, *DEVELOPMENT_WDI_SPECS]
+ECONOMY_ONLY_WDI_INDICATORS = {'income-share-bottom-20', 'income-share-top-20'}
+CONSTANT_2021_PPP_INDICATORS = {'NY.GDP.PCAP.PP.KD', 'NE.CON.PCAP.PP.KD'}
 
 
 def request_json(path, params):
@@ -181,10 +191,12 @@ def read_wdi_metadata():
     series = snapshot.get('series')
     if not isinstance(series, dict):
         raise ValueError('Southeast Asia WDI metadata snapshot is unavailable')
-    for key, _, _, indicator, _, _ in GEOGRAPHY_SPECS:
+    for key, _, _, indicator, _, _ in [*GEOGRAPHY_SPECS, *DEVELOPMENT_WDI_SPECS]:
         _, rows = api_records('indicator/' + indicator, {'source': 2})
         if len(rows) != 1 or rows[0].get('id') != indicator or str((rows[0].get('source') or {}).get('id')) != '2':
             raise ValueError(f'{indicator}: unexpected WDI indicator metadata')
+        if indicator in CONSTANT_2021_PPP_INDICATORS and 'constant 2021 international $' not in str(rows[0].get('name', '')):
+            raise ValueError(f'{indicator}: WDI purchasing-power parity base year changed; review the unit before updating')
         series[key] = {
             'indicator': indicator,
             'source': f'https://data.worldbank.org/indicator/{indicator}',
@@ -262,13 +274,37 @@ def backfill_series(series, start, end, target_codes, expected_version):
 
 
 def has_regression(previous, incoming):
+    first_retained = min(row[0] for rows in incoming['data'].values() for row in rows)
     for code, old_rows in previous.get('data', {}).items():
         new_by_period = {row[0]: row for row in incoming.get('data', {}).get(code, [])}
         for period, value, *_ in old_rows:
             row = new_by_period.get(period)
-            if value is not None and row and row[1] is None:
+            if value is not None and period >= first_retained and (row is None or row[1] is None):
                 return code, period
     return None
+
+
+def report_development_changes(old_topics, topics, economies):
+    def values(snapshot, topic, key):
+        series = snapshot.get(topic, {}).get('series', {}).get(key, {})
+        return {
+            (code, year): (value, status, note)
+            for code, rows in series.get('data', {}).items() if code in economies
+            for year, value, status, note in rows if value is not None
+        }
+
+    def coverage(points):
+        if not points:
+            return '有值經濟體 0，年份 —'
+        codes, years = zip(*points)
+        return f'有值經濟體 {len(set(codes))}，年份 {min(years)}–{max(years)}'
+
+    for key, topic, label, indicator, _, _ in DEVELOPMENT_WDI_SPECS:
+        old = values(old_topics, topic, key)
+        new = values(topics, topic, key)
+        added = len(new.keys() - old.keys())
+        revised = sum(old[point] != new[point] for point in old.keys() & new.keys())
+        print(f'review: - WDI {label}（{indicator}）：{coverage(old)} → {coverage(new)}。新增 {added} 筆，修訂 {revised} 筆。')
 
 
 def main():
@@ -278,9 +314,8 @@ def main():
     today = date.today()
     continent_map = read_continent_map()
     old_catalog = read_js(CATALOG_PATH, CATALOG_PREFIX)
-    old_topics = {}
-    for path in DATA_DIR.glob('*.js') if DATA_DIR.exists() else []:
-        old_topics[path.stem] = read_js(path, DATA_PREFIX)
+    topic_names = sorted({spec[1] for spec in SPECS})
+    old_topics = {topic: read_js(DATA_DIR / f'{topic}.js', DATA_PREFIX) for topic in topic_names}
     catalogue = fetch_catalog(continent_map)
     new_catalog = {
         'source': 'https://api.worldbank.org/v2/country',
@@ -292,6 +327,7 @@ def main():
             'id': spec[0], 'topic': spec[1], 'label': spec[2],
             'indicator': spec[3], 'unit': spec[4], 'description': spec[5],
             'source': f'https://data.worldbank.org/indicator/{spec[3]}',
+            **({'comparable': False} if spec[0] in ECONOMY_ONLY_WDI_INDICATORS else {}),
         } for spec in SPECS],
     }
     if {row['code'] for row in catalogue['economies']} != set(continent_map['continents']):
@@ -355,7 +391,7 @@ def main():
         raise ValueError(f'WDI database version changed during refresh: {sorted(versions)}')
     query_start = current_year - HISTORY_YEARS
     database_version = next(iter(versions))
-    for key, series in fetched.items():
+    for key, series in list(fetched.items()):
         first_period = min(int(row[0]) for rows in series['data'].values() for row in rows)
         if first_period < query_start:
             try:
@@ -368,8 +404,7 @@ def main():
     for batch, message in batch_errors:
         errors.append(f'{batch[0][0]}–{batch[-1][0]}: {message}')
     topics = {}
-    for topic in sorted({spec[1] for spec in SPECS}):
-        path = DATA_DIR / f'{topic}.js'
+    for topic in topic_names:
         previous_snapshot = old_topics.get(topic, {})
         previous = previous_snapshot.get('series', {})
         series = {}
@@ -385,6 +420,10 @@ def main():
             old = previous.get(key)
             if old and old.get('indicator') != incoming.get('indicator'):
                 errors.append(f'{key}: WDI indicator identity changed')
+                series[key] = old
+                continue
+            if old and old.get('databaseUpdatedAt', '') > incoming['databaseUpdatedAt']:
+                errors.append(f'{key}: WDI database version moved backwards')
                 series[key] = old
                 continue
             regression = has_regression(old, incoming) if old else None
@@ -406,6 +445,8 @@ def main():
             'databaseUpdatedAt': next(iter(versions)),
             'series': series,
         }
+
+    report_development_changes(old_topics, topics, {row['code'] for row in catalogue['economies']})
 
     catalog_same = {k: old_catalog.get(k) for k in new_catalog} == new_catalog
     data_changed = any(old_topics.get(topic) != snapshot for topic, snapshot in topics.items())
@@ -430,6 +471,7 @@ def main():
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     try:
         sys.exit(main())
     except Exception as error:

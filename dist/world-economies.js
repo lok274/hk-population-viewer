@@ -1,8 +1,8 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261202-geography';
+import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261203-development';
 import {
   aggregateName, continentName, createLineChart, createObservationTable,
   economyName, formatNumber, incomeName, loadWorldTopic, statusLabel
-} from './world-economy-ui.js?v=20261202-geography';
+} from './world-economy-ui.js?v=20261203-development';
 
 const countries = worldEconomyCatalog.economies;
 const aggregates = worldEconomyCatalog.aggregates;
@@ -49,7 +49,7 @@ function fillIndicatorSelect(select) {
   for (const [topic, label] of topics) {
     const group = document.createElement('optgroup');
     group.label = label;
-    for (const item of indicators.filter(indicator => indicator.topic === topic)) {
+    for (const item of indicators.filter(indicator => indicator.topic === topic && indicator.comparable !== false)) {
       group.append(new Option(item.label + '（' + item.unit + '）', item.id));
     }
     if (group.children.length) select.append(group);

@@ -1,5 +1,5 @@
-import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261202-geography';
-import {continentName, createSeriesCard, economyName, loadWorldTopic} from './world-economy-ui.js?v=20261202-geography';
+import {worldEconomyCatalog} from './world-economies-catalog.js?v=20261203-development';
+import {continentName, createSeriesCard, economyName, loadWorldTopic} from './world-economy-ui.js?v=20261203-development';
 
 const code = document.body.dataset.economyCode;
 const economy = worldEconomyCatalog.economies.find(item => item.code === code);
@@ -7,13 +7,9 @@ const errorNotice = document.querySelector('#data-error');
 const topicList = [
   ['population', '人口'], ['economy', '經濟'], ['prices', '物價'], ['labour', '就業'],
   ['living', '民生'], ['education', '教育'], ['health', '健康'], ['fiscal', '公共財政'],
-  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源']
+  ['industry', '行業'], ['technology', '科技'], ['environment', '環境'], ['energy', '能源'], ['governance', '治理']
 ];
-const indicatorsByTopic = new Map();
-for (const item of worldEconomyCatalog.indicators) {
-  if (!indicatorsByTopic.has(item.topic)) indicatorsByTopic.set(item.topic, []);
-  indicatorsByTopic.get(item.topic).push(item);
-}
+const sdgTopics = new Set(['labour', 'living', 'education', 'health', 'environment']);
 
 function localDetail(code) {
   const direct = {
@@ -43,38 +39,66 @@ function localDetail(code) {
   return eu[code] ? ['./eu-country-' + eu[code] + '.html', '歐盟成員國專頁'] : null;
 }
 
-function renderTopic(topic, label, section, details) {
+async function renderTopic(topic, label, section, details) {
   if (details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
   details.dataset.loading = 'true';
   section.textContent = '正在載入 ' + label + ' 指標…';
-  loadWorldTopic(topic).then(async snapshot => {
-    const items = Object.values(snapshot.series).filter(item => item.topic === topic);
-    if (!items.length) throw new Error('WDI topic has no series: ' + topic);
-    if (topic === 'geography') {
-      const population = loadWorldTopic('population').then(data => data.series['pop-urban']);
-      const environment = loadWorldTopic('environment').then(data => data.series.forest);
-      items.push(...await Promise.all([population, environment]));
-    }
-    const grid = document.createElement('div');
-    grid.className = 'state-grid';
-    for (const item of items) {
-      try {
-        grid.append(createSeriesCard(item, code));
-      } catch (error) {
-        errorNotice.hidden = false;
-        console.error(error);
+  const bundles = topic === 'governance' ? [['development-wgi-governance', 'WGI']] : [[topic, 'WDI']];
+  if (sdgTopics.has(topic)) bundles.push(['development-sdg-' + topic, '聯合國 SDG']);
+  const snapshots = await Promise.allSettled(bundles.map(([bundle]) => loadWorldTopic(bundle)));
+  const grid = document.createElement('div');
+  grid.className = 'state-grid';
+  const messages = [];
+
+  for (const [index, snapshot] of snapshots.entries()) {
+    const provider = bundles[index][1];
+    try {
+      if (snapshot.status === 'rejected') throw snapshot.reason;
+      const items = Object.values(snapshot.value.series).filter(item => item.topic === topic);
+      if (!items.length) throw new Error('Topic has no series: ' + topic);
+      if (topic === 'geography') {
+        const population = loadWorldTopic('population').then(data => data.series['pop-urban']);
+        const environment = loadWorldTopic('environment').then(data => data.series.forest);
+        items.push(...await Promise.all([population, environment]));
       }
+      for (const item of items) {
+        try {
+          grid.append(createSeriesCard(item, code, provider));
+        } catch (error) {
+          const notice = document.createElement('p');
+          notice.className = 'us-notice';
+          notice.textContent = item.label + '暫時未能載入。';
+          messages.push(notice);
+          errorNotice.hidden = false;
+          console.error(error);
+        }
+      }
+      if (provider === 'WDI') {
+        document.querySelector('#snapshot-date').textContent = 'WDI 資料庫版本：' + snapshot.value.databaseUpdatedAt + ' · 本經濟體位於' + continentName(economy.continent);
+      }
+    } catch (error) {
+      const notice = document.createElement('p');
+      notice.className = 'us-notice';
+      notice.textContent = provider + ' 部分指標暫時未能載入。';
+      messages.push(notice);
+      errorNotice.hidden = false;
+      console.error(error);
     }
-    section.replaceChildren(grid);
-    details.dataset.loaded = 'true';
-    details.dataset.loading = 'false';
-    document.querySelector('#snapshot-date').textContent = 'WDI 資料庫版本：' + snapshot.databaseUpdatedAt + ' · 本經濟體位於' + continentName(economy.continent);
-  }).catch(error => {
-    section.textContent = '此主題暫時未能載入，請稍後重試。';
-    details.dataset.loading = 'false';
-    errorNotice.hidden = false;
-    console.error(error);
-  });
+  }
+  section.replaceChildren(...messages, grid);
+  if (topic === 'governance') {
+    const intro = document.createElement('p');
+    intro.textContent = '分數綜合調查和專家評估。信賴區間反映估計的不確定性，分數的小幅變動未必足以判斷治理表現有變。';
+    if (document.getElementById('major-events')) {
+      const link = document.createElement('a');
+      link.href = '#major-events';
+      link.textContent = '查看近期重大事件與政策影響';
+      intro.append(' ', link);
+    }
+    section.prepend(intro);
+  }
+  details.dataset.loaded = String(messages.length === 0);
+  details.dataset.loading = 'false';
 }
 
 if (!economy) {
@@ -106,13 +130,11 @@ if (!economy) {
     if (geography.open) renderTopic('geography', '地理', panel, geography);
   }
   for (const [topic, label] of topicList) {
-    const items = indicatorsByTopic.get(topic) || [];
-    if (!items.length) continue;
     const details = document.createElement('details');
     details.className = 'world-topic-details';
     details.id = topic;
     const summary = document.createElement('summary');
-    summary.textContent = label + ' · ' + items.length + ' 項指標';
+    summary.textContent = label;
     const panel = document.createElement('div');
     panel.className = 'world-topic-panel';
     panel.textContent = '展開以載入本主題的十年趨勢、數據表及官方來源。';
@@ -124,6 +146,15 @@ if (!economy) {
     const link = document.createElement('a');
     link.href = '#' + topic;
     link.textContent = label;
+    link.addEventListener('click', () => { details.open = true; });
     nav.append(link);
   }
+  function openTopicFromHash() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.world-topic-details')) target.open = true;
+    return target;
+  }
+  const initialTopic = openTopicFromHash();
+  if (initialTopic?.matches('details.world-topic-details')) initialTopic.scrollIntoView();
+  window.addEventListener('hashchange', openTopicFromHash);
 }
