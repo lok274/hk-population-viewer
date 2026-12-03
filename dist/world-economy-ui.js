@@ -95,6 +95,8 @@ const sourceHosts = {
   '聯合國 SDG': ['unstats.un.org', 'www.who.int', 'databrowser.uis.unesco.org'],
   BIS: ['www.bis.org', 'data.bis.org', 'stats.bis.org'],
   BLS: ['www.bls.gov'],
+  ONS: ['www.ons.gov.uk', 'download.ons.gov.uk'],
+  ABS: ['www.abs.gov.au'],
   Eurostat: ['ec.europa.eu'],
   'U.S. Census Bureau': ['www.census.gov', 'www2.census.gov'],
   CWON: ['api.worldbank.org', 'datacatalog.worldbank.org', 'datacatalogfiles.worldbank.org', 'www.worldbank.org'],
@@ -112,6 +114,8 @@ export function sourceLinkText(provider) {
     UNSD: 'UNdata 聯合國能源統計',
     BIS: '國際結算銀行 BIS 指標資料',
     BLS: '美國勞工統計局 BLS 營業場所存活統計',
+    ONS: '英國國家統計局 ONS 企業人口統計',
+    ABS: '澳洲統計局 ABS 企業人口統計',
     Eurostat: '歐盟統計局 Eurostat 指標資料',
     'U.S. Census Bureau': '美國人口普查局企業動態統計',
     CWON: '世界銀行 CWON 財富帳戶',
@@ -168,7 +172,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
     interval.textContent = '90% 信賴區間：' + formatConfidenceInterval(bounds[latest[0]], formatValue) + ' ' + series.unit;
     article.append(interval);
   }
-  const chart = rows.length > 1 ? createLineChart(series, rows) : null;
+  const chart = rows.filter(row => row[1] !== null).length > 1 ? createLineChart(series, rows) : null;
   if (chart) article.append(chart);
   const disclosure = document.createElement('details');
   const summary = document.createElement('summary');
