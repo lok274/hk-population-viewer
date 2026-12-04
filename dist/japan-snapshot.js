@@ -1,5 +1,5 @@
 export const japanSnapshot = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-04",
   "topics": [
     {
       "id": "population",
@@ -5386,9 +5386,9 @@ export const japanSnapshot = {
         {
           "id": "overnight-rate",
           "label": "無抵押隔夜拆息",
-          "value": 1.227,
+          "value": 1.228,
           "unit": "%（年率）",
-          "period": "2026-10",
+          "period": "2026-11",
           "status": "官方未標速報（可能修訂）",
           "sourceUrl": "https://www.boj.or.jp/en/statistics/market/short/mutan/index.htm",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0702020300000010010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
@@ -5397,12 +5397,6 @@ export const japanSnapshot = {
           "statCode": "20070201",
           "statName": "Call Rates <Bank of Japan>",
           "observations": [
-            {
-              "period": "2021-11",
-              "value": -0.04,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-12",
               "value": -0.026,
@@ -5754,6 +5748,12 @@ export const japanSnapshot = {
             {
               "period": "2026-10",
               "value": 1.227,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-11",
+              "value": 1.228,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             }
