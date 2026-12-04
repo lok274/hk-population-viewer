@@ -41,37 +41,37 @@
         "form": "10-K",
         "filed": "2026-02-13",
         "url": "https://ir.prologis.com/financials/sec-filings/content/0001193125-26-051453/pld-20251231.htm",
-        "sha256": "d47623daedf1246596c61a08cc8ee59a50051635198909b706646da1ef786073"
+        "sha256": "9bcc79ea5380e960ab3214a2130a288e4cf98c19f9e01f43bb632f2a9730ea2d"
       },
       {
         "form": "10-K",
         "filed": "2025-02-14",
         "url": "https://ir.prologis.com/financials/sec-filings/content/0000950170-25-021272/pld-20241231.htm",
-        "sha256": "808c6bd1d8376978dbd73a4debaa5ca0cd26687e52498bfbcae8146880085511"
+        "sha256": "944ef52a4e1b49ca7513d426c47cb323d7440c2953b46d58f1c4e7a0613935a1"
       },
       {
         "form": "10-K",
         "filed": "2024-02-13",
         "url": "https://ir.prologis.com/financials/sec-filings/content/0000950170-24-014539/pld-20231231.htm",
-        "sha256": "5847912a0add532d6be86404538c24b49e22f9fef107d04ff548fe1c16907b1f"
+        "sha256": "9185e37643955fff6c90ba5dc73646c3351d9436c7ce83c33e4aa305c08d31cb"
       },
       {
         "form": "10-K",
         "filed": "2023-02-14",
         "url": "https://ir.prologis.com/financials/sec-filings/content/0001564590-23-001902/pld-10k_20221231.htm",
-        "sha256": "dcb7d3881649b4d5012c67e5575939f60bab3ed890d7e561fb4afe8d4a0876bc"
+        "sha256": "dac6da8d8ac413f5498e51a2565971311fca27bc72ad74d64958f8aa5004a484"
       },
       {
         "form": "10-K",
         "filed": "2022-02-09",
         "url": "https://ir.prologis.com/financials/sec-filings/content/0001564590-22-004436/pld-10k_20211231.htm",
-        "sha256": "8bb87f16e04209ef2fa03853a56ebf072512d22270b1debb9b6de0c40d68e9ea"
+        "sha256": "62e4beccd1236687ca434e9f4a35df13f56230e2eb9c23bc892dd1dce1ae0e29"
       },
       {
         "form": "10-K",
         "filed": "2021-02-11",
         "url": "https://ir.prologis.com/financials/sec-filings/content/0001564590-21-005312/pld-10k_20201231.htm",
-        "sha256": "7d41c899e875c389aa34d8ef102083e8b50a67e25671234adb14614f8a36ec33"
+        "sha256": "a8ba691f90651263ea4d075627e5148d8548827219c20cbde42af737236b3a53"
       }
     ]
   },
