@@ -134,5 +134,5 @@
 }
 @media (max-width: 340px) {
   .map-controls { width:56px; max-width:100%; flex-direction:column; align-items:stretch; margin-inline:auto; }
-  .map-pan-buttons { grid-template-columns:44px; }
+  .map-pan-buttons { position:static; width:100%; grid-template-columns:minmax(0,1fr); margin-top:4px; padding:0; border:0; box-shadow:none; }
 }
