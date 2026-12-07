@@ -419,6 +419,10 @@ def refresh_us_population(html):
 
 
 def refresh_us_households(html):
+    existing = re.search(r'<article class="society-card" data-observed-period="(\d{4})"><h3>平均住戶人數</h3>', html)
+    if not existing:
+        raise ValueError('Existing ACS household period not found')
+    previous_year = int(existing.group(1))
     for acs_year in range(datetime.now(timezone.utc).year - 1, 2023, -1):
         acs = f'https://www2.census.gov/programs-surveys/acs/summary_file/{acs_year}/table-based-SF/data/5YRData/acsdt5y{acs_year}-b25010.dat'
         try:
@@ -426,16 +430,21 @@ def refresh_us_households(html):
             with urlopen(request, timeout=45) as response:
                 if urlsplit(response.url).hostname != 'www2.census.gov' or urlsplit(response.url).scheme != 'https':
                     raise ValueError('Unexpected ACS redirect')
+                content_type = response.headers.get_content_type()
                 lines = response.read(4096).decode('utf-8-sig').splitlines()
+            rows = list(csv.DictReader(lines[:2], delimiter='|'))
+            if len(rows) != 1 or rows[0].get('GEO_ID') != '0100000US' or 'B25010_E001' not in rows[0]:
+                if acs_year > previous_year and content_type == 'text/html':
+                    print(f'ACS {acs_year} file returned HTML; checking an earlier release', file=sys.stderr)
+                    continue
+                raise ValueError('ACS national household row not found')
             break
         except HTTPError as error:
-            if error.code not in (401, 403, 404):
-                raise
+            if error.code == 404 and acs_year > previous_year:
+                continue
+            raise
     else:
         raise ValueError('No accessible ACS household data')
-    rows = list(csv.DictReader(lines[:2], delimiter='|'))
-    if len(rows) != 1 or rows[0].get('GEO_ID') != '0100000US':
-        raise ValueError('ACS national household row not found')
     average = float(rows[0]['B25010_E001'])
     if not math.isfinite(average) or not 1 <= average <= 10:
         raise ValueError('Invalid ACS household estimate')
