@@ -1,6 +1,6 @@
 import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-development-depth';
 import {loadIndicator} from './snapshots.js?v=20261203-development-depth';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261203-development-depth';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261207-ui2';
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);
 const comparisonWhole = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
@@ -156,7 +156,7 @@ export function mountWorldIndicators(root) {
       const chart = createLineChart(item, rows, name + ' ' + item.label);
       aggregateChart.replaceChildren();
       if (chart) aggregateChart.append(chart);
-      const table = createObservationTableElement(item, rows, name + ' · ' + item.label);
+      const table = createObservationTableElement(item, rows, name + ' · ' + item.label, {formatValue: formatComparisonNumber, unitInHeader: true});
       const source = document.createElement('p');
       const link = document.createElement('a');
       link.href = item.source;

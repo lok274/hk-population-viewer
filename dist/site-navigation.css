@@ -41,10 +41,7 @@
   margin-left: auto;
 }
 .global-regions [data-region-links] { display: flex; gap: 3px; }
-.global-regions .level-badge {
-  flex: none; padding: 4px 7px; border-radius: 7px; background: #064e3b;
-  color: #d1fae5; font-size: 11px; font-weight: 800;
-}
+.region-switch { display: none; }
 .level-breadcrumb {
   max-width: 1232px; margin: 12px auto 0; padding: 0 12px;
   color: #526b60; font-size: 13px; line-height: 1.6;
@@ -96,6 +93,9 @@
   white-space: nowrap;
 }
 .search-label { margin-left: 4px; }
+.search-trigger { position: relative; min-height: 44px; padding-left: 36px; background: #e7f5ed; border-color: #b8d9c8; color: #075f46; }
+.search-trigger::before { content: ''; position: absolute; left: 12px; top: 11px; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+.search-trigger::after { content: ''; position: absolute; left: 25px; top: 25px; width: 8px; border-top: 2px solid currentColor; transform: rotate(45deg); transform-origin: left center; }
 .hk-module-nav, .page-chapters {
   display: flex;
   align-items: center;
@@ -136,7 +136,8 @@
 .world-region:hover .world-land, .world-region:focus-visible .world-land, .world-region.is-selected .world-land { fill: var(--landing-map-active, #075f46); stroke: var(--landing-map-leader, #033b2c); stroke-width: 2; }
 .world-marker {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--marker-scale, 1));
+  transform-origin: center;
   display: block;
   width: 44px;
   height: 44px;
@@ -229,18 +230,25 @@
 .site-search li a { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 9px; color: #17382b; text-decoration: none; }
 .site-search li a:hover { background: #eaf7ef; }
 .site-search li span { color: #5b7267; font-size: 13px; }
-.global-header a:focus-visible, .global-header button:focus-visible, .hk-module-nav a:focus-visible, .page-chapters a:focus-visible, .site-search :focus-visible { outline: 3px solid #087e5e; outline-offset: 2px; }
-section[id], .hero[id], .home-dashboard .dashboard-section, .us-economy-page .us-topic { scroll-margin-top: 90px; }
+.global-header a:focus-visible, .global-header button:focus-visible, .global-header select:focus-visible, .hk-module-nav a:focus-visible, .page-chapters a:focus-visible, .site-search :focus-visible { outline: 3px solid #087e5e; outline-offset: 2px; }
+:root { --site-header-height: 66px; }
+html { scroll-padding-top: 0; }
+/* Fragment targets override older page-specific offsets after the sticky header changes height. */
+main[id], main [id] { scroll-margin-top: calc(var(--site-header-height) + 18px) !important; }
+.hk-module-nav.has-scroll-right, .page-chapters.has-scroll-right, .chart-scroll.has-scroll-right, .table-scroll.has-scroll-right, .society-table-wrap.has-scroll-right { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
 @media (max-width: 1280px) { .hk-module-nav, .level-breadcrumb { margin-left: 20px; margin-right: 20px; } }
 @media (max-width: 700px) {
+  :root { --site-header-height: 116px; }
   .global-header-inner { flex-wrap: wrap; gap: 8px; padding: 9px 16px; }
   .global-brand { margin-right: auto; }
   .global-brand small, .search-label { display: none; }
   .global-regions { order: 3; flex: 1 0 100%; margin: 0; }
+  .global-regions.has-region-switch { display: none; }
+  .region-switch { order: 3; display: flex; align-items: center; gap: 10px; flex: 1 0 100%; min-width: 0; color: #526b60; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .region-switch select { width: 100%; min-width: 0; min-height: 44px; padding: 7px 12px; border: 1px solid #b8d9c8; border-radius: 10px; background: #f1f8f4; color: #143e35; font: inherit; font-size: 16px; }
   .global-regions a, .hk-module-nav a, .page-chapters a { min-height: 40px; padding: 8px 11px; }
   .hk-module-nav { margin: 12px 16px 0; }
   .level-breadcrumb { margin: 10px 16px 0; padding: 0; }
   .home-dashboard main { padding-top: 16px; }
-  section[id], .hero[id], .home-dashboard .dashboard-section, .us-economy-page .us-topic { scroll-margin-top: 135px; }
 }
 @media print { .global-header, .hk-module-nav, .page-chapters, .site-search { display: none; } }

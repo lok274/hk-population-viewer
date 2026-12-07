@@ -1,7 +1,7 @@
 :root { color-scheme: light dark; }
 :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
-.theme-toggle { width: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #52675d; font: inherit; font-size: 22px; cursor: pointer; }
+.theme-toggle { width: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #52675d; font: inherit; font-size: 22px; cursor: pointer; }
 .theme-toggle[hidden] { display: none; }
 .theme-toggle:focus-visible { outline: 3px solid #087e5e; outline-offset: 2px; }
 
@@ -15,6 +15,8 @@
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a[aria-current], :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a[aria-current] { background: #325548; color: #e7fff1; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .search-trigger, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search button { background: #254438; border-color: #47695a; color: #ecfff2; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle { color: #c2dccd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-switch { color: #c8ded2; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-switch select { background: #254438; border-color: #47695a; color: #ecfff2; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav > span, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters > span { color: #93dfb8; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search { background: #1b3028; border-color: #47695a; color: #edf8f1; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search input { background: #10211a; color: #effff5; border-color: #7ca18b; }
@@ -56,6 +58,8 @@
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a[aria-current], :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a[aria-current] { background: #325548; color: #e7fff1; }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .search-trigger, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search button { background: #254438; border-color: #47695a; color: #ecfff2; }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle { color: #c2dccd; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-switch { color: #c8ded2; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-switch select { background: #254438; border-color: #47695a; color: #ecfff2; }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav > span, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters > span { color: #93dfb8; }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search { background: #1b3028; border-color: #47695a; color: #edf8f1; }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search input { background: #10211a; color: #effff5; border-color: #7ca18b; }

@@ -145,6 +145,7 @@ function paintMap() {
   mapX = Math.max(width * (1 - scale), Math.min(0, mapX));
   mapY = Math.max(height * (1 - scale), Math.min(0, mapY));
   content.style.transform = `translate(${mapX}px, ${mapY}px) scale(${scale})`;
+  content.style.setProperty('--marker-scale', String(1 / scale));
   mapScaleLabel.textContent = `${Math.round(scale * 100)}%`;
   mapControls.querySelector('[data-map-zoom="out"]').disabled = zoomIndex === 0;
   mapControls.querySelector('[data-map-zoom="in"]').disabled = zoomIndex === zoomLevels.length - 1;

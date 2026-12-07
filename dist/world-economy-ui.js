@@ -39,13 +39,13 @@ function formatConfidenceInterval(bounds, format = formatNumber) {
   return bounds ? format(bounds[0]) + ' 至 ' + format(bounds[1]) : '—';
 }
 
-export function createObservationTableElement(series, rows, label = series.label, {provider = 'WDI', bounds} = {}) {
+export function createObservationTableElement(series, rows, label = series.label, {provider = 'WDI', bounds, formatValue = formatNumber, unitInHeader = false} = {}) {
   const table = document.createElement('table');
   const caption = document.createElement('caption');
-  caption.textContent = label + '（' + series.unit + '）';
+  caption.textContent = label + (unitInHeader ? '' : '（' + series.unit + '）');
   const thead = document.createElement('thead');
   const header = document.createElement('tr');
-  const headers = [series.periodLabel || '年份', '數值'];
+  const headers = [series.periodLabel || '年份', unitInHeader ? '數值（' + series.unit + '）' : '數值'];
   if (bounds) headers.push('90% 信賴區間');
   headers.push('來源狀態', '來源註記');
   for (const title of headers) {
@@ -62,7 +62,7 @@ export function createObservationTableElement(series, rows, label = series.label
     year.scope = 'row';
     year.textContent = period;
     const amount = document.createElement('td');
-    amount.textContent = formatNumber(value);
+    amount.textContent = formatValue(value, series.unit);
     const state = document.createElement('td');
     state.textContent = statusLabel([period, value, status, note], provider);
     const footnote = document.createElement('td');

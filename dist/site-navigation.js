@@ -126,7 +126,7 @@ const regions = [
   },
   {
     id: 'jp', label: '日本', english: 'Japan', summary: '人口、經濟、行業及都道府縣資料', href: './japan.html',
-    map: {longitude: 138, latitude: 36, shape: 'JPN', labelOffset: {x: 16, y: -42}, narrowLabelOffset: {x: -45, y: -44}},
+    map: {longitude: 138, latitude: 36, shape: 'JPN', labelOffset: {x: 16, y: -42}, narrowLabelOffset: {x: -45, y: -30}},
     topics: [
       ['日本概覽', './japan.html', '日本 全國 人口 經濟 社會 Japan'],
       ['日本人口', './japan.html#population', '人口 年齡 性別'],
@@ -208,12 +208,17 @@ const modules = {
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
 const regionBar = document.querySelector('.global-regions');
-if (regionBar) {
-  const badge = document.createElement('span');
-  badge.className = 'level-badge';
-  badge.textContent = 'L1';
-  badge.setAttribute('aria-hidden', 'true');
-  regionBar.prepend(badge);
+const siteHeader = document.querySelector('.global-header');
+if (siteHeader) {
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--site-header-height', `${Math.ceil(siteHeader.getBoundingClientRect().height)}px`);
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+  else window.addEventListener('resize', updateHeaderHeight);
+  if (location.hash) window.addEventListener('load', () => requestAnimationFrame(() => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    document.getElementById(id)?.scrollIntoView({behavior: 'instant', block: 'start'});
+  }), {once: true});
 }
 if (pageModules) {
   const page = location.pathname.split('/').pop();
@@ -232,7 +237,7 @@ if (pageModules) {
   nav.className = 'hk-module-nav';
   nav.setAttribute('aria-label', `${currentRegion.label}主題`);
   const label = document.createElement('span');
-  label.textContent = 'L2 主題';
+  label.textContent = '主題';
   nav.append(label);
   for (const [name, href] of pageModules) {
     const link = document.createElement('a');
@@ -249,11 +254,11 @@ if (pageModules) {
 for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')) {
   if (chapterNav.classList.contains('page-chapters')) {
     const label = chapterNav.querySelector(':scope > span');
-    if (label) label.textContent = 'L3 指標';
+    if (label) label.textContent = '頁內章節';
   } else {
     const label = document.createElement('span');
     label.className = 'level-chapter-label';
-    label.textContent = 'L3 指標';
+    label.textContent = '頁內章節';
     chapterNav.prepend(label);
   }
   const updateCurrent = () => chapterNav.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -274,9 +279,27 @@ if (regionNav) {
     if (region.id === currentRegion) link.setAttribute('aria-current', 'location');
     regionNav.append(link);
   }
+  if (regionBar) {
+    const switchLabel = document.createElement('label');
+    switchLabel.className = 'region-switch';
+    switchLabel.textContent = '地區';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', '切換國家或地區');
+    for (const [id, label, href] of [['hub', '各地總覽', './index.html#world-economies'], ...regions.map(region => [region.id, region.label, region.href])]) {
+      const option = document.createElement('option');
+      option.value = href;
+      option.textContent = label;
+      option.selected = id === currentRegion;
+      select.append(option);
+    }
+    select.addEventListener('change', () => { location.href = select.value; });
+    switchLabel.append(select);
+    regionBar.after(switchLabel);
+    regionBar.classList.add('has-region-switch');
+  }
 }
 
-const worldMap = document.querySelector('[data-world-map]');
+const worldMap = document.querySelector('.landing-page [data-world-map]');
 if (worldMap) {
   fetch('./world-map.svg?v=20261127')
     .then(response => {
@@ -385,3 +408,25 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
   });
   openButton.hidden = false;
 }
+
+const scrollHintSelector = '.hk-module-nav, .page-chapters, .chart-scroll, .table-scroll, .society-table-wrap';
+const hinted = new WeakSet();
+const scrollResizeObserver = 'ResizeObserver' in window ? new ResizeObserver(entries => entries.forEach(({target}) => updateScrollHint(target))) : null;
+function updateScrollHint(element) {
+  element.classList.toggle('has-scroll-right', element.scrollWidth - element.clientWidth - element.scrollLeft > 4);
+}
+function registerScrollHints() {
+  document.querySelectorAll(scrollHintSelector).forEach(element => {
+    if (hinted.has(element)) return;
+    hinted.add(element);
+    element.addEventListener('scroll', () => updateScrollHint(element), {passive: true});
+    scrollResizeObserver?.observe(element);
+    updateScrollHint(element);
+  });
+}
+registerScrollHints();
+let scrollHintFrame = 0;
+new MutationObserver(() => {
+  if (scrollHintFrame) return;
+  scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
+}).observe(document.body, {childList: true, subtree: true});

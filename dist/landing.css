@@ -116,7 +116,7 @@
 .map-stage .world-map { aspect-ratio: 2 / 1; touch-action: pan-y pinch-zoom; }
 .world-map.is-zoomed { cursor: grab; }
 .world-map.is-zoomed:active { cursor: grabbing; }
-.map-controls { position:absolute; z-index:2; bottom:10px; left:10px; display:flex; align-items:center; gap:4px; max-width:calc(100% - 20px); padding:4px; border:1px solid var(--landing-line); border-radius:10px; background:var(--landing-surface); box-shadow:0 3px 14px #0f172a25; }
+.map-controls { position:absolute; z-index:2; bottom:10px; right:10px; display:flex; align-items:center; gap:4px; max-width:calc(100% - 20px); padding:4px; border:1px solid var(--landing-line); border-radius:10px; background:var(--landing-surface); box-shadow:0 3px 14px #0f172a25; }
 .map-controls[hidden], .map-pan-controls[hidden], .map-hint[hidden] { display: none; }
 .map-controls button, .map-pan-controls summary { display:grid; place-items:center; min-width:44px; min-height:44px; padding:5px 8px; border:1px solid var(--landing-line); border-radius:8px; background:var(--landing-soft); color:var(--landing-text); font:inherit; font-weight:700; cursor:pointer; }
 .map-controls button:disabled { opacity: .45; cursor: default; }
@@ -129,5 +129,6 @@
 .map-pan-controls:not([open]) .map-pan-buttons { display:none; }
 .map-hint { margin:8px 0 0; color:var(--landing-muted); font-size:12px; }
 @media (max-width: 560px) {
-  .map-controls { position:relative; bottom:auto; left:auto; width:max-content; margin:8px 0 0 auto; box-shadow:none; }
+  .map-controls { position:relative; bottom:auto; right:auto; width:max-content; margin:8px 0 0 auto; box-shadow:none; }
+  .map-pan-buttons { left:auto; right:0; }
 }

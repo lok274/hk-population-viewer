@@ -10,7 +10,7 @@
 .home-dashboard main{max-width:1280px;padding:38px 36px 0}
 .home-dashboard .hero{background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:0;gap:24px}
 .home-dashboard .hero::after{display:none}
-.home-dashboard .eyebrow{color:#047857;letter-spacing:.05em}
+.home-dashboard .eyebrow{color:var(--accent-text);letter-spacing:.05em}
 .home-dashboard h1{font-size:30px;letter-spacing:-.025em;line-height:1.4}
 .home-dashboard h1 span{color:#334155}
 .home-dashboard .hero-intro{font-size:14px;color:#475569}
@@ -19,13 +19,13 @@
 .home-dashboard .hero-number{font-size:34px;color:#0f172a;font-variant-numeric:tabular-nums}
 .home-dashboard .hero-status{background:#ecfdf5;color:#065f46}
 .home-dashboard .hero-stat .stat-change{color:#047857;font-size:12px}
-.home-dashboard .hero-foot{border-top:1px solid var(--line);color:#64748b;font-size:12px}
-.home-dashboard .hero-foot p:first-child{color:#047857}
+.home-dashboard .hero-foot{border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.home-dashboard .hero-foot p:first-child{color:var(--accent-text)}
 .home-dashboard .intro-strip{margin:22px 0 30px;border:1px solid var(--line);border-left:3px solid #b45309;border-radius:8px;background:var(--surface-soft);color:var(--ink);font-size:13px}
 .home-dashboard .intro-icon{background:#fffbeb;color:#92400e}
 .home-dashboard .dashboard-section{margin-bottom:24px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0f172a0d;scroll-margin-top:24px}
 .home-dashboard .section-heading{align-items:start;margin-bottom:22px}
-.home-dashboard .section-kicker{color:#047857;font-size:11px;font-weight:700}
+.home-dashboard .section-kicker{color:var(--accent-text);font-size:11px;font-weight:700}
 .home-dashboard h2{font-size:20px;letter-spacing:-.02em}
 .home-dashboard .section-lead,.home-dashboard .section-note{font-size:13px;color:#475569}
 .home-dashboard .chart-panel,.home-dashboard .resident-card,.home-dashboard .age-card{box-shadow:none;border-color:var(--line);border-radius:10px}
@@ -41,8 +41,10 @@
 .home-dashboard .economy-links a:hover,.home-dashboard .economy-links a:focus-visible{border-color:#047857;box-shadow:0 2px 8px #0478571a}
 .home-dashboard .economy-links strong{font-size:18px;color:#0f172a}
 .home-dashboard .economy-links span{font-size:13px}
-.home-dashboard .economy-links span:last-child{color:#047857;font-weight:700}
+.home-dashboard .economy-links span:last-child{color:var(--accent-text);font-weight:700}
 .home-dashboard .method-note{border-color:var(--line);background:var(--surface)}
+.home-dashboard .method-note p,.home-dashboard .page-end{color:var(--muted)}
+.home-dashboard .page-end a{color:var(--accent-text)}
 .home-dashboard .total-plot,
 .home-dashboard .total-card,
 .home-dashboard .ratio-row,
@@ -57,7 +59,8 @@
 .home-dashboard .resident-metric.mobile { background:var(--amber-surface); }
 .home-dashboard .trade-summary .economy-card { background:var(--surface); }
 .home-dashboard :is(.hero-number,.economy-links strong,.ratio-row strong,.donut-center strong,.sex-total strong,.total-card,.chart-panel,.resident-card,.economy-card) { color:var(--ink); }
-.home-dashboard :is(.hero-stat-label,.hero-unit,.section-lead,.section-note,.card-year small,.card-change,.card-foot,.chart-explainer,.sex-total,.ratio-row,.gauge-center span,.source-foot,.mini-data,.age-labels,.donut-center span,.economy-card h4,.economy-period,.indicator-basis,.economy-card-value small,.year-control,.panel-heading>span) { color:var(--muted); }
+.home-dashboard :is(.hero-stat-label,.hero-unit,.section-lead,.section-note,.card-year small,.card-change,.card-foot,.chart-explainer,.sex-total,.ratio-row,.gauge-center span,.source-foot,.mini-data,.age-labels,.donut-center span,.economy-card h4,.economy-period,.indicator-basis,.economy-card-value small,.year-control,.panel-heading>span:not(.status-pill)) { color:var(--muted); }
+.home-dashboard .year-control select { background:var(--surface-soft); border-color:var(--line); color:var(--ink); }
 .home-dashboard :is(.source-link,.data-details summary,.economy-card-value,.hero-stat .stat-change,.mini-data>div:last-child) { color:var(--accent-text); }
 .home-dashboard .sex-metric { color:var(--female-text); border-color:var(--line); }
 .home-dashboard .sex-metric.male { color:var(--male-text); border-color:var(--line); }
@@ -69,6 +72,13 @@
 .home-dashboard .chart-svg .gridline,.home-dashboard .chart-svg .baseline { stroke:var(--line); }
 .home-dashboard .data-table th { background:var(--surface-soft); color:var(--muted); }
 .home-dashboard .data-table th,.home-dashboard .data-table td,.home-dashboard .source-foot,.home-dashboard .data-details { border-color:var(--line); }
+@media (min-width:1024px) {
+  .home-dashboard .ratio-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .home-dashboard .ratio-row { display:block; padding:12px; }
+  .home-dashboard .ratio-row strong { display:block; margin-top:6px; font-size:20px; }
+  .home-dashboard .ratio-row:last-child { grid-column:1/-1; display:flex; align-items:center; }
+  .home-dashboard .ratio-row:last-child strong { margin-top:0; }
+}
 .home-dashboard .site-footer{border-color:#e2e8f0}
 @media(min-width:1024px){
   .home-dashboard .site-header{position:fixed;inset:0 auto 0 0;width:240px;overflow-y:auto}
@@ -98,4 +108,15 @@
   .home-dashboard .section-note{text-align:left}
   .home-dashboard .chart-panel{padding:15px}
   .home-dashboard .chapter-divider{flex-wrap:wrap}
+}
+@media(max-width:320px){
+  .home-dashboard main{padding-inline:8px}
+  .home-dashboard .dashboard-section{padding:12px}
+  .home-dashboard :is(.chart-panel,.resident-card,.age-card,.economy-card,.total-card){min-width:0;overflow-wrap:anywhere}
+  .home-dashboard .resident-cards,.home-dashboard .resident-metrics,.home-dashboard .ratio-list{grid-template-columns:minmax(0,1fr)}
+  .home-dashboard .resident-card,.home-dashboard .gauge-card{padding:10px}
+  .home-dashboard .donut{max-width:100%;height:auto;aspect-ratio:1}
+  .home-dashboard .sex-metric{display:block}
+  .home-dashboard .sex-metric .metric-label{flex-wrap:wrap}
+  .home-dashboard .chart-panel{overflow-x:auto}
 }
