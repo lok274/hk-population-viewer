@@ -7,21 +7,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="日本官方教育、研發及醫療細分資料。">
   <title>日本教育、研發及醫療｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./society.css">
   <link rel="stylesheet" href="./china.css?v=20261130-china">
   <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./japan-social-detail.js"></script>
 </head>
 <body class="us-economy-page society-page china-page" data-region="jp">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
@@ -33,11 +33,11 @@
     <noscript><p class="us-notice">圖表及詳細數據需要 JavaScript；可直接查閱<a href="https://dashboard.e-stat.go.jp/en/">日本統計 Dashboard</a>。</p></noscript>
     <nav class="us-topics" aria-label="本頁主題"><a href="#education">教育</a><a href="#technology">研發開支</a><a href="#health">醫療與護理</a><a href="#security">社會保障</a></nav>
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入，請查看官方來源。</p>
-    <section class="society-section" id="education"><p class="us-kicker">EDUCATION</p><h2>教育</h2><p>學校和在學人數採學校基本調查；教師系列透過社會及人口統計體系取得。2026 年 12 月 1 日核對時，Dashboard 教師系列截至 2024 年，文部科學省已有 <a href="https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;stat_infid=000040489896&amp;toukei=00400001">2026 年教師速報原表</a>。自動更新只追蹤 Dashboard，不保證與原調查同步。</p><div class="society-grid" data-topic="education"></div></section>
+    <section class="society-section" id="education"><p class="us-kicker">EDUCATION</p><h2>教育</h2><p>學校和在學人數採學校基本調查；教師系列透過社會及人口統計體系取得。2026 年 12 月 1 日核對時，Dashboard 教師系列截至 2024 年，文部科學省已有 <a href="https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;stat_infid=000040489896&amp;toukei=00400001">2026 年教師速報原表</a>。</p><div class="society-grid" data-topic="education"></div></section>
     <section class="society-section" id="technology"><p class="us-kicker">RESEARCH</p><h2>研發開支</h2><p>金額按財政年度，以當年日圓計算。統計分企業、大學及非營利與公營機構。</p><div class="society-grid" data-topic="technology"></div></section>
     <section class="society-section" id="health"><p class="us-kicker">HEALTH</p><h2>醫療與護理</h2><p>執業護士人數不等於醫療服務量或全職當量。</p><div class="society-grid" data-topic="health"></div></section>
-    <section class="society-section" id="security"><p class="us-kicker">SOCIAL SECURITY</p><h2>社會保障</h2><p>生活保護受助人數不等於全部貧窮人口，數字為每月平均。2026 年 12 月 1 日核對時，Dashboard 系列截至 2023 財政年度；厚生勞動省已公布 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/hihogosya/m2025/dl/r06houdou.pdf">2024 財政年度確定值</a>。自動更新只追蹤 Dashboard，不保證與原調查同步。</p><div class="society-grid" data-topic="security"></div></section>
-    <section class="society-section"><h2>來源及更新</h2><p>數據來自日本統計 Dashboard 所載的官方調查，並列出各調查的原始來源。更新程式核對各系列；變動經人工審核後才可發布。若單一來源失敗，保留該系列舊值。</p><p lang="en">This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.</p><p>本服務使用統計 Dashboard API，但服務內容並非由日本統計局保證。</p><p><a href="https://dashboard.e-stat.go.jp/en/static/api">日本統計 Dashboard API 說明</a></p></section>
+    <section class="society-section" id="security"><p class="us-kicker">SOCIAL SECURITY</p><h2>社會保障</h2><p>生活保護受助人數不等於全部貧窮人口，數字為每月平均。2026 年 12 月 1 日核對時，Dashboard 系列截至 2023 財政年度；厚生勞動省已公布 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/hihogosya/m2025/dl/r06houdou.pdf">2024 財政年度確定值</a>。</p><div class="society-grid" data-topic="security"></div></section>
+    <section class="society-section"><h2>來源及更新</h2><p>數據來自日本統計 Dashboard 所載的官方調查，並列出各調查的原始來源。</p><p lang="en">This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.</p><p>本服務使用統計 Dashboard API，但服務內容並非由日本統計局保證。</p><p><a href="https://dashboard.e-stat.go.jp/en/static/api">日本統計 Dashboard API 說明</a></p></section>
   </main>
   <footer class="us-footer"><a href="./japan.html">返回日本概覽</a></footer>
 </body>

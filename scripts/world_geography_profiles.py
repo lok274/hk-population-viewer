@@ -34,8 +34,7 @@ def render_geography(record, studies):
         f'<p>{links}</p>' if links else '',
         '<details class="world-topic-details" id="geography-indicators">',
         '<summary>地理指標 · 5 項</summary>',
-        '<div class="world-topic-panel"><p>各指標按實際可用年份顯示。'
-        ' <noscript>請參閱下方的世界銀行資料庫。</noscript></p></div>',
+        '<div class="world-topic-panel"><noscript>指標需啟用 JavaScript；來源見上方連結。</noscript></div>',
         '</details>',
         '</section>',
     ])

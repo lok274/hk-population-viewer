@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="美國官方人口估計及住戶數據。">
   <title>美國人口與住戶｜官方統計</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./society.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script defer src="./us-population-snapshot.js"></script>
   <script defer src="./us-population.js"></script>
@@ -20,7 +20,7 @@
 <body class="us-economy-page society-page" data-region="us">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
     <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
@@ -33,7 +33,7 @@
     <noscript><p class="us-notice">開啟 JavaScript 可查看圖表，或直接查閱<a href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html">美國人口普查局</a>。</p></noscript>
     <section class="society-section" id="population"><h2>人口結構</h2><p>美國全國每年 7 月 1 日的居住人口估計；同一版本會修訂先前年份。性別沿用來源的男女分類。</p><label for="population-year">人口估計年份</label> <select id="population-year"></select><p id="population-summary"></p><div class="society-grid"><article class="society-card"><h3>年齡分布</h3><div id="age-chart"></div></article><article class="society-card"><h3>性別分布</h3><div id="sex-chart"></div></article></div><p id="population-source"></p></section>
     <section class="society-section" id="households"><h2>住戶人數</h2><p>美國社區調查（ACS）五年期估計，包括自置和租住的住戶，並不包括集體居住場所。數字以兩類住戶相加；相鄰五年期有重疊，不能當成獨立單年數字。</p><label for="household-year">調查期間</label> <select id="household-year"></select><p id="household-summary"></p><div class="society-grid"><article class="society-card"><h3>按住戶人數分布</h3><div id="household-chart"></div></article></div><p id="household-source"></p></section>
-    <section class="society-section" id="methods"><h2>資料說明</h2><p>人口估計與 ACS 住戶估計有不同期間及統計對象；每項圖表都保留自己的官方來源。人口估計會定期修訂；住戶數字是抽樣估計，並非逐戶普查。ACS 資料並非單一年份，亦有抽樣誤差。</p><p>網站的數據會定期檢查，變動經人工審核後發布。缺數不當作零。</p></section>
+    <section class="society-section" id="methods"><h2>資料說明</h2><p>人口估計與 ACS 住戶估計有不同期間及統計對象；每項圖表都保留自己的官方來源。人口估計會定期修訂；住戶數字是抽樣估計，並非逐戶普查。ACS 資料並非單一年份，亦有抽樣誤差。</p><p>缺數不當作零。</p></section>
   </main>
 </body>
 </html>

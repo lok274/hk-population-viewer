@@ -1,5 +1,5 @@
-import {continentName, economies, economyName, localDetail} from './world/catalog.js?v=20261203-development-depth';
-import {mountEconomyChapters} from './world/chapters.js?v=20261203-more-survival';
+import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261203-development-depth';
+import {mountEconomyChapters} from './world/chapters.js?v=20261207-copy';
 
 const code = document.body.dataset.economyCode;
 const economy = economies.find(item => item.code === code);
@@ -12,9 +12,9 @@ if (!economy) {
   const name = economyName(code);
   document.title = name + '｜全球經濟體數據';
   main.querySelector('#page-title').textContent = name + '數據';
-  main.querySelector('#snapshot-date').textContent = '經濟體代碼：' + code + ' · ' + continentName(economy.continent) + ' · WDI 各指標按實際期間顯示';
+  main.querySelector('#snapshot-date').textContent = '資料核對：' + dataCheckedAt + ' · ' + continentName(economy.continent);
   const crumb = document.querySelector('.level-breadcrumb');
-  if (crumb) crumb.textContent = '所在位置：各地總覽 / 全球 / 世界與七大洲 / ' + name;
+  if (crumb) crumb.textContent = '各地總覽 / 全球 / 世界與七大洲 / ' + name;
   const detail = localDetail(code);
   const detailSlot = main.querySelector('#regional-detail-link');
   if (detail) {

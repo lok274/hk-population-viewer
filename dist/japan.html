@@ -7,21 +7,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="以日本官方統計認識日本人口、經濟及社會。">
   <title>日本數據概覽｜人口、經濟及社會</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./society.css">
   <link rel="stylesheet" href="./china.css?v=20261130-china">
   <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./japan.js"></script>
 </head>
 <body class="us-economy-page society-page china-page" data-region="jp">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./us-economy.html">美國</a><a href="./china.html">中國內地</a><a href="./japan.html" aria-current="page">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
     <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
@@ -35,10 +35,10 @@
   <main id="main" tabindex="-1">
     <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy">
       <p class="us-kicker">日本 · 官方統計</p><h1 id="page-title">日本人口、經濟與社會</h1>
-      <p>從人口與經濟到生活和社會，以官方統計了解日本。各項數字的發布時間和統計對象不同。</p>
+
       <p class="us-version" id="snapshot-meta">正在載入數據快照…</p>
     </div></section>
-    <p class="china-scope">人口月度估計、五年一次的人口普查及各項調查各有不同時點；財政年度由四月至翌年三月。快照並非即時資料，原始資料修訂須經人工審核。</p>
+    <p class="china-scope">人口月度估計、五年一次的人口普查及各項調查各有不同時點；財政年度由四月至翌年三月。</p>
     <noscript><p class="us-notice">開啟 JavaScript 才可查看圖表和詳細數據。可直接查閱<a href="https://dashboard.e-stat.go.jp/en/">日本統計局統計 Dashboard</a>。</p></noscript>
     <nav class="us-topics" aria-label="本頁主題"><a href="#population">人口</a><a href="#economy">經濟與工作</a><a href="#living">收入與生活</a><a href="#education">教育</a><a href="#health">健康</a><a href="#environment">環境與能源</a><a href="#technology">科技</a><a href="#culture">文化與出行</a><a href="#safety">公共安全</a></nav>
     <p id="data-error" class="us-notice" role="status" hidden>部分數據未能載入，請稍後重試。</p>
@@ -46,12 +46,12 @@
     <section class="society-section" id="economy"><p class="us-kicker">ECONOMY</p><h2>經濟與工作</h2><p>名義 GDP 使用當年價格；實質 GDP 增長已扣除價格影響。按季年率化與按年變動不同。</p><div class="society-grid" data-topic="economy"></div></section>
     <section class="society-section" id="living"><p class="us-kicker">LIVELIHOOD</p><h2>收入與生活</h2><p>平均工資和住戶支出使用不同調查對象，不能直接相減得出儲蓄。</p><div class="society-grid" data-topic="living"></div></section>
     <section class="society-section" id="education"><p class="us-kicker">EDUCATION</p><h2>教育</h2><div class="society-grid" data-topic="education"></div></section>
-    <section class="society-section" id="health"><p class="us-kicker">HEALTH</p><h2>健康</h2><p>預期壽命是根據當年死亡情況推算，並非個人的實際壽命。</p><div class="society-grid"><article class="society-card"><h3>日本人出生時預期壽命</h3><p class="society-stat">男性 81.35 歲 · 女性 87.33 歲</p><p>2025 年簡易生命表；以日本人在日本的死亡情況推算。此項人手核對更新。</p><p><a href="https://www.mhlw.go.jp/stf/newpage_76728.html">厚生勞動省 · 生命表說明</a></p></article></div><div class="society-grid" data-topic="health"></div></section>
+    <section class="society-section" id="health"><p class="us-kicker">HEALTH</p><h2>健康</h2><p>預期壽命是根據當年死亡情況推算，並非個人的實際壽命。</p><div class="society-grid"><article class="society-card"><h3>日本人出生時預期壽命</h3><p class="society-stat">男性 81.35 歲 · 女性 87.33 歲</p><p>2025 年簡易生命表；以日本人在日本的死亡情況推算。</p><p><a href="https://www.mhlw.go.jp/stf/newpage_76728.html">厚生勞動省 · 生命表說明</a></p></article></div><div class="society-grid" data-topic="health"></div></section>
     <section class="society-section" id="environment"><p class="us-kicker">ENVIRONMENT</p><h2>環境與能源</h2><div class="society-grid" data-topic="environment"></div></section>
     <section class="society-section" id="technology"><p class="us-kicker">RESEARCH</p><h2>科技與研究</h2><div class="society-grid" data-topic="technology"></div></section>
     <section class="society-section" id="culture"><p class="us-kicker">CULTURE &amp; TRANSPORT</p><h2>文化與出行</h2><div class="society-grid" data-topic="culture"></div></section>
     <section class="society-section" id="safety"><p class="us-kicker">SAFETY</p><h2>公共安全</h2><div class="society-grid" data-topic="safety"></div></section>
-    <section class="society-section"><h2>來源及更新</h2><p>資料主要來自日本官方統計 Dashboard；貿易來自日本海關年度表，預期壽命由厚生勞動省資料人手核對。每個指標列出來源；自動更新程式檢查新數字及歷史修訂，變動須經人工審核。若來源不可用，保留該系列上次已核對資料。</p><p>“This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.”<br>本服務使用統計 Dashboard API，但服務內容並非由日本統計局保證。</p><p><a href="https://dashboard.e-stat.go.jp/en/static/api">日本統計局 · API 資料及使用說明</a></p></section>
+    <section class="society-section"><h2>來源</h2><p>資料主要來自日本官方統計 Dashboard；貿易來自日本海關年度表，預期壽命來自厚生勞動省。</p><p>“This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.”<br>本服務使用統計 Dashboard API，但服務內容並非由日本統計局保證。</p><p><a href="https://dashboard.e-stat.go.jp/en/static/api">日本統計局 · API 資料及使用說明</a></p></section>
   </main>
   <footer class="us-footer"><a href="./index.html#world-economies">返回各地總覽</a></footer>
 </body>

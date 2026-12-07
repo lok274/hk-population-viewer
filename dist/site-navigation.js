@@ -232,7 +232,7 @@ if (pageModules) {
   const crumbs = ['各地總覽', currentRegion.label];
   if (activeModule) crumbs.push(activeModule[0]);
   if (countryName) crumbs.push(countryName);
-  breadcrumb.textContent = `所在位置：${crumbs.join(' / ')}`;
+  breadcrumb.textContent = crumbs.join(' / ');
   const nav = document.createElement('nav');
   nav.className = 'hk-module-nav';
   nav.setAttribute('aria-label', `${currentRegion.label}主題`);
@@ -400,11 +400,24 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
   results.addEventListener('click', event => {
     if (event.target.closest('a')) dialog.close();
   });
-  openButton.addEventListener('click', () => {
+  const openSearch = () => {
     input.value = '';
     renderResults();
     dialog.showModal();
     input.focus();
+  };
+  openButton.addEventListener('click', openSearch);
+  openButton.setAttribute('aria-keyshortcuts', 'Control+K Meta+K');
+  const shortcut = document.createElement('kbd');
+  shortcut.className = 'search-shortcut';
+  shortcut.setAttribute('aria-hidden', 'true');
+  shortcut.textContent = 'Ctrl K';
+  openButton.append(shortcut);
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
+    event.preventDefault();
+    if (dialog.open) input.focus();
+    else openSearch();
   });
   openButton.hidden = false;
 }

@@ -7,33 +7,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="按七大洲探索全球經濟體，使用世界銀行 WDI 指標查看各地人口、經濟及社會發展。">
   <title>全球經濟體｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./us-states.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261207-ui2">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./world-economies.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./world-economies.js?v=20261207-ui2"></script>
 </head>
 <body class="us-economy-page world-data-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
   <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
   <main id="main" tabindex="-1">
-    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">WORLD ECONOMIES · 官方及國際統計</p><h1 id="page-title">全球經濟體</h1><p>按七大洲探索 217 個世界銀行經濟體，或比較同一年的人口、經濟及社會指標。</p><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
-    <p class="sea-intro">全球共同指標採用世界銀行 WDI、聯合國和 OECD 的統計。每項數據保留自己的期間、單位、上游來源和官方註腳；不同國家的調查口徑和資料覆蓋仍有差異。缺數不當作零。</p>
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><h1 id="page-title">全球經濟體</h1><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；仍可使用經濟體目錄及官方來源連結。</p>
     <nav class="page-chapters" aria-label="全球資料主題"><span>指標</span><a href="#continents">七大洲</a><a href="#comparison">同年比較</a><a href="#aggregates">世界銀行匯總</a><a href="#countries">經濟體目錄</a></nav>
     <section class="us-topic" id="continents">
       <h2>按七大洲探索</h2>
-      <p>洲別只作地理瀏覽分類。中美洲和加勒比地區歸入北美洲；洲別分類不代表世界銀行提供相同範圍的洲總量。</p>
+      <p>中美洲和加勒比地區歸入北美洲。下方世界銀行匯總使用另一套分組。</p>
       <div class="continent-links" data-continent-links aria-label="七大洲目錄"></div>
       <div class="global-map-shell">
         <p class="map-status" data-map-status>正在載入世界地圖；你亦可搜尋或篩選下方經濟體目錄。</p>
@@ -43,7 +42,7 @@
     </section>
     <section class="us-topic" id="comparison">
       <h2>全球同年比較</h2>
-      <p>只比較選定指標和同一曆年；未有該年數字的經濟體會顯示缺數。預設選擇有數據的經濟體較多的年份。世界銀行發布的官方匯總另見下方。</p>
+      <p>只比較同一年；缺數不補值。</p>
       <div class="sea-controls">
         <label for="comparison-indicator">指標<select id="comparison-indicator"></select></label>
         <label for="comparison-period">年份<select id="comparison-period"></select></label>
@@ -54,7 +53,7 @@
     </section>
     <section class="us-topic" id="aggregates">
       <h2>世界銀行官方匯總</h2>
-      <p>以下世界、世銀地理區域及收入組別系列直接取自 WDI。不同系列可能使用加權、估算或其他官方匯總方法；不把七大洲目錄分類當作官方匯總值。</p>
+      <p>世界、地區及收入組別數字直接取自世界銀行 WDI，不自行加總各國；計算方法因指標而異。</p>
       <div class="sea-controls">
         <label for="aggregate-indicator">指標<select id="aggregate-indicator"></select></label>
         <label for="aggregate-group">官方匯總組別<select id="aggregate-group"></select></label>
@@ -65,7 +64,6 @@
     </section>
     <section class="us-topic" id="countries">
       <h2>經濟體目錄</h2>
-      <p>目錄包含有獨立統計的國家和地區。選擇一項後可查看該經濟體的十年趨勢，並連到已有的本地資料專頁。</p>
       <search class="world-directory-controls" aria-label="搜尋和篩選全球經濟體">
         <label for="economy-search">搜尋國家或地區<input id="economy-search" type="search" autocomplete="off" spellcheck="false"></label>
         <label for="continent-filter">洲別<select id="continent-filter"></select></label>
@@ -75,10 +73,8 @@
       <ul class="world-economy-list" data-economy-list></ul>
     </section>
     <section class="us-topic" id="sources">
-      <h2>來源及閱讀說明</h2>
-      <p>WDI 彙編各國官方資料及國際機構估算；同一指標在各國的覆蓋、更新和修訂時間可能不同。系列詳情保留世界銀行指標頁、上游資料機構、原文定義、狀態和腳註。</p>
-      <p>洲別只供目錄及地圖使用；世界銀行官方區域／收入匯總是另一套分組，數值可能按不同方法估算或加權。網站不自行加總各國數據形成洲總量。<a href="https://databank.worldbank.org/source/world-development-indicators">查看 World Development Indicators ↗</a></p>
-      <p>資料每日核對；有變動時先建立待審 PR，合併後才透過 GitHub Pages 發布。</p>
+      <h2>資料來源</h2>
+      <p>共同指標包括世界銀行 WDI、聯合國及 OECD；各項實際來源見指標連結。不同國家的統計口徑和年份可能不同，缺數不補值。<a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI ↗</a></p>
     </section>
     <noscript><p class="us-notice">互動地圖和比較表需要 JavaScript。你仍可查閱 <a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI</a>。</p></noscript>
   </main>
