@@ -1,7 +1,7 @@
 import {coveredEconomies} from '../world-economy-data/europe-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdIndustrySurvivalEconomies} from '../world-economy-data/oecd-industry-survival-coverage.js?v=20261203-other-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-other-survival';
-import {createYearReadings} from './development-chapters.js?v=20261203-development-depth';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261203-more-survival';
+import {createYearReadings} from './development-chapters.js?v=20261203-more-survival';
 
 const sources = {
   GBR: {
@@ -20,18 +20,35 @@ const sources = {
       region: 'australia-enterprise-survival-states.js'
     }
   },
+  NZL: {
+    provider: 'Stats NZ',
+    description: '紐西蘭統計局按官方認定的企業出生年追蹤其後各年仍在統計範圍內的比例，並按 ANZSIC06 行業分開公布。表格保留每批企業的出生年和實際觀察年；數值為暫定，後續發布可以修訂。',
+    scopes: {industry: 'new-zealand-enterprise-survival-industries.js'},
+    countryKeyedScopes: ['industry']
+  },
+  MYS: {
+    provider: 'DOSM',
+    description: '馬來西亞統計局追蹤在公司委員會註冊的同批公司，按行業或州／聯邦直轄區列存活率。兩張表分別公布，並不提供州內行業交叉數據；未以公司形式註冊的商戶不在統計範圍。',
+    scopes: {
+      industry: 'malaysia-enterprise-survival-industries.js',
+      region: 'malaysia-enterprise-survival-states.js'
+    },
+    countryKeyedScopes: ['industry']
+  },
   Europe: {
     provider: 'Eurostat',
     description: '歐盟統計局按統計企業追蹤成立批次。行業表列三年和五年存活率，同一觀察年的兩個年期屬不同成立批次。地區表按 NUTS 2 地區列三年存活率，目前多數地區只有 2024 年觀察值。兩表各自公布，沒有行業與地區交叉資料。',
     scopes: {
       industry: 'europe-enterprise-survival-industries.js',
       region: 'europe-enterprise-survival-regions.js'
-    }
+    },
+    countryKeyedScopes: ['industry', 'region']
   },
   OECD: {
     provider: 'OECD',
     description: 'OECD 只計有僱員企業，按 ISIC Rev. 4 行業分開公布三年存活率。各經濟體最後觀察年不同，部分只得較早年份；此來源沒有地區細分。',
-    scopes: {industry: 'oecd-enterprise-survival-industries.js'}
+    scopes: {industry: 'oecd-enterprise-survival-industries.js'},
+    countryKeyedScopes: ['industry']
   }
 };
 
@@ -44,7 +61,10 @@ export function createOtherSurvivalBreakdown(code) {
   details.id = 'enterprise-survival-breakdown';
   details.className = 'world-topic-details';
   const summary = document.createElement('summary');
-  summary.textContent = source.provider === 'OECD' ? '僱主企業三年存活率按行業' : '企業存活率按行業及地區';
+  summary.textContent = source.provider === 'OECD' ? '僱主企業三年存活率按行業'
+    : source.provider === 'Stats NZ' ? '企業存活率按行業'
+    : source.provider === 'DOSM' ? '註冊公司存活率按行業及州份'
+    : '企業存活率按行業及地區';
   const panel = document.createElement('div');
   panel.className = 'world-topic-panel';
   const intro = document.createElement('p');
@@ -57,7 +77,7 @@ export function createOtherSurvivalBreakdown(code) {
   const scopeSelect = document.createElement('select');
   scopeSelect.id = scopeLabel.htmlFor;
   scopeSelect.replaceChildren(new Option('按行業', 'industry'),
-    ...(source.scopes.region ? [new Option(code === 'AUS' ? '按州／領地' : '按地區', 'region')] : []));
+    ...(source.scopes.region ? [new Option(code === 'AUS' ? '按州／領地' : code === 'MYS' ? '按州／聯邦直轄區' : '按地區', 'region')] : []));
   scopeLabel.hidden = !source.scopes.region;
   scopeLabel.append(scopeSelect);
   const groupLabel = document.createElement('label');
@@ -89,7 +109,7 @@ export function createOtherSurvivalBreakdown(code) {
     const group = groups.find(item => item.id === groupSelect.value);
     if (!group) return;
     selected.set(scopeSelect.value, group.id);
-    const dataCode = ['Eurostat', 'OECD'].includes(source.provider) ? code : group.id;
+    const dataCode = source.countryKeyedScopes?.includes(scopeSelect.value) ? code : group.id;
     const grid = document.createElement('div');
     grid.className = 'state-grid';
     const series = [];
@@ -101,7 +121,8 @@ export function createOtherSurvivalBreakdown(code) {
         console.error(error);
       }
     }
-    const readings = createYearReadings(series, dataCode, group.label + '存活率');
+    const readings = createYearReadings(series, dataCode, group.label + '存活率',
+      ['Stats NZ', 'DOSM'].includes(source.provider) ? '同一出生批次' : '同年讀數');
     results.replaceChildren();
     if (readings) results.append(readings);
     results.append(grid);
@@ -113,20 +134,20 @@ export function createOtherSurvivalBreakdown(code) {
     const scope = scopeSelect.value;
     if (retrying) retries.set(scope, (retries.get(scope) ?? 0) + 1);
     const revision = retries.get(scope) ? '&retry=' + retries.get(scope) : '';
-    groupCaption.textContent = scope === 'industry' ? '行業' : code === 'AUS' ? '州／領地' : '地區';
+    groupCaption.textContent = scope === 'industry' ? '行業' : code === 'AUS' ? '州／領地' : code === 'MYS' ? '州／直轄區' : '地區';
     groupSelect.disabled = true;
     groupSelect.replaceChildren();
     results.replaceChildren();
     retry.hidden = true;
     status.textContent = '正在載入存活率數據…';
     try {
-      const {worldEconomyTopics: snapshot} = await import('../world-economy-data/' + source.scopes[scope] + '?v=20261203-other-survival' + revision);
+      const {worldEconomyTopics: snapshot} = await import('../world-economy-data/' + source.scopes[scope] + '?v=20261203-more-survival' + revision);
       if (id !== requestId) return;
       if (!Array.isArray(snapshot?.groups)) throw new Error('Invalid enterprise survival snapshot');
       groups = source.provider === 'Eurostat' && scope === 'region'
         ? (snapshot.groups.find(group => group.id === code)?.series ?? []).map(item => ({id: item.id, label: item.label, series: [item]}))
         : snapshot.groups.filter(group => !(code === 'GBR' && scope === 'region' && group.id === 'GBR') &&
-            group.series?.some(item => item.data?.[['Eurostat', 'OECD'].includes(source.provider) ? code : group.id]?.some(row => row[1] !== null)));
+            group.series?.some(item => item.data?.[source.countryKeyedScopes?.includes(scope) ? code : group.id]?.some(row => row[1] !== null)));
       if (!groups.length) {
         status.textContent = '此經濟體暫無該分類的官方存活率數據。';
         return;
