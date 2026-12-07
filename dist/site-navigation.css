@@ -125,36 +125,85 @@
   position: relative;
   margin-top: 22px;
   overflow: hidden;
-  border: 1px solid #8ebdaf;
+  border: 1px solid var(--landing-map-border, #8ebdaf);
   border-radius: 16px;
-  background: #e8f4ef;
+  background: var(--landing-map-water, #e8f4ef);
 }
 .world-map[hidden] { display: none; }
 .world-map svg { display: block; width: 100%; height: auto; }
-.world-land { fill: #b7cec4; stroke: #e8f4ef; stroke-width: .65; fill-rule: evenodd; }
-.world-region .world-land { fill: #2c916e; cursor: pointer; }
-.world-region:hover .world-land, .world-region:focus-visible .world-land { fill: #075f46; stroke: #033b2c; stroke-width: 2; }
+.world-land { fill: var(--landing-map-land, #b7cec4); stroke: var(--landing-map-water, #e8f4ef); stroke-width: .65; fill-rule: evenodd; }
+.world-region .world-land { fill: var(--landing-map-region, #2c916e); cursor: pointer; }
+.world-region:hover .world-land, .world-region:focus-visible .world-land, .world-region.is-selected .world-land { fill: var(--landing-map-active, #075f46); stroke: var(--landing-map-leader, #033b2c); stroke-width: 2; }
 .world-marker {
   position: absolute;
   transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 2px solid #fff;
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 999px;
-  background: #075f46;
-  box-shadow: 0 2px 8px #003c2b55;
-  color: #fff;
-  font-size: 13px;
+  background: transparent;
+  color: var(--landing-callout-text, #fff);
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
+  --callout-x: var(--desktop-callout-x);
+  --callout-y: var(--desktop-callout-y);
+  --leader-length: var(--desktop-leader-length);
+  --leader-angle: var(--desktop-leader-angle);
+}
+.world-marker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--leader-length);
+  border-top: 2px solid var(--landing-map-leader, #075f46);
+  transform-origin: 0 50%;
+  transform: rotate(var(--leader-angle));
+  pointer-events: none;
+}
+.world-marker-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--landing-map-water, #e8f4ef);
+  border-radius: 50%;
+  background: var(--landing-map-dot, #064e3b);
+  box-shadow: 0 0 0 2px var(--landing-map-leader, #075f46);
+}
+.world-marker-label {
+  position: absolute;
+  top: calc(50% + var(--callout-y));
+  left: calc(50% + var(--callout-x));
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--landing-callout-border, #fff);
+  border-radius: 8px;
+  background: var(--landing-callout-bg, #075f46);
+  box-shadow: 0 2px 8px #003c2b36;
   white-space: nowrap;
 }
-.world-marker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #b9f6cf; }
-.world-marker:hover { background: #033f30; }
-.world-marker:focus-visible, .world-region:focus-visible { outline: 3px solid #164bde; outline-offset: 3px; }
+.world-marker:hover .world-marker-label, .world-marker.is-selected .world-marker-label { background: var(--landing-callout-active, #033f30); }
+.world-marker.is-selected .world-marker-dot { box-shadow: 0 0 0 4px var(--landing-map-selected-ring, #93e8b8); }
+.world-marker:focus-visible { outline: none; }
+.world-marker:focus-visible .world-marker-label, .world-marker:focus-visible .world-marker-dot, .world-region:focus-visible { outline: 3px solid #164bde; outline-offset: 3px; }
+@media (max-width: 560px) {
+  .world-marker {
+    --callout-x: var(--narrow-callout-x);
+    --callout-y: var(--narrow-callout-y);
+    --leader-length: var(--narrow-leader-length);
+    --leader-angle: var(--narrow-leader-angle);
+    font-size: 10px;
+  }
+  .world-marker-label { min-height: 26px; padding: 2px 5px; }
+}
 .home-dashboard .economy-directory > .world-map-source { margin: 8px 0 0; font-size: 12px; }
 .world-map-source a { color: #fff; text-underline-offset: 3px; }
 .home-dashboard .economy-links a { min-height: 135px; }
