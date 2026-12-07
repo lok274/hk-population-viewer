@@ -1,5 +1,5 @@
 export const euCountryDetailSnapshot = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-07",
   "series": {
     "male": {
       "id": "male",
@@ -41587,8 +41587,8 @@ export const euCountryDetailSnapshot = {
       "topic": "labour",
       "label": "男性失業率",
       "dataset": "une_rt_m",
-      "datasetUpdated": "2026-11-24T11:00:00+0100",
-      "structureVersion": "158.1",
+      "datasetUpdated": "2026-12-02T11:00:00+0100",
+      "structureVersion": "159.0",
       "filters": {
         "unit": "PC_ACT",
         "age": "TOTAL",
@@ -41698,7 +41698,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            5.0,
+            5.1,
             ""
           ],
           [
@@ -41878,7 +41878,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            6.3,
+            6.4,
             ""
           ],
           [
@@ -41888,24 +41888,24 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-08",
-            6.4,
+            6.5,
             ""
           ],
           [
             "2026-09",
-            6.7,
+            6.8,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.8,
             ""
           ]
         ],
         "BE": [
           [
             "2021-11",
-            6.9,
+            6.8,
             ""
           ],
           [
@@ -41950,22 +41950,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-08",
-            5.9,
+            5.8,
             ""
           ],
           [
             "2022-09",
-            5.9,
+            5.8,
             ""
           ],
           [
             "2022-10",
-            6.0,
+            5.9,
             ""
           ],
           [
             "2022-11",
-            6.1,
+            6.0,
             ""
           ],
           [
@@ -41980,7 +41980,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-02",
-            6.1,
+            6.2,
             ""
           ],
           [
@@ -41995,7 +41995,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-05",
-            6.2,
+            6.3,
             ""
           ],
           [
@@ -42045,12 +42045,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-03",
-            6.2,
+            6.3,
             ""
           ],
           [
             "2024-04",
-            6.0,
+            6.1,
             ""
           ],
           [
@@ -42060,7 +42060,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            5.8,
+            5.9,
             ""
           ],
           [
@@ -42135,7 +42135,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            6.7,
+            6.6,
             ""
           ],
           [
@@ -42155,7 +42155,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            6.3,
+            6.4,
             ""
           ],
           [
@@ -42170,7 +42170,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            6.7,
+            6.6,
             ""
           ],
           [
@@ -42180,27 +42180,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            6.9,
+            7.0,
             ""
           ],
           [
             "2026-07",
-            6.6,
+            7.0,
             ""
           ],
           [
             "2026-08",
-            6.4,
+            7.1,
             ""
           ],
           [
             "2026-09",
-            6.3,
+            7.3,
             ""
           ],
           [
             "2026-10",
-            null,
+            7.3,
             ""
           ]
         ],
@@ -42487,7 +42487,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            4.0,
+            3.9,
             ""
           ],
           [
@@ -42502,7 +42502,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            3.7,
             ""
           ]
         ],
@@ -42764,12 +42764,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            5.1,
+            5.2,
             ""
           ],
           [
             "2026-03",
-            4.9,
+            5.0,
             ""
           ],
           [
@@ -42804,7 +42804,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            4.7,
             ""
           ]
         ],
@@ -42836,7 +42836,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            6.0,
+            6.1,
             ""
           ],
           [
@@ -42861,7 +42861,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-09",
-            5.8,
+            5.7,
             ""
           ],
           [
@@ -42941,7 +42941,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            5.6,
+            5.5,
             ""
           ],
           [
@@ -42966,7 +42966,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            4.3,
+            4.4,
             ""
           ],
           [
@@ -42991,7 +42991,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-11",
-            4.3,
+            4.2,
             ""
           ],
           [
@@ -43016,7 +43016,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            4.1,
+            4.2,
             ""
           ],
           [
@@ -43026,7 +43026,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-06",
-            4.0,
+            4.1,
             ""
           ],
           [
@@ -43041,12 +43041,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            4.0,
+            3.9,
             ""
           ],
           [
             "2025-10",
-            3.9,
+            3.8,
             ""
           ],
           [
@@ -43056,7 +43056,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-12",
-            3.8,
+            3.7,
             ""
           ],
           [
@@ -43081,32 +43081,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-05",
-            3.6,
+            3.7,
             ""
           ],
           [
             "2026-06",
-            3.6,
+            3.7,
             ""
           ],
           [
             "2026-07",
-            3.7,
+            3.9,
             ""
           ],
           [
             "2026-08",
-            3.7,
+            4.0,
             ""
           ],
           [
             "2026-09",
-            3.7,
+            4.2,
             ""
           ],
           [
             "2026-10",
-            null,
+            4.3,
             ""
           ]
         ],
@@ -43198,7 +43198,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            2.1,
+            2.0,
             ""
           ],
           [
@@ -43223,7 +43223,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            2.4,
+            2.5,
             ""
           ],
           [
@@ -43288,7 +43288,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            2.4,
+            2.3,
             ""
           ],
           [
@@ -43368,7 +43368,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            2.8,
+            2.7,
             ""
           ],
           [
@@ -43403,12 +43403,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            2.1,
+            2.2,
             ""
           ],
           [
             "2026-10",
-            null,
+            2.5,
             ""
           ]
         ],
@@ -43530,7 +43530,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            6.1,
+            6.0,
             "b"
           ],
           [
@@ -43545,7 +43545,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            5.9,
+            5.8,
             ""
           ],
           [
@@ -43590,7 +43590,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            5.2,
+            5.1,
             ""
           ],
           [
@@ -43650,7 +43650,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            7.0,
+            6.9,
             ""
           ],
           [
@@ -43675,7 +43675,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-03",
-            6.8,
+            6.9,
             ""
           ],
           [
@@ -43695,74 +43695,74 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            5.8,
+            5.7,
             ""
           ],
           [
             "2026-08",
-            5.4,
+            5.2,
             ""
           ],
           [
             "2026-09",
-            6.2,
+            6.1,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.6,
             ""
           ]
         ],
         "EE": [
           [
             "2021-11",
-            5.9,
-            ""
-          ],
-          [
-            "2021-12",
-            5.6,
-            ""
-          ],
-          [
-            "2022-01",
-            6.6,
-            ""
-          ],
-          [
-            "2022-02",
-            6.0,
-            ""
-          ],
-          [
-            "2022-03",
-            6.5,
-            ""
-          ],
-          [
-            "2022-04",
-            6.6,
-            ""
-          ],
-          [
-            "2022-05",
-            6.5,
-            ""
-          ],
-          [
-            "2022-06",
-            6.6,
-            ""
-          ],
-          [
-            "2022-07",
             5.8,
             ""
           ],
           [
+            "2021-12",
+            5.5,
+            ""
+          ],
+          [
+            "2022-01",
+            6.5,
+            ""
+          ],
+          [
+            "2022-02",
+            5.9,
+            ""
+          ],
+          [
+            "2022-03",
+            6.4,
+            ""
+          ],
+          [
+            "2022-04",
+            6.5,
+            ""
+          ],
+          [
+            "2022-05",
+            6.6,
+            ""
+          ],
+          [
+            "2022-06",
+            7.0,
+            ""
+          ],
+          [
+            "2022-07",
+            6.2,
+            ""
+          ],
+          [
             "2022-08",
-            5.7,
+            5.8,
             ""
           ],
           [
@@ -43772,37 +43772,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-10",
-            5.7,
+            5.5,
             ""
           ],
           [
             "2022-11",
-            6.2,
-            ""
-          ],
-          [
-            "2022-12",
             6.1,
             ""
           ],
           [
+            "2022-12",
+            5.9,
+            ""
+          ],
+          [
             "2023-01",
-            5.4,
+            5.3,
             ""
           ],
           [
             "2023-02",
-            5.7,
+            5.6,
             ""
           ],
           [
             "2023-03",
-            6.4,
+            6.2,
             ""
           ],
           [
             "2023-04",
-            6.4,
+            6.2,
             ""
           ],
           [
@@ -43812,17 +43812,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            6.8,
+            7.1,
             ""
           ],
           [
             "2023-07",
-            6.9,
+            7.3,
             ""
           ],
           [
             "2023-08",
-            6.8,
+            7.0,
             ""
           ],
           [
@@ -43832,37 +43832,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            5.9,
+            5.7,
             ""
           ],
           [
             "2023-11",
-            6.0,
+            5.9,
             ""
           ],
           [
             "2023-12",
-            6.7,
+            6.5,
             ""
           ],
           [
             "2024-01",
-            7.6,
-            ""
-          ],
-          [
-            "2024-02",
-            8.0,
-            ""
-          ],
-          [
-            "2024-03",
             7.5,
             ""
           ],
           [
+            "2024-02",
+            7.8,
+            ""
+          ],
+          [
+            "2024-03",
+            7.3,
+            ""
+          ],
+          [
             "2024-04",
-            7.4,
+            7.2,
             ""
           ],
           [
@@ -43872,17 +43872,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            7.4,
+            7.8,
             ""
           ],
           [
             "2024-07",
-            7.5,
+            7.9,
             ""
           ],
           [
             "2024-08",
-            7.1,
+            7.2,
             ""
           ],
           [
@@ -43892,37 +43892,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            7.8,
-            ""
-          ],
-          [
-            "2024-11",
             7.6,
             ""
           ],
           [
+            "2024-11",
+            7.5,
+            ""
+          ],
+          [
             "2024-12",
-            8.6,
+            8.4,
             ""
           ],
           [
             "2025-01",
-            8.3,
+            8.1,
             ""
           ],
           [
             "2025-02",
-            9.1,
-            ""
-          ],
-          [
-            "2025-03",
             8.9,
             ""
           ],
           [
+            "2025-03",
+            8.7,
+            ""
+          ],
+          [
             "2025-04",
-            8.6,
+            8.4,
             ""
           ],
           [
@@ -43932,17 +43932,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-06",
-            7.0,
+            7.4,
             ""
           ],
           [
             "2025-07",
-            8.1,
+            8.5,
             ""
           ],
           [
             "2025-08",
-            8.1,
+            8.2,
             ""
           ],
           [
@@ -43952,37 +43952,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            8.1,
+            8.0,
             ""
           ],
           [
             "2025-11",
-            7.9,
+            7.8,
             ""
           ],
           [
             "2025-12",
-            7.6,
+            7.5,
             ""
           ],
           [
             "2026-01",
-            6.9,
+            6.8,
             ""
           ],
           [
             "2026-02",
-            7.0,
+            6.8,
             ""
           ],
           [
             "2026-03",
-            6.9,
+            6.6,
             ""
           ],
           [
             "2026-04",
-            6.6,
+            6.4,
             ""
           ],
           [
@@ -43992,27 +43992,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            6.2,
+            6.6,
             ""
           ],
           [
             "2026-07",
-            7.6,
+            8.0,
             ""
           ],
           [
             "2026-08",
-            7.9,
+            8.1,
             ""
           ],
           [
             "2026-09",
-            8.2,
+            8.1,
             ""
           ],
           [
             "2026-10",
-            null,
+            8.3,
             ""
           ]
         ],
@@ -44341,7 +44341,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-03",
-            7.4,
+            7.5,
             ""
           ],
           [
@@ -44401,7 +44401,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-03",
-            7.3,
+            7.4,
             ""
           ],
           [
@@ -44451,12 +44451,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            7.7,
+            7.8,
             ""
           ],
           [
             "2024-02",
-            7.6,
+            7.7,
             ""
           ],
           [
@@ -44471,7 +44471,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-05",
-            7.3,
+            7.4,
             ""
           ],
           [
@@ -44486,7 +44486,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-08",
-            7.9,
+            7.8,
             ""
           ],
           [
@@ -44506,7 +44506,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-12",
-            7.3,
+            7.4,
             ""
           ],
           [
@@ -44526,7 +44526,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            7.6,
+            7.7,
             ""
           ],
           [
@@ -44546,7 +44546,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-08",
-            7.9,
+            7.8,
             ""
           ],
           [
@@ -44566,7 +44566,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-12",
-            8.2,
+            8.3,
             ""
           ],
           [
@@ -44586,7 +44586,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            8.6,
+            8.5,
             ""
           ],
           [
@@ -44596,27 +44596,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            8.5,
-            ""
-          ],
-          [
-            "2026-07",
-            8.4,
-            ""
-          ],
-          [
-            "2026-08",
-            8.3,
-            ""
-          ],
-          [
-            "2026-09",
             8.6,
             ""
           ],
           [
+            "2026-07",
+            8.6,
+            ""
+          ],
+          [
+            "2026-08",
+            8.6,
+            ""
+          ],
+          [
+            "2026-09",
+            8.8,
+            ""
+          ],
+          [
             "2026-10",
-            null,
+            8.8,
             ""
           ]
         ],
@@ -44918,7 +44918,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            4.4,
             ""
           ]
         ],
@@ -44965,12 +44965,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            9.9,
+            9.8,
             ""
           ],
           [
             "2022-08",
-            9.0,
+            8.9,
             ""
           ],
           [
@@ -45010,7 +45010,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            8.5,
+            8.6,
             ""
           ],
           [
@@ -45035,7 +45035,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            8.6,
+            8.5,
             ""
           ],
           [
@@ -45055,7 +45055,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            9.7,
+            9.8,
             ""
           ],
           [
@@ -45080,12 +45080,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            7.2,
+            7.3,
             ""
           ],
           [
             "2024-07",
-            7.4,
+            7.3,
             ""
           ],
           [
@@ -45130,7 +45130,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            7.2,
+            7.3,
             ""
           ],
           [
@@ -45145,7 +45145,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            7.1,
+            7.0,
             ""
           ],
           [
@@ -45155,12 +45155,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            6.7,
+            6.6,
             ""
           ],
           [
             "2025-10",
-            7.0,
+            7.1,
             ""
           ],
           [
@@ -45190,12 +45190,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            6.0,
+            6.1,
             ""
           ],
           [
             "2026-05",
-            5.2,
+            5.3,
             ""
           ],
           [
@@ -45205,22 +45205,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            5.8,
+            6.4,
             ""
           ],
           [
             "2026-08",
-            4.9,
+            5.4,
             ""
           ],
           [
             "2026-09",
-            5.2,
+            5.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            5.1,
             ""
           ]
         ],
@@ -45522,7 +45522,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            4.4,
             ""
           ]
         ],
@@ -45991,7 +45991,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            6.0,
+            6.1,
             ""
           ],
           [
@@ -46071,7 +46071,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            5.4,
+            5.3,
             ""
           ],
           [
@@ -46096,7 +46096,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            5.2,
+            5.3,
             ""
           ],
           [
@@ -46121,12 +46121,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            5.7,
+            5.8,
             ""
           ],
           [
             "2026-10",
-            null,
+            5.9,
             ""
           ]
         ],
@@ -46308,7 +46308,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            8.3,
+            8.4,
             ""
           ],
           [
@@ -46378,7 +46378,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-12",
-            7.5,
+            7.6,
             ""
           ],
           [
@@ -46398,7 +46398,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            7.6,
+            7.5,
             ""
           ],
           [
@@ -46428,7 +46428,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            7.6,
             ""
           ]
         ],
@@ -46715,22 +46715,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            6.7,
+            7.5,
             ""
           ],
           [
             "2026-08",
-            6.4,
+            7.5,
             ""
           ],
           [
             "2026-09",
-            6.5,
+            7.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            7.5,
             ""
           ]
         ],
@@ -46887,7 +46887,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-05",
-            6.5,
+            6.4,
             ""
           ],
           [
@@ -46912,7 +46912,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            6.6,
+            6.7,
             ""
           ],
           [
@@ -46987,52 +46987,52 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            6.7,
+            6.8,
             ""
           ],
           [
             "2026-02",
-            6.7,
+            6.8,
             ""
           ],
           [
             "2026-03",
-            6.8,
+            6.9,
             ""
           ],
           [
             "2026-04",
-            6.8,
+            6.9,
             ""
           ],
           [
             "2026-05",
-            6.8,
+            6.9,
             ""
           ],
           [
             "2026-06",
-            6.9,
-            ""
-          ],
-          [
-            "2026-07",
-            6.9,
-            ""
-          ],
-          [
-            "2026-08",
-            7.0,
-            ""
-          ],
-          [
-            "2026-09",
             7.1,
             ""
           ],
           [
+            "2026-07",
+            7.0,
+            ""
+          ],
+          [
+            "2026-08",
+            7.1,
+            ""
+          ],
+          [
+            "2026-09",
+            7.2,
+            ""
+          ],
+          [
             "2026-10",
-            null,
+            7.1,
             ""
           ]
         ],
@@ -47668,7 +47668,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            2.4,
+            2.5,
             ""
           ],
           [
@@ -47793,12 +47793,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-05",
-            2.8,
+            2.9,
             ""
           ],
           [
             "2024-06",
-            2.8,
+            2.9,
             ""
           ],
           [
@@ -47818,7 +47818,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            2.6,
+            2.5,
             ""
           ],
           [
@@ -47848,7 +47848,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            2.8,
+            2.9,
             ""
           ],
           [
@@ -47883,7 +47883,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            3.1,
+            3.0,
             ""
           ],
           [
@@ -47918,27 +47918,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            3.4,
+            3.5,
             ""
           ],
           [
             "2026-07",
-            3.3,
+            3.5,
             ""
           ],
           [
             "2026-08",
-            3.3,
+            3.5,
             ""
           ],
           [
             "2026-09",
-            3.2,
+            3.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            3.6,
             ""
           ]
         ],
@@ -48115,7 +48115,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            5.9,
+            6.0,
             ""
           ],
           [
@@ -48235,12 +48235,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            5.0,
+            4.9,
             ""
           ],
           [
             "2026-10",
-            null,
+            5.0,
             ""
           ]
         ],
@@ -48527,22 +48527,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            6.2,
-            ""
-          ],
-          [
-            "2026-08",
             6.3,
             ""
           ],
           [
+            "2026-08",
+            6.4,
+            ""
+          ],
+          [
             "2026-09",
-            6.2,
+            6.3,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.2,
             ""
           ]
         ],
@@ -48589,7 +48589,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            5.6,
+            5.7,
             ""
           ],
           [
@@ -48629,7 +48629,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-03",
-            6.1,
+            6.0,
             ""
           ],
           [
@@ -48709,7 +48709,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            4.7,
+            4.8,
             ""
           ],
           [
@@ -48844,7 +48844,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            5.5,
             ""
           ]
         ],
@@ -48916,7 +48916,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            3.4,
+            3.3,
             ""
           ],
           [
@@ -48971,12 +48971,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-11",
-            3.6,
+            3.5,
             ""
           ],
           [
             "2023-12",
-            3.4,
+            3.3,
             ""
           ],
           [
@@ -49016,12 +49016,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-08",
-            4.1,
+            4.2,
             ""
           ],
           [
             "2024-09",
-            4.0,
+            4.1,
             ""
           ],
           [
@@ -49046,7 +49046,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-02",
-            3.6,
+            3.5,
             ""
           ],
           [
@@ -49061,7 +49061,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-05",
-            3.4,
+            3.5,
             ""
           ],
           [
@@ -49071,7 +49071,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            3.6,
+            3.7,
             ""
           ],
           [
@@ -49081,7 +49081,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            3.7,
+            3.8,
             ""
           ],
           [
@@ -49096,7 +49096,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-12",
-            3.7,
+            3.6,
             ""
           ],
           [
@@ -49131,22 +49131,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            3.2,
-            ""
-          ],
-          [
-            "2026-08",
-            3.2,
-            ""
-          ],
-          [
-            "2026-09",
             3.3,
             ""
           ],
           [
+            "2026-08",
+            3.3,
+            ""
+          ],
+          [
+            "2026-09",
+            3.6,
+            ""
+          ],
+          [
             "2026-10",
-            null,
+            4.0,
             ""
           ]
         ],
@@ -49448,7 +49448,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            9.5,
             ""
           ]
         ],
@@ -49761,8 +49761,8 @@ export const euCountryDetailSnapshot = {
       "topic": "labour",
       "label": "女性失業率",
       "dataset": "une_rt_m",
-      "datasetUpdated": "2026-11-24T11:00:00+0100",
-      "structureVersion": "158.1",
+      "datasetUpdated": "2026-12-02T11:00:00+0100",
+      "structureVersion": "159.0",
       "filters": {
         "unit": "PC_ACT",
         "age": "TOTAL",
@@ -49892,7 +49892,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            4.6,
+            4.5,
             ""
           ],
           [
@@ -50012,7 +50012,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            5.2,
+            5.1,
             ""
           ],
           [
@@ -50062,17 +50062,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-08",
-            7.0,
+            6.7,
             ""
           ],
           [
             "2026-09",
-            5.8,
+            5.9,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.2,
             ""
           ]
         ],
@@ -50089,7 +50089,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-01",
-            4.9,
+            5.0,
             ""
           ],
           [
@@ -50104,7 +50104,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            5.6,
+            5.7,
             ""
           ],
           [
@@ -50119,7 +50119,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            5.1,
+            5.0,
             ""
           ],
           [
@@ -50149,7 +50149,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            5.0,
+            5.1,
             ""
           ],
           [
@@ -50289,12 +50289,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-05",
-            5.2,
+            5.3,
             ""
           ],
           [
             "2025-06",
-            5.3,
+            5.4,
             ""
           ],
           [
@@ -50314,7 +50314,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            6.2,
+            6.1,
             ""
           ],
           [
@@ -50354,17 +50354,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            5.6,
+            5.7,
             ""
           ],
           [
             "2026-07",
-            5.4,
+            5.5,
             ""
           ],
           [
             "2026-08",
-            5.4,
+            5.5,
             ""
           ],
           [
@@ -50374,7 +50374,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            5.8,
             ""
           ]
         ],
@@ -50446,7 +50446,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            3.8,
+            3.9,
             ""
           ],
           [
@@ -50541,7 +50541,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            3.9,
+            3.8,
             ""
           ],
           [
@@ -50561,7 +50561,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-11",
-            3.3,
+            3.4,
             ""
           ],
           [
@@ -50596,7 +50596,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-06",
-            3.5,
+            3.4,
             ""
           ],
           [
@@ -50646,7 +50646,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            2.8,
+            2.7,
             ""
           ],
           [
@@ -50656,7 +50656,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            2.9,
+            3.0,
             ""
           ],
           [
@@ -50676,7 +50676,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            3.0,
             ""
           ]
         ],
@@ -50738,7 +50738,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-10",
-            7.6,
+            7.7,
             ""
           ],
           [
@@ -50803,12 +50803,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-11",
-            6.2,
+            6.3,
             ""
           ],
           [
             "2023-12",
-            6.1,
+            6.2,
             ""
           ],
           [
@@ -50878,12 +50878,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-02",
-            4.5,
+            4.4,
             ""
           ],
           [
             "2025-03",
-            4.5,
+            4.4,
             ""
           ],
           [
@@ -50923,62 +50923,62 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            4.2,
+            4.3,
             ""
           ],
           [
             "2025-12",
-            4.2,
+            4.3,
             ""
           ],
           [
             "2026-01",
-            4.1,
+            4.3,
             ""
           ],
           [
             "2026-02",
-            4.1,
+            4.3,
             ""
           ],
           [
             "2026-03",
-            3.9,
+            4.2,
             ""
           ],
           [
             "2026-04",
-            3.9,
+            4.1,
             ""
           ],
           [
             "2026-05",
-            3.9,
+            4.1,
             ""
           ],
           [
             "2026-06",
-            3.9,
+            4.1,
             ""
           ],
           [
             "2026-07",
-            3.8,
+            4.0,
             ""
           ],
           [
             "2026-08",
-            3.8,
+            4.0,
             ""
           ],
           [
             "2026-09",
-            3.8,
+            4.0,
             ""
           ],
           [
             "2026-10",
-            null,
+            4.0,
             ""
           ]
         ],
@@ -51130,7 +51130,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-04",
-            5.5,
+            5.4,
             ""
           ],
           [
@@ -51150,7 +51150,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-08",
-            4.7,
+            4.8,
             ""
           ],
           [
@@ -51160,7 +51160,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            4.8,
+            4.9,
             ""
           ],
           [
@@ -51185,17 +51185,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            5.3,
+            5.2,
             ""
           ],
           [
             "2025-04",
-            4.9,
+            4.8,
             ""
           ],
           [
             "2025-05",
-            4.9,
+            4.8,
             ""
           ],
           [
@@ -51220,7 +51220,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            4.4,
+            4.5,
             ""
           ],
           [
@@ -51235,7 +51235,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            4.1,
+            4.0,
             ""
           ],
           [
@@ -51255,32 +51255,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-05",
-            3.9,
+            3.8,
             ""
           ],
           [
             "2026-06",
-            4.1,
+            3.8,
             ""
           ],
           [
             "2026-07",
-            4.2,
+            3.9,
             ""
           ],
           [
             "2026-08",
-            4.4,
+            4.0,
             ""
           ],
           [
             "2026-09",
-            4.3,
+            3.9,
             ""
           ],
           [
             "2026-10",
-            null,
+            3.7,
             ""
           ]
         ],
@@ -51357,7 +51357,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            3.0,
+            3.1,
             ""
           ],
           [
@@ -51402,7 +51402,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            3.6,
+            3.7,
             ""
           ],
           [
@@ -51462,12 +51462,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            2.8,
+            2.9,
             ""
           ],
           [
             "2024-11",
-            3.7,
+            3.8,
             ""
           ],
           [
@@ -51537,7 +51537,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            3.7,
+            3.8,
             ""
           ],
           [
@@ -51582,7 +51582,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            3.7,
             ""
           ]
         ],
@@ -51809,7 +51809,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            6.0,
+            6.1,
             ""
           ],
           [
@@ -51824,7 +51824,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            6.7,
+            6.6,
             ""
           ],
           [
@@ -51839,7 +51839,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            8.2,
+            8.1,
             ""
           ],
           [
@@ -51869,22 +51869,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            7.7,
+            7.6,
             ""
           ],
           [
             "2026-08",
-            6.3,
+            6.1,
             ""
           ],
           [
             "2026-09",
-            7.5,
+            7.3,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.6,
             ""
           ]
         ],
@@ -52131,7 +52131,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            5.1,
+            5.0,
             ""
           ],
           [
@@ -52166,12 +52166,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            7.2,
+            7.3,
             ""
           ],
           [
             "2026-07",
-            7.8,
+            7.9,
             ""
           ],
           [
@@ -52181,12 +52181,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            7.7,
+            8.0,
             ""
           ],
           [
             "2026-10",
-            null,
+            8.1,
             ""
           ]
         ],
@@ -52520,7 +52520,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            7.5,
+            7.4,
             ""
           ],
           [
@@ -52585,7 +52585,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-05",
-            7.3,
+            7.2,
             ""
           ],
           [
@@ -52600,7 +52600,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-08",
-            7.4,
+            7.5,
             ""
           ],
           [
@@ -52620,7 +52620,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-12",
-            7.5,
+            7.6,
             ""
           ],
           [
@@ -52645,7 +52645,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-05",
-            7.5,
+            7.4,
             ""
           ],
           [
@@ -52665,7 +52665,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            7.1,
+            7.2,
             ""
           ],
           [
@@ -52680,7 +52680,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-12",
-            7.2,
+            7.3,
             ""
           ],
           [
@@ -52695,12 +52695,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            7.6,
+            7.5,
             ""
           ],
           [
             "2025-04",
-            7.4,
+            7.3,
             ""
           ],
           [
@@ -52730,12 +52730,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            7.8,
+            7.9,
             ""
           ],
           [
             "2025-11",
-            7.7,
+            7.8,
             ""
           ],
           [
@@ -52770,27 +52770,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            8.2,
+            8.1,
             ""
           ],
           [
             "2026-07",
-            8.2,
+            7.9,
             ""
           ],
           [
             "2026-08",
-            8.2,
+            7.7,
             ""
           ],
           [
             "2026-09",
-            8.4,
+            7.8,
             ""
           ],
           [
             "2026-10",
-            null,
+            7.8,
             ""
           ]
         ],
@@ -52907,7 +52907,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            2.8,
+            2.9,
             ""
           ],
           [
@@ -53092,7 +53092,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            3.6,
             ""
           ]
         ],
@@ -53184,7 +53184,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            14.9,
+            15.0,
             ""
           ],
           [
@@ -53264,7 +53264,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-08",
-            11.6,
+            11.5,
             ""
           ],
           [
@@ -53284,7 +53284,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-12",
-            11.6,
+            11.7,
             ""
           ],
           [
@@ -53304,7 +53304,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            10.9,
+            11.0,
             ""
           ],
           [
@@ -53329,7 +53329,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            11.4,
+            11.3,
             ""
           ],
           [
@@ -53349,7 +53349,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            12.0,
+            12.1,
             ""
           ],
           [
@@ -53359,7 +53359,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-03",
-            13.3,
+            13.4,
             ""
           ],
           [
@@ -53369,32 +53369,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-05",
-            10.9,
+            11.0,
             ""
           ],
           [
             "2026-06",
-            10.2,
+            10.3,
             ""
           ],
           [
             "2026-07",
-            10.4,
+            10.8,
             ""
           ],
           [
             "2026-08",
-            10.4,
+            10.8,
             ""
           ],
           [
             "2026-09",
-            10.5,
+            10.9,
             ""
           ],
           [
             "2026-10",
-            null,
+            10.7,
             ""
           ]
         ],
@@ -53696,7 +53696,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            4.5,
             ""
           ]
         ],
@@ -54020,7 +54020,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-02",
-            9.8,
+            9.9,
             ""
           ],
           [
@@ -54065,7 +54065,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-11",
-            9.1,
+            9.2,
             ""
           ],
           [
@@ -54080,7 +54080,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-02",
-            8.9,
+            8.8,
             ""
           ],
           [
@@ -54195,12 +54195,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-01",
-            7.3,
+            7.4,
             ""
           ],
           [
             "2025-02",
-            6.9,
+            7.0,
             ""
           ],
           [
@@ -54215,7 +54215,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-05",
-            7.1,
+            7.2,
             ""
           ],
           [
@@ -54240,12 +54240,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            6.3,
+            6.2,
             ""
           ],
           [
             "2025-11",
-            6.3,
+            6.2,
             ""
           ],
           [
@@ -54270,7 +54270,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            6.2,
+            6.3,
             ""
           ],
           [
@@ -54280,34 +54280,34 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            6.6,
+            6.7,
             ""
           ],
           [
             "2026-07",
-            6.8,
-            ""
-          ],
-          [
-            "2026-08",
             6.9,
             ""
           ],
           [
+            "2026-08",
+            7.1,
+            ""
+          ],
+          [
             "2026-09",
-            7.0,
+            7.2,
             ""
           ],
           [
             "2026-10",
-            null,
+            7.2,
             ""
           ]
         ],
         "LV": [
           [
             "2021-11",
-            6.8,
+            6.9,
             ""
           ],
           [
@@ -54332,12 +54332,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            4.9,
+            4.8,
             ""
           ],
           [
             "2022-05",
-            4.9,
+            4.8,
             ""
           ],
           [
@@ -54352,7 +54352,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-08",
-            6.5,
+            6.6,
             ""
           ],
           [
@@ -54367,7 +54367,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-11",
-            4.9,
+            5.0,
             ""
           ],
           [
@@ -54402,7 +54402,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            5.1,
+            5.0,
             ""
           ],
           [
@@ -54412,12 +54412,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-08",
-            5.4,
+            5.5,
             ""
           ],
           [
             "2023-09",
-            5.6,
+            5.7,
             ""
           ],
           [
@@ -54462,7 +54462,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            5.7,
+            5.6,
             ""
           ],
           [
@@ -54487,7 +54487,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-11",
-            5.6,
+            5.7,
             ""
           ],
           [
@@ -54502,7 +54502,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-02",
-            6.1,
+            6.0,
             ""
           ],
           [
@@ -54512,7 +54512,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            6.4,
+            6.3,
             ""
           ],
           [
@@ -54572,7 +54572,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            6.1,
+            6.2,
             ""
           ],
           [
@@ -54582,27 +54582,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            6.2,
+            6.0,
             ""
           ],
           [
             "2026-07",
-            6.5,
+            5.9,
             ""
           ],
           [
             "2026-08",
-            6.7,
+            5.8,
             ""
           ],
           [
             "2026-09",
-            6.7,
+            5.8,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.0,
             ""
           ]
         ],
@@ -54899,12 +54899,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            6.0,
+            5.7,
             ""
           ],
           [
             "2026-10",
-            null,
+            5.6,
             ""
           ]
         ],
@@ -55026,7 +55026,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            5.7,
+            5.8,
             ""
           ],
           [
@@ -55066,7 +55066,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            6.2,
+            6.1,
             ""
           ],
           [
@@ -55151,12 +55151,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            7.2,
+            7.3,
             ""
           ],
           [
             "2025-12",
-            7.3,
+            7.4,
             ""
           ],
           [
@@ -55166,47 +55166,47 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            7.4,
+            7.5,
             ""
           ],
           [
             "2026-03",
-            7.4,
+            7.5,
             ""
           ],
           [
             "2026-04",
-            7.4,
+            7.5,
             ""
           ],
           [
             "2026-05",
-            7.2,
+            7.4,
             ""
           ],
           [
             "2026-06",
-            7.4,
+            7.5,
             ""
           ],
           [
             "2026-07",
-            7.4,
+            7.5,
             ""
           ],
           [
             "2026-08",
-            7.6,
-            ""
-          ],
-          [
-            "2026-09",
             7.7,
             ""
           ],
           [
+            "2026-09",
+            7.8,
+            ""
+          ],
+          [
             "2026-10",
-            null,
+            7.8,
             ""
           ]
         ],
@@ -55827,7 +55827,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-01",
-            2.7,
+            2.8,
             ""
           ],
           [
@@ -55842,7 +55842,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            3.2,
+            3.1,
             ""
           ],
           [
@@ -55852,7 +55852,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-06",
-            3.2,
+            3.1,
             ""
           ],
           [
@@ -55872,7 +55872,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-10",
-            2.9,
+            2.8,
             ""
           ],
           [
@@ -55887,7 +55887,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            2.5,
+            2.6,
             ""
           ],
           [
@@ -55952,7 +55952,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-02",
-            3.1,
+            3.2,
             ""
           ],
           [
@@ -55962,7 +55962,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-04",
-            2.8,
+            2.9,
             ""
           ],
           [
@@ -55992,7 +55992,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            3.2,
+            3.1,
             ""
           ],
           [
@@ -56002,7 +56002,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-12",
-            3.2,
+            3.1,
             ""
           ],
           [
@@ -56052,7 +56052,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            3.6,
+            3.5,
             ""
           ],
           [
@@ -56087,7 +56087,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-05",
-            3.4,
+            3.5,
             ""
           ],
           [
@@ -56097,22 +56097,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            3.5,
+            3.6,
             ""
           ],
           [
             "2026-08",
-            3.5,
+            3.6,
             ""
           ],
           [
             "2026-09",
-            3.5,
+            3.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            3.6,
             ""
           ]
         ],
@@ -56154,7 +56154,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-06",
-            6.4,
+            6.5,
             ""
           ],
           [
@@ -56184,7 +56184,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            7.4,
+            7.3,
             ""
           ],
           [
@@ -56279,7 +56279,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            6.6,
+            6.7,
             ""
           ],
           [
@@ -56304,7 +56304,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-12",
-            6.6,
+            6.5,
             ""
           ],
           [
@@ -56374,7 +56374,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            6.5,
+            6.4,
             ""
           ],
           [
@@ -56414,7 +56414,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            6.3,
             ""
           ]
         ],
@@ -56701,22 +56701,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            6.7,
+            6.8,
             ""
           ],
           [
             "2026-08",
-            6.5,
+            6.6,
             ""
           ],
           [
             "2026-09",
-            6.5,
+            6.8,
             ""
           ],
           [
             "2026-10",
-            null,
+            6.4,
             ""
           ]
         ],
@@ -56758,7 +56758,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-06",
-            6.4,
+            6.5,
             ""
           ],
           [
@@ -56768,7 +56768,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-08",
-            6.5,
+            6.4,
             ""
           ],
           [
@@ -56983,12 +56983,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-03",
-            6.1,
+            6.0,
             ""
           ],
           [
             "2026-04",
-            6.1,
+            6.0,
             ""
           ],
           [
@@ -56998,7 +56998,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            6.0,
+            5.9,
             ""
           ],
           [
@@ -57008,17 +57008,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-08",
-            5.9,
+            5.8,
             ""
           ],
           [
             "2026-09",
-            5.9,
+            5.8,
             ""
           ],
           [
             "2026-10",
-            null,
+            5.8,
             ""
           ]
         ],
@@ -57075,7 +57075,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-09",
-            3.8,
+            3.9,
             ""
           ],
           [
@@ -57135,7 +57135,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            3.8,
+            3.9,
             ""
           ],
           [
@@ -57255,12 +57255,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            4.7,
+            4.8,
             ""
           ],
           [
             "2025-10",
-            4.9,
+            5.0,
             ""
           ],
           [
@@ -57305,22 +57305,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            3.9,
-            ""
-          ],
-          [
-            "2026-08",
             3.8,
             ""
           ],
           [
+            "2026-08",
+            3.6,
+            ""
+          ],
+          [
             "2026-09",
-            3.9,
+            3.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            3.7,
             ""
           ]
         ],
@@ -57622,7 +57622,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            11.2,
             ""
           ]
         ],
@@ -57935,8 +57935,8 @@ export const euCountryDetailSnapshot = {
       "topic": "labour",
       "label": "25 歲以下失業率",
       "dataset": "une_rt_m",
-      "datasetUpdated": "2026-11-24T11:00:00+0100",
-      "structureVersion": "158.1",
+      "datasetUpdated": "2026-12-02T11:00:00+0100",
+      "structureVersion": "159.0",
       "filters": {
         "unit": "PC_ACT",
         "age": "Y_LT25",
@@ -57991,7 +57991,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            9.4,
+            9.5,
             ""
           ],
           [
@@ -58051,7 +58051,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-07",
-            11.2,
+            11.3,
             ""
           ],
           [
@@ -58061,7 +58061,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            11.6,
+            11.5,
             ""
           ],
           [
@@ -58076,7 +58076,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-12",
-            12.0,
+            11.9,
             ""
           ],
           [
@@ -58121,7 +58121,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            9.8,
+            9.7,
             ""
           ],
           [
@@ -58181,7 +58181,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            11.5,
+            11.4,
             ""
           ],
           [
@@ -58231,7 +58231,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            12.3,
+            12.0,
             ""
           ],
           [
@@ -58241,69 +58241,69 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            12.8,
+            13.3,
             ""
           ],
           [
             "2026-10",
-            null,
+            13.2,
             ""
           ]
         ],
         "BE": [
           [
             "2021-11",
-            15.6,
+            15.7,
             ""
           ],
           [
             "2021-12",
-            15.6,
+            15.7,
             ""
           ],
           [
             "2022-01",
-            15.2,
+            15.3,
             ""
           ],
           [
             "2022-02",
-            15.2,
+            15.3,
             ""
           ],
           [
             "2022-03",
-            15.2,
+            15.3,
             ""
           ],
           [
             "2022-04",
-            17.5,
+            17.6,
             ""
           ],
           [
             "2022-05",
-            17.5,
+            17.6,
             ""
           ],
           [
             "2022-06",
-            17.5,
+            17.6,
             ""
           ],
           [
             "2022-07",
-            17.0,
+            16.8,
             ""
           ],
           [
             "2022-08",
-            17.0,
+            16.8,
             ""
           ],
           [
             "2022-09",
-            17.0,
+            16.8,
             ""
           ],
           [
@@ -58323,47 +58323,47 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            14.9,
+            15.1,
             ""
           ],
           [
             "2023-02",
-            14.9,
+            15.1,
             ""
           ],
           [
             "2023-03",
-            14.9,
+            15.1,
             ""
           ],
           [
             "2023-04",
-            14.9,
+            15.0,
             ""
           ],
           [
             "2023-05",
-            14.9,
+            15.0,
             ""
           ],
           [
             "2023-06",
-            14.9,
+            15.0,
             ""
           ],
           [
             "2023-07",
-            17.4,
+            17.2,
             ""
           ],
           [
             "2023-08",
-            17.4,
+            17.2,
             ""
           ],
           [
             "2023-09",
-            17.4,
+            17.2,
             ""
           ],
           [
@@ -58383,32 +58383,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            16.6,
+            16.7,
             ""
           ],
           [
             "2024-02",
-            16.6,
+            16.7,
             ""
           ],
           [
             "2024-03",
-            16.6,
+            16.7,
             ""
           ],
           [
             "2024-04",
-            17.1,
+            17.2,
             ""
           ],
           [
             "2024-05",
-            17.1,
+            17.2,
             ""
           ],
           [
             "2024-06",
-            17.1,
+            17.2,
             ""
           ],
           [
@@ -58428,32 +58428,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2024-11",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2024-12",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2025-01",
-            17.1,
+            17.2,
             ""
           ],
           [
             "2025-02",
-            17.1,
+            17.2,
             ""
           ],
           [
             "2025-03",
-            17.1,
+            17.2,
             ""
           ],
           [
@@ -58473,32 +58473,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            18.4,
+            18.5,
             ""
           ],
           [
             "2025-08",
-            18.4,
+            18.5,
             ""
           ],
           [
             "2025-09",
-            18.4,
+            18.5,
             ""
           ],
           [
             "2025-10",
-            18.5,
+            18.4,
             ""
           ],
           [
             "2025-11",
-            18.5,
+            18.4,
             ""
           ],
           [
             "2025-12",
-            18.5,
+            18.4,
             ""
           ],
           [
@@ -58533,17 +58533,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            18.0,
+            21.1,
             ""
           ],
           [
             "2026-08",
-            18.0,
+            21.1,
             ""
           ],
           [
             "2026-09",
-            18.0,
+            21.1,
             ""
           ],
           [
@@ -58585,7 +58585,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-05",
-            10.7,
+            10.8,
             ""
           ],
           [
@@ -58620,7 +58620,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            9.4,
+            9.3,
             ""
           ],
           [
@@ -58700,12 +58700,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-04",
-            12.9,
+            13.0,
             ""
           ],
           [
             "2024-05",
-            11.6,
+            11.7,
             ""
           ],
           [
@@ -58715,7 +58715,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            12.2,
+            12.1,
             ""
           ],
           [
@@ -58760,7 +58760,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            12.9,
+            13.0,
             ""
           ],
           [
@@ -58775,7 +58775,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            15.5,
+            15.4,
             ""
           ],
           [
@@ -58790,12 +58790,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            13.4,
+            13.3,
             ""
           ],
           [
             "2025-11",
-            12.8,
+            12.7,
             ""
           ],
           [
@@ -58820,7 +58820,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            12.3,
+            12.2,
             ""
           ],
           [
@@ -58830,27 +58830,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            13.4,
-            ""
-          ],
-          [
-            "2026-07",
-            13.9,
-            ""
-          ],
-          [
-            "2026-08",
             13.6,
             ""
           ],
           [
+            "2026-07",
+            14.1,
+            ""
+          ],
+          [
+            "2026-08",
+            14.1,
+            ""
+          ],
+          [
             "2026-09",
-            13.0,
+            13.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            13.9,
             ""
           ]
         ],
@@ -58927,17 +58927,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            18.8,
+            18.7,
             ""
           ],
           [
             "2023-02",
-            18.8,
+            18.7,
             ""
           ],
           [
             "2023-03",
-            18.8,
+            18.7,
             ""
           ],
           [
@@ -58972,17 +58972,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            17.8,
+            17.9,
             ""
           ],
           [
             "2023-11",
-            17.8,
+            17.9,
             ""
           ],
           [
             "2023-12",
-            17.8,
+            17.9,
             ""
           ],
           [
@@ -59032,17 +59032,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            16.9,
+            17.0,
             ""
           ],
           [
             "2024-11",
-            16.9,
+            17.0,
             ""
           ],
           [
             "2024-12",
-            16.9,
+            17.0,
             ""
           ],
           [
@@ -59092,62 +59092,62 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-10",
-            18.3,
+            18.5,
             ""
           ],
           [
             "2025-11",
-            18.3,
+            18.5,
             ""
           ],
           [
             "2025-12",
-            18.3,
+            18.5,
             ""
           ],
           [
             "2026-01",
-            17.4,
+            18.0,
             ""
           ],
           [
             "2026-02",
-            17.4,
+            18.0,
             ""
           ],
           [
             "2026-03",
-            17.4,
+            18.0,
             ""
           ],
           [
             "2026-04",
-            16.5,
+            16.9,
             ""
           ],
           [
             "2026-05",
-            16.5,
+            16.9,
             ""
           ],
           [
             "2026-06",
-            16.5,
+            16.9,
             ""
           ],
           [
             "2026-07",
-            16.1,
+            16.5,
             ""
           ],
           [
             "2026-08",
-            16.1,
+            16.5,
             ""
           ],
           [
             "2026-09",
-            16.1,
+            16.5,
             ""
           ],
           [
@@ -59214,32 +59214,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-10",
-            18.6,
+            18.5,
             ""
           ],
           [
             "2022-11",
-            18.6,
+            18.5,
             ""
           ],
           [
             "2022-12",
-            18.6,
+            18.5,
             ""
           ],
           [
             "2023-01",
-            16.4,
+            16.3,
             ""
           ],
           [
             "2023-02",
-            16.4,
+            16.3,
             ""
           ],
           [
             "2023-03",
-            16.4,
+            16.3,
             ""
           ],
           [
@@ -59259,47 +59259,47 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-07",
-            17.5,
+            17.6,
             ""
           ],
           [
             "2023-08",
-            17.5,
+            17.6,
             ""
           ],
           [
             "2023-09",
-            17.5,
+            17.6,
             ""
           ],
           [
             "2023-10",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2023-11",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2023-12",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2024-01",
-            16.3,
+            16.2,
             ""
           ],
           [
             "2024-02",
-            16.3,
+            16.2,
             ""
           ],
           [
             "2024-03",
-            16.3,
+            16.2,
             ""
           ],
           [
@@ -59319,137 +59319,137 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            11.9,
+            12.0,
             ""
           ],
           [
             "2024-08",
-            11.9,
+            12.0,
             ""
           ],
           [
             "2024-09",
-            11.9,
+            12.0,
             ""
           ],
           [
             "2024-10",
-            9.8,
+            9.7,
             ""
           ],
           [
             "2024-11",
-            9.8,
+            9.7,
             ""
           ],
           [
             "2024-12",
-            9.8,
+            9.7,
             ""
           ],
           [
             "2025-01",
-            11.2,
+            11.1,
             ""
           ],
           [
             "2025-02",
-            11.2,
+            11.1,
             ""
           ],
           [
             "2025-03",
-            11.2,
+            11.1,
             ""
           ],
           [
             "2025-04",
-            14.3,
+            14.4,
             ""
           ],
           [
             "2025-05",
-            14.3,
+            14.4,
             ""
           ],
           [
             "2025-06",
-            14.3,
+            14.4,
             ""
           ],
           [
             "2025-07",
-            12.9,
+            13.2,
             ""
           ],
           [
             "2025-08",
-            12.9,
+            13.2,
             ""
           ],
           [
             "2025-09",
-            12.9,
+            13.2,
             ""
           ],
           [
             "2025-10",
-            14.6,
+            14.4,
             ""
           ],
           [
             "2025-11",
-            14.6,
+            14.4,
             ""
           ],
           [
             "2025-12",
-            14.6,
+            14.4,
             ""
           ],
           [
             "2026-01",
-            13.5,
+            13.4,
             ""
           ],
           [
             "2026-02",
-            13.5,
+            13.4,
             ""
           ],
           [
             "2026-03",
-            13.5,
+            13.4,
             ""
           ],
           [
             "2026-04",
-            11.8,
+            11.9,
             ""
           ],
           [
             "2026-05",
-            11.8,
+            11.9,
             ""
           ],
           [
             "2026-06",
-            11.8,
+            11.9,
             ""
           ],
           [
             "2026-07",
-            11.3,
+            11.2,
             ""
           ],
           [
             "2026-08",
-            11.3,
+            11.2,
             ""
           ],
           [
             "2026-09",
-            11.3,
+            11.2,
             ""
           ],
           [
@@ -59496,7 +59496,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-06",
-            6.7,
+            6.6,
             ""
           ],
           [
@@ -59576,7 +59576,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            7.2,
+            7.3,
             ""
           ],
           [
@@ -59611,7 +59611,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-05",
-            10.2,
+            10.1,
             ""
           ],
           [
@@ -59716,7 +59716,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            10.9,
+            10.8,
             ""
           ],
           [
@@ -59756,7 +59756,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            10.9,
             ""
           ]
         ],
@@ -59833,7 +59833,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            11.1,
+            11.0,
             ""
           ],
           [
@@ -59858,7 +59858,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            9.3,
+            9.4,
             ""
           ],
           [
@@ -59878,7 +59878,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            15.1,
+            15.0,
             "b"
           ],
           [
@@ -59923,7 +59923,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            13.6,
+            13.7,
             ""
           ],
           [
@@ -59938,7 +59938,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            14.6,
+            14.5,
             ""
           ],
           [
@@ -59993,7 +59993,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            14.4,
+            14.5,
             ""
           ],
           [
@@ -60028,7 +60028,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            12.4,
+            12.3,
             ""
           ],
           [
@@ -60038,299 +60038,299 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            15.8,
+            15.9,
             ""
           ],
           [
             "2026-07",
-            10.8,
+            11.1,
             ""
           ],
           [
             "2026-08",
-            14.8,
+            15.3,
             ""
           ],
           [
             "2026-09",
-            16.2,
+            16.9,
             ""
           ],
           [
             "2026-10",
-            null,
+            13.8,
             ""
           ]
         ],
         "EE": [
           [
             "2021-11",
-            17.4,
+            17.0,
             ""
           ],
           [
             "2021-12",
-            18.1,
-            ""
-          ],
-          [
-            "2022-01",
-            20.6,
-            ""
-          ],
-          [
-            "2022-02",
-            19.4,
-            ""
-          ],
-          [
-            "2022-03",
-            18.8,
-            ""
-          ],
-          [
-            "2022-04",
-            15.9,
-            ""
-          ],
-          [
-            "2022-05",
-            21.6,
-            ""
-          ],
-          [
-            "2022-06",
-            23.5,
-            ""
-          ],
-          [
-            "2022-07",
-            22.8,
-            ""
-          ],
-          [
-            "2022-08",
-            16.7,
-            ""
-          ],
-          [
-            "2022-09",
-            13.6,
-            ""
-          ],
-          [
-            "2022-10",
-            12.6,
-            ""
-          ],
-          [
-            "2022-11",
-            17.1,
-            ""
-          ],
-          [
-            "2022-12",
-            17.5,
-            ""
-          ],
-          [
-            "2023-01",
-            16.7,
-            ""
-          ],
-          [
-            "2023-02",
-            12.0,
-            ""
-          ],
-          [
-            "2023-03",
-            12.8,
-            ""
-          ],
-          [
-            "2023-04",
-            13.1,
-            ""
-          ],
-          [
-            "2023-05",
-            16.4,
-            ""
-          ],
-          [
-            "2023-06",
-            18.3,
-            ""
-          ],
-          [
-            "2023-07",
-            22.1,
-            ""
-          ],
-          [
-            "2023-08",
-            20.3,
-            ""
-          ],
-          [
-            "2023-09",
-            19.7,
-            ""
-          ],
-          [
-            "2023-10",
-            18.8,
-            ""
-          ],
-          [
-            "2023-11",
-            20.2,
-            ""
-          ],
-          [
-            "2023-12",
-            18.5,
-            ""
-          ],
-          [
-            "2024-01",
-            18.1,
-            ""
-          ],
-          [
-            "2024-02",
-            16.8,
-            ""
-          ],
-          [
-            "2024-03",
-            17.5,
-            ""
-          ],
-          [
-            "2024-04",
-            20.9,
-            ""
-          ],
-          [
-            "2024-05",
-            22.9,
-            ""
-          ],
-          [
-            "2024-06",
-            23.0,
-            ""
-          ],
-          [
-            "2024-07",
-            21.3,
-            ""
-          ],
-          [
-            "2024-08",
-            20.2,
-            ""
-          ],
-          [
-            "2024-09",
-            19.3,
-            ""
-          ],
-          [
-            "2024-10",
             17.6,
             ""
           ],
           [
-            "2024-11",
+            "2022-01",
+            20.1,
+            ""
+          ],
+          [
+            "2022-02",
+            19.1,
+            ""
+          ],
+          [
+            "2022-03",
+            17.8,
+            ""
+          ],
+          [
+            "2022-04",
+            15.2,
+            ""
+          ],
+          [
+            "2022-05",
+            21.8,
+            ""
+          ],
+          [
+            "2022-06",
+            25.1,
+            ""
+          ],
+          [
+            "2022-07",
+            24.3,
+            ""
+          ],
+          [
+            "2022-08",
+            17.2,
+            ""
+          ],
+          [
+            "2022-09",
+            13.3,
+            ""
+          ],
+          [
+            "2022-10",
+            11.6,
+            ""
+          ],
+          [
+            "2022-11",
             16.8,
             ""
           ],
           [
-            "2024-12",
-            19.6,
+            "2022-12",
+            16.9,
             ""
           ],
           [
-            "2025-01",
-            18.5,
+            "2023-01",
+            16.1,
             ""
           ],
           [
-            "2025-02",
-            19.2,
+            "2023-02",
+            11.3,
             ""
           ],
           [
-            "2025-03",
-            18.7,
+            "2023-03",
+            11.6,
             ""
           ],
           [
-            "2025-04",
-            21.0,
+            "2023-04",
+            12.3,
             ""
           ],
           [
-            "2025-05",
-            24.8,
+            "2023-05",
+            16.7,
             ""
           ],
           [
-            "2025-06",
-            25.2,
+            "2023-06",
+            20.1,
             ""
           ],
           [
-            "2025-07",
-            23.6,
+            "2023-07",
+            23.8,
             ""
           ],
           [
-            "2025-08",
+            "2023-08",
             20.8,
             ""
           ],
           [
-            "2025-09",
+            "2023-09",
+            19.6,
+            ""
+          ],
+          [
+            "2023-10",
+            18.1,
+            ""
+          ],
+          [
+            "2023-11",
             19.8,
             ""
           ],
           [
+            "2023-12",
+            17.9,
+            ""
+          ],
+          [
+            "2024-01",
+            17.5,
+            ""
+          ],
+          [
+            "2024-02",
+            16.2,
+            ""
+          ],
+          [
+            "2024-03",
+            16.2,
+            ""
+          ],
+          [
+            "2024-04",
+            20.0,
+            ""
+          ],
+          [
+            "2024-05",
+            23.1,
+            ""
+          ],
+          [
+            "2024-06",
+            24.4,
+            ""
+          ],
+          [
+            "2024-07",
+            23.2,
+            ""
+          ],
+          [
+            "2024-08",
+            20.6,
+            ""
+          ],
+          [
+            "2024-09",
+            19.4,
+            ""
+          ],
+          [
+            "2024-10",
+            16.7,
+            ""
+          ],
+          [
+            "2024-11",
+            16.6,
+            ""
+          ],
+          [
+            "2024-12",
+            19.0,
+            ""
+          ],
+          [
+            "2025-01",
+            17.9,
+            ""
+          ],
+          [
+            "2025-02",
+            18.7,
+            ""
+          ],
+          [
+            "2025-03",
+            17.4,
+            ""
+          ],
+          [
+            "2025-04",
+            20.1,
+            ""
+          ],
+          [
+            "2025-05",
+            24.9,
+            ""
+          ],
+          [
+            "2025-06",
+            26.5,
+            ""
+          ],
+          [
+            "2025-07",
+            25.2,
+            ""
+          ],
+          [
+            "2025-08",
+            21.3,
+            ""
+          ],
+          [
+            "2025-09",
+            20.0,
+            ""
+          ],
+          [
             "2025-10",
-            20.3,
+            19.6,
             ""
           ],
           [
             "2025-11",
-            18.2,
+            17.9,
             ""
           ],
           [
             "2025-12",
-            17.1,
+            16.3,
             ""
           ],
           [
             "2026-01",
-            18.6,
+            18.0,
             ""
           ],
           [
             "2026-02",
-            22.5,
+            22.0,
             ""
           ],
           [
             "2026-03",
-            21.6,
+            20.3,
             ""
           ],
           [
             "2026-04",
-            21.9,
+            20.8,
             ""
           ],
           [
@@ -60340,27 +60340,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            24.1,
+            25.4,
             ""
           ],
           [
             "2026-07",
-            26.4,
+            27.8,
             ""
           ],
           [
             "2026-08",
-            23.8,
+            24.3,
             ""
           ],
           [
             "2026-09",
-            23.9,
+            23.1,
             ""
           ],
           [
             "2026-10",
-            null,
+            23.2,
             ""
           ]
         ],
@@ -60674,7 +60674,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2021-12",
-            16.7,
+            16.8,
             ""
           ],
           [
@@ -60709,22 +60709,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            17.9,
-            ""
-          ],
-          [
-            "2022-08",
             17.8,
             ""
           ],
           [
+            "2022-08",
+            17.7,
+            ""
+          ],
+          [
             "2022-09",
-            17.1,
+            17.0,
             ""
           ],
           [
             "2022-10",
-            16.9,
+            17.0,
             ""
           ],
           [
@@ -60734,7 +60734,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            16.9,
+            17.0,
             ""
           ],
           [
@@ -60764,42 +60764,42 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            17.4,
+            17.3,
             ""
           ],
           [
             "2023-07",
-            17.8,
-            ""
-          ],
-          [
-            "2023-08",
-            17.9,
-            ""
-          ],
-          [
-            "2023-09",
-            17.4,
-            ""
-          ],
-          [
-            "2023-10",
-            17.2,
-            ""
-          ],
-          [
-            "2023-11",
-            17.4,
-            ""
-          ],
-          [
-            "2023-12",
             17.7,
             ""
           ],
           [
+            "2023-08",
+            17.8,
+            ""
+          ],
+          [
+            "2023-09",
+            17.3,
+            ""
+          ],
+          [
+            "2023-10",
+            17.3,
+            ""
+          ],
+          [
+            "2023-11",
+            17.5,
+            ""
+          ],
+          [
+            "2023-12",
+            17.8,
+            ""
+          ],
+          [
             "2024-01",
-            18.2,
+            18.3,
             ""
           ],
           [
@@ -60809,7 +60809,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-03",
-            18.0,
+            18.1,
             ""
           ],
           [
@@ -60819,7 +60819,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-05",
-            17.7,
+            17.8,
             ""
           ],
           [
@@ -60829,37 +60829,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-07",
-            20.1,
+            19.9,
             ""
           ],
           [
             "2024-08",
-            20.6,
+            20.5,
             ""
           ],
           [
             "2024-09",
-            20.2,
+            20.1,
             ""
           ],
           [
             "2024-10",
-            19.0,
+            19.1,
             ""
           ],
           [
             "2024-11",
-            18.3,
+            18.5,
             ""
           ],
           [
             "2024-12",
-            18.2,
+            18.3,
             ""
           ],
           [
             "2025-01",
-            18.5,
+            18.6,
             ""
           ],
           [
@@ -60869,7 +60869,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            18.9,
+            19.0,
             ""
           ],
           [
@@ -60884,22 +60884,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-06",
-            19.1,
+            19.0,
             ""
           ],
           [
             "2025-07",
-            19.1,
+            18.9,
             ""
           ],
           [
             "2025-08",
-            19.6,
+            19.4,
             ""
           ],
           [
             "2025-09",
-            20.3,
+            20.2,
             ""
           ],
           [
@@ -60909,22 +60909,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            21.3,
+            21.5,
             ""
           ],
           [
             "2025-12",
-            21.2,
+            21.3,
             ""
           ],
           [
             "2026-01",
-            21.0,
+            21.2,
             ""
           ],
           [
             "2026-02",
-            21.0,
+            21.1,
             ""
           ],
           [
@@ -60949,22 +60949,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            21.0,
+            21.1,
             ""
           ],
           [
             "2026-08",
-            20.8,
+            20.9,
             ""
           ],
           [
             "2026-09",
-            21.9,
+            21.7,
             ""
           ],
           [
             "2026-10",
-            null,
+            21.5,
             ""
           ]
         ],
@@ -61081,7 +61081,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            5.8,
+            5.9,
             ""
           ],
           [
@@ -61091,27 +61091,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-11",
-            5.9,
-            ""
-          ],
-          [
-            "2023-12",
             6.0,
             ""
           ],
           [
-            "2024-01",
+            "2023-12",
             6.1,
             ""
           ],
           [
-            "2024-02",
+            "2024-01",
             6.2,
             ""
           ],
           [
-            "2024-03",
+            "2024-02",
             6.3,
+            ""
+          ],
+          [
+            "2024-03",
+            6.4,
             ""
           ],
           [
@@ -61126,7 +61126,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-06",
-            6.6,
+            6.7,
             ""
           ],
           [
@@ -61211,17 +61211,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            7.3,
+            7.2,
             ""
           ],
           [
             "2025-12",
-            7.4,
+            7.3,
             ""
           ],
           [
             "2026-01",
-            7.5,
+            7.4,
             ""
           ],
           [
@@ -61241,12 +61241,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-05",
-            7.6,
+            7.7,
             ""
           ],
           [
             "2026-06",
-            7.6,
+            7.7,
             ""
           ],
           [
@@ -61256,24 +61256,24 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-08",
-            7.5,
+            7.6,
             ""
           ],
           [
             "2026-09",
-            7.5,
+            7.6,
             ""
           ],
           [
             "2026-10",
-            null,
+            7.6,
             ""
           ]
         ],
         "EL": [
           [
             "2021-11",
-            31.1,
+            31.2,
             ""
           ],
           [
@@ -61288,7 +61288,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-02",
-            32.9,
+            33.0,
             ""
           ],
           [
@@ -61298,7 +61298,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            31.4,
+            31.5,
             ""
           ],
           [
@@ -61313,12 +61313,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            29.6,
+            29.5,
             ""
           ],
           [
             "2022-08",
-            32.8,
+            32.7,
             ""
           ],
           [
@@ -61328,12 +61328,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-10",
-            27.3,
+            27.4,
             ""
           ],
           [
             "2022-11",
-            31.3,
+            31.4,
             ""
           ],
           [
@@ -61358,7 +61358,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            29.6,
+            29.7,
             ""
           ],
           [
@@ -61368,27 +61368,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            25.2,
+            25.1,
             ""
           ],
           [
             "2023-07",
-            27.8,
+            27.6,
             ""
           ],
           [
             "2023-08",
-            27.0,
+            26.9,
             ""
           ],
           [
             "2023-09",
-            26.1,
+            26.0,
             ""
           ],
           [
             "2023-10",
-            28.4,
+            28.6,
             ""
           ],
           [
@@ -61403,7 +61403,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            23.6,
+            23.7,
             ""
           ],
           [
@@ -61418,37 +61418,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-04",
-            25.2,
+            25.3,
             ""
           ],
           [
             "2024-05",
-            25.2,
+            25.3,
             ""
           ],
           [
             "2024-06",
-            23.3,
+            23.2,
             ""
           ],
           [
             "2024-07",
-            19.2,
+            19.0,
             ""
           ],
           [
             "2024-08",
-            17.3,
+            17.2,
             ""
           ],
           [
             "2024-09",
-            18.4,
+            18.3,
             ""
           ],
           [
             "2024-10",
-            22.2,
+            22.4,
             ""
           ],
           [
@@ -61463,7 +61463,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-01",
-            21.1,
+            21.2,
             ""
           ],
           [
@@ -61478,12 +61478,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            18.9,
+            19.0,
             ""
           ],
           [
             "2025-05",
-            20.5,
+            20.6,
             ""
           ],
           [
@@ -61493,22 +61493,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            20.3,
+            20.1,
             ""
           ],
           [
             "2025-08",
-            21.8,
+            21.6,
             ""
           ],
           [
             "2025-09",
-            20.0,
+            19.9,
             ""
           ],
           [
             "2025-10",
-            19.3,
+            19.5,
             ""
           ],
           [
@@ -61523,7 +61523,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            21.1,
+            21.2,
             ""
           ],
           [
@@ -61538,37 +61538,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            18.1,
+            18.0,
             ""
           ],
           [
             "2026-05",
-            17.0,
+            17.1,
             ""
           ],
           [
             "2026-06",
-            20.7,
+            21.2,
             ""
           ],
           [
             "2026-07",
-            16.7,
+            18.4,
             ""
           ],
           [
             "2026-08",
-            16.1,
+            17.2,
             ""
           ],
           [
             "2026-09",
-            17.3,
+            18.0,
             ""
           ],
           [
             "2026-10",
-            null,
+            14.7,
             ""
           ]
         ],
@@ -61870,7 +61870,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-10",
-            null,
+            12.6,
             ""
           ]
         ],
@@ -62189,7 +62189,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-01",
-            25.5,
+            25.4,
             ""
           ],
           [
@@ -62209,12 +62209,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-05",
-            22.2,
+            22.1,
             ""
           ],
           [
             "2022-06",
-            23.3,
+            23.4,
             ""
           ],
           [
@@ -62224,7 +62224,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-08",
-            22.6,
+            22.5,
             ""
           ],
           [
@@ -62284,7 +62284,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-08",
-            23.4,
+            23.5,
             ""
           ],
           [
@@ -62349,12 +62349,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            18.6,
+            18.5,
             ""
           ],
           [
             "2024-10",
-            18.8,
+            18.7,
             ""
           ],
           [
@@ -62379,7 +62379,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            20.8,
+            20.9,
             ""
           ],
           [
@@ -62389,12 +62389,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-05",
-            21.6,
+            21.7,
             ""
           ],
           [
             "2025-06",
-            20.1,
+            20.2,
             ""
           ],
           [
@@ -62409,17 +62409,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            20.5,
+            20.6,
             ""
           ],
           [
             "2025-10",
-            19.8,
+            19.1,
             ""
           ],
           [
             "2025-11",
-            19.0,
+            18.9,
             ""
           ],
           [
@@ -62434,47 +62434,47 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            18.1,
-            ""
-          ],
-          [
-            "2026-03",
-            19.0,
-            ""
-          ],
-          [
-            "2026-04",
             18.2,
             ""
           ],
           [
+            "2026-03",
+            19.2,
+            ""
+          ],
+          [
+            "2026-04",
+            18.5,
+            ""
+          ],
+          [
             "2026-05",
-            17.9,
+            18.3,
             ""
           ],
           [
             "2026-06",
-            19.6,
+            20.2,
             ""
           ],
           [
             "2026-07",
-            19.8,
+            20.7,
             ""
           ],
           [
             "2026-08",
-            20.3,
+            21.4,
             ""
           ],
           [
             "2026-09",
-            19.9,
+            21.0,
             ""
           ],
           [
             "2026-10",
-            null,
+            21.8,
             ""
           ]
         ],
@@ -62501,7 +62501,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-03",
-            12.5,
+            12.6,
             ""
           ],
           [
@@ -62516,17 +62516,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-06",
-            14.4,
+            14.3,
             ""
           ],
           [
             "2022-07",
-            16.4,
+            16.3,
             ""
           ],
           [
             "2022-08",
-            17.9,
+            17.8,
             ""
           ],
           [
@@ -62546,7 +62546,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            16.7,
+            16.8,
             ""
           ],
           [
@@ -62581,7 +62581,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-07",
-            11.2,
+            11.1,
             ""
           ],
           [
@@ -62611,7 +62611,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            11.3,
+            11.2,
             ""
           ],
           [
@@ -62621,17 +62621,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-03",
-            12.2,
+            12.3,
             ""
           ],
           [
             "2024-04",
-            14.9,
+            15.1,
             ""
           ],
           [
             "2024-05",
-            15.8,
+            16.0,
             ""
           ],
           [
@@ -62646,7 +62646,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-08",
-            12.9,
+            12.8,
             ""
           ],
           [
@@ -62656,17 +62656,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            13.7,
+            13.6,
             ""
           ],
           [
             "2024-11",
-            13.5,
+            13.4,
             ""
           ],
           [
             "2024-12",
-            13.5,
+            13.4,
             ""
           ],
           [
@@ -62686,12 +62686,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            16.7,
+            16.9,
             ""
           ],
           [
             "2025-05",
-            16.4,
+            16.5,
             ""
           ],
           [
@@ -62701,27 +62701,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            13.0,
+            12.9,
             ""
           ],
           [
             "2025-08",
-            12.0,
+            11.8,
             ""
           ],
           [
             "2025-09",
-            12.3,
+            12.2,
             ""
           ],
           [
             "2025-10",
-            14.6,
+            14.5,
             ""
           ],
           [
             "2025-11",
-            15.1,
+            15.0,
             ""
           ],
           [
@@ -62731,12 +62731,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-01",
-            9.6,
+            9.7,
             ""
           ],
           [
             "2026-02",
-            8.3,
+            8.4,
             ""
           ],
           [
@@ -62746,7 +62746,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            12.6,
+            12.5,
             ""
           ],
           [
@@ -62756,27 +62756,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-06",
-            14.2,
+            14.6,
             ""
           ],
           [
             "2026-07",
-            15.4,
+            15.9,
             ""
           ],
           [
             "2026-08",
-            16.1,
+            16.6,
             ""
           ],
           [
             "2026-09",
-            16.5,
+            16.1,
             ""
           ],
           [
             "2026-10",
-            null,
+            16.3,
             ""
           ]
         ],
@@ -63063,22 +63063,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            12.1,
+            15.2,
             ""
           ],
           [
             "2026-08",
-            12.5,
+            15.7,
             ""
           ],
           [
             "2026-09",
-            14.0,
+            16.5,
             ""
           ],
           [
             "2026-10",
-            null,
+            15.9,
             ""
           ]
         ],
@@ -63090,7 +63090,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2021-12",
-            17.7,
+            17.8,
             ""
           ],
           [
@@ -63100,7 +63100,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-02",
-            17.4,
+            17.3,
             ""
           ],
           [
@@ -63115,7 +63115,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-05",
-            16.9,
+            16.8,
             ""
           ],
           [
@@ -63165,7 +63165,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-03",
-            17.4,
+            17.3,
             ""
           ],
           [
@@ -63195,17 +63195,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            19.8,
+            19.7,
             ""
           ],
           [
             "2023-10",
-            20.0,
+            20.1,
             ""
           ],
           [
             "2023-11",
-            20.8,
+            20.9,
             ""
           ],
           [
@@ -63220,27 +63220,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-02",
-            22.7,
-            ""
-          ],
-          [
-            "2024-03",
-            22.2,
-            ""
-          ],
-          [
-            "2024-04",
-            22.2,
-            ""
-          ],
-          [
-            "2024-05",
             22.6,
             ""
           ],
           [
+            "2024-03",
+            22.1,
+            ""
+          ],
+          [
+            "2024-04",
+            22.1,
+            ""
+          ],
+          [
+            "2024-05",
+            22.5,
+            ""
+          ],
+          [
             "2024-06",
-            22.3,
+            22.2,
             ""
           ],
           [
@@ -63260,17 +63260,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            21.4,
+            21.5,
             ""
           ],
           [
             "2024-11",
-            20.6,
+            20.7,
             ""
           ],
           [
             "2024-12",
-            19.4,
+            19.5,
             ""
           ],
           [
@@ -63285,7 +63285,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            18.0,
+            17.9,
             ""
           ],
           [
@@ -63295,7 +63295,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-05",
-            19.3,
+            19.2,
             ""
           ],
           [
@@ -63305,82 +63305,82 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            19.3,
+            19.2,
             ""
           ],
           [
             "2025-08",
-            18.9,
-            ""
-          ],
-          [
-            "2025-09",
-            20.0,
-            ""
-          ],
-          [
-            "2025-10",
             18.8,
             ""
           ],
           [
-            "2025-11",
-            20.1,
-            ""
-          ],
-          [
-            "2025-12",
-            20.0,
-            ""
-          ],
-          [
-            "2026-01",
+            "2025-09",
             19.9,
             ""
           ],
           [
-            "2026-02",
-            20.0,
+            "2025-10",
+            19.0,
             ""
           ],
           [
-            "2026-03",
-            19.7,
-            ""
-          ],
-          [
-            "2026-04",
-            19.8,
-            ""
-          ],
-          [
-            "2026-05",
-            19.5,
-            ""
-          ],
-          [
-            "2026-06",
-            20.1,
-            ""
-          ],
-          [
-            "2026-07",
+            "2025-11",
             20.3,
             ""
           ],
           [
-            "2026-08",
+            "2025-12",
+            20.4,
+            ""
+          ],
+          [
+            "2026-01",
+            20.7,
+            ""
+          ],
+          [
+            "2026-02",
+            21.0,
+            ""
+          ],
+          [
+            "2026-03",
+            20.7,
+            ""
+          ],
+          [
+            "2026-04",
+            20.5,
+            ""
+          ],
+          [
+            "2026-05",
+            20.2,
+            ""
+          ],
+          [
+            "2026-06",
             20.9,
             ""
           ],
           [
+            "2026-07",
+            21.0,
+            ""
+          ],
+          [
+            "2026-08",
+            21.6,
+            ""
+          ],
+          [
             "2026-09",
-            22.0,
+            22.7,
             ""
           ],
           [
             "2026-10",
-            null,
+            22.3,
             ""
           ]
         ],
@@ -63991,22 +63991,22 @@ export const euCountryDetailSnapshot = {
         "PL": [
           [
             "2021-11",
-            9.0,
+            9.1,
             ""
           ],
           [
             "2021-12",
-            9.3,
+            9.4,
             ""
           ],
           [
             "2022-01",
-            9.9,
+            10.1,
             ""
           ],
           [
             "2022-02",
-            10.2,
+            10.3,
             ""
           ],
           [
@@ -64016,17 +64016,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-04",
-            9.5,
+            9.4,
             ""
           ],
           [
             "2022-05",
-            9.5,
+            9.4,
             ""
           ],
           [
             "2022-06",
-            9.9,
+            9.8,
             ""
           ],
           [
@@ -64046,12 +64046,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-10",
-            12.4,
+            12.3,
             ""
           ],
           [
             "2022-11",
-            12.0,
+            11.9,
             ""
           ],
           [
@@ -64061,12 +64061,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-01",
-            10.4,
+            10.5,
             ""
           ],
           [
             "2023-02",
-            10.2,
+            10.3,
             ""
           ],
           [
@@ -64076,7 +64076,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            11.7,
+            11.6,
             ""
           ],
           [
@@ -64086,17 +64086,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-06",
-            11.8,
+            11.7,
             ""
           ],
           [
             "2023-07",
-            10.8,
+            10.9,
             ""
           ],
           [
             "2023-08",
-            10.5,
+            10.6,
             ""
           ],
           [
@@ -64106,17 +64106,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            12.2,
+            12.1,
             ""
           ],
           [
             "2023-11",
-            12.6,
+            12.5,
             ""
           ],
           [
             "2023-12",
-            12.5,
+            12.4,
             ""
           ],
           [
@@ -64136,22 +64136,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-04",
-            10.4,
+            10.5,
             ""
           ],
           [
             "2024-05",
-            10.3,
-            ""
-          ],
-          [
-            "2024-06",
             10.4,
             ""
           ],
           [
+            "2024-06",
+            10.5,
+            ""
+          ],
+          [
             "2024-07",
-            10.7,
+            10.6,
             ""
           ],
           [
@@ -64161,7 +64161,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            10.8,
+            10.7,
             ""
           ],
           [
@@ -64171,7 +64171,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-11",
-            11.0,
+            10.9,
             ""
           ],
           [
@@ -64181,7 +64181,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-01",
-            12.4,
+            12.3,
             ""
           ],
           [
@@ -64191,17 +64191,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            12.8,
+            12.9,
             ""
           ],
           [
             "2025-04",
-            12.4,
+            12.6,
             ""
           ],
           [
             "2025-05",
-            12.1,
+            12.3,
             ""
           ],
           [
@@ -64211,22 +64211,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-07",
-            12.5,
+            12.3,
             ""
           ],
           [
             "2025-08",
-            12.4,
+            12.2,
             ""
           ],
           [
             "2025-09",
-            12.1,
+            12.0,
             ""
           ],
           [
             "2025-10",
-            11.6,
+            11.5,
             ""
           ],
           [
@@ -64246,7 +64246,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            11.8,
+            11.9,
             ""
           ],
           [
@@ -64261,32 +64261,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-05",
-            11.9,
+            12.1,
             ""
           ],
           [
             "2026-06",
-            11.6,
+            12.1,
             ""
           ],
           [
             "2026-07",
-            11.4,
+            12.3,
             ""
           ],
           [
             "2026-08",
-            11.4,
+            12.4,
             ""
           ],
           [
             "2026-09",
-            11.3,
+            12.3,
             ""
           ],
           [
             "2026-10",
-            null,
+            12.3,
             ""
           ]
         ],
@@ -64313,7 +64313,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-03",
-            20.1,
+            20.0,
             ""
           ],
           [
@@ -64458,12 +64458,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-08",
-            19.7,
+            19.8,
             ""
           ],
           [
             "2024-09",
-            20.9,
+            21.0,
             ""
           ],
           [
@@ -64493,7 +64493,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-03",
-            20.5,
+            20.4,
             ""
           ],
           [
@@ -64523,7 +64523,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            18.5,
+            18.6,
             ""
           ],
           [
@@ -64583,12 +64583,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-09",
-            19.1,
+            19.2,
             ""
           ],
           [
             "2026-10",
-            null,
+            19.3,
             ""
           ]
         ],
@@ -64875,17 +64875,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-07",
-            null,
+            26.1,
             ""
           ],
           [
             "2026-08",
-            null,
+            26.1,
             ""
           ],
           [
             "2026-09",
-            null,
+            26.1,
             ""
           ],
           [
@@ -64907,7 +64907,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-01",
-            20.6,
+            20.5,
             ""
           ],
           [
@@ -64932,7 +64932,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-06",
-            19.1,
+            19.2,
             ""
           ],
           [
@@ -64962,17 +64962,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            20.2,
+            20.1,
             ""
           ],
           [
             "2023-01",
-            19.2,
+            19.1,
             ""
           ],
           [
             "2023-02",
-            18.6,
+            18.5,
             ""
           ],
           [
@@ -64982,7 +64982,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            19.2,
+            19.1,
             ""
           ],
           [
@@ -65007,12 +65007,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-09",
-            20.6,
+            20.7,
             ""
           ],
           [
             "2023-10",
-            20.1,
+            20.2,
             ""
           ],
           [
@@ -65027,7 +65027,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-01",
-            20.6,
+            20.5,
             ""
           ],
           [
@@ -65037,12 +65037,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-03",
-            21.1,
+            21.0,
             ""
           ],
           [
             "2024-04",
-            21.4,
+            21.3,
             ""
           ],
           [
@@ -65067,22 +65067,22 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            17.4,
+            17.5,
             ""
           ],
           [
             "2024-10",
-            17.7,
+            17.8,
             ""
           ],
           [
             "2024-11",
-            17.4,
+            17.5,
             ""
           ],
           [
             "2024-12",
-            16.9,
+            16.8,
             ""
           ],
           [
@@ -65102,7 +65102,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-04",
-            15.1,
+            15.0,
             ""
           ],
           [
@@ -65122,17 +65122,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-08",
-            15.6,
+            15.7,
             ""
           ],
           [
             "2025-09",
-            15.8,
+            15.9,
             ""
           ],
           [
             "2025-10",
-            15.2,
+            15.3,
             ""
           ],
           [
@@ -65152,59 +65152,59 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-02",
-            17.1,
+            17.0,
             ""
           ],
           [
             "2026-03",
-            17.9,
-            ""
-          ],
-          [
-            "2026-04",
-            18.6,
-            ""
-          ],
-          [
-            "2026-05",
-            18.8,
-            ""
-          ],
-          [
-            "2026-06",
-            18.5,
-            ""
-          ],
-          [
-            "2026-07",
-            18.0,
-            ""
-          ],
-          [
-            "2026-08",
-            17.5,
-            ""
-          ],
-          [
-            "2026-09",
             17.7,
             ""
           ],
           [
+            "2026-04",
+            18.4,
+            ""
+          ],
+          [
+            "2026-05",
+            18.7,
+            ""
+          ],
+          [
+            "2026-06",
+            18.7,
+            ""
+          ],
+          [
+            "2026-07",
+            18.4,
+            ""
+          ],
+          [
+            "2026-08",
+            18.2,
+            ""
+          ],
+          [
+            "2026-09",
+            18.2,
+            ""
+          ],
+          [
             "2026-10",
-            null,
+            18.4,
             ""
           ]
         ],
         "SI": [
           [
             "2021-11",
-            10.4,
+            10.3,
             ""
           ],
           [
             "2021-12",
-            10.4,
+            10.3,
             ""
           ],
           [
@@ -65239,32 +65239,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-07",
-            8.7,
+            8.8,
             ""
           ],
           [
             "2022-08",
-            8.7,
+            8.8,
             ""
           ],
           [
             "2022-09",
-            8.7,
+            8.8,
             ""
           ],
           [
             "2022-10",
-            9.5,
+            9.4,
             ""
           ],
           [
             "2022-11",
-            9.5,
+            9.4,
             ""
           ],
           [
             "2022-12",
-            9.5,
+            9.4,
             ""
           ],
           [
@@ -65284,17 +65284,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-04",
-            10.1,
+            10.2,
             ""
           ],
           [
             "2023-05",
-            10.1,
+            10.2,
             ""
           ],
           [
             "2023-06",
-            10.1,
+            10.2,
             ""
           ],
           [
@@ -65314,17 +65314,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-10",
-            11.3,
+            11.1,
             ""
           ],
           [
             "2023-11",
-            11.3,
+            11.1,
             ""
           ],
           [
             "2023-12",
-            11.3,
+            11.1,
             ""
           ],
           [
@@ -65344,17 +65344,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-04",
-            9.9,
+            10.0,
             ""
           ],
           [
             "2024-05",
-            9.9,
+            10.0,
             ""
           ],
           [
             "2024-06",
-            9.9,
+            10.0,
             ""
           ],
           [
@@ -65374,77 +65374,77 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-10",
-            9.8,
+            9.7,
             ""
           ],
           [
             "2024-11",
-            9.8,
+            9.7,
             ""
           ],
           [
             "2024-12",
-            9.8,
+            9.7,
             ""
           ],
           [
             "2025-01",
-            11.5,
+            11.6,
             ""
           ],
           [
             "2025-02",
-            11.5,
+            11.6,
             ""
           ],
           [
             "2025-03",
-            11.5,
+            11.6,
             ""
           ],
           [
             "2025-04",
-            11.2,
+            11.3,
             ""
           ],
           [
             "2025-05",
-            11.2,
+            11.3,
             ""
           ],
           [
             "2025-06",
-            11.2,
+            11.3,
             ""
           ],
           [
             "2025-07",
-            13.3,
+            13.4,
             ""
           ],
           [
             "2025-08",
-            13.3,
+            13.4,
             ""
           ],
           [
             "2025-09",
-            13.3,
+            13.4,
             ""
           ],
           [
             "2025-10",
-            11.7,
+            11.6,
             ""
           ],
           [
             "2025-11",
-            11.7,
+            11.6,
             ""
           ],
           [
             "2025-12",
-            11.7,
+            11.6,
             ""
           ],
           [
@@ -65464,32 +65464,32 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            14.4,
+            14.6,
             ""
           ],
           [
             "2026-05",
-            14.4,
+            14.6,
             ""
           ],
           [
             "2026-06",
-            14.4,
+            14.6,
             ""
           ],
           [
             "2026-07",
-            14.6,
+            15.3,
             ""
           ],
           [
             "2026-08",
-            14.6,
+            15.3,
             ""
           ],
           [
             "2026-09",
-            14.6,
+            15.3,
             ""
           ],
           [
@@ -65551,12 +65551,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-09",
-            30.6,
+            30.7,
             ""
           ],
           [
             "2022-10",
-            29.7,
+            29.6,
             ""
           ],
           [
@@ -65566,7 +65566,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022-12",
-            29.3,
+            29.2,
             ""
           ],
           [
@@ -65606,7 +65606,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023-08",
-            27.9,
+            28.0,
             ""
           ],
           [
@@ -65671,12 +65671,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024-09",
-            26.1,
+            26.2,
             ""
           ],
           [
             "2024-10",
-            25.6,
+            25.5,
             ""
           ],
           [
@@ -65731,7 +65731,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-09",
-            24.7,
+            24.8,
             ""
           ],
           [
@@ -65741,12 +65741,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025-11",
-            23.6,
+            23.5,
             ""
           ],
           [
             "2025-12",
-            23.7,
+            23.6,
             ""
           ],
           [
@@ -65766,37 +65766,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2026-04",
-            24.0,
+            24.1,
             ""
           ],
           [
             "2026-05",
-            24.0,
+            24.1,
             ""
           ],
           [
             "2026-06",
-            23.4,
+            23.5,
             ""
           ],
           [
             "2026-07",
-            22.8,
+            23.0,
             ""
           ],
           [
             "2026-08",
-            22.7,
-            ""
-          ],
-          [
-            "2026-09",
             22.8,
             ""
           ],
           [
+            "2026-09",
+            22.9,
+            ""
+          ],
+          [
             "2026-10",
-            null,
+            23.3,
             ""
           ]
         ],
@@ -88886,8 +88886,8 @@ export const euCountryDetailSnapshot = {
       "topic": "energy",
       "label": "可再生能源佔電力消耗",
       "dataset": "nrg_ind_ren",
-      "datasetUpdated": "2026-09-15T23:00:00+0200",
-      "structureVersion": "59.0",
+      "datasetUpdated": "2026-12-02T11:00:00+0100",
+      "structureVersion": "60.0",
       "filters": {
         "nrg_bal": "REN_ELC",
         "unit": "PC"
@@ -105958,7 +105958,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "農業、林業及漁業就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -107058,8 +107058,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            1136.6,
-            "p"
+            1136.7,
+            ""
           ]
         ],
         "PT": [
@@ -111650,7 +111650,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "工業（不含建造）就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -112750,8 +112750,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            3918.15,
-            "p"
+            3929.6,
+            ""
           ]
         ],
         "PT": [
@@ -115919,7 +115919,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "其中：製造業就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -117019,8 +117019,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            3362.52,
-            "p"
+            3374.1,
+            ""
           ]
         ],
         "PT": [
@@ -120188,7 +120188,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "建造業就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -121288,8 +121288,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            1266.1,
-            "p"
+            1267.0,
+            ""
           ]
         ],
         "PT": [
@@ -125880,7 +125880,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "貿易、運輸、住宿及餐飲就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -126980,8 +126980,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            3832.0,
-            "p"
+            3841.2,
+            ""
           ]
         ],
         "PT": [
@@ -130149,7 +130149,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "資訊及通訊業就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -131249,8 +131249,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            714.15,
-            "p"
+            714.2,
+            ""
           ]
         ],
         "PT": [
@@ -134418,7 +134418,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "金融及保險業就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -135518,8 +135518,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            479.45,
-            "p"
+            480.4,
+            ""
           ]
         ],
         "PT": [
@@ -140110,7 +140110,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "房地產業就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -141210,8 +141210,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            167.35,
-            "p"
+            167.3,
+            ""
           ]
         ],
         "PT": [
@@ -145802,7 +145802,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "專業及行政支援服務就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -146902,8 +146902,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            1326.03,
-            "p"
+            1325.8,
+            ""
           ]
         ],
         "PT": [
@@ -151494,7 +151494,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "公共行政、教育及醫療社會服務就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -152594,8 +152594,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            3830.4,
-            "p"
+            3832.4,
+            ""
           ]
         ],
         "PT": [
@@ -157186,7 +157186,7 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "藝術、娛樂及其他服務就業人數",
       "dataset": "nama_10_a10_e",
-      "datasetUpdated": "2026-11-30T23:00:00+0100",
+      "datasetUpdated": "2026-12-02T23:00:00+0100",
       "structureVersion": "127.0",
       "filters": {
         "unit": "THS_PER",
@@ -158286,8 +158286,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            761.8,
-            "p"
+            762.5,
+            ""
           ]
         ],
         "PT": [

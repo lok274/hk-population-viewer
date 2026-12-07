@@ -1,5 +1,5 @@
 export const euCore = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-07",
   "topics": [
     {
       "id": "population",
@@ -3621,7 +3621,7 @@ export const euCore = {
           "frequency": "M",
           "geography": "EU27_2020",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
+          "period": "2026-10",
           "value": 6.2,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
@@ -3983,8 +3983,8 @@ export const euCore = {
             },
             {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 6.2,
+              "status": "官方數據",
               "flag": ""
             }
           ]
@@ -3998,8 +3998,8 @@ export const euCore = {
           "frequency": "M",
           "geography": "EU27_2020",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 6.0,
+          "period": "2026-10",
+          "value": 6.2,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EU27_2020&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=M&lastTimePeriod=72",
@@ -4072,7 +4072,7 @@ export const euCore = {
             },
             {
               "period": "2022-10",
-              "value": 5.9,
+              "value": 5.8,
               "status": "官方數據",
               "flag": ""
             },
@@ -4180,7 +4180,7 @@ export const euCore = {
             },
             {
               "period": "2024-04",
-              "value": 5.7,
+              "value": 5.8,
               "status": "官方數據",
               "flag": ""
             },
@@ -4342,26 +4342,26 @@ export const euCore = {
             },
             {
               "period": "2026-07",
-              "value": 5.9,
+              "value": 6.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-08",
-              "value": 6.0,
+              "value": 6.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-09",
-              "value": 6.0,
+              "value": 6.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 6.2,
+              "status": "官方數據",
               "flag": ""
             }
           ]
@@ -4375,8 +4375,8 @@ export const euCore = {
           "frequency": "M",
           "geography": "EU27_2020",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 6.4,
+          "period": "2026-10",
+          "value": 6.3,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EU27_2020&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=F&lastTimePeriod=72",
@@ -4563,7 +4563,7 @@ export const euCore = {
             },
             {
               "period": "2024-05",
-              "value": 6.3,
+              "value": 6.2,
               "status": "官方數據",
               "flag": ""
             },
@@ -4575,7 +4575,7 @@ export const euCore = {
             },
             {
               "period": "2024-07",
-              "value": 6.2,
+              "value": 6.1,
               "status": "官方數據",
               "flag": ""
             },
@@ -4719,26 +4719,26 @@ export const euCore = {
             },
             {
               "period": "2026-07",
-              "value": 6.4,
+              "value": 6.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-08",
-              "value": 6.4,
+              "value": 6.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-09",
-              "value": 6.4,
+              "value": 6.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 6.3,
+              "status": "官方數據",
               "flag": ""
             }
           ]
@@ -4752,8 +4752,8 @@ export const euCore = {
           "frequency": "M",
           "geography": "EU27_2020",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 15.5,
+          "period": "2026-10",
+          "value": 15.9,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EU27_2020&freq=M&s_adj=SA&age=Y_LT25&unit=PC_ACT&sex=T&lastTimePeriod=72",
@@ -4784,7 +4784,7 @@ export const euCore = {
             },
             {
               "period": "2022-03",
-              "value": 14.4,
+              "value": 14.5,
               "status": "官方數據",
               "flag": ""
             },
@@ -4796,13 +4796,13 @@ export const euCore = {
             },
             {
               "period": "2022-05",
-              "value": 14.2,
+              "value": 14.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2022-06",
-              "value": 14.7,
+              "value": 14.6,
               "status": "官方數據",
               "flag": ""
             },
@@ -4814,7 +4814,7 @@ export const euCore = {
             },
             {
               "period": "2022-08",
-              "value": 14.8,
+              "value": 14.7,
               "status": "官方數據",
               "flag": ""
             },
@@ -4826,7 +4826,7 @@ export const euCore = {
             },
             {
               "period": "2022-10",
-              "value": 14.5,
+              "value": 14.4,
               "status": "官方數據",
               "flag": ""
             },
@@ -4838,7 +4838,7 @@ export const euCore = {
             },
             {
               "period": "2022-12",
-              "value": 14.4,
+              "value": 14.5,
               "status": "官方數據",
               "flag": ""
             },
@@ -4862,13 +4862,13 @@ export const euCore = {
             },
             {
               "period": "2023-04",
-              "value": 14.1,
+              "value": 14.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2023-05",
-              "value": 14.3,
+              "value": 14.4,
               "status": "官方數據",
               "flag": ""
             },
@@ -4922,7 +4922,7 @@ export const euCore = {
             },
             {
               "period": "2024-02",
-              "value": 14.9,
+              "value": 15.0,
               "status": "官方數據",
               "flag": ""
             },
@@ -4946,7 +4946,7 @@ export const euCore = {
             },
             {
               "period": "2024-06",
-              "value": 14.8,
+              "value": 14.9,
               "status": "官方數據",
               "flag": ""
             },
@@ -5024,7 +5024,7 @@ export const euCore = {
             },
             {
               "period": "2025-07",
-              "value": 15.0,
+              "value": 14.9,
               "status": "官方數據",
               "flag": ""
             },
@@ -5036,13 +5036,13 @@ export const euCore = {
             },
             {
               "period": "2025-09",
-              "value": 15.4,
+              "value": 15.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025-10",
-              "value": 15.6,
+              "value": 15.5,
               "status": "官方數據",
               "flag": ""
             },
@@ -5084,38 +5084,38 @@ export const euCore = {
             },
             {
               "period": "2026-05",
-              "value": 15.6,
-              "status": "官方數據",
-              "flag": ""
-            },
-            {
-              "period": "2026-06",
               "value": 15.7,
               "status": "官方數據",
               "flag": ""
             },
             {
+              "period": "2026-06",
+              "value": 15.9,
+              "status": "官方數據",
+              "flag": ""
+            },
+            {
               "period": "2026-07",
-              "value": 15.3,
+              "value": 15.6,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-08",
-              "value": 15.4,
+              "value": 15.7,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-09",
-              "value": 15.5,
+              "value": 15.8,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 15.9,
+              "status": "官方數據",
               "flag": ""
             }
           ]
