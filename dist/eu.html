@@ -7,22 +7,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="歐盟人口、經濟、物價及生活官方資料。">
   <title>歐盟人口及經濟｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./society.css">
   <link rel="stylesheet" href="./china.css?v=20261130-china">
   <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
   <link rel="stylesheet" href="./eu-core.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./eu-core.js"></script>
 </head>
 <body class="us-economy-page society-page china-page" data-region="eu">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html" aria-current="page">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
     <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
@@ -30,7 +30,7 @@
   <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：日本、物價" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
   <nav class="hk-module-nav" aria-label="歐盟主題"><span>主題</span><a href="./eu.html" aria-current="page">歐盟概覽</a><a href="./euro-area.html">歐元區</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html">行業及企業</a><a href="./eu-members.html">成員國比較</a></nav>
   <main id="main" tabindex="-1">
-    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟 · Eurostat 官方統計</p><h1 id="page-title">歐盟人口及經濟</h1><p>以歐盟 27 國的固定範圍，了解人口、經濟及生活。</p><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div></section>
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟 · Eurostat 官方統計</p><h1 id="page-title">歐盟人口及經濟</h1><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div></section>
     <p class="china-scope">歐盟不是單一國家，歐盟整體與歐元區範圍不同。以下以目前 27 國固定組成的 EU27_2020 統計為準，各系列有不同期間、統計對象和資料狀態。</p>
     <noscript><p class="us-notice">圖表需要 JavaScript；可直接查看<a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a>。</p></noscript>
     <nav class="us-topics" aria-label="本頁主題"><a href="#population">人口</a><a href="#output">GDP 及消費</a><a href="#prices">物價</a><a href="#labour">就業及工資</a><a href="#living">收入及住屋</a><a href="#trade">對外貿易</a><a href="#fiscal">政府財政</a><a href="#rates">歐元區利率</a></nav>
@@ -43,7 +43,7 @@
     <section class="society-section" id="trade"><p class="us-kicker">TRADE</p><h2>對外貿易</h2><p>只計歐盟與非歐盟地區之間的商品貿易，不包括成員國彼此的貿易或服務。</p><div class="society-grid" data-topic="trade"></div></section>
     <section class="society-section" id="fiscal"><p class="us-kicker">PUBLIC FINANCE</p><h2>政府財政</h2><p>一般政府包括中央及地方等政府部門；並非歐盟機構本身的預算。</p><div class="society-grid" data-topic="fiscal"></div></section>
     <section class="society-section" id="rates"><p class="us-kicker">EURO AREA</p><h2>歐元區政策利率</h2><p>由歐洲央行制訂，適用歐元區，並非全部歐盟成員的共同利率；數據日期為利率生效日。</p><div class="society-grid" data-topic="rates"></div></section>
-    <section class="society-section"><h2>來源及更新</h2><p>資料來自歐盟統計局 Eurostat 及歐洲央行。頁面讀取經核對的固定快照；每日檢查結果須經人手審核才發布。各系列可能修訂，資料期間互不相同；缺數不視作零。</p><p><a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a> · <a href="https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction">API 說明</a></p><p>官方狀態代碼：e 估算、p 暫定、b 時間序列中斷、d 定義有別、u 低可靠度；其他狀態保留原碼。</p></section>
+    <section class="society-section"><h2>來源及閱讀說明</h2><p>資料來自歐盟統計局 Eurostat 及歐洲央行。各系列可能修訂，資料期間互不相同；缺數不視作零。</p><p><a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a></p><p>官方狀態代碼：e 估算、p 暫定、b 時間序列中斷、d 定義有別、u 低可靠度；其他狀態保留原碼。</p></section>
   </main><footer class="us-footer"><a href="./index.html#world-economies">返回各地總覽</a></footer>
 </body>
 </html>

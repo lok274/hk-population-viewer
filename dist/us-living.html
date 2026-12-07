@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="美國收入分布、貧窮及租金負擔的官方調查數據。">
   <title>美國生活負擔｜官方統計</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./society.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script defer src="./us-living-snapshot.js?v=20261201-benefits"></script>
   <script defer src="./us-living.js?v=20261201-benefits"></script>
@@ -20,7 +20,7 @@
 <body class="us-economy-page society-page" data-region="us">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
     <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
@@ -41,7 +41,7 @@
     <section class="society-section" id="work"><h2>教育與工作</h2><p>這些是 ACS 五年期住戶調查估計，與 BLS 的月度失業率口徑不同；分組差異不能證明教育造成就業結果。</p><div class="society-grid"><article class="society-card"><h3>按教育程度的失業比例</h3><p>25 至 64 歲平民勞動人口中失業者的比例；每個教育組使用自己的勞動人口作分母。</p><div id="education-work-chart"></div><p id="education-work-source"></p></article><article class="society-card"><h3>全年全職工作比例</h3><p>各年齡組過去 12 個月有工作的人當中，通常每週工作至少 35 小時、全年工作至少 50 週的比例。非全年全職不等同非自願兼職，也不能單憑這項判斷工作質素。</p><div id="full-work-chart"></div><p id="full-work-source"></p></article></div></section>
     <section class="society-section" id="infrastructure"><h2>網絡與通勤</h2><p>網絡資料按住戶計算，包含流動數據；通勤資料按 16 歲或以上在職人士的主要上班方式計算，在家工作亦列在內。</p><div class="society-grid"><article class="society-card"><h3>住戶網絡連接</h3><div id="internet-chart"></div><p id="internet-source"></p></article><article class="society-card"><h3>上班方式</h3><p>較早與較新調查的其他交通分類有所調整，跨期比較時須留意。</p><div id="commute-chart"></div><p id="commute-source"></p></article></div></section>
     <section class="society-section" id="history"><h2>各調查期間數據</h2><p>相鄰五年期有四年重疊；這些數字並非獨立單年觀察值。比率由官方估計人數或單位數計算，顯示至一位小數。</p><article class="society-card"><div class="society-table-wrap" role="region" aria-label="各調查期間數據表，可水平捲動" tabindex="0"><table><caption>美國生活負擔五年期估計</caption><thead><tr><th scope="col">調查期間</th><th scope="col">收入中位數（美元）</th><th scope="col">貧窮人口比例</th><th scope="col">可計算租戶中租金佔收入至少 30%</th><th scope="col">可計算租戶中租金佔收入至少 50%</th></tr></thead><tbody id="history-rows"></tbody></table></div></article></section>
-    <section class="society-section" id="methods"><h2>資料說明</h2><p>資料來自美國人口普查局 ACS 五年期詳細表 B19001、B19013、B17001 、B25070、B19083、B25091、B27010、B28002 、B08006、B23027、B23006、B19055、B19056、B19057 及 B22003。這些是抽樣估計，存在誤差；官方原表亦提供誤差範圍。不同主題的統計對象不同，不可互相相加或當作同一批人。</p><p>網站定期查閱官方資料；如有變動會提出更新供人工審核。資料來源暫時無法讀取時保留上次可用值。</p><p><a href="https://www.census.gov/programs-surveys/acs/guidance/estimates.html">了解 ACS 估計和比較限制</a> · <a href="https://www.census.gov/topics/income-poverty/poverty/guidance/poverty-measures.html">了解不同貧窮統計口徑</a></p></section>
+    <section class="society-section" id="methods"><h2>資料說明</h2><p>資料來自美國人口普查局 ACS 五年期詳細表 B19001、B19013、B17001 、B25070、B19083、B25091、B27010、B28002 、B08006、B23027、B23006、B19055、B19056、B19057 及 B22003。這些是抽樣估計，存在誤差；官方原表亦提供誤差範圍。不同主題的統計對象不同，不可互相相加或當作同一批人。</p><p><a href="https://www.census.gov/programs-surveys/acs/guidance/estimates.html">了解 ACS 估計和比較限制</a> · <a href="https://www.census.gov/topics/income-poverty/poverty/guidance/poverty-measures.html">了解不同貧窮統計口徑</a></p></section>
   </main>
 </body>
 </html>

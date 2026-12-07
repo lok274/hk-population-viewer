@@ -8,22 +8,75 @@ const metrics = document.querySelector('#preview-metrics');
 const enter = document.querySelector('#preview-enter');
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const rate = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-function metric(label, value, period, source) {
+const exactNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 6});
+function quantity(value, unit) {
+  if (value === null || !Number.isFinite(value)) return {number: '—', unit: '', exact: ''};
+  let shown = value, shownUnit = unit, digits = unit === '%' ? 2 : 1;
+  if (unit === '人' && Math.abs(value) >= 100_000_000) {
+    shown = value / 100_000_000; shownUnit = '億人'; digits = 2;
+  } else if (unit === '人' && Math.abs(value) >= 10_000) {
+    shown = value / 10_000; shownUnit = '萬人';
+  } else if (unit === '萬人' && Math.abs(value) >= 10_000) {
+    shown = value / 10_000; shownUnit = '億人'; digits = 2;
+  } else if (unit === '百萬歐元' && Math.abs(value) >= 1_000_000) {
+    shown = value / 1_000_000; shownUnit = '萬億歐元'; digits = 2;
+  }
+  return {
+    number: new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: digits}).format(shown),
+    unit: shownUnit,
+    exact: `${exactNumber.format(value)} ${unit}`,
+  };
+}
+function sourceLabel(source) {
+  const url = new URL(source);
+  const host = url.hostname;
+  if (host.endsWith('censtatd.gov.hk')) return '政府統計處表 ' + (url.searchParams.get('id') || '');
+  if (host.endsWith('stats.gov.cn')) return '中國國家統計局';
+  if (host.endsWith('eurostat.ec.europa.eu') || host === 'ec.europa.eu') return 'Eurostat';
+  if (host.endsWith('stat.go.jp')) return '日本統計局';
+  if (host.endsWith('e-stat.go.jp')) return '日本統計 Dashboard';
+  if (host.endsWith('esri.cao.go.jp')) return '日本內閣府';
+  if (host.endsWith('mhlw.go.jp')) return '日本厚生勞動省';
+  if (host.endsWith('bea.gov')) return '美國經濟分析局';
+  if (host.endsWith('bls.gov')) return '美國勞工統計局';
+  if (host.endsWith('federalreserve.gov')) return '美國聯儲局';
+  return host.replace(/^www\./, '');
+}
+function metric(label, value, period, source, change = '') {
   const card = document.createElement('div');
   card.className = 'preview-metric';
   const title = document.createElement('span'); title.textContent = label;
-  const amount = document.createElement('strong'); amount.textContent = value;
+  const amount = document.createElement('strong');
+  const figure = document.createElement('span'); figure.textContent = value.number;
+  figure.className = 'preview-number';
+  const unit = document.createElement('span'); unit.textContent = value.unit;
+  unit.className = 'preview-unit';
+  amount.append(figure, unit);
+  if (value.exact && value.exact !== `${value.number} ${value.unit}`) {
+    amount.title = '原值：' + value.exact;
+    amount.setAttribute('aria-label', `${value.number} ${value.unit}；原值 ${value.exact}`);
+  }
   const detail = document.createElement('small'); detail.textContent = period;
-  const link = document.createElement('a'); link.href = source; link.textContent = '官方來源 ↗';
-  card.append(title, amount, detail, link);
+  const link = document.createElement('a'); link.href = source; link.textContent = '來源：' + sourceLabel(source) + ' ↗';
+  card.append(title, detail, amount);
+  if (change) {
+    const delta = document.createElement('em');
+    delta.className = 'preview-change';
+    delta.textContent = change;
+    card.append(delta);
+  }
+  card.append(link);
   return card;
 }
 function hkMetrics() {
   const pop = records.at(-1), gdp = economy.latestQuarter, jobs = getIndicator('unemployment').rolling.at(-1);
+  const prior = records.at(-2);
+  const populationChange = (pop.total.thousands / prior.total.thousands - 1) * 100;
   return [
-    metric('年中人口', new Intl.NumberFormat('zh-Hant-HK').format(pop.total.thousands * 1000) + ' 人', `${pop.year} 年中 · ${pop.total.status}`, pop.total.source.url),
-    metric('實質 GDP 按年增長', number.format(gdp.yearOnYear.percent) + '%', `${gdp.year} 年第 ${gdp.quarter} 季 · ${gdp.yearOnYear.status}`, gdp.yearOnYear.source.url),
-    metric('經季調失業率', number.format(jobs.value) + '%', `${jobs.period.startYear && jobs.period.startYear !== jobs.period.year ? `${jobs.period.startYear} 年 ${jobs.period.startMonth} 月至 ${jobs.period.year} 年 ${jobs.period.endMonth} 月` : `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月`} · ${jobs.status}`, jobs.source.url),
+    metric('年中人口', quantity(pop.total.thousands * 1000, '人'), `${pop.year} 年中 · ${pop.total.status}`, pop.total.source.url,
+      `較 ${prior.year} 年中${populationChange >= 0 ? '增加' : '減少'}約 ${number.format(Math.abs(populationChange))}%`),
+    metric('實質 GDP 按年增長', quantity(gdp.yearOnYear.percent, '%'), `${gdp.year} 年第 ${gdp.quarter} 季 · ${gdp.yearOnYear.status}`, gdp.yearOnYear.source.url),
+    metric('經季調失業率', quantity(jobs.value, '%'), `${jobs.period.startYear && jobs.period.startYear !== jobs.period.year ? `${jobs.period.startYear} 年 ${jobs.period.startMonth} 月至 ${jobs.period.year} 年 ${jobs.period.endMonth} 月` : `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月`} · ${jobs.status}`, jobs.source.url),
   ];
 }
 function usMetrics() {
@@ -32,25 +85,23 @@ function usMetrics() {
   const statuses = {published:'官方表列', revised:'修訂數字', estimate:'估算', preliminary:'初步數字', advance:'初值', effective:'政策生效'};
   const month = period => `${period.slice(0,4)} 年 ${Number(period.slice(5))} 月`;
   return [
-    metric('實質 GDP 按季增長', number.format(g.value) + '%', `${g.period.slice(0,4)} 年第 ${g.period.at(-1)} 季 · 年率化 · ${statuses[g.status] || g.status}`, g.sourceUrl),
-    metric('失業率 U-3', j.value === null ? '—' : number.format(j.value) + '%', `${month(j.period)} · ${j.value === null ? '缺數' : (statuses[j.status] || j.status)}`, j.sourceUrl),
-    metric('聯邦基金目標區間', rate.format(lo.value) + '–' + rate.format(hi.value) + '%', `${lo.period} 生效`, lo.sourceUrl),
+    metric('實質 GDP 按季增長', quantity(g.value, '%'), `${g.period.slice(0,4)} 年第 ${g.period.at(-1)} 季 · 年率化 · ${statuses[g.status] || g.status}`, g.sourceUrl),
+    metric('失業率 U-3', quantity(j.value, '%'), `${month(j.period)} · ${j.value === null ? '缺數' : (statuses[j.status] || j.status)}`, j.sourceUrl),
+    metric('聯邦基金目標區間', {number: rate.format(lo.value) + '–' + rate.format(hi.value), unit: '%', exact: ''}, `${lo.period} 生效`, lo.sourceUrl),
   ];
 }
 function chinaMetrics(chinaSnapshot, chinaPopulation) {
   const labels = {population: '年末人口', gdpGrowth: '實質 GDP 增長', cpi: '居民消費價格變動'};
-  const formatter = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 6});
   return Object.entries(labels).map(([key, label]) => {
     const item = key === 'population' ? {...chinaPopulation.population.at(-1), unit: '萬人'} : chinaSnapshot.highlights[key];
-    const value = item.value === null ? '未有數據' : formatter.format(item.value) + ' ' + item.unit;
-    return metric(label, value, `${item.period} · ${item.status}`, item.sourceUrl);
+    return metric(label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl);
   });
 }
 function japanMetrics(snapshot) {
   return ['population', 'economy', 'living'].flatMap(id => {
     const item = snapshot.topics.find(topic => topic.id === id)?.items.find(entry => entry.value != null);
     if (!item) return [];
-    return [metric(item.label, `${number.format(item.value)} ${item.unit}`, `${item.period} · ${item.status}`, item.sourceUrl)];
+    return [metric(item.label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl)];
   });
 }
 let selectionVersion = 0;
@@ -61,13 +112,16 @@ async function selectRegion(id) {
   preview.dataset.selectedRegion = id;
   document.querySelector('#preview-title').textContent = `${region.label} ${region.english}`;
   document.querySelector('#preview-description').textContent = region.summary;
-  document.querySelector('#preview-code').textContent = region.id.toUpperCase();
   enter.href = region.href;
   enter.textContent = `進入${region.label}完整數據 →`;
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
     link.setAttribute('aria-label', `選取${item.label}，查看摘要；雙擊進入資料頁`);
+    link.title = item.label;
+  });
+  document.querySelectorAll('[data-quick-region]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.quickRegion === id));
   });
   try {
     if (id === 'sea') {
@@ -83,7 +137,7 @@ async function selectRegion(id) {
       const {euCore} = await import('./eu-core-snapshot.js');
       if (selectedVersion !== selectionVersion) return;
       const items = euCore.topics.flatMap(topic => topic.items);
-      const cards = ['population', 'gdp', 'unemployment'].map(key => items.find(item => item.id === key)).filter(item => item && item.value !== null).map(item => metric(item.label, `${number.format(item.value)} ${item.unit}`, `${item.period} · ${item.status}`, item.sourceUrl));
+      const cards = ['population', 'gdp', 'unemployment'].map(key => items.find(item => item.id === key)).filter(item => item && item.value !== null).map(item => metric(item.label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl));
       if (!cards.length) throw new Error('EU summary unavailable');
       metrics.replaceChildren(...cards);
       return;
@@ -116,6 +170,15 @@ async function selectRegion(id) {
     if (selectedVersion !== selectionVersion) return;
     const p = document.createElement('p'); p.textContent = '摘要暫未能載入，可進入資料頁查看。'; metrics.replaceChildren(p);
   }
+}
+const quickLinks = document.querySelector('[data-map-quick-links]');
+for (const region of window.siteRegions.filter(item => item.map)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.quickRegion = region.id;
+  button.textContent = region.label;
+  button.addEventListener('click', () => selectRegion(region.id));
+  quickLinks.append(button);
 }
 selectRegion('hk');
 document.querySelector('[data-world-map]').addEventListener('map-ready', () => selectRegion(preview.dataset.selectedRegion));

@@ -7,7 +7,7 @@
 .home-dashboard .section-nav a:hover,.home-dashboard .section-nav a:focus-visible{background:#dcfce7;color:#065f46}
 .home-dashboard .nav-heading{display:block;color:#64748b;font-size:11px;font-weight:700;letter-spacing:.08em;margin:12px 12px 4px}
 .home-dashboard .official-link{border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font-size:12px}
-.home-dashboard main{max-width:1280px;padding:38px 36px 0}
+.home-dashboard main{max-width:1240px;padding:38px 36px 0}
 .home-dashboard .hero{background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:0;gap:24px}
 .home-dashboard .hero::after{display:none}
 .home-dashboard .eyebrow{color:var(--accent-text);letter-spacing:.05em}
@@ -72,6 +72,64 @@
 .home-dashboard .chart-svg .gridline,.home-dashboard .chart-svg .baseline { stroke:var(--line); }
 .home-dashboard .data-table th { background:var(--surface-soft); color:var(--muted); }
 .home-dashboard .data-table th,.home-dashboard .data-table td,.home-dashboard .source-foot,.home-dashboard .data-details { border-color:var(--line); }
+.home-dashboard :is(#total,#sex,#residents) .chart-panel { background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; }
+.home-dashboard #total .total-plot { background:transparent; border:0; padding:0; }
+.home-dashboard #total .total-line { stroke:var(--data-primary, #0f5c43); }
+.home-dashboard #total .total-point { stroke:var(--data-primary, #0f5c43); fill:var(--surface); }
+.home-dashboard #total .total-gap { fill:var(--surface-soft); }
+.home-dashboard #total .total-cards { gap:0; margin-top:12px; border-top:1px solid var(--line); }
+.home-dashboard #total .total-card { padding:13px 15px; background:transparent; border:0; border-left:1px solid var(--line); border-radius:0; }
+.home-dashboard #total .total-card:first-child { border-left:0; }
+.home-dashboard #total .card-year { margin:0 0 7px; font-size:12px; }
+.home-dashboard #total .card-value { white-space:nowrap; font-size:23px; }
+.home-dashboard #total .card-value small { font-size:12px; }
+.home-dashboard #total .card-change { min-height:0; margin:7px 0 0; }
+.home-dashboard #total .card-foot { border:0; margin:6px 0 0; padding:0; }
+.home-dashboard #sex .donut-female { stroke:var(--data-primary, #0f5c43); }
+.home-dashboard #sex .donut-male { stroke:var(--data-secondary, #4b7bec); }
+.home-dashboard #sex .donut-center small,
+.home-dashboard #sex .sex-metric { color:var(--data-primary, #0f5c43); }
+.home-dashboard #sex .sex-metric.male { color:var(--data-secondary, #4b7bec); }
+.home-dashboard #sex .sex-metric { background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; margin:0; padding:10px 0; }
+.home-dashboard #sex .sex-layout > .chart-panel + .chart-panel { border-left:1px solid var(--line); padding-left:24px; }
+.home-dashboard #sex .ratio-list { grid-template-columns:minmax(0,1fr); gap:0; margin:8px 0 12px; }
+.home-dashboard #sex .ratio-row,
+.home-dashboard #sex .ratio-row:last-child { display:flex; align-items:center; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; padding:10px 0; margin:0; }
+.home-dashboard #sex .ratio-row:last-child { grid-column:auto; }
+.home-dashboard #residents .gauge-usual { stroke:var(--data-primary, #0f5c43); }
+.home-dashboard #residents .gauge-mobile { stroke:var(--data-neutral, #94a3a0); }
+.home-dashboard #residents .gauge-key { color:var(--muted); }
+.home-dashboard #residents .gauge-key b { color:var(--data-primary, #0f5c43); }
+.home-dashboard #residents .gauge-key .mobile { color:var(--muted); }
+.home-dashboard #residents .resident-summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; align-content:center; border-left:1px solid var(--line); padding-left:18px; }
+.home-dashboard #residents .resident-summary-item { min-width:0; padding:12px 14px; }
+.home-dashboard #residents .resident-summary-item:nth-child(odd) { border-right:1px solid var(--line); }
+.home-dashboard #residents .resident-summary-item:nth-child(n+3) { border-top:1px solid var(--line); }
+.home-dashboard #residents .resident-summary-item h3 { margin:0 0 5px; font-size:12px; color:var(--muted); }
+.home-dashboard #residents .resident-summary-item p { margin:0; color:var(--ink); font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.home-dashboard #residents .resident-summary-item p small { font-size:12px; font-weight:500; }
+.home-dashboard #residents .resident-summary-item > small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
+.home-dashboard #residents .resident-details { border-top:1px solid var(--line); margin-top:16px; }
+.home-dashboard #residents .resident-details .data-details { border:0; margin:0; padding:0; }
+@media (max-width:900px) {
+  .home-dashboard #sex .sex-layout > .chart-panel + .chart-panel { border-left:0; border-top:1px solid var(--line); padding:18px 0 0; }
+}
+@media (max-width:600px) {
+  .home-dashboard #total .total-card:nth-child(odd) { border-left:0; }
+  .home-dashboard #total .total-card:nth-child(n+3) { border-top:1px solid var(--line); }
+  .home-dashboard #residents .resident-summary-grid { border-left:0; border-top:1px solid var(--line); padding:12px 0 0; }
+}
+@media (max-width:360px) {
+  .home-dashboard #total .total-card { border-left:0; }
+  .home-dashboard #total .total-card:nth-child(n+2) { border-top:1px solid var(--line); }
+  .home-dashboard #total .card-value { font-size:18px; }
+  .home-dashboard #total .card-value small { font-size:10px; }
+  .home-dashboard #residents .resident-summary-grid { grid-template-columns:minmax(0,1fr); }
+  .home-dashboard #residents .resident-summary-item { border-right:0 !important; }
+  .home-dashboard #residents .resident-summary-item:nth-child(n+2) { border-top:1px solid var(--line); }
+  .home-dashboard #residents .resident-summary-item p { font-size:16px; }
+  .home-dashboard #residents .gauge-key { flex-wrap:wrap; gap:4px; }
+}
 @media (min-width:1024px) {
   .home-dashboard .ratio-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .home-dashboard .ratio-row { display:block; padding:12px; }
@@ -116,6 +174,11 @@
   .home-dashboard .resident-cards,.home-dashboard .resident-metrics,.home-dashboard .ratio-list{grid-template-columns:minmax(0,1fr)}
   .home-dashboard .resident-card,.home-dashboard .gauge-card{padding:10px}
   .home-dashboard .donut{max-width:100%;height:auto;aspect-ratio:1}
+  .home-dashboard #sex .donut-center span{display:none}
+  .home-dashboard #sex .donut-center strong{font-size:20px}
+  .home-dashboard #residents .gauge-center{position:static;margin-top:2px}
+  .home-dashboard #residents .gauge-center strong{font-size:22px}
+  .home-dashboard #residents .gauge-center span{font-size:10px}
   .home-dashboard .sex-metric{display:block}
   .home-dashboard .sex-metric .metric-label{flex-wrap:wrap}
   .home-dashboard .chart-panel{overflow-x:auto}

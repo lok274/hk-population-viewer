@@ -1,107 +1,197 @@
-:root { color-scheme: light dark; }
+:root {
+  color-scheme: light dark;
+  --bg-page: #f6f8f7;
+  --bg-surface: #fff;
+  --bg-subtle: #eff3f1;
+  --border-subtle: #e2e8e5;
+  --border-strong: #cbd5d0;
+  --text-primary: #11221b;
+  --text-secondary: #4a5d55;
+  --text-muted: #566a60;
+  --accent-primary: #0f5c43;
+  --accent-primary-hover: #0a4532;
+  --accent-soft: #e6f2ed;
+  --data-primary: #0f5c43;
+  --data-secondary: #4b7bec;
+  --data-neutral: #94a3a0;
+  --data-highlight: #d97706;
+  --data-positive: #15803d;
+  --data-negative: #b91c1c;
+  --map-ocean: #eef3f5;
+  --map-land: #cfd9d5;
+  --map-land-active: #0f5c43;
+  --map-border: #fff;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --bg-page: #0c1411;
+  --bg-surface: #131f1b;
+  --bg-subtle: #1a2a24;
+  --border-subtle: #243831;
+  --border-strong: #324d43;
+  --text-primary: #edf3f0;
+  --text-secondary: #a8bbb3;
+  --text-muted: #8fa69a;
+  --accent-primary: #2cb67d;
+  --accent-primary-hover: #3fd093;
+  --accent-soft: #163329;
+  --data-primary: #2cb67d;
+  --data-secondary: #60a5fa;
+  --data-neutral: #4b5e57;
+  --data-highlight: #f59e0b;
+  --data-positive: #4ade80;
+  --data-negative: #f87171;
+  --map-ocean: #0e1915;
+  --map-land: #243831;
+  --map-land-active: #2cb67d;
+  --map-border: #131f1b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-page: #0c1411;
+    --bg-surface: #131f1b;
+    --bg-subtle: #1a2a24;
+    --border-subtle: #243831;
+    --border-strong: #324d43;
+    --text-primary: #edf3f0;
+    --text-secondary: #a8bbb3;
+    --text-muted: #8fa69a;
+    --accent-primary: #2cb67d;
+    --accent-primary-hover: #3fd093;
+    --accent-soft: #163329;
+    --data-primary: #2cb67d;
+    --data-secondary: #60a5fa;
+    --data-neutral: #4b5e57;
+    --data-highlight: #f59e0b;
+    --data-positive: #4ade80;
+    --data-negative: #f87171;
+    --map-ocean: #0e1915;
+    --map-land: #243831;
+    --map-land-active: #2cb67d;
+    --map-border: #131f1b;
+  }
+}
 :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
-.theme-toggle { width: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #52675d; font: inherit; font-size: 22px; cursor: pointer; }
+.theme-toggle { width: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 22px; cursor: pointer; }
 .theme-toggle[hidden] { display: none; }
 .theme-toggle:focus-visible { outline: 3px solid #087e5e; outline-offset: 2px; }
 
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) body { background: #111d1a; color: #e3eee8; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-header { background: #162822; border-color: #365046; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-brand { color: #e4f4eb; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-brand small { color: #abc3b6; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters { background: #1c342b; border-color: #36564a; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters a { color: #d5e8dc; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a[aria-current], :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a[aria-current] { background: #325548; color: #e7fff1; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .search-trigger, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search button { background: #254438; border-color: #47695a; color: #ecfff2; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle { color: #c2dccd; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-switch { color: #c8ded2; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-switch select { background: #254438; border-color: #47695a; color: #ecfff2; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav > span, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters > span { color: #93dfb8; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search { background: #1b3028; border-color: #47695a; color: #edf8f1; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search input { background: #10211a; color: #effff5; border-color: #7ca18b; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search li span { color: #bed5c7; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search li a { color: #effff5; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search li a:hover { background: #315246; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page { background: #111d1a; color: #e3eee8; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-heading h1, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .quick-header h2 { color: #ecf7f0; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-heading p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .quick-header p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-footer { color: #b8cec1; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-kicker { color: #9ee2bd !important; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-legend, :root:has(> head > meta[name="color-scheme"][content="dark"]) .region-preview, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .economy-links a { background: #1a3028; border-color: #38574a; color: #e7f4eb; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body { background: var(--bg-page); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-header { background: var(--bg-surface); border-color: var(--border-subtle); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-brand { color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters { background: var(--bg-subtle); border-color: var(--border-subtle); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters a { color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters a:hover, :root:has(> head > meta[name="color-scheme"][content="dark"]) .global-regions a[aria-current], :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a[aria-current] { background: var(--accent-soft); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .search-trigger, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search button { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle { color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-switch { color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-switch select { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav > span, :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters > span { color: var(--accent-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search { background: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search input { background: var(--bg-page); color: var(--text-primary); border-color: var(--border-strong); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search li span { color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search li a { color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-search li a:hover { background: var(--accent-soft); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page { background: var(--bg-page); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-heading h1, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .quick-header h2 { color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-heading p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .quick-header p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-footer { color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-kicker { color: var(--accent-primary) !important; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-legend, :root:has(> head > meta[name="color-scheme"][content="dark"]) .region-preview, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .economy-links a { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-legend span { color: #8be0af; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-top { border-color: #3b584b; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-top p:not(.preview-badge), :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-caption, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric span, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric small, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .economy-links span { color: #c1d7c9; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #preview-code, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-topics span { background: #274338; border-color: #48695a; color: #e0f1e6; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric strong, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-secondary, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .economy-links span:last-child { color: #9be7bd; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard { --bg:#111d1a; --ink:#e3eee8; --muted:#b8cec1; --line:#38574a; --soft:#203a2f; --surface:#1a3028; --surface-soft:#203a2f; --surface-highlight:#244b37; --male-surface:#183f4a; --female-surface:#493144; --amber-surface:#3b3423; --accent-text:#9be7bd; --male-text:#9bdcf1; --female-text:#f2afd9; color-scheme:dark; background:var(--bg); color:var(--ink); }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .hero { color: #e3eee8; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-top { border-color: var(--border-subtle); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-top p:not(.preview-badge), :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-caption, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric span, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric small, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .economy-links span { color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #preview-code, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-topics span { background: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric strong, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-metric a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .preview-secondary, :root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .economy-links span:last-child { color: var(--accent-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard { --bg:var(--bg-page); --ink:var(--text-primary); --muted:var(--text-secondary); --line:var(--border-subtle); --soft:var(--bg-subtle); --surface:var(--bg-surface); --surface-soft:var(--bg-subtle); --surface-highlight:var(--accent-soft); --male-surface:#183f4a; --female-surface:#493144; --amber-surface:#3b3423; --accent-text:var(--accent-primary); --male-text:#9bdcf1; --female-text:#f2afd9; color-scheme:dark; background:var(--bg); color:var(--ink); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .hero { color: var(--text-primary); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .hero-copy h2 span, :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard h1 span { color: #c9ded1; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .hero-intro, :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .chapter-divider p { color: #c0d4c7; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .chapter-divider > span { color: #e3eee8; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .site-footer, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-footer { background: #162820; border-color: #365046; color: #c2d4c9; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-footer strong { color: #e4f4eb; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topic h2, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-notice h2 { color: #e3f3e9; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .chapter-divider > span { color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .site-footer, :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-footer { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-footer strong { color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topic h2, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-notice h2 { color: var(--text-primary); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-lead, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-version + p { color: #bed4c7; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topic { border-color: #416052; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-chart, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-headline, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topics a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page details, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-notice { color-scheme: light; color: #143e35; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-kicker, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-end a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-sources a { color: #9ae2ba; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topic { border-color: var(--border-subtle); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-chart, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-headline, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topics a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page details, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-notice { color-scheme: dark; color: var(--text-primary); background: var(--bg-surface); border-color: var(--border-subtle); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-kicker, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-end a, :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-sources a { color: var(--accent-primary); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .skip-link { color: #102d24; }
 
 @media (prefers-color-scheme: dark) {
 
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body { background: #111d1a; color: #e3eee8; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-header { background: #162822; border-color: #365046; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-brand { color: #e4f4eb; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-brand small { color: #abc3b6; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters { background: #1c342b; border-color: #36564a; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters a { color: #d5e8dc; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a[aria-current], :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a[aria-current] { background: #325548; color: #e7fff1; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .search-trigger, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search button { background: #254438; border-color: #47695a; color: #ecfff2; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle { color: #c2dccd; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-switch { color: #c8ded2; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-switch select { background: #254438; border-color: #47695a; color: #ecfff2; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav > span, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters > span { color: #93dfb8; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search { background: #1b3028; border-color: #47695a; color: #edf8f1; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search input { background: #10211a; color: #effff5; border-color: #7ca18b; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search li span { color: #bed5c7; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search li a { color: #effff5; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search li a:hover { background: #315246; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page { background: #111d1a; color: #e3eee8; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-heading h1, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .quick-header h2 { color: #ecf7f0; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-heading p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .quick-header p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-footer { color: #b8cec1; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-kicker { color: #9ee2bd !important; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-legend, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-preview, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .economy-links a { background: #1a3028; border-color: #38574a; color: #e7f4eb; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body { background: var(--bg-page); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-header { background: var(--bg-surface); border-color: var(--border-subtle); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-brand { color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters { background: var(--bg-subtle); border-color: var(--border-subtle); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters a { color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters a:hover, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .global-regions a[aria-current], :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a[aria-current] { background: var(--accent-soft); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .search-trigger, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search button { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle { color: var(--text-secondary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-switch { color: var(--text-secondary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-switch select { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav > span, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters > span { color: var(--accent-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search { background: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search input { background: var(--bg-page); color: var(--text-primary); border-color: var(--border-strong); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search li span { color: var(--text-secondary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search li a { color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-search li a:hover { background: var(--accent-soft); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page { background: var(--bg-page); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-heading h1, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .quick-header h2 { color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-heading p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .quick-header p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-footer { color: var(--text-secondary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-kicker { color: var(--accent-primary) !important; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-legend, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .region-preview, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .economy-links a { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary); }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-legend span { color: #8be0af; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-top { border-color: #3b584b; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-top p:not(.preview-badge), :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-caption, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric span, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric small, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .economy-links span { color: #c1d7c9; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #preview-code, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-topics span { background: #274338; border-color: #48695a; color: #e0f1e6; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric strong, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-secondary, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .economy-links span:last-child { color: #9be7bd; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard { --bg:#111d1a; --ink:#e3eee8; --muted:#b8cec1; --line:#38574a; --soft:#203a2f; --surface:#1a3028; --surface-soft:#203a2f; --surface-highlight:#244b37; --male-surface:#183f4a; --female-surface:#493144; --amber-surface:#3b3423; --accent-text:#9be7bd; --male-text:#9bdcf1; --female-text:#f2afd9; color-scheme:dark; background:var(--bg); color:var(--ink); }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .hero { color: #e3eee8; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-top { border-color: var(--border-subtle); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-top p:not(.preview-badge), :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-caption, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric span, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric small, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .economy-links span { color: var(--text-secondary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #preview-code, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-topics span { background: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric strong, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-metric a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .preview-secondary, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .economy-links span:last-child { color: var(--accent-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard { --bg:var(--bg-page); --ink:var(--text-primary); --muted:var(--text-secondary); --line:var(--border-subtle); --soft:var(--bg-subtle); --surface:var(--bg-surface); --surface-soft:var(--bg-subtle); --surface-highlight:var(--accent-soft); --male-surface:#183f4a; --female-surface:#493144; --amber-surface:#3b3423; --accent-text:var(--accent-primary); --male-text:#9bdcf1; --female-text:#f2afd9; color-scheme:dark; background:var(--bg); color:var(--ink); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .hero { color: var(--text-primary); }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .hero-copy h2 span, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard h1 span { color: #c9ded1; }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .hero-intro, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .chapter-divider p { color: #c0d4c7; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .chapter-divider > span { color: #e3eee8; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .site-footer, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-footer { background: #162820; border-color: #365046; color: #c2d4c9; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-footer strong { color: #e4f4eb; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topic h2, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-notice h2 { color: #e3f3e9; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .chapter-divider > span { color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .site-footer, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-footer { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .site-footer strong { color: var(--text-primary); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topic h2, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-notice h2 { color: var(--text-primary); }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-lead, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-version + p { color: #bed4c7; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topic { border-color: #416052; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-chart, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-headline, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topics a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page details, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-notice { color-scheme: light; color: #143e35; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-kicker, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-end a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-sources a { color: #9ae2ba; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topic { border-color: var(--border-subtle); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-chart, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-headline, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topics a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page details, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-notice { color-scheme: dark; color: var(--text-primary); background: var(--bg-surface); border-color: var(--border-subtle); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-kicker, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-end a, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-sources a { color: var(--accent-primary); }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .skip-link { color: #102d24; }
 
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .chart-panel, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-directory, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-article, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-reading-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-index, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-case, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-status, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-error, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-loading, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-page .intro-strip, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-page .method-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-page .method-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .method-note { color-scheme: light; color: #193f38; --ink: #193f38; --muted: #536f61; --soft: #f5f8f6; --line: #e0eae5; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .chart-panel, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-directory, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-article, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-reading-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-index, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-case, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-status, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-error, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-loading, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-page .intro-strip, :root:has(> head > meta[name="color-scheme"][content="dark"]) .industry-page .method-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-page .method-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .method-note { color-scheme: dark; color: var(--text-primary); background: var(--bg-surface); border-color: var(--border-subtle); --ink: var(--text-primary); --muted: var(--text-secondary); --soft: var(--bg-subtle); --line: var(--border-subtle); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .section-heading .section-lead, :root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .section-heading .section-note, :root:has(> head > meta[name="color-scheme"][content="dark"]) .education-page .section-heading .section-kicker, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-theme > header p, :root:has(> head > meta[name="color-scheme"][content="dark"]) .technology-page .section-kicker { color: #b8d0c1; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-notice h2 { color: #143e35; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-notice h2 { color: var(--text-primary); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .eyebrow, :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .hero-foot, :root:has(> head > meta[name="color-scheme"][content="dark"]) .home-dashboard .hero-foot p:first-child { color: #a8ddbe; }
 
 @media (prefers-color-scheme: dark) {
 
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .chart-panel, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-directory, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-article, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-reading-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-index, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-case, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-status, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-error, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-loading, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-page .intro-strip, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-page .method-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-page .method-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .method-note { color-scheme: light; color: #193f38; --ink: #193f38; --muted: #536f61; --soft: #f5f8f6; --line: #e0eae5; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .chart-panel, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-directory, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-article, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-reading-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-index, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-case, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-status, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-error, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-loading, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-page .intro-strip, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .industry-page .method-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-page .method-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .method-note { color-scheme: dark; color: var(--text-primary); background: var(--bg-surface); border-color: var(--border-subtle); --ink: var(--text-primary); --muted: var(--text-secondary); --soft: var(--bg-subtle); --line: var(--border-subtle); }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .section-heading .section-lead, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .section-heading .section-note, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .education-page .section-heading .section-kicker, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-theme > header p, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .technology-page .section-kicker { color: #b8d0c1; }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-notice h2 { color: #143e35; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-notice h2 { color: var(--text-primary); }
 :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .eyebrow, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .hero-foot, :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .home-dashboard .hero-foot p:first-child { color: #a8ddbe; }
 
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .preview-metric {
+  background: transparent; border: 0; border-bottom: 1px solid var(--border-subtle);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing-page .preview-metric :is(strong, .preview-number) { color: var(--landing-text); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .society-page .society-card {
+  background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-subtle);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .society-page .society-card a { color: var(--accent-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .society-page .society-track { background: var(--bg-subtle); }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .preview-metric {
+    background: transparent; border: 0; border-bottom: 1px solid var(--border-subtle);
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .landing-page .preview-metric :is(strong, .preview-number) { color: var(--landing-text); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .society-page .society-card {
+    background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-subtle);
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .society-page .society-card a { color: var(--accent-primary); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .society-page .society-track { background: var(--bg-subtle); }
 }

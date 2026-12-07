@@ -1,4 +1,4 @@
-import {continentName, indicatorTopics} from './catalog.js?v=20261203-development-depth';
+import {indicatorTopics} from './catalog.js?v=20261203-development-depth';
 import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-more-survival';
@@ -28,7 +28,6 @@ export function mountEconomyChapters(root, economy) {
   const nav = root.querySelector('#country-chapters');
   const content = root.querySelector('#country-topics');
   const errorNotice = root.querySelector('#data-error');
-  const snapshotDate = root.querySelector('#snapshot-date');
   const geography = root.querySelector('#geography-indicators');
 
   async function renderChapter(chapter, details, panel) {
@@ -59,7 +58,7 @@ export function mountEconomyChapters(root, economy) {
         reportFailure(provider + ' 部分指標暫時未能載入。', result.reason);
         continue;
       }
-      const {series, databaseUpdatedAt} = result.value;
+      const {series} = result.value;
       for (const item of series) {
         try {
           const hasValue = !groupMissing || item.data?.[economy.code]?.some(row => row[1] !== null);
@@ -69,9 +68,6 @@ export function mountEconomyChapters(root, economy) {
         } catch (error) {
           reportFailure(item.label + '暫時未能載入。', error);
         }
-      }
-      if (provider === 'WDI') {
-        snapshotDate.textContent = 'WDI 資料庫版本：' + databaseUpdatedAt + ' · 本經濟體位於' + continentName(economy.continent);
       }
     }
     const readings = showYearReadings

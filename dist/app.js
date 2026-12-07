@@ -3,12 +3,13 @@ import { records, getResidentRecords } from './population-data.js';
 const countFormat = new Intl.NumberFormat('zh-HK', { maximumFractionDigits: 0 });
 const numberFormat = new Intl.NumberFormat('zh-HK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const persons = thousands => countFormat.format(Math.round(thousands * 1000));
+const tenThousands = thousands => numberFormat.format(thousands / 10);
 const share = (value, total) => numberFormat.format(value / total * 100);
 const signed = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${numberFormat.format(Math.abs(value))}`;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const sourceAnchor = source => `<a class="source-link" href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)} ↗</a>`;
 const status = slice => `<span class="status-pill ${/暫定|臨時/.test(slice.status) ? 'provisional' : /修訂/.test(slice.status) ? 'revised' : ''}">${escapeHtml(slice.status)}</span>`;
-const ageGroups = [['under15', '未滿 15 歲', '#009b76'], ['age15to34', '15–34 歲', '#199fd1'], ['age35to64', '35–64 歲', '#396ce5'], ['age65plus', '65 歲或以上', '#d48b08']];
+const ageGroups = [['under15', '未滿 15 歲', '#009b76'], ['age15to34', '15–34 歲', '#199fd1'], ['age35to64', '35–64 歲', '#396ce5'], ['age65plus', '65 歲或以上', 'var(--data-highlight, #d97706)']];
 const sexes = [['female', '女性'], ['male', '男性']];
 const residentTypes = [['usual', '常住居民'], ['mobile', '流動居民']];
 const periodLabel = period => period.startMonth ? `${period.startYear && period.startYear !== period.year ? `${period.startYear} 年 ${period.startMonth} 月至 ${period.year} 年 ${period.endMonth} 月` : `${period.year} 年 ${period.startMonth}–${period.endMonth} 月`}` : period.quarter ? `${period.year} 年第 ${period.quarter} 季` : period.month ? `${period.year} 年 ${period.month} 月` : `${period.year} 年`;
@@ -25,8 +26,11 @@ function renderLatest() {
   const change = latest.total.thousands - previous.total.thousands;
   const direction = change > 0 ? '增加' : change < 0 ? '減少' : '沒有變化';
   const changeText = `較 ${previous.year} 年${direction} ${persons(Math.abs(change))} 人（${signed(change / previous.total.thousands * 100)}%）`;
-  document.querySelector('#latest-total').innerHTML = `<div class="hero-stat-top"><p class="hero-stat-label">${latest.year} 年年中總人口</p><span class="hero-status">${escapeHtml(latest.total.status)}</span></div><p class="hero-number">${persons(latest.total.thousands)}<span class="hero-unit">人</span></p><p class="stat-change">${changeText}</p>`;
-  document.querySelector('#latest-change').textContent = '● 保留各項資料狀態及政府統計處來源';
+  const high = records.reduce((best, row) => row.total.thousands > best.total.thousands ? row : best);
+  document.querySelector('#latest-total').innerHTML = `<div class="hero-stat-top"><p class="hero-stat-label">${latest.year} 年年中總人口</p><span class="hero-status">${escapeHtml(latest.total.status)}</span></div><p class="hero-number" aria-label="${persons(latest.total.thousands)} 人">${tenThousands(latest.total.thousands)}<span class="hero-unit">萬人</span></p><p class="stat-change">${changeText}</p>`;
+  document.querySelector('#latest-change').textContent = high.year === latest.year
+    ? `${latest.year} 年為現有系列高點`
+    : `仍較 ${high.year} 年高點少 ${persons(high.total.thousands - latest.total.thousands)} 人`;
 }
 
 function renderTotals() {
@@ -37,6 +41,16 @@ function renderTotals() {
   const maximum = Math.ceil((Math.max(...values) + step) / step) * step;
   const firstYear = shown[0].year;
   const lastYear = shown.at(-1).year;
+  const latest = shown.at(-1);
+  const high = shown.reduce((best, row) => row.total.thousands > best.total.thousands ? row : best);
+  const low = shown.reduce((best, row) => row.total.thousands < best.total.thousands ? row : best);
+  const fromLow = latest.total.thousands - low.total.thousands;
+  const fromLowPercent = fromLow / low.total.thousands * 100;
+  document.querySelector('#total-title').textContent = latest.total.thousands === high.total.thousands
+    ? `${latest.year} 年中人口為近 ${shown.length} 年高點`
+    : latest.total.thousands === low.total.thousands
+      ? `${latest.year} 年中人口為近 ${shown.length} 年低點`
+      : `${latest.year} 年中人口較 ${low.year} 年低位高 ${numberFormat.format(fromLowPercent)}%`;
   const x = year => 85 + (year - firstYear) / (lastYear - firstYear) * 830;
   const y = value => 235 - (value - minimum) / (maximum - minimum) * 185;
   const ticks = Array.from({length: Math.round((maximum - minimum) / step) + 1}, (_, i) => minimum + i * step).map(value => `<line class="gridline" x1="85" y1="${y(value)}" x2="915" y2="${y(value)}"/><text class="axis-label" x="69" y="${y(value) + 4}" text-anchor="end">${persons(value)}</text>`).join('');
@@ -44,16 +58,23 @@ function renderTotals() {
     const index = shown.indexOf(row);
     const left = x(shown[index - 1].year) + 35;
     const right = x(row.year) - 35;
-    return `<rect x="${left}" y="38" width="${right - left}" height="198" rx="10" fill="#eaf0e9"/><text x="${(left + right) / 2}" y="123" text-anchor="middle">${shown[index - 1].year + 1}–${row.year - 1} 年</text><text x="${(left + right) / 2}" y="146" text-anchor="middle">來源未列載 · 不連線</text>`;
+    return `<rect class="total-gap" x="${left}" y="38" width="${right - left}" height="198" rx="10"/><text x="${(left + right) / 2}" y="123" text-anchor="middle">${shown[index - 1].year + 1}–${row.year - 1} 年</text><text x="${(left + right) / 2}" y="146" text-anchor="middle">來源未列載 · 不連線</text>`;
   }).join('');
-  const lines = shown.slice(1).map((row, index) => row.year === shown[index].year + 1 ? `<line data-total-segment="${shown[index].year}-${row.year}" x1="${x(shown[index].year)}" y1="${y(shown[index].total.thousands)}" x2="${x(row.year)}" y2="${y(row.total.thousands)}" stroke="#00a980" stroke-width="4" stroke-linecap="round"/>` : '').join('');
-  const points = shown.map((row, index) => `<line class="gridline" x1="${x(row.year)}" x2="${x(row.year)}" y1="${y(row.total.thousands) + 8}" y2="242"/><circle cx="${x(row.year)}" cy="${y(row.total.thousands)}" r="${index === shown.length - 1 ? 7 : 6}" fill="#fff" stroke="#00a980" stroke-width="3"/><text class="value-label ${index === shown.length - 1 ? 'latest-label' : ''}" x="${x(row.year) + (index === 0 ? 14 : 0)}" y="${y(row.total.thousands) - 19}" text-anchor="${index === 0 ? 'start' : 'middle'}">${persons(row.total.thousands)}</text><text x="${x(row.year)}" y="266" text-anchor="middle">${row.year} 年${/暫定/.test(row.total.status) ? ' 暫定' : ''}</text>`).join('');
-  const cards = shown.map((row, index) => {
-    const previous = records.find(item => item.year === row.year - 1);
-    const change = previous ? row.total.thousands - previous.total.thousands : 0;
-    return `<article class="total-card ${index === shown.length - 1 ? 'latest' : ''}"><div class="card-year"><span>${row.year} <small>年中</small></span>${status(row.total)}</div><p class="card-value">${persons(row.total.thousands)}<small>人</small></p><p class="card-change ${change > 0 ? 'positive' : change < 0 ? 'negative' : ''}">${previous ? `較 ${previous.year} 年 ${change > 0 ? '+' : change < 0 ? '−' : ''}${persons(Math.abs(change))} 人<br>（${signed(change / previous.total.thousands * 100)}%）` : '上一年沒有列載<br>不計算變動'}</p><div class="card-foot">${previous ? '與上一年比較' : '官方表列數字'}</div></article>`;
-  }).join('');
-  document.querySelector('#total-chart').innerHTML = `<div class="total-plot chart-scroll">${svg(`年中總人口，顯示 ${firstYear} 至 ${lastYear} 年，縱軸由 ${persons(minimum)} 至 ${persons(maximum)} 人。`, 1000, 291, gaps + ticks + lines + points)}</div><p class="chart-explainer">顯示最近 ${shown.length} 個年份；縱軸由 ${persons(minimum)} 人開始，未必由零開始。手機可左右捲動圖表，完整數據見下方表格。</p><div class="total-cards">${cards}</div>${details(['年份', '年中人口（人）', '資料狀態', '統計項目', '官方來源'], records.map(row => [`${row.year} 年`, persons(row.total.thousands), escapeHtml(row.total.status), '全香港年中總人口', sourceAnchor(row.total.source)]))}`;
+  const lines = shown.slice(1).map((row, index) => row.year === shown[index].year + 1 ? `<line class="total-line" data-total-segment="${shown[index].year}-${row.year}" x1="${x(shown[index].year)}" y1="${y(shown[index].total.thousands)}" x2="${x(row.year)}" y2="${y(row.total.thousands)}" stroke-width="4" stroke-linecap="round"/>` : '').join('');
+  const points = shown.map((row, index) => `<line class="gridline" x1="${x(row.year)}" x2="${x(row.year)}" y1="${y(row.total.thousands) + 8}" y2="242"/><circle class="total-point" cx="${x(row.year)}" cy="${y(row.total.thousands)}" r="${index === shown.length - 1 ? 7 : 6}" stroke-width="3"/><text class="value-label ${index === shown.length - 1 ? 'latest-label' : ''}" x="${x(row.year) + (index === 0 ? 14 : 0)}" y="${y(row.total.thousands) - 19}" text-anchor="${index === 0 ? 'start' : 'middle'}">${persons(row.total.thousands)}</text><text x="${x(row.year)}" y="266" text-anchor="middle">${row.year} 年${/暫定/.test(row.total.status) ? ' 暫定' : ''}</text>`).join('');
+  const previous = records.find(row => row.year === latest.year - 1);
+  const latestChange = previous ? latest.total.thousands - previous.total.thousands : null;
+  const latestNote = previous
+    ? `較 ${previous.year} 年 ${latestChange > 0 ? '+' : latestChange < 0 ? '−' : ''}${persons(Math.abs(latestChange))} 人（${signed(latestChange / previous.total.thousands * 100)}%）`
+    : '上一年未列載，不計算按年變化';
+  const card = (label, amount, unit, note, period, emphasis = false) => `<article class="total-card ${emphasis ? 'latest' : ''}"><h3 class="card-year">${escapeHtml(label)}</h3><p class="card-value">${escapeHtml(amount)}<small>${escapeHtml(unit)}</small></p><p class="card-change">${escapeHtml(note)}</p><p class="card-foot">${escapeHtml(period)}</p></article>`;
+  const cards = [
+    card('最新人口', tenThousands(latest.total.thousands), '萬人', latestNote, `${latest.year} 年中 · ${latest.total.status}`, true),
+    card(`近 ${shown.length} 年高點`, tenThousands(high.total.thousands), '萬人', `${persons(high.total.thousands)} 人`, `${high.year} 年中 · ${high.total.status}`),
+    card(`近 ${shown.length} 年低點`, tenThousands(low.total.thousands), '萬人', `${persons(low.total.thousands)} 人`, `${low.year} 年中 · ${low.total.status}`),
+    card('較低點變化', signed(fromLow / 10), '萬人', `${signed(fromLowPercent)}% · ${persons(Math.abs(fromLow))} 人`, `${low.year} 至 ${latest.year} 年中`),
+  ].join('');
+  document.querySelector('#total-chart').innerHTML = `<div class="total-plot chart-scroll">${svg(`年中總人口，顯示 ${firstYear} 至 ${lastYear} 年，縱軸由 ${persons(minimum)} 至 ${persons(maximum)} 人。`, 1000, 291, gaps + ticks + lines + points)}</div><p class="chart-explainer">縱軸從 ${persons(minimum)} 人開始，並非零；缺少年份不補值。手機可左右捲動。</p><div class="total-cards">${cards}</div>${details(['年份', '年中人口（人）', '資料狀態', '統計項目', '官方來源'], records.map(row => [`${row.year} 年`, persons(row.total.thousands), escapeHtml(row.total.status), '全香港年中總人口', sourceAnchor(row.total.source)]))}`;
 }
 
 function renderAge() {
@@ -74,19 +95,41 @@ function renderSex(year) {
   const available = records.filter(row => row.sex);
   const row = available.find(record => record.year === Number(year)) || available.at(-1);
   const femaleShare = row.sex.female / row.total.thousands * 100;
-  const ratioRows = available.map(record => `<div class="ratio-row"><span>${record.year} 年中<small>男 ${persons(record.sex.male)} · 女 ${persons(record.sex.female)}</small></span><strong>${countFormat.format(Math.round(record.sex.male / record.sex.female * 1000))}<small> 名男性</small></strong></div>`).join('');
+  const ratio = record => Math.round(record.sex.male / record.sex.female * 1000);
+  const previous = available.find(record => record.year === row.year - 1);
+  const ratioChange = previous ? ratio(row) - ratio(previous) : null;
+  const ratioNote = previous
+    ? ratioChange === 0 ? `與 ${previous.year} 年相同（以整數顯示）`
+      : `較 ${previous.year} 年${ratioChange > 0 ? '增加' : '減少'} ${Math.abs(ratioChange)} 名`
+    : '最早列載年份，未計算按年變化';
+  const ratioRows = available.filter(record => record.year <= row.year).slice(-4)
+    .map(record => `<div class="ratio-row"><span>${record.year} 年中</span><strong>${countFormat.format(ratio(record))}<small> 名男性</small></strong></div>`).join('');
   const metrics = sexes.map(([field, label]) => `<div class="sex-metric ${field}"><div class="metric-label"><span>${label}</span><strong>${share(row.sex[field], row.total.thousands)}%</strong></div><p>${persons(row.sex[field])} <small>人</small></p></div>`).join('');
   const rows = available.flatMap(record => sexes.map(([field, label]) => [`${record.year} 年 · ${label}`, persons(record.sex[field]), `${share(record.sex[field], record.total.thousands)}%`, escapeHtml(record.sex.status), `人數 ÷ ${record.year} 年總人口`, sourceAnchor(record.sex.source)]));
-  document.querySelector('#sex-chart').innerHTML = `<div class="sex-layout"><div class="chart-panel"><div class="donut-layout"><div class="donut" role="img" aria-label="${row.year} 年女性佔 ${numberFormat.format(femaleShare)}%，男性佔 ${share(row.sex.male, row.total.thousands)}%"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="donut-male" cx="110" cy="110" r="86" fill="none" stroke-width="29"/><circle class="donut-female" cx="110" cy="110" r="86" fill="none" stroke-width="29" pathLength="100" stroke-dasharray="${femaleShare} ${100 - femaleShare}"/></svg><div class="donut-center"><span>${row.year} 年女性佔比</span><strong>${numberFormat.format(femaleShare)}%</strong><small>女性人口</small></div></div><div class="sex-metrics"><p class="sex-total">${row.year} 年年中總人口<br><strong>${persons(row.total.thousands)} 人</strong> · ${status(row.sex)}</p>${metrics}</div></div><div class="source-foot"><span>單位 · 人及佔總人口比例</span>${sourceAnchor(row.sex.source)}</div>${details(['年份／性別', '人數（人）', '佔比', '資料狀態', '計算基準', '官方來源'], rows)}</div><div class="chart-panel"><div class="panel-heading"><h3>每千名女性對應男性數目</h3></div><p class="ratio-explainer">將女性人數固定為 1,000 人，比較男性人數。</p><div class="ratio-list">${ratioRows}</div><p class="ratio-explainer">計算方式為男性人數 ÷ 女性人數 × 1,000，再四捨五入至整數。每年均使用同年性別分項。</p></div></div>`;
+  const ratioHistory = available.map(record => [`${record.year} 年中`, persons(record.sex.male), persons(record.sex.female), countFormat.format(ratio(record)), escapeHtml(record.sex.status), sourceAnchor(record.sex.source)]);
+  document.querySelector('#sex-title').textContent = `${row.year} 年女性佔人口 ${numberFormat.format(femaleShare)}%`;
+  document.querySelector('#sex-chart').innerHTML = `<div class="sex-layout"><div class="chart-panel"><div class="donut-layout"><div class="donut" role="img" aria-label="${row.year} 年女性佔 ${numberFormat.format(femaleShare)}%，男性佔 ${share(row.sex.male, row.total.thousands)}%"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="donut-male" cx="110" cy="110" r="86" fill="none" stroke-width="29"/><circle class="donut-female" cx="110" cy="110" r="86" fill="none" stroke-width="29" pathLength="100" stroke-dasharray="${femaleShare} ${100 - femaleShare}"/></svg><div class="donut-center"><span>${row.year} 年女性佔比</span><strong>${numberFormat.format(femaleShare)}%</strong><small>女性人口</small></div></div><div class="sex-metrics"><p class="sex-total">${row.year} 年年中總人口<br><strong>${persons(row.total.thousands)} 人</strong> · ${status(row.sex)}</p>${metrics}</div></div><div class="source-foot"><span>單位 · 人及佔總人口比例</span>${sourceAnchor(row.sex.source)}</div>${details(['年份／性別', '人數（人）', '佔比', '資料狀態', '計算基準', '官方來源'], rows)}</div><div class="chart-panel"><div class="panel-heading"><h3>${row.year} 年每千名女性對應 ${countFormat.format(ratio(row))} 名男性</h3></div><p class="ratio-explainer">${ratioNote}。男性人數 ÷ 女性人數 × 1,000，按整數顯示。</p><div class="ratio-list">${ratioRows}</div>${details(['年份', '男性（人）', '女性（人）', '每千名女性對應男性', '資料狀態', '官方來源'], ratioHistory)}</div></div>`;
 }
 
 function renderResidents(available) {
   const latest = available.at(-1);
+  const previous = available.at(-2);
   const usualShare = latest.residents.usual / latest.residents.baseTotal * 100;
+  const mobileShare = latest.residents.mobile / latest.residents.baseTotal * 100;
   const gaugeGap = Math.min(0.8, usualShare, 100 - usualShare);
-  const cards = [...available].reverse().map((row, index) => `<article class="resident-card ${index === 0 ? 'latest' : ''}"><div class="resident-heading"><h3>${row.year} 年中居民分布</h3>${status(row.residents)}<small>公告總計 ${persons(row.residents.baseTotal)} 人</small></div><div class="resident-metrics">${residentTypes.map(([field, label]) => `<div class="resident-metric ${field}"><h4>${label}<span>${share(row.residents[field], row.residents.baseTotal)}%</span></h4><p>${persons(row.residents[field])} <small>人</small></p><small>佔同一公告總人口比例</small></div>`).join('')}</div><p>公告發布：${escapeHtml(row.residents.releaseDate)}</p>${sourceAnchor(row.residents.source)}</article>`).join('');
+  const signedPersons = thousands => `${thousands > 0 ? '+' : thousands < 0 ? '−' : ''}${persons(Math.abs(thousands))}`;
+  const card = (label, amount, unit, note) => `<div class="resident-summary-item"><h3>${escapeHtml(label)}</h3><p>${escapeHtml(amount)} <small>${escapeHtml(unit)}</small></p><small>${escapeHtml(note)}</small></div>`;
+  const cards = [
+    card('常住居民', tenThousands(latest.residents.usual), '萬人', `${numberFormat.format(usualShare)}% · ${latest.year} 年中`),
+    card('流動居民', tenThousands(latest.residents.mobile), '萬人', `${numberFormat.format(mobileShare)}% · ${latest.year} 年中`),
+    ...(previous ? [
+      card('常住居民變化', signedPersons(latest.residents.usual - previous.residents.usual), '人', `較 ${previous.year} 年中（${previous.residents.status}）`),
+      card('流動居民變化', signedPersons(latest.residents.mobile - previous.residents.mobile), '人', `較 ${previous.year} 年中（${previous.residents.status}）`),
+    ] : []),
+  ].join('');
   const rows = available.flatMap(row => residentTypes.map(([field, label]) => [`${row.year} 年 · ${label}`, persons(row.residents[field]), `${share(row.residents[field], row.residents.baseTotal)}%`, escapeHtml(row.residents.status), `人數 ÷ 同一公告的 ${row.year} 年總人口`, sourceAnchor(row.residents.source)]));
-  document.querySelector('#residents-chart').innerHTML = `<div class="residents-layout"><div class="chart-panel gauge-card"><div class="panel-heading"><h3>${latest.year} 年居民結構</h3>${status(latest.residents)}</div><div class="gauge" role="img" aria-label="${latest.year} 年常住居民 ${numberFormat.format(usualShare)}%，流動居民 ${share(latest.residents.mobile, latest.residents.baseTotal)}%"><svg viewBox="0 0 340 195" aria-hidden="true"><path d="M 35 165 A 135 135 0 0 1 305 165" fill="none" stroke="#009b76" stroke-width="30" stroke-linecap="butt" pathLength="100" stroke-dasharray="${usualShare - gaugeGap / 2} 100"/><path d="M 35 165 A 135 135 0 0 1 305 165" fill="none" stroke="#efa71d" stroke-width="30" stroke-linecap="butt" pathLength="100" stroke-dasharray="${100 - usualShare - gaugeGap / 2} 100" stroke-dashoffset="-${usualShare + gaugeGap / 2}"/></svg><div class="gauge-center"><strong>${numberFormat.format(usualShare)}%</strong><span>常住居民佔總人口</span></div></div><div class="gauge-key"><span>0%</span><b>常住 ${numberFormat.format(usualShare)}%</b><b class="mobile">流動 ${share(latest.residents.mobile, latest.residents.baseTotal)}%</b><span>100%</span></div></div><div class="resident-cards">${cards}</div></div><div class="chart-panel" style="margin-top:16px;padding-top:0;padding-bottom:16px">${details(['年份／居民類別', '人數（人）', '佔比', '資料狀態', '計算基準', '官方來源'], rows)}</div>`;
+  document.querySelector('#residents-title').textContent = `${latest.year} 年常住居民佔同公告總人口 ${numberFormat.format(usualShare)}%`;
+  document.querySelector('#residents-chart').innerHTML = `<div class="residents-layout"><div class="chart-panel gauge-card"><div class="panel-heading"><h3>${latest.year} 年居民結構</h3>${status(latest.residents)}</div><div class="gauge" role="img" aria-label="${latest.year} 年常住居民 ${numberFormat.format(usualShare)}%，流動居民 ${numberFormat.format(mobileShare)}%"><svg viewBox="0 0 340 195" aria-hidden="true"><path class="gauge-usual" d="M 35 165 A 135 135 0 0 1 305 165" fill="none" stroke-width="30" stroke-linecap="butt" pathLength="100" stroke-dasharray="${usualShare - gaugeGap / 2} 100"/><path class="gauge-mobile" d="M 35 165 A 135 135 0 0 1 305 165" fill="none" stroke-width="30" stroke-linecap="butt" pathLength="100" stroke-dasharray="${100 - usualShare - gaugeGap / 2} 100" stroke-dashoffset="-${usualShare + gaugeGap / 2}"/></svg><div class="gauge-center"><strong>${numberFormat.format(usualShare)}%</strong><span>常住居民佔總人口</span></div></div><div class="gauge-key"><span>0%</span><b>常住 ${numberFormat.format(usualShare)}%</b><b class="mobile">流動 ${numberFormat.format(mobileShare)}%</b><span>100%</span></div><div class="source-foot"><span>${latest.year} 年中 · ${escapeHtml(latest.residents.status)} · ${escapeHtml(latest.residents.releaseDate)} 公告</span>${sourceAnchor(latest.residents.source)}</div></div><div class="chart-panel resident-summary-grid">${cards}</div></div><div class="chart-panel resident-details">${details(['年份／居民類別', '人數（人）', '佔比', '資料狀態', '計算基準', '官方來源'], rows)}</div>`;
 }
 
 function renderEconomy(economy) {

@@ -73,11 +73,11 @@ def bar_card(title, description, unit, entries, period, url, source):
         raise ValueError('Invalid chart maximum')
     bars = ''.join(f'<li><div class="society-bar-label"><span>{escape(label)}</span><strong>{value:,.1f} {escape(unit)}</strong></div><div class="society-track" aria-hidden="true"><div class="society-fill" style="--width:{value / maximum * 100:.3f}%"></div></div></li>' for label, value in entries)
     rows = ''.join(f'<tr><th scope="row">{escape(label)}</th><td>{value:,.1f} {escape(unit)}</td></tr>' for label, value in entries)
-    return f'''<article class="society-card" data-observed-period="{period}"><h3>{title}</h3><p>{description}</p><p>橫條從零開始，最長橫條代表該圖最大數值。</p><ul class="society-bars" aria-label="{title}">{bars}</ul><details><summary>查看數據表及來源</summary><div class="society-table-wrap" tabindex="0" role="region" aria-label="{title}數據表"><table><caption>{title}數據表</caption><thead><tr><th scope="col">項目</th><th scope="col">數值</th></tr></thead><tbody>{rows}</tbody></table></div></details><p><a href="{url}" target="_blank" rel="noopener noreferrer">{source} ↗</a></p><p>官方資料定期檢查；更新需經審核。</p></article>'''
+    return f'''<article class="society-card" data-observed-period="{period}"><h3>{title}</h3><p>{description}</p><p>橫條從零開始，最長橫條代表該圖最大數值。</p><ul class="society-bars" aria-label="{title}">{bars}</ul><details><summary>查看數據表及來源</summary><div class="society-table-wrap" tabindex="0" role="region" aria-label="{title}數據表"><table><caption>{title}數據表</caption><thead><tr><th scope="col">項目</th><th scope="col">數值</th></tr></thead><tbody>{rows}</tbody></table></div></details><p><a href="{url}" target="_blank" rel="noopener noreferrer">{source} ↗</a></p></article>'''
 
 
 def stat_card(title, value, desc, period, url, source):
-    return f'''<article class="society-card" data-observed-period="{period}"><h3>{title}</h3><p class="society-stat">{value}</p><p>{desc}</p><p><a href="{url}" target="_blank" rel="noopener noreferrer">{source} ↗</a></p><p>官方資料定期檢查；更新需經審核。</p></article>'''
+    return f'''<article class="society-card" data-observed-period="{period}"><h3>{title}</h3><p class="society-stat">{value}</p><p>{desc}</p><p><a href="{url}" target="_blank" rel="noopener noreferrer">{source} ↗</a></p></article>'''
 
 
 def replace_card(html, title, replacement, year, initial, fiscal=False):

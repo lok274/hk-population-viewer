@@ -4,25 +4,25 @@
   <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="新加坡數據，以世界銀行世界發展指標探索人口、經濟及社會。">
   <title>新加坡數據｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui"><link rel="stylesheet" href="./us-economy.css"><link rel="stylesheet" href="./us-states.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui"><link rel="stylesheet" href="./dark-mode.css?v=20261207-ui"><link rel="stylesheet" href="./southeast-asia.css?v=20261201-business-finance">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script><script defer src="./theme.js?v=20261207-ui"></script><script type="module" src="./southeast-asia.js?v=20261201-development-batch3"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261207-design"><link rel="stylesheet" href="./us-economy.css?v=20261207-design"><link rel="stylesheet" href="./us-states.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design"><link rel="stylesheet" href="./dark-mode.css?v=20261207-design"><link rel="stylesheet" href="./southeast-asia.css?v=20261201-business-finance">
+  <script defer src="./site-navigation.js?v=20261207-design"></script><script defer src="./theme.js?v=20261207-ui"></script><script type="module" src="./southeast-asia.js?v=20261201-development-batch3"></script>
 </head><body class="us-economy-page" data-region="sea" data-country="SG">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
   <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
   <nav class="hk-module-nav" aria-label="東南亞主題"><span>主題</span><a href="./southeast-asia.html">東南亞數據比較</a></nav>
   <main id="main" tabindex="-1">
-    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">SOUTHEAST ASIA · 官方及國際統計</p><h1 id="page-title">新加坡數據</h1><p>按主題探索新加坡的人口、經濟及社會發展。</p><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">SOUTHEAST ASIA · 官方及國際統計</p><h1 id="page-title">新加坡數據</h1><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
     <p class="sea-intro">數據來自世界銀行世界發展指標（WDI）及 WITS、聯合國 SDG、國際勞工組織及公司官方報告；國際資料彙編各國統計和估算，並非全部為各國機構直接發布。每項指標顯示自己的統計期間、定義及原始來源。缺數不當作零，沒有資料不等於數值為零。</p>
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；其餘資料仍可使用。請稍後重試或參閱 <a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行世界發展指標</a>。</p>
     <form class="sea-controls" id="country-form"><label for="country-select">選擇東南亞國家<select id="country-select" name="country"></select></label><button type="submit">查看國家</button></form>
     <p>每個指標顯示該國在所列期間內最新的可用年份。<a href="./southeast-asia.html#comparison">按同一年比較各國</a>。</p>
     <nav class="page-chapters" id="country-chapters" aria-label="本頁主題"><span>指標</span></nav><div id="country-topics"></div>
     <noscript><p class="us-notice">圖表及切換國家需要 JavaScript。你仍可使用以下國家連結及 WDI 官方資料庫。</p><ul class="sea-countries"><li><a href="./southeast-asia-bn.html">汶萊</a></li><li><a href="./southeast-asia-kh.html">柬埔寨</a></li><li><a href="./southeast-asia-id.html">印尼</a></li><li><a href="./southeast-asia-la.html">老撾</a></li><li><a href="./southeast-asia-my.html">馬來西亞</a></li><li><a href="./southeast-asia-mm.html">緬甸</a></li><li><a href="./southeast-asia-ph.html">菲律賓</a></li><li><a href="./southeast-asia-sg.html">新加坡</a></li><li><a href="./southeast-asia-th.html">泰國</a></li><li><a href="./southeast-asia-tl.html">東帝汶</a></li><li><a href="./southeast-asia-vn.html">越南</a></li></ul></noscript>
-    <section class="us-topic"><h2>來源及閱讀說明</h2><p>世界發展指標、WITS、Global Findex、聯合國 SDG、ILOSTAT、東盟統計及亞洲開發銀行各有自己的統計對象、方法及期間；請展開各項資料查看上游機構與定義。世界銀行可能使用估算、模型或調整以提高可比性；沒有旗標不代表沒有估算。<a href="https://databank.worldbank.org/source/world-development-indicators">查看 WDI 官方資料庫 ↗</a></p><p>數據快照定期檢查，變動須經待審 PR 核對才會發布；公司案例需人工維護。</p></section>
+    <section class="us-topic"><h2>來源及閱讀說明</h2><p>世界發展指標、WITS、Global Findex、聯合國 SDG、ILOSTAT、東盟統計及亞洲開發銀行各有自己的統計對象、方法及期間。世界銀行可能使用估算、模型或調整以提高可比性；沒有旗標不代表沒有估算。<a href="https://databank.worldbank.org/source/world-development-indicators">查看 WDI 官方資料庫 ↗</a></p></section>
   </main></body></html>

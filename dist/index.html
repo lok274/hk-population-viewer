@@ -9,19 +9,19 @@
   <meta name="description" content="選擇地區，探索官方人口及經濟數據。">
   <title>各地人口與經濟｜世界地圖</title>
   <script>function redirectLegacy(){const h=location.hash;if(['#total','#age','#sex','#residents','#top'].includes(h))location.replace('./hk-population.html'+h);else if(['#economy','#inflation','#unemployment','#earnings','#trade'].includes(h))location.replace('./hk-economy.html'+h)}redirectLegacy();window.addEventListener('hashchange',redirectLegacy);</script>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./landing.css?v=20261207-ui3">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
-  <script type="module" src="./landing.js?v=20261207-ui"></script>
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./landing.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
+  <script type="module" src="./landing.js?v=20261207-design"></script>
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
   <script defer src="./theme.js?v=20261207-ui"></script>
 </head>
 <body class="landing-page" data-region="hub">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header">
     <div class="global-header-inner">
-      <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+      <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
       <nav class="global-regions" aria-label="國家與地區">
         <a href="./index.html#world-economies" aria-current="page">各地總覽</a>
         <span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span>
@@ -40,13 +40,11 @@
   <main id="main" tabindex="-1">
     <section id="world-economies" aria-labelledby="landing-title">
       <div class="landing-heading">
-        <div><p class="landing-kicker"><span>地區</span> 互動世界地圖入口</p>
-          <h1 id="landing-title">選擇國家或地區，探索人口與經濟</h1>
-          <p>選擇地區後，可按主題及指標探索官方圖表。</p></div>
+        <div><h1 id="landing-title">探索各地人口與經濟</h1></div>
       </div>
       <div class="landing-layout">
         <section class="map-stage" aria-labelledby="map-title">
-          <div class="map-toolbar"><h2 id="map-title">◎ 世界經濟地圖</h2><span>點選看摘要 · 雙擊進入資料頁</span></div>
+          <div class="map-toolbar"><h2 id="map-title">世界地圖</h2><span>點選地區查看摘要</span></div>
           <p class="map-status" data-map-status>正在載入地圖；你亦可使用頂部地區導覽。</p>
           <div class="map-canvas">
             <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選地區查看摘要；雙擊直接進入，亦可用摘要下方按鈕進入"></div>
@@ -64,11 +62,11 @@
             </div>
           </div>
           <p class="map-hint" data-map-hint hidden>放大後可拖動地圖，或用箭嘴移動；在地圖外滑動可捲動頁面。</p>
+          <div class="map-quick-links" data-map-quick-links role="group" aria-label="快速查看地區摘要"></div>
           <p class="map-credit">地圖資料：<a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth ↗</a></p>
         </section>
         <aside class="region-preview" aria-labelledby="preview-title" data-region-preview>
-          <div class="preview-top"><div><p class="preview-badge">● 已收錄地區</p><h2 id="preview-title" aria-live="polite">香港 Hong Kong</h2><p id="preview-description">人口、經濟、教育、行業及科技</p></div><span id="preview-code">HK</span></div>
-          <p class="preview-caption">官方數據速覽 <small>各項指標按所屬期間顯示</small></p>
+          <div class="preview-top"><h2 id="preview-title" aria-live="polite">香港 Hong Kong</h2><p id="preview-description">人口、經濟、教育、行業及科技</p></div>
           <div class="preview-metrics" id="preview-metrics"><p>正在載入數據…</p></div>
           <a class="preview-enter" id="preview-enter" href="./hk-population.html#total">進入香港完整數據 →</a>
         </aside>
@@ -76,6 +74,5 @@
       <noscript><p>地圖摘要需要 JavaScript；可使用頁頂的地區連結進入資料頁。</p></noscript>
     </section>
   </main>
-  <footer class="landing-footer">各地人口與經濟 · 按官方來源的實際期間顯示</footer>
 </body>
 </html>

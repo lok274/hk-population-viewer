@@ -7,21 +7,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="日本官方人口、出生死亡、婚姻及住戶細分資料。">
   <title>日本人口及家庭｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
-  <link rel="stylesheet" href="./us-economy.css">
+  <link rel="stylesheet" href="./styles.css?v=20261207-design">
+  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./society.css">
   <link rel="stylesheet" href="./china.css?v=20261130-china">
   <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
-  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script defer src="./site-navigation.js?v=20261207-design"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./japan-population-detail.js"></script>
 </head>
 <body class="us-economy-page society-page china-page" data-region="jp">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟<small>官方統計圖表總覽</small></span></a>
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
     <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
@@ -35,9 +35,9 @@
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入，請查看官方來源。</p>
     <section class="society-section" id="age"><p class="us-kicker">AGE</p><h2>人口年齡結構</h2><p>按月估計的年齡分組佔總人口比例，普查後可能修訂；15 至 64 歲人口不等於實際勞動人口。</p><div class="society-grid" data-topic="age"></div></section>
     <section class="society-section" id="vital"><p class="us-kicker">VITAL STATISTICS</p><h2>出生與死亡</h2><p>年度活產及死亡登記的國籍定義不同，詳見各數據說明；自然增減不包含國際遷移。</p><div class="society-grid" data-topic="vital"></div></section>
-    <section class="society-section" id="family"><p class="us-kicker">MARRIAGE</p><h2>婚姻與家庭</h2><p>婚姻及離婚為年度登記宗數，夫妻至少一方為日本籍，包括一方為外國籍的夫婦。婚姻以丈夫住所在日本為準；離婚以分居前的住所在日本為準。<a href="https://www.mhlw.go.jp/toukei/list/dl/q_a.pdf#page=2">厚生勞動省統計定義</a>。初婚年齡只反映當年初婚者。2026 年 12 月 1 日核對時 Dashboard 系列截至 2023 年，厚生勞動省已公布<a href="https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei25/dl/06_gaikyoR07.pdf">較新的 2025 年原始數據</a>。自動更新只追蹤 Dashboard，不保證同步原調查。</p><div class="society-grid" data-topic="family"></div></section>
+    <section class="society-section" id="family"><p class="us-kicker">MARRIAGE</p><h2>婚姻與家庭</h2><p>婚姻及離婚為年度登記宗數，夫妻至少一方為日本籍，包括一方為外國籍的夫婦。婚姻以丈夫住所在日本為準；離婚以分居前的住所在日本為準。<a href="https://www.mhlw.go.jp/toukei/list/dl/q_a.pdf#page=2">厚生勞動省統計定義</a>。初婚年齡只反映當年初婚者。2026 年 12 月 1 日核對時 Dashboard 系列截至 2023 年，厚生勞動省已公布<a href="https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei25/dl/06_gaikyoR07.pdf">較新的 2025 年原始數據</a>。</p><div class="society-grid" data-topic="family"></div></section>
     <section class="society-section" id="households"><p class="us-kicker">HOUSEHOLDS</p><h2>住戶</h2><p>來自人口普查，通常每五年公布；住戶與家庭的定義不同，單人住戶來自一般住戶。</p><div class="society-grid" data-topic="households"></div></section>
-    <section class="society-section"><h2>來源及更新</h2><p>數據來自日本統計 Dashboard 所載的官方調查，並列出各調查的原始來源。更新程式核對各系列；變動經人工審核後才可發布。若單一來源失敗，保留該系列舊值。</p><p lang="en">This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.</p><p>本服務使用統計 Dashboard API，但服務內容並非由日本統計局保證。</p><p><a href="https://dashboard.e-stat.go.jp/en/static/api">日本統計 Dashboard API 說明</a></p></section>
+    <section class="society-section"><h2>來源及更新</h2><p>數據來自日本統計 Dashboard 所載的官方調查，並列出各調查的原始來源。</p><p lang="en">This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.</p><p>本服務使用統計 Dashboard API，但服務內容並非由日本統計局保證。</p><p><a href="https://dashboard.e-stat.go.jp/en/static/api">日本統計 Dashboard API 說明</a></p></section>
   </main>
   <footer class="us-footer"><a href="./japan.html">返回日本概覽</a></footer>
 </body>
