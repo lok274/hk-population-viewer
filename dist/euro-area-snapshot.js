@@ -483,7 +483,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_gdp",
           "period": "2025",
-          "value": 15993332.2,
+          "value": 15993357.7,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_gdp",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1GQ&lastTimePeriod=12",
@@ -532,19 +532,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 14801460.9,
+              "value": 14801478.5,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 15432407.5,
+              "value": 15432425.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 15993332.2,
+              "value": 15993357.7,
               "status": "官方數據",
               "flag": ""
             }
@@ -872,7 +872,7 @@ export const euroArea = {
             },
             {
               "period": "2026-Q2",
-              "value": 0.6,
+              "value": 0.7,
               "status": "官方數據",
               "flag": ""
             },
@@ -894,7 +894,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_gdp",
           "period": "2025",
-          "value": 8460490.8,
+          "value": 8460536.3,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_gdp",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=P31_S14_S15&lastTimePeriod=12",
@@ -943,19 +943,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 7862831.7,
+              "value": 7862843.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 8177704.0,
+              "value": 8177730.9,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 8460490.8,
+              "value": 8460536.3,
               "status": "官方數據",
               "flag": ""
             }
@@ -6635,7 +6635,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 248838.7,
+          "value": 248836.6,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=A&lastTimePeriod=12",
@@ -6684,19 +6684,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 226081.0,
+              "value": 226081.8,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 234877.2,
+              "value": 234877.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 248838.7,
+              "value": 248836.6,
               "status": "官方數據",
               "flag": ""
             }
@@ -6866,7 +6866,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 2684425.3,
+          "value": 2684426.5,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=B-E&lastTimePeriod=12",
@@ -6915,19 +6915,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 2639511.4,
+              "value": 2639513.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 2643741.5,
+              "value": 2643742.9,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 2684425.3,
+              "value": 2684426.5,
               "status": "官方數據",
               "flag": ""
             }
@@ -7097,7 +7097,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 2243052.9,
+          "value": 2243053.4,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=C&lastTimePeriod=12",
@@ -7146,19 +7146,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 2163808.0,
+              "value": 2163808.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 2200623.7,
+              "value": 2200623.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 2243052.9,
+              "value": 2243053.4,
               "status": "官方數據",
               "flag": ""
             }
@@ -7328,7 +7328,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 776693.7,
+          "value": 776693.9,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=F&lastTimePeriod=12",
@@ -7377,19 +7377,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 714435.5,
+              "value": 714435.7,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 742568.3,
+              "value": 742568.6,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 776693.7,
+              "value": 776693.9,
               "status": "官方數據",
               "flag": ""
             }
@@ -7559,7 +7559,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 2639999.0,
+          "value": 2640000.9,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=G-I&lastTimePeriod=12",
@@ -7608,19 +7608,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 2489633.9,
+              "value": 2489639.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 2568733.3,
+              "value": 2568734.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 2639999.0,
+              "value": 2640000.9,
               "status": "官方數據",
               "flag": ""
             }
@@ -7713,7 +7713,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10_e",
           "period": "2025",
-          "value": 42811.15,
+          "value": 42811.18,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10_e",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?lang=EN&geo=EA21&freq=A&unit=THS_PER&na_item=EMP_DC&nace_r2=G-I&lastTimePeriod=12",
@@ -7774,7 +7774,7 @@ export const euroArea = {
             },
             {
               "period": "2025",
-              "value": 42811.15,
+              "value": 42811.18,
               "status": "官方數據",
               "flag": ""
             }
@@ -7790,7 +7790,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 786008.8,
+          "value": 786009.9,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=J&lastTimePeriod=12",
@@ -7839,19 +7839,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 704366.9,
+              "value": 704367.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 743231.1,
+              "value": 743231.4,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 786008.8,
+              "value": 786009.9,
               "status": "官方數據",
               "flag": ""
             }
@@ -8021,7 +8021,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 657937.3,
+          "value": 657940.6,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=K&lastTimePeriod=12",
@@ -8070,19 +8070,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 604113.3,
+              "value": 604112.5,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 637146.1,
+              "value": 637143.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 657937.3,
+              "value": 657940.6,
               "status": "官方數據",
               "flag": ""
             }
@@ -8175,7 +8175,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10_e",
           "period": "2025",
-          "value": 4063.31,
+          "value": 4063.33,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10_e",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?lang=EN&geo=EA21&freq=A&unit=THS_PER&na_item=EMP_DC&nace_r2=K&lastTimePeriod=12",
@@ -8230,13 +8230,13 @@ export const euroArea = {
             },
             {
               "period": "2024",
-              "value": 4039.74,
+              "value": 4039.78,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 4063.31,
+              "value": 4063.33,
               "status": "官方數據",
               "flag": ""
             }
@@ -8252,7 +8252,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 1614971.2,
+          "value": 1614980.1,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=L&lastTimePeriod=12",
@@ -8301,19 +8301,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 1519316.8,
+              "value": 1519327.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 1582735.5,
+              "value": 1582744.9,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 1614971.2,
+              "value": 1614980.1,
               "status": "官方數據",
               "flag": ""
             }
@@ -8483,7 +8483,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 1761086.2,
+          "value": 1761089.4,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=M_N&lastTimePeriod=12",
@@ -8532,19 +8532,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 1611605.2,
+              "value": 1611605.5,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 1690225.2,
+              "value": 1690224.5,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 1761086.2,
+              "value": 1761089.4,
               "status": "官方數據",
               "flag": ""
             }
@@ -8637,7 +8637,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10_e",
           "period": "2025",
-          "value": 24886.35,
+          "value": 24886.34,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10_e",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?lang=EN&geo=EA21&freq=A&unit=THS_PER&na_item=EMP_DC&nace_r2=M_N&lastTimePeriod=12",
@@ -8698,7 +8698,7 @@ export const euroArea = {
             },
             {
               "period": "2025",
-              "value": 24886.35,
+              "value": 24886.34,
               "status": "官方數據",
               "flag": ""
             }
@@ -8714,7 +8714,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 2753906.9,
+          "value": 2753916.1,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=O-Q&lastTimePeriod=12",
@@ -8763,19 +8763,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 2469555.1,
+              "value": 2469557.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 2623177.7,
+              "value": 2623186.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 2753906.9,
+              "value": 2753916.1,
               "status": "官方數據",
               "flag": ""
             }
@@ -8868,7 +8868,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10_e",
           "period": "2025",
-          "value": 43928.89,
+          "value": 43929.02,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10_e",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?lang=EN&geo=EA21&freq=A&unit=THS_PER&na_item=EMP_DC&nace_r2=O-Q&lastTimePeriod=12",
@@ -8917,19 +8917,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 42620.07,
+              "value": 42620.32,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 43388.57,
+              "value": 43388.71,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 43928.89,
+              "value": 43929.02,
               "status": "官方數據",
               "flag": ""
             }
@@ -8945,7 +8945,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10",
           "period": "2025",
-          "value": 451152.1,
+          "value": 451152.7,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?lang=EN&geo=EA21&freq=A&unit=CP_MEUR&na_item=B1G&nace_r2=R-U&lastTimePeriod=12",
@@ -8994,19 +8994,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 413241.5,
+              "value": 413239.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 435799.6,
+              "value": 435800.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 451152.1,
+              "value": 451152.7,
               "status": "官方數據",
               "flag": ""
             }
@@ -9099,7 +9099,7 @@ export const euroArea = {
           "geography": "EA21",
           "statName": "Eurostat nama_10_a10_e",
           "period": "2025",
-          "value": 11472.66,
+          "value": 11472.71,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_a10_e",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?lang=EN&geo=EA21&freq=A&unit=THS_PER&na_item=EMP_DC&nace_r2=R-U&lastTimePeriod=12",
@@ -9148,19 +9148,19 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 11190.18,
+              "value": 11190.21,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 11307.52,
+              "value": 11307.59,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 11472.66,
+              "value": 11472.71,
               "status": "官方數據",
               "flag": ""
             }
