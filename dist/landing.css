@@ -132,3 +132,7 @@
   .map-controls { position:relative; bottom:auto; right:auto; width:max-content; margin:8px 0 0 auto; box-shadow:none; }
   .map-pan-buttons { left:auto; right:0; }
 }
+@media (max-width: 340px) {
+  .map-controls { width:56px; max-width:100%; flex-direction:column; align-items:stretch; margin-inline:auto; }
+  .map-pan-buttons { grid-template-columns:44px; }
+}
