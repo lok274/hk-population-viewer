@@ -6,7 +6,11 @@ function currentTheme() {
   return themeMeta.content === 'light dark' ? (systemTheme.matches ? 'dark' : 'light') : themeMeta.content;
 }
 function updateThemeButton() {
-  themeButton.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
+  const dark = currentTheme() === 'dark';
+  themeButton.setAttribute('aria-pressed', String(dark));
+  themeButton.setAttribute('aria-label', '深色模式');
+  themeButton.title = dark ? '切換至淺色模式' : '切換至深色模式';
+  themeButton.textContent = dark ? '☀' : '☾';
 }
 themeButton.addEventListener('click', () => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';

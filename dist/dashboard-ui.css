@@ -1,4 +1,4 @@
-.home-dashboard{--bg:#f5f7f9;--ink:#0f172a;--muted:#475569;--green:#047857;--forest:#065f46;--line:#e2e8f0;--soft:#f8fafc;--radius:12px;background:var(--bg);color:var(--ink)}
+.home-dashboard{--bg:#f5f7f9;--ink:#0f172a;--muted:#475569;--green:#047857;--forest:#065f46;--line:#e2e8f0;--soft:#f8fafc;--surface:#fff;--surface-soft:#f8fafc;--surface-highlight:#f1fff8;--male-surface:#f0fbff;--female-surface:#fff5fa;--amber-surface:#fffaf0;--accent-text:#047857;--male-text:#167c9e;--female-text:#c83b8b;--radius:12px;background:var(--bg);color:var(--ink)}
 .home-dashboard .site-header{background:#eef2f6;border:0;border-right:1px solid var(--line)}
 .home-dashboard .header-inner{padding:24px 16px;gap:24px}
 .home-dashboard .wordmark-mark{background:#047857;color:#fff;border-radius:9px}
@@ -14,34 +14,61 @@
 .home-dashboard h1{font-size:30px;letter-spacing:-.025em;line-height:1.4}
 .home-dashboard h1 span{color:#334155}
 .home-dashboard .hero-intro{font-size:14px;color:#475569}
-.home-dashboard .hero-stat{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px #0f172a0d;border-radius:12px;padding:22px}
+.home-dashboard .hero-stat{background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 3px #0f172a0d;border-radius:12px;padding:22px}
 .home-dashboard .hero-stat-label,.home-dashboard .hero-unit{color:#475569;font-size:12px}
 .home-dashboard .hero-number{font-size:34px;color:#0f172a;font-variant-numeric:tabular-nums}
 .home-dashboard .hero-status{background:#ecfdf5;color:#065f46}
 .home-dashboard .hero-stat .stat-change{color:#047857;font-size:12px}
 .home-dashboard .hero-foot{border-top:1px solid var(--line);color:#64748b;font-size:12px}
 .home-dashboard .hero-foot p:first-child{color:#047857}
-.home-dashboard .intro-strip{margin:22px 0 30px;border:1px solid #e2e8f0;border-left:3px solid #b45309;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px}
+.home-dashboard .intro-strip{margin:22px 0 30px;border:1px solid var(--line);border-left:3px solid #b45309;border-radius:8px;background:var(--surface-soft);color:var(--ink);font-size:13px}
 .home-dashboard .intro-icon{background:#fffbeb;color:#92400e}
-.home-dashboard .dashboard-section{margin-bottom:24px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0f172a0d;scroll-margin-top:24px}
+.home-dashboard .dashboard-section{margin-bottom:24px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0f172a0d;scroll-margin-top:24px}
 .home-dashboard .section-heading{align-items:start;margin-bottom:22px}
 .home-dashboard .section-kicker{color:#047857;font-size:11px;font-weight:700}
 .home-dashboard h2{font-size:20px;letter-spacing:-.02em}
 .home-dashboard .section-lead,.home-dashboard .section-note{font-size:13px;color:#475569}
-.home-dashboard .chart-panel,.home-dashboard .resident-card,.home-dashboard .age-card{box-shadow:none;border-color:#e2e8f0;border-radius:10px}
-.home-dashboard .chart-panel{background:#f8fafc}
+.home-dashboard .chart-panel,.home-dashboard .resident-card,.home-dashboard .age-card{box-shadow:none;border-color:var(--line);border-radius:10px}
+.home-dashboard .chart-panel,.home-dashboard .age-card{background:var(--surface-soft)}
+.home-dashboard .resident-card{background:var(--surface)}
 .home-dashboard .chapter-divider{border-color:#e2e8f0;margin:38px 0 22px}
 .home-dashboard .chapter-divider>span{color:#0f172a;font-size:17px}
 .home-dashboard .chapter-divider p{color:#475569;font-size:13px}
 .home-dashboard .economy-intro,.home-dashboard .economy-directory{margin:0 0 28px}
 .home-dashboard .economy-intro p,.home-dashboard .economy-directory>p:not(.section-kicker){color:#475569;font-size:14px;line-height:1.7}
 .home-dashboard .economy-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:18px}
-.home-dashboard .economy-links a{display:flex;flex-direction:column;gap:8px;padding:22px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;color:#334155;text-decoration:none}
+.home-dashboard .economy-links a{display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
 .home-dashboard .economy-links a:hover,.home-dashboard .economy-links a:focus-visible{border-color:#047857;box-shadow:0 2px 8px #0478571a}
 .home-dashboard .economy-links strong{font-size:18px;color:#0f172a}
 .home-dashboard .economy-links span{font-size:13px}
 .home-dashboard .economy-links span:last-child{color:#047857;font-weight:700}
-.home-dashboard .method-note{border-color:#e2e8f0;background:#fff}
+.home-dashboard .method-note{border-color:var(--line);background:var(--surface)}
+.home-dashboard .total-plot,
+.home-dashboard .total-card,
+.home-dashboard .ratio-row,
+.home-dashboard .economy-card,
+.home-dashboard .resident-metric,
+.home-dashboard .method-symbol { background:var(--surface-soft); border-color:var(--line); }
+.home-dashboard .total-card.latest,
+.home-dashboard .ratio-row:last-child,
+.home-dashboard .resident-metric:not(.mobile) { background:var(--surface-highlight); }
+.home-dashboard .sex-metric { background:var(--female-surface); }
+.home-dashboard .sex-metric.male { background:var(--male-surface); }
+.home-dashboard .resident-metric.mobile { background:var(--amber-surface); }
+.home-dashboard .trade-summary .economy-card { background:var(--surface); }
+.home-dashboard :is(.hero-number,.economy-links strong,.ratio-row strong,.donut-center strong,.sex-total strong,.total-card,.chart-panel,.resident-card,.economy-card) { color:var(--ink); }
+.home-dashboard :is(.hero-stat-label,.hero-unit,.section-lead,.section-note,.card-year small,.card-change,.card-foot,.chart-explainer,.sex-total,.ratio-row,.gauge-center span,.source-foot,.mini-data,.age-labels,.donut-center span,.economy-card h4,.economy-period,.indicator-basis,.economy-card-value small,.year-control,.panel-heading>span) { color:var(--muted); }
+.home-dashboard :is(.source-link,.data-details summary,.economy-card-value,.hero-stat .stat-change,.mini-data>div:last-child) { color:var(--accent-text); }
+.home-dashboard .sex-metric { color:var(--female-text); border-color:var(--line); }
+.home-dashboard .sex-metric.male { color:var(--male-text); border-color:var(--line); }
+.home-dashboard .age-insight,.home-dashboard .age-card:last-child { background:var(--amber-surface); border-color:var(--line); }
+.home-dashboard .age-insight :is(h3,p,.insight-change) { color:var(--ink); }
+.home-dashboard .chart-svg text,.home-dashboard .chart-svg .axis-label { fill:var(--muted); }
+.home-dashboard .chart-svg .value-label { fill:var(--ink); }
+.home-dashboard .chart-svg .latest-label { fill:var(--accent-text); }
+.home-dashboard .chart-svg .gridline,.home-dashboard .chart-svg .baseline { stroke:var(--line); }
+.home-dashboard .data-table th { background:var(--surface-soft); color:var(--muted); }
+.home-dashboard .data-table th,.home-dashboard .data-table td,.home-dashboard .source-foot,.home-dashboard .data-details { border-color:var(--line); }
 .home-dashboard .site-footer{border-color:#e2e8f0}
 @media(min-width:1024px){
   .home-dashboard .site-header{position:fixed;inset:0 auto 0 0;width:240px;overflow-y:auto}
