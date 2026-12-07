@@ -10,11 +10,11 @@
   <title>各地人口與經濟｜世界地圖</title>
   <script>function redirectLegacy(){const h=location.hash;if(['#total','#age','#sex','#residents','#top'].includes(h))location.replace('./hk-population.html'+h);else if(['#economy','#inflation','#unemployment','#earnings','#trade'].includes(h))location.replace('./hk-economy.html'+h)}redirectLegacy();window.addEventListener('hashchange',redirectLegacy);</script>
   <link rel="stylesheet" href="./styles.css?v=20261207-design">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
-  <link rel="stylesheet" href="./landing.css?v=20261207-design">
-  <script defer src="./site-navigation.js?v=20261207-design"></script>
-  <script type="module" src="./landing.js?v=20261207-design"></script>
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-visual">
+  <link rel="stylesheet" href="./landing.css?v=20261207-visual">
+  <script defer src="./site-navigation.js?v=20261207-visual"></script>
+  <script type="module" src="./landing.js?v=20261207-visual"></script>
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-visual">
   <script defer src="./theme.js?v=20261207-ui"></script>
 </head>
 <body class="landing-page" data-region="hub">
@@ -48,6 +48,11 @@
           <p class="map-status" data-map-status>正在載入地圖；你亦可使用頂部地區導覽。</p>
           <div class="map-canvas">
             <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選地區查看摘要；雙擊直接進入，亦可用摘要下方按鈕進入"></div>
+            <div class="map-mode" role="group" aria-label="地圖數據指標">
+              <button type="button" data-map-mode="population" aria-pressed="true">人口</button>
+              <button type="button" data-map-mode="growth" aria-pressed="false">GDP 增長</button>
+              <button type="button" data-map-mode="unemployment" aria-pressed="false">失業率</button>
+            </div>
             <div class="map-controls" data-map-controls hidden role="group" aria-label="地圖縮放及移動">
               <button type="button" data-map-zoom="in" aria-label="放大地圖">＋</button>
               <button type="button" data-map-zoom="out" aria-label="縮小地圖">−</button>
@@ -61,6 +66,8 @@
               </details>
             </div>
           </div>
+          <p class="map-data-caption" data-map-data-caption role="status">正在載入世界銀行數據…</p>
+          <div class="map-data-legend" data-map-data-legend hidden aria-label="地圖相對色階"><span>較低</span><i></i><i></i><i></i><i></i><span>較高</span></div>
           <p class="map-hint" data-map-hint hidden>放大後可拖動地圖，或用箭嘴移動；在地圖外滑動可捲動頁面。</p>
           <div class="map-quick-links" data-map-quick-links role="group" aria-label="快速查看地區摘要"></div>
           <p class="map-credit">地圖資料：<a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth ↗</a></p>
@@ -69,6 +76,7 @@
           <div class="preview-top"><h2 id="preview-title" aria-live="polite">香港 Hong Kong</h2><p id="preview-description">人口、經濟、教育、行業及科技</p></div>
           <div class="preview-metrics" id="preview-metrics"><p>正在載入數據…</p></div>
           <a class="preview-enter" id="preview-enter" href="./hk-population.html#total">進入香港完整數據 →</a>
+          <div class="preview-sources" id="preview-sources"></div>
         </aside>
       </div>
       <noscript><p>地圖摘要需要 JavaScript；可使用頁頂的地區連結進入資料頁。</p></noscript>

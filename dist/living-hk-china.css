@@ -5,6 +5,10 @@
 .living-bars li { display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(4rem, 1fr) minmax(5rem, auto); align-items: center; gap: .75rem; }
 .living-track { background: var(--bg-subtle); border-radius: 1rem; height: .8rem; overflow: hidden; }
 .living-bar { display: block; height: 100%; background: var(--data-primary); border-radius: inherit; }
+.living-benchmark-note { margin:.5rem 0; color:var(--text-secondary); font-size:12px; }
+.living-source-foot { margin:12px 0 0; font-size:12px; }
+.living-track { position:relative; overflow:visible; }
+.living-benchmark { position:absolute; top:-4px; bottom:-4px; width:2px; transform:translateX(-1px); background:var(--data-highlight); box-shadow:0 0 0 1px var(--bg-surface); }
 .living-page details { margin-top: 1.5rem; }
 .living-table-scroll { overflow: auto; max-width: 100%; margin-block: 1rem; }
 .living-page table { border-collapse: collapse; width: 100%; min-width: 22rem; text-align: left; }
@@ -33,7 +37,7 @@
 .living-page .society-track { background:var(--living-track); }
 .living-page .society-fill { background:var(--living-accent); }
 .living-page .society-card :is(th,td) { border-color:var(--living-border); }
-.living-page .us-topics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.living-page .us-topics { display:flex; flex-wrap:wrap; gap:6px; }
 .living-page .us-topics a { min-width: 0; }
 @media (max-width: 1023px) {
   .living-page main { padding:28px 24px 0; }
@@ -41,7 +45,7 @@
 @media (max-width: 650px) {
   .living-page main { padding:20px 16px 0; }
   .living-page .living-hero h1 { font-size:25px; }
-  .living-page .us-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .living-page .us-topics { flex-wrap:nowrap; overflow-x:auto; }
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .living-page :is(.us-topics a, details) { color:var(--living-ink); color-scheme:dark; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .living-page .living-section .society-card { background:transparent; border:0; border-bottom:1px solid var(--living-border); }

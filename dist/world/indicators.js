@@ -33,7 +33,11 @@ export function mountWorldIndicators(root) {
   const comparisonPeriod = root.querySelector('#comparison-period');
   const comparisonContinent = root.querySelector('#comparison-continent');
   const comparisonTable = root.querySelector('#comparison-table');
+  const comparisonVisual = root.querySelector('#comparison-visual');
+  const comparisonMap = root.querySelector('[data-comparison-map]');
+  const comparisonRanking = root.querySelector('[data-comparison-ranking]');
   const comparisonSummary = root.querySelector('[data-comparison-summary]');
+  const comparisonDefinition = root.querySelector('[data-comparison-definition]');
   const aggregateIndicator = root.querySelector('#aggregate-indicator');
   const aggregateGroup = root.querySelector('#aggregate-group');
   const aggregateSummary = root.querySelector('[data-aggregate-summary]');
@@ -69,6 +73,8 @@ export function mountWorldIndicators(root) {
       if (bv === null || bv === undefined) return -1;
       return bv - av;
     });
+    const validValues = data.map(({row}) => row?.[1]).filter(Number.isFinite);
+    const maximumMagnitude = Math.max(1e-9, ...validValues.map(Math.abs));
     const table = document.createElement('table');
     const caption = document.createElement('caption');
     const period = year ? [year, item.periodLabel].filter(Boolean).join(' · ') : '未有年份';
@@ -92,7 +98,18 @@ export function mountWorldIndicators(root) {
       name.append(link);
       const continent = document.createElement('td'); continent.textContent = continentName(country.continent);
       const income = document.createElement('td'); income.textContent = incomeName(country.income);
-      const value = document.createElement('td'); value.textContent = formatComparisonNumber(row?.[1], item.unit);
+      const value = document.createElement('td');
+      value.className = 'comparison-value';
+      const number = document.createElement('span');
+      number.textContent = formatComparisonNumber(row?.[1], item.unit);
+      if (Number.isFinite(row?.[1])) {
+        const bar = document.createElement('i');
+        bar.className = row[1] < 0 ? 'negative' : '';
+        bar.style.width = `${Math.max(2, Math.abs(row[1]) / maximumMagnitude * 100)}%`;
+        bar.setAttribute('aria-hidden', 'true');
+        value.append(bar);
+      }
+      value.append(number);
       const status = document.createElement('td'); status.textContent = statusLabel(row, provider);
       const footnote = document.createElement('td'); footnote.className = 'sea-footnote'; footnote.textContent = observationNote(item, row);
       tr.append(name, continent, income, value, status, footnote);
@@ -100,6 +117,53 @@ export function mountWorldIndicators(root) {
     }
     table.append(caption, thead, tbody);
     comparisonTable.replaceChildren(table);
+    return data;
+  }
+
+  let mapTemplate;
+  async function renderComparisonVisual(item, year, data, version) {
+    const displayed = data.filter(({row}) => Number.isFinite(row?.[1]));
+    const ranks = displayed.slice(0, 10);
+    const magnitude = Math.max(1e-9, ...ranks.map(({row}) => Math.abs(row[1])));
+    const list = document.createElement('ol');
+    list.className = 'comparison-ranking';
+    for (const {country, row} of ranks) {
+      const li = document.createElement('li');
+      const link = document.createElement('a'); link.href = economyHref(country.code); link.textContent = economyName(country.code);
+      const track = document.createElement('span'); track.className = 'rank-track';
+      const fill = document.createElement('i'); fill.style.width = `${Math.max(2, Math.abs(row[1]) / magnitude * 100)}%`;
+      if (row[1] < 0) fill.className = 'negative';
+      track.append(fill);
+      const value = document.createElement('strong'); value.textContent = `${formatComparisonNumber(row[1], item.unit)} ${item.unit}`;
+      li.append(link, track, value); list.append(li);
+    }
+    const title = document.createElement('h3'); title.textContent = `${year} 年前十名`;
+    comparisonRanking.replaceChildren(title, list);
+    if (!mapTemplate) {
+      const response = await fetch('./world-map.svg?v=20261127');
+      if (!response.ok) throw new Error('Comparison map unavailable');
+      const parsed = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      if (parsed.documentElement.localName !== 'svg') throw new Error('Invalid comparison map');
+      mapTemplate = parsed.documentElement;
+    }
+    if (version !== comparisonRequest) return;
+    const map = document.importNode(mapTemplate, true);
+    map.setAttribute('role', 'img');
+    map.setAttribute('aria-label', `${year} 年 ${item.label} 地圖；有數值的經濟體按當前篩選結果的相對四級色階顯示。準確數值見排行及完整表格。`);
+    const byCode = new Map(displayed.map(({country, row}) => [country.code, row[1]]));
+    const ordered = [...byCode.values()].sort((a,b) => a - b);
+    for (const shape of map.querySelectorAll('[data-map-code]')) {
+      const value = byCode.get(shape.dataset.mapCode);
+      if (!Number.isFinite(value)) continue;
+      shape.dataset.level = String(Math.min(4, Math.floor(ordered.indexOf(value) / ordered.length * 4) + 1));
+      const label = economies.find(country => country.code === shape.dataset.mapCode);
+      const tooltip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      tooltip.textContent = `${label ? economyName(label.code) : shape.dataset.mapCode}：${formatComparisonNumber(value, item.unit)} ${item.unit}`;
+      shape.append(tooltip);
+    }
+    const caption = document.createElement('p');
+    caption.textContent = `有值地區相對色階 · 缺數以灰色表示 · ${year} 年 · ${item.unit}`;
+    comparisonMap.replaceChildren(map, caption);
   }
 
   async function renderComparison(chooseBestYear = false) {
@@ -115,7 +179,8 @@ export function mountWorldIndicators(root) {
       optionForYear(item, subset, chooseBestYear);
       const year = comparisonPeriod.value;
       const count = subset.filter(country => (item.data[country.code] || []).some(row => row[0] === year && row[1] !== null)).length;
-      comparisonSummary.textContent = meta.label + ' · ' + (year || '未有年份') + ' · ' + count + ' / ' + subset.length + ' 個經濟體有值。' + item.description;
+      comparisonSummary.textContent = meta.label + ' · ' + (year ? year + ' 年' : '未有年份') + ' · ' + count + ' / ' + subset.length + ' 個經濟體有值 · ';
+      comparisonDefinition.textContent = item.description;
       const provider = meta.provider ?? 'WDI';
       const url = safeSourceUrl(item.source, provider);
       if (url) {
@@ -124,7 +189,11 @@ export function mountWorldIndicators(root) {
         source.textContent = sourceLinkText(provider);
         comparisonSummary.append(' ', source);
       }
-      renderComparisonTable(item, year, subset, provider);
+      const data = renderComparisonTable(item, year, subset, provider);
+      await renderComparisonVisual(item, year, data, version).catch(error => {
+        if (version === comparisonRequest) comparisonMap.textContent = '地圖暫時未能載入；排行及完整表格仍可查看。';
+        console.error(error);
+      });
     } catch (error) {
       if (version !== comparisonRequest) return;
       dataError.hidden = false;
@@ -179,6 +248,13 @@ export function mountWorldIndicators(root) {
   if (comparableIndicators.has('gdp-growth')) aggregateIndicator.value = 'gdp-growth';
 
   comparisonIndicator.addEventListener('change', () => renderComparison(true));
+  root.querySelector('.comparison-view-switch').addEventListener('click', event => {
+    const view = event.target.closest('[data-comparison-view]')?.dataset.comparisonView;
+    if (!view) return;
+    comparisonVisual.hidden = view !== 'visual';
+    comparisonTable.hidden = view !== 'table';
+    root.querySelectorAll('[data-comparison-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.comparisonView === view)));
+  });
   comparisonPeriod.addEventListener('change', () => renderComparison());
   comparisonContinent.addEventListener('change', () => renderComparison());
   aggregateIndicator.addEventListener('change', renderAggregate);
