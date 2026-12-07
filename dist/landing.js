@@ -2,6 +2,7 @@ import {records} from './population-data.js';
 import {economy} from './economic-data.js';
 import {getIndicator} from './indicator-data.js';
 import {getTopic} from './us-economy-data.js?v=20261127-fiscal';
+import {loadMapMode} from './home-map-data.js?v=20261207-visual';
 
 const preview = document.querySelector('[data-region-preview]');
 const metrics = document.querySelector('#preview-metrics');
@@ -42,7 +43,48 @@ function sourceLabel(source) {
   if (host.endsWith('federalreserve.gov')) return '美國聯儲局';
   return host.replace(/^www\./, '');
 }
-function metric(label, value, period, source, change = '') {
+function miniChart(values, kind, label) {
+  const shown = values.slice(-8);
+  const points = shown.filter(Number.isFinite);
+  if (!points.length) return null;
+  const visual = document.createElement('span');
+  visual.className = 'preview-visual';
+  const low = Math.min(...points), high = Math.max(...points);
+  const range = Math.max(high - low, Math.abs(high) * .15, 1);
+  if (kind === 'bar') {
+    visual.classList.add('preview-mini-bars');
+    for (const value of points.slice(-6)) {
+      const bar = document.createElement('i');
+      bar.style.height = `${Math.max(8, (value - Math.min(0, low)) / Math.max(high - Math.min(0, low), 1) * 100)}%`;
+      visual.append(bar);
+    }
+  } else if (kind === 'point') {
+    visual.classList.add('preview-range', 'preview-point');
+    visual.style.setProperty('--marker-position', `${Math.max(0, Math.min(100, (points[0] + 10) / 20 * 100))}%`);
+    visual.title = '固定刻度：−10% 至 +10%；中間為 0%';
+  } else if (kind === 'range') {
+    visual.classList.add('preview-range');
+    const position = (points.at(-1) - low) / range * 100;
+    visual.style.setProperty('--marker-position', `${Math.max(0, Math.min(100, position))}%`);
+  } else {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 120 38');
+    svg.setAttribute('aria-hidden', 'true');
+    let run = [];
+    const flush = () => {
+      if (run.length < 2) return;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      line.setAttribute('points', run.map(([i, v]) => `${4 + i * 112 / Math.max(1, shown.length - 1)},${34 - (v - low) / range * 30}`).join(' '));
+      svg.append(line);
+    };
+    shown.forEach((v, i) => { if (Number.isFinite(v)) run.push([i, v]); else { flush(); run = []; } });
+    flush(); visual.append(svg);
+  }
+  visual.setAttribute('role', 'img');
+  visual.setAttribute('aria-label', kind === 'point' ? `${label}：${points[0]}%，標於負 10% 至正 10% 刻度` : `${label}：${points.length} 個已發布數值的${kind === 'range' ? '相對位置' : '走勢'}；缺數不連線`);
+  return visual;
+}
+function metric(label, value, period, source, change = '', visual = null) {
   const card = document.createElement('div');
   card.className = 'preview-metric';
   const title = document.createElement('span'); title.textContent = label;
@@ -57,7 +99,7 @@ function metric(label, value, period, source, change = '') {
     amount.setAttribute('aria-label', `${value.number} ${value.unit}；原值 ${value.exact}`);
   }
   const detail = document.createElement('small'); detail.textContent = period;
-  const link = document.createElement('a'); link.href = source; link.textContent = '來源：' + sourceLabel(source) + ' ↗';
+  card.dataset.source = source;
   card.append(title, detail, amount);
   if (change) {
     const delta = document.createElement('em');
@@ -65,8 +107,20 @@ function metric(label, value, period, source, change = '') {
     delta.textContent = change;
     card.append(delta);
   }
-  card.append(link);
+  if (visual) card.append(miniChart(visual.values, visual.kind, label));
   return card;
+}
+function setMetrics(cards) {
+  metrics.replaceChildren(...cards);
+  const sources = document.querySelector('#preview-sources');
+  sources.replaceChildren();
+  const distinct = [...new Set(cards.map(card => card.dataset.source).filter(Boolean))];
+  for (const source of distinct) {
+    const link = document.createElement('a');
+    link.href = source;
+    link.textContent = sourceLabel(source) + ' ↗';
+    sources.append(link);
+  }
 }
 function hkMetrics() {
   const pop = records.at(-1), gdp = economy.latestQuarter, jobs = getIndicator('unemployment').rolling.at(-1);
@@ -74,9 +128,9 @@ function hkMetrics() {
   const populationChange = (pop.total.thousands / prior.total.thousands - 1) * 100;
   return [
     metric('年中人口', quantity(pop.total.thousands * 1000, '人'), `${pop.year} 年中 · ${pop.total.status}`, pop.total.source.url,
-      `較 ${prior.year} 年中${populationChange >= 0 ? '增加' : '減少'}約 ${number.format(Math.abs(populationChange))}%`),
-    metric('實質 GDP 按年增長', quantity(gdp.yearOnYear.percent, '%'), `${gdp.year} 年第 ${gdp.quarter} 季 · ${gdp.yearOnYear.status}`, gdp.yearOnYear.source.url),
-    metric('經季調失業率', quantity(jobs.value, '%'), `${jobs.period.startYear && jobs.period.startYear !== jobs.period.year ? `${jobs.period.startYear} 年 ${jobs.period.startMonth} 月至 ${jobs.period.year} 年 ${jobs.period.endMonth} 月` : `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月`} · ${jobs.status}`, jobs.source.url),
+      `較 ${prior.year} 年中${populationChange >= 0 ? '增加' : '減少'}約 ${number.format(Math.abs(populationChange))}%`, {kind:'line', values:records.slice(-8).map(row => row.total.thousands)}),
+    metric('實質 GDP 按年增長', quantity(gdp.yearOnYear.percent, '%'), `${gdp.year} 年第 ${gdp.quarter} 季 · ${gdp.yearOnYear.status}`, gdp.yearOnYear.source.url, '', {kind:'point', values:[gdp.yearOnYear.percent]}),
+    metric('經季調失業率', quantity(jobs.value, '%'), `${jobs.period.startYear && jobs.period.startYear !== jobs.period.year ? `${jobs.period.startYear} 年 ${jobs.period.startMonth} 月至 ${jobs.period.year} 年 ${jobs.period.endMonth} 月` : `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月`} · ${jobs.status}`, jobs.source.url, '', {kind:'range', values:getIndicator('unemployment').rolling.map(row => row.value)}),
   ];
 }
 function usMetrics() {
@@ -85,9 +139,9 @@ function usMetrics() {
   const statuses = {published:'官方表列', revised:'修訂數字', estimate:'估算', preliminary:'初步數字', advance:'初值', effective:'政策生效'};
   const month = period => `${period.slice(0,4)} 年 ${Number(period.slice(5))} 月`;
   return [
-    metric('實質 GDP 按季增長', quantity(g.value, '%'), `${g.period.slice(0,4)} 年第 ${g.period.at(-1)} 季 · 年率化 · ${statuses[g.status] || g.status}`, g.sourceUrl),
-    metric('失業率 U-3', quantity(j.value, '%'), `${month(j.period)} · ${j.value === null ? '缺數' : (statuses[j.status] || j.status)}`, j.sourceUrl),
-    metric('聯邦基金目標區間', {number: rate.format(lo.value) + '–' + rate.format(hi.value), unit: '%', exact: ''}, `${lo.period} 生效`, lo.sourceUrl),
+    metric('實質 GDP 按季增長', quantity(g.value, '%'), `${g.period.slice(0,4)} 年第 ${g.period.at(-1)} 季 · 年率化 · ${statuses[g.status] || g.status}`, g.sourceUrl, '', {kind:'bar', values:gdp.observations.slice(-6).map(row => row.value)}),
+    metric('失業率 U-3', quantity(j.value, '%'), `${month(j.period)} · ${j.value === null ? '缺數' : (statuses[j.status] || j.status)}`, j.sourceUrl, '', {kind:'line', values:jobs.observations.slice(-8).map(row => row.value)}),
+    metric('聯邦基金目標區間', {number: rate.format(lo.value) + '–' + rate.format(hi.value), unit: '%', exact: ''}, `${lo.period} 生效`, lo.sourceUrl, '', {kind:'range', values:rates.targetLow.observations.slice(-8).map(row => row.value)}),
   ];
 }
 function chinaMetrics(chinaSnapshot, chinaPopulation) {
@@ -117,8 +171,8 @@ async function selectRegion(id) {
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
-    link.setAttribute('aria-label', `選取${item.label}，查看摘要；雙擊進入資料頁`);
-    link.title = item.label;
+    link.setAttribute('aria-label', `選取${item.label}，查看摘要；雙擊進入資料頁${link.dataset.mapDescription ? '；' + link.dataset.mapDescription : ''}`);
+    if (!link.dataset.mapLevel) link.title = item.label;
   });
   document.querySelectorAll('[data-quick-region]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.quickRegion === id));
@@ -127,7 +181,7 @@ async function selectRegion(id) {
     if (id === 'sea') {
       const message = document.createElement('p');
       message.textContent = '東南亞各國資料按各自的期間及統計口徑顯示。';
-      metrics.replaceChildren(message);
+      setMetrics([message]);
       return;
     }
     if (id === 'eu') {
@@ -139,7 +193,7 @@ async function selectRegion(id) {
       const items = euCore.topics.flatMap(topic => topic.items);
       const cards = ['population', 'gdp', 'unemployment'].map(key => items.find(item => item.id === key)).filter(item => item && item.value !== null).map(item => metric(item.label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl));
       if (!cards.length) throw new Error('EU summary unavailable');
-      metrics.replaceChildren(...cards);
+      setMetrics(cards);
       return;
     }
     if (id === 'jp') {
@@ -150,7 +204,7 @@ async function selectRegion(id) {
       if (selectedVersion !== selectionVersion) return;
       const cards = japanMetrics(japanSnapshot);
       if (!cards.length) throw new Error('Japan summary unavailable');
-      metrics.replaceChildren(...cards);
+      setMetrics(cards);
       return;
     }
     if (id === 'cn') {
@@ -162,10 +216,10 @@ async function selectRegion(id) {
         import('./china-population-snapshot.js')
       ]);
       if (selectedVersion !== selectionVersion) return;
-      metrics.replaceChildren(...chinaMetrics(snapshot.chinaSnapshot, population.chinaPopulation));
+      setMetrics(chinaMetrics(snapshot.chinaSnapshot, population.chinaPopulation));
       return;
     }
-    metrics.replaceChildren(...(id === 'hk' ? hkMetrics() : id === 'us' ? usMetrics() : []));
+    setMetrics(id === 'hk' ? hkMetrics() : id === 'us' ? usMetrics() : []);
   } catch {
     if (selectedVersion !== selectionVersion) return;
     const p = document.createElement('p'); p.textContent = '摘要暫未能載入，可進入資料頁查看。'; metrics.replaceChildren(p);
@@ -182,6 +236,56 @@ for (const region of window.siteRegions.filter(item => item.map)) {
 }
 selectRegion('hk');
 document.querySelector('[data-world-map]').addEventListener('map-ready', () => selectRegion(preview.dataset.selectedRegion));
+const mapCaption = document.querySelector('[data-map-data-caption]');
+const mapLegend = document.querySelector('[data-map-data-legend]');
+let mapModeVersion = 0;
+async function showMapMode(mode) {
+  const version = ++mapModeVersion;
+  document.querySelectorAll('[data-map-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mapMode === mode)));
+  mapCaption.textContent = '正在載入世界銀行數據…';
+  try {
+    const {item, year, values, levels, databaseUpdatedAt} = await loadMapMode(mode);
+    if (version !== mapModeVersion) return;
+    const show = () => {
+      document.querySelectorAll('[data-map-region]').forEach(link => {
+        const id = link.dataset.mapRegion;
+        const value = values[id];
+        if (Number.isFinite(value)) {
+          link.dataset.mapLevel = String(levels[id]);
+          link.dataset.mapDescription = `${year} 年${item.label} ${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}`;
+          link.title = `${window.siteRegions.find(region => region.id === id).label}：${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}（${year}）`;
+        } else {
+          delete link.dataset.mapLevel;
+          link.dataset.mapDescription = '此指標無可比數據';
+          link.title = `${window.siteRegions.find(region => region.id === id).label}：此指標沒有可比較的區域匯總`;
+        }
+        const region = window.siteRegions.find(region => region.id === id);
+        link.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁；${link.dataset.mapDescription}`);
+      });
+      document.querySelectorAll('[data-quick-region]').forEach(button => {
+        const value = values[button.dataset.quickRegion];
+        button.title = Number.isFinite(value) ? `${year}：${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}` : '此指標缺數';
+      });
+    };
+    show();
+    document.querySelector('[data-world-map]').addEventListener('map-ready', show, {once:true});
+    const link = document.createElement('a');
+    link.href = item.source;
+    link.textContent = '世界銀行 WDI ↗';
+    mapCaption.replaceChildren(`${item.label} · ${year} 年 · ${item.unit} · 五個經濟體相對色階（東南亞無同口徑匯總）；右側為各地官方系列 · 版本 ${databaseUpdatedAt} · `, link);
+    mapLegend.hidden = false;
+  } catch (error) {
+    if (version !== mapModeVersion) return;
+    mapCaption.textContent = '地圖數據暫時未能載入；仍可點選地區進入數據頁。';
+    mapLegend.hidden = true;
+    console.error(error);
+  }
+}
+document.querySelector('.map-mode').addEventListener('click', event => {
+  const mode = event.target.closest('[data-map-mode]')?.dataset.mapMode;
+  if (mode) showMapMode(mode);
+});
+showMapMode('population');
 document.querySelector('[data-world-map]').addEventListener('click', event => {
   const link = event.target.closest('[data-map-region]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -183,3 +183,70 @@
   .home-dashboard .sex-metric .metric-label{flex-wrap:wrap}
   .home-dashboard .chart-panel{overflow-x:auto}
 }
+
+/* Population charts share the site data colours and keep their source tables. */
+.home-dashboard :is(.visual-kpis,.age-visual-layout,.sex-visual-layout,.resident-values) { min-width: 0; }
+.home-dashboard .visual-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-bottom:1px solid var(--border-subtle); }
+.home-dashboard .visual-kpi { display:grid; gap:4px; min-width:0; padding:4px 14px 14px; border-right:1px solid var(--border-subtle); }
+.home-dashboard .visual-kpi:last-child { border:0; }
+.home-dashboard .visual-kpi > span,.home-dashboard .visual-kpi small { color:var(--text-secondary); font-size:12px; }
+.home-dashboard .visual-kpi strong { color:var(--text-primary); font-size:clamp(18px,2.4vw,28px); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.home-dashboard .total-area-chart { width:100%; margin-top:12px; overflow:hidden; }
+.home-dashboard .total-area-chart .chart-svg { display:block; width:100%; min-width:0 !important; height:auto; }
+.home-dashboard .total-area { fill:url(#population-area); }
+.home-dashboard .total-area-chart .total-line { fill:none; stroke:var(--data-primary); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.home-dashboard .total-area-chart .total-point { fill:var(--bg-surface); stroke:var(--data-primary); stroke-width:3; }
+.home-dashboard .total-baseline { stroke:var(--border-strong); }
+.home-dashboard .total-key-label { fill:var(--text-primary); font-size:16px; font-weight:700; }
+.home-dashboard .total-year-row { display:flex; justify-content:space-between; padding-inline:7.7%; color:var(--text-secondary); font-size:12px; font-variant-numeric:tabular-nums; }
+.home-dashboard .chart-explainer { margin:10px 0; color:var(--text-secondary); font-size:12px; }
+.home-dashboard .age-visual-head,.home-dashboard .sex-visual-top,.home-dashboard .resident-visual-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+.home-dashboard .age-visual-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,.85fr); gap:26px; align-items:center; }
+.home-dashboard .waffle { display:grid; grid-template-columns:repeat(10,1fr); gap:3px; max-width:390px; aspect-ratio:1; }
+.home-dashboard .waffle-cell { display:block; border-radius:3px; }
+.home-dashboard .group-0 { background:var(--data-tertiary); }
+.home-dashboard .group-1 { background:var(--data-secondary); }
+.home-dashboard .group-2 { background:var(--data-primary); }
+.home-dashboard .group-3 { background:var(--data-highlight); }
+.home-dashboard .age-legend { display:grid; gap:12px; }
+.home-dashboard .age-legend-item { display:grid; grid-template-columns:14px minmax(0,1fr) auto; align-items:center; gap:8px; font-size:13px; }
+.home-dashboard .age-legend-item i { width:12px; height:12px; border-radius:3px; }
+.home-dashboard .age-legend-item strong { font-variant-numeric:tabular-nums; }
+.home-dashboard .age-legend p,.home-dashboard .people-note { margin:4px 0; color:var(--text-secondary); font-size:12px; }
+.home-dashboard .age-stack,.home-dashboard .sex-share-bar,.home-dashboard .resident-segment { display:flex; width:100%; height:22px; margin:20px 0; overflow:hidden; border-radius:99px; background:var(--bg-subtle); }
+.home-dashboard .age-stack > span,.home-dashboard .sex-share-bar > span,.home-dashboard .resident-segment > span { display:block; height:100%; }
+.home-dashboard .sex-visual-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; }
+.home-dashboard .people-row { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
+.home-dashboard .person-icon svg { width:15px; height:29px; fill:currentColor; }
+.home-dashboard .person-icon.female,.home-dashboard .sex-big-values .female { color:var(--data-primary); }
+.home-dashboard .person-icon.male,.home-dashboard .sex-big-values .male { color:var(--data-secondary); }
+.home-dashboard .sex-share-bar > span:first-child,.home-dashboard .resident-segment > span:first-child { background:var(--data-primary); }
+.home-dashboard .sex-share-bar > span:last-child { background:var(--data-secondary); }
+.home-dashboard .sex-big-values,.home-dashboard .resident-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.home-dashboard .sex-big-values > div,.home-dashboard .resident-values > div { display:grid; gap:3px; }
+.home-dashboard .sex-big-values strong,.home-dashboard .resident-values strong { font-size:clamp(22px,2.5vw,32px); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.home-dashboard .sex-big-values small,.home-dashboard .resident-values small { color:var(--text-secondary); }
+.home-dashboard .ratio-visual h3 { margin:0 0 10px; font-size:16px; }
+.home-dashboard .ratio-visual > strong { color:var(--data-primary); font-size:27px; font-variant-numeric:tabular-nums; }
+.home-dashboard .ratio-visual svg { display:block; width:100%; max-width:360px; margin-top:12px; }
+.home-dashboard .ratio-visual svg line { stroke:var(--data-primary); stroke-width:3; stroke-linecap:round; }
+.home-dashboard .ratio-visual svg circle { fill:var(--data-primary); }
+.home-dashboard .ratio-years { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:12px; }
+.home-dashboard .ratio-visual p { color:var(--text-secondary); font-size:12px; }
+.home-dashboard .resident-segment { height:34px; margin-top:8px; }
+.home-dashboard .resident-segment > span:last-child { background:var(--data-neutral); }
+.home-dashboard .resident-values > div:first-child { color:var(--data-primary); }
+.home-dashboard .resident-values > div:last-child { color:var(--text-primary); }
+@media (max-width:600px) {
+  .home-dashboard .visual-kpi { padding-inline:6px; }
+  .home-dashboard .visual-kpi strong { font-size:clamp(14px,4vw,21px); }
+  .home-dashboard .visual-kpi small { font-size:10px; }
+  .home-dashboard .total-key-label { font-size:20px; }
+  .home-dashboard .total-year-row .alternate-year { display:none; }
+  .home-dashboard .age-visual-layout,.home-dashboard .sex-visual-layout { grid-template-columns:minmax(0,1fr); }
+  .home-dashboard .waffle { width:min(100%,320px); margin:auto; }
+  .home-dashboard .age-legend { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-dashboard .age-legend-item { grid-template-columns:12px minmax(0,1fr); font-size:11px; }
+  .home-dashboard .age-legend-item strong { grid-column:2; }
+  .home-dashboard .age-legend p { grid-column:1/-1; }
+}

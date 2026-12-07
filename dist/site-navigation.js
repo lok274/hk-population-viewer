@@ -207,6 +207,24 @@ const modules = {
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
+const topicPaths = {
+  people: '<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20v-2a6 6 0 0 1 12 0v2M12 20v-2a6 6 0 0 1 10 0v2"/>',
+  economy: '<path d="M3 18l6-6 4 3 8-9M16 6h5v5"/>',
+  education: '<path d="M2 9l10-5 10 5-10 5-10-5Zm4 3v5c4 3 8 3 12 0v-5M21 10v7"/>',
+  industry: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  technology: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>',
+  society: '<path d="M20 4c-9 0-15 3-15 11a5 5 0 0 0 5 5c8 0 11-7 10-16ZM4 22c3-7 7-11 13-14"/>',
+  living: '<path d="M2 11 12 3l10 8M5 10v11h14V10M9 21v-7h6v7"/>',
+};
+function moduleIcon(name) {
+  const kind = /人口|家庭/.test(name) ? 'people' : /經濟|比較|匯總|財政|利率/.test(name) ? 'economy' : /教育/.test(name) ? 'education' : /行業|產業|企業/.test(name) ? 'industry' : /科技/.test(name) ? 'technology' : /社會|環境/.test(name) ? 'society' : /生活|負擔/.test(name) ? 'living' : null;
+  if (!kind) return null;
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = topicPaths[kind];
+  return icon;
+}
 const regionBar = document.querySelector('.global-regions');
 const siteHeader = document.querySelector('.global-header');
 if (siteHeader) {
@@ -243,6 +261,8 @@ if (pageModules) {
     const link = document.createElement('a');
     link.href = href;
     link.textContent = name;
+    const icon = moduleIcon(name);
+    if (icon) link.prepend(icon);
     if (activeModule && href === activeModule[1]) link.setAttribute('aria-current', 'page');
     nav.append(link);
   }

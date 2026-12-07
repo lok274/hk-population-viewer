@@ -9,12 +9,12 @@
   <meta name="description" content="用不同圖表看清香港人口與經濟變化。保留數據期間、單位、狀態及官方來源。">
   <title>香港人口與經濟｜用圖表看清變化</title>
   <link rel="stylesheet" href="./styles.css?v=20261207-design">
-  <link rel="stylesheet" href="./dashboard-ui.css?v=20261207-design">
+  <link rel="stylesheet" href="./dashboard-ui.css?v=20261207-visual">
   <script>if (['#economy', '#inflation', '#unemployment', '#earnings', '#trade'].includes(location.hash)) location.replace('./hk-economy.html' + location.hash);</script>
-  <script type="module" src="./app.js?v=20261207-design"></script>
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
-  <script defer src="./site-navigation.js?v=20261207-design"></script>
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <script type="module" src="./app.js?v=20261207-visual"></script>
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-visual">
+  <script defer src="./site-navigation.js?v=20261207-visual"></script>
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-visual">
   <script defer src="./theme.js?v=20261207-ui"></script>
 </head>
 <body class="home-dashboard" data-region="hk">
@@ -46,11 +46,11 @@
       <div class="hero-foot"><p id="latest-change">正在整理數據…</p></div>
     </section>
     <section class="dashboard-section" id="total" aria-labelledby="total-title">
-      <div class="section-heading"><div><p class="section-kicker">01 / 人口規模</p><h2 id="total-title">年中總人口趨勢</h2><p class="section-lead">按來源列載的年中人口顯示，保留真實時間間距。</p></div><p class="section-note">單位 · 人<br>縱軸未必由零開始</p></div>
+      <div class="section-heading"><div><p class="section-kicker">01 / 人口規模</p><h2 id="total-title">年中總人口趨勢</h2></div><p class="section-note">單位 · 人</p></div>
       <div class="chart-panel" id="total-chart" aria-live="polite"><p class="loading">載入圖表…</p></div>
     </section>
     <section class="dashboard-section" id="age" aria-labelledby="age-title">
-      <div class="section-heading"><div><p class="section-kicker">02 / 年齡組成</p><h2 id="age-title">人口年齡分布 <span class="chart-tag blue">分組直條圖</span></h2></div><p class="section-note">單位 · 人及 %<br>四組共用刻度</p></div>
+      <div class="section-heading"><div><p class="section-kicker">02 / 年齡組成</p><h2 id="age-title">人口年齡分布</h2></div><p class="section-note">單位 · 人及 %</p></div>
       <div id="age-chart" aria-live="polite"><p class="loading">載入圖表…</p></div>
     </section>
     <section class="dashboard-section" id="sex" aria-labelledby="sex-title">
@@ -58,7 +58,7 @@
       <div id="sex-chart" aria-live="polite"><p class="loading">載入圖表…</p></div>
     </section>
     <section class="dashboard-section" id="residents" aria-labelledby="residents-title">
-      <div class="section-heading"><div><p class="section-kicker">04 / 居民類別</p><h2 id="residents-title">常住居民與流動居民</h2><p class="section-lead">按同一人口公告中的總人口計算，並保留公告日期。</p></div><p class="section-note">單位 · 人及 %<br>年中數字</p></div>
+      <div class="section-heading"><div><p class="section-kicker">04 / 居民類別</p><h2 id="residents-title">常住居民與流動居民</h2></div><p class="section-note">單位 · 人及 %</p></div>
       <div id="residents-chart" aria-live="polite"><p class="loading">載入圖表…</p></div>
     </section>
     <section class="method-note" aria-labelledby="method-title"><span class="method-symbol" aria-hidden="true">▥</span><div><h2 id="method-title">數據口徑</h2><p>人口原始單位為千人，圖中換算為人；比例按對應年份總人口計算。</p></div></section>

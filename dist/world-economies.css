@@ -110,6 +110,35 @@
 [data-aggregate-table] :is(th, td):nth-child(2) { text-align: right; }
 .world-table a { color: var(--us-primary); }
 .world-table :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 2px; }
+.world-table[hidden], .comparison-visual[hidden] { display: none; }
+.comparison-view-switch { display:flex; gap:4px; width:fit-content; margin:16px 0; padding:4px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-subtle); }
+.world-data-page .comparison-definition { margin:0 0 10px; padding:0; border:0; background:transparent; color:var(--text-secondary); font-size:12px; }
+.world-data-page .comparison-definition p { margin:6px 0; }
+.comparison-view-switch button { min-height:40px; padding:7px 12px; border:0; border-radius:7px; background:transparent; color:var(--text-secondary); font:inherit; cursor:pointer; }
+.comparison-view-switch button[aria-pressed="true"] { background:var(--bg-surface); color:var(--accent-primary); font-weight:700; box-shadow:0 1px 3px #001a101c; }
+.comparison-view-switch button:focus-visible { outline:3px solid var(--data-secondary); outline-offset:2px; }
+.comparison-visual { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); gap:18px; min-width:0; }
+.comparison-visual > div { min-width:0; padding:16px; border:1px solid var(--border-subtle); border-radius:12px; background:var(--bg-surface); }
+[data-comparison-map] svg { display:block; width:100%; height:auto; max-height:390px; background:var(--map-ocean); border-radius:8px; }
+[data-comparison-map] .world-land { fill:var(--map-land); }
+[data-comparison-map] .world-land[data-level="1"] { fill:var(--map-scale-1); }
+[data-comparison-map] .world-land[data-level="2"] { fill:var(--map-scale-2); }
+[data-comparison-map] .world-land[data-level="3"] { fill:var(--map-scale-3); }
+[data-comparison-map] .world-land[data-level="4"] { fill:var(--map-scale-4); }
+[data-comparison-map] p { margin:8px 0 0; color:var(--text-secondary); font-size:12px; }
+[data-comparison-ranking] h3 { margin:0 0 12px; font-size:16px; }
+.comparison-ranking { display:grid; gap:9px; margin:0; padding-left:25px; }
+.comparison-ranking li { display:grid; grid-template-columns:minmax(0,1fr) minmax(50px,1fr) auto; gap:8px; align-items:center; font-size:12px; font-variant-numeric:tabular-nums; }
+.comparison-ranking a { color:var(--accent-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.comparison-ranking strong { text-align:right; white-space:nowrap; }
+.rank-track { height:9px; border-radius:9px; background:var(--bg-subtle); overflow:hidden; }
+.rank-track i { display:block; height:100%; border-radius:9px; background:var(--data-primary); }
+.rank-track i.negative { background:var(--data-negative); }
+.comparison-value { position:relative; min-width:110px; isolation:isolate; }
+.comparison-value i { position:absolute; z-index:-1; inset:4px auto 4px 0; border-radius:3px; background:var(--accent-soft); }
+.comparison-value i.negative { background:color-mix(in srgb,var(--data-negative) 18%,var(--bg-surface)); }
+.comparison-value span { position:relative; }
+@media (max-width:800px) { .comparison-visual { grid-template-columns:minmax(0,1fr); } }
 
 .aggregate-chart { display: block; width: 100%; max-width: 58rem; height: auto; overflow: visible; margin-block: 1rem; }
 .aggregate-chart path { fill: none; stroke: var(--data-primary); stroke-width: 3; vector-effect: non-scaling-stroke; }

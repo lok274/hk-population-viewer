@@ -10,13 +10,13 @@
   <link rel="stylesheet" href="./styles.css?v=20261207-design">
   <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
   <link rel="stylesheet" href="./us-states.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261207-design">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261207-design">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-visual">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-visual">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261207-design">
-  <script defer src="./site-navigation.js?v=20261207-design"></script>
+  <link rel="stylesheet" href="./world-economies.css?v=20261207-visual">
+  <script defer src="./site-navigation.js?v=20261207-visual"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-economies.js?v=20261207-ui2"></script>
+  <script type="module" src="./world-economies.js?v=20261207-visual"></script>
 </head>
 <body class="us-economy-page world-data-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -49,7 +49,10 @@
         <label for="comparison-continent">洲別<select id="comparison-continent"></select></label>
       </div>
       <p data-comparison-summary role="status"></p>
-      <div id="comparison-table" class="sea-table world-table" role="region" aria-label="全球經濟體同年比較表" tabindex="0"></div>
+      <details class="comparison-definition"><summary>指標定義</summary><p data-comparison-definition></p></details>
+      <div class="comparison-view-switch" role="group" aria-label="比較顯示方式"><button type="button" data-comparison-view="visual" aria-pressed="true">地圖與排行</button><button type="button" data-comparison-view="table" aria-pressed="false">完整表格</button></div>
+      <div id="comparison-visual" class="comparison-visual" role="region" aria-label="全球經濟體同年地圖和前十名排行" tabindex="0"><div data-comparison-map></div><div data-comparison-ranking></div></div>
+      <div id="comparison-table" class="sea-table world-table" role="region" aria-label="全球經濟體同年比較表" tabindex="0" hidden></div>
     </section>
     <section class="us-topic" id="aggregates">
       <h2>世界銀行官方匯總</h2>
