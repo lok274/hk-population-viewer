@@ -4,9 +4,9 @@
   <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="東南亞數據比較，以世界銀行世界發展指標探索人口、經濟及社會。">
   <title>東南亞數據比較｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav"><link rel="stylesheet" href="./us-economy.css"><link rel="stylesheet" href="./us-states.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers"><link rel="stylesheet" href="./dark-mode.css?v=20261127"><link rel="stylesheet" href="./southeast-asia.css?v=20261201-business-finance">
-  <script defer src="./site-navigation.js?v=20261202-world"></script><script defer src="./theme.js?v=20261127"></script><script type="module" src="./southeast-asia.js?v=20261201-development-batch3"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261207-ui"><link rel="stylesheet" href="./us-economy.css"><link rel="stylesheet" href="./us-states.css">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui"><link rel="stylesheet" href="./dark-mode.css?v=20261207-ui"><link rel="stylesheet" href="./southeast-asia.css?v=20261201-business-finance">
+  <script defer src="./site-navigation.js?v=20261207-ui2"></script><script defer src="./theme.js?v=20261207-ui"></script><script type="module" src="./southeast-asia.js?v=20261201-development-batch3"></script>
 </head><body class="us-economy-page" data-region="sea">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
@@ -15,12 +15,12 @@
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
   <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
-  <nav class="hk-module-nav" aria-label="東南亞主題"><span>L2 主題</span><a href="./southeast-asia.html">東南亞數據比較</a></nav>
+  <nav class="hk-module-nav" aria-label="東南亞主題"><span>主題</span><a href="./southeast-asia.html">東南亞數據比較</a></nav>
   <main id="main" tabindex="-1">
     <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">SOUTHEAST ASIA · 官方及國際統計</p><h1 id="page-title">東南亞數據比較</h1><p>探索東南亞 11 個國家的人口、經濟及社會，並按相同年份比較。</p><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
     <p class="sea-intro">數據來自世界銀行世界發展指標（WDI）及 WITS、聯合國 SDG、國際勞工組織及公司官方報告；國際資料彙編各國統計和估算，並非全部為各國機構直接發布。每項指標顯示自己的統計期間、定義及原始來源。缺數不當作零，沒有資料不等於數值為零。</p>
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；其餘資料仍可使用。請稍後重試或參閱 <a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行世界發展指標</a>。</p>
-    <nav class="page-chapters" aria-label="本頁主題"><span>L3 指標</span><a href="#comparison">同年比較</a><a href="#regional-trade">區內貿易比較</a><a href="#countries">國家資料</a></nav>
+    <nav class="page-chapters" aria-label="本頁主題"><span>指標</span><a href="#comparison">同年比較</a><a href="#regional-trade">區內貿易比較</a><a href="#countries">國家資料</a></nav>
     <section class="us-topic" id="comparison"><h2>東南亞同年比較</h2><p>先選指標及年份。只比較同一年可取得的數值，未發布的國家顯示缺數；各國統計方法仍可能不同。</p>
       <div class="sea-controls"><label for="metric-select">選擇指標<select id="metric-select"></select></label><label for="period-select">選擇年份<select id="period-select"></select></label></div>
       <div class="state-comparison"><h3 id="comparison-title">正在載入比較資料</h3><p id="comparison-description"></p><div id="comparison-table" class="sea-table" role="region" aria-label="各國同年數據比較表" tabindex="0"></div><div id="comparison-source"></div></div>

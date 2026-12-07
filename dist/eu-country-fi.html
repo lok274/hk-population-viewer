@@ -7,14 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="芬蘭人口、經濟及社會官方統計。">
   <title>芬蘭數據｜歐盟成員國</title>
-  <link rel="stylesheet" href="./styles.css?v=20261022-tech-nav">
+  <link rel="stylesheet" href="./styles.css?v=20261207-ui">
   <link rel="stylesheet" href="./us-economy.css">
   <link rel="stylesheet" href="./us-states.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261127-layers">
-  <link rel="stylesheet" href="./dark-mode.css?v=20261127">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261207-ui">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261207-ui">
   <link rel="stylesheet" href="./eu-country.css">
-  <script defer src="./site-navigation.js?v=20261202-world"></script>
-  <script defer src="./theme.js?v=20261127"></script>
+  <script defer src="./site-navigation.js?v=20261207-ui2"></script>
+  <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./eu-country.js"></script>
 </head>
 <body class="us-economy-page" data-region="eu" data-country="FI">
@@ -25,13 +25,13 @@
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
   <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
-  <nav class="hk-module-nav" aria-label="歐盟主題"><span>L2 主題</span><a href="./eu.html">歐盟概覽</a><a href="./euro-area.html">歐元區</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html">行業及企業</a><a href="./eu-members.html">成員國比較</a></nav>
+  <nav class="hk-module-nav" aria-label="歐盟主題"><span>主題</span><a href="./eu.html">歐盟概覽</a><a href="./euro-area.html">歐元區</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html">行業及企業</a><a href="./eu-members.html">成員國比較</a></nav>
   <main id="main" tabindex="-1">
     <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟成員國</p><h1 id="page-title">芬蘭數據</h1><p>按主題探索 芬蘭 的人口、經濟及社會發展。</p><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
     <form class="state-controls" id="country-form"><label for="country-select">選擇歐盟成員國<select id="country-select" name="country"></select></label><button class="country-switch-button" type="submit">查看國家</button></form>
     <p>各指標按官方資料的實際期間顯示；缺數不填零，標記序列中斷時圖表不會連線。<a href="./eu-members.html#member-comparison">比較各國同一期間</a>。</p>
     <noscript><p class="us-notice">查看圖表及切換國家需要 JavaScript。你可以直接參閱 <a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a>。</p></noscript>
-    <nav class="page-chapters" id="country-chapters" aria-label="本頁主題"><span>L3 指標</span></nav>
+    <nav class="page-chapters" id="country-chapters" aria-label="本頁主題"><span>指標</span></nav>
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；請參閱各項官方來源。</p>
     <div id="country-topics"></div>
     <section class="us-topic"><h2>來源及閱讀說明</h2><p>數據來自 <a href="https://ec.europa.eu/eurostat/data/database">Eurostat 歐盟統計局</a>。不同來源的統計對象、單位及期間各有不同；與其他國家比較時，請先核對定義。購買力標準是用來調整各地價格差異的單位，不是實收歐元。</p><p>資料由官方來源定期核對，變動須經待審 PR 核對後才會發布。<a href="./eu-members.html">返回歐盟成員國比較</a>。</p></section>

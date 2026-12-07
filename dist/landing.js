@@ -5,9 +5,9 @@ import {getTopic} from './us-economy-data.js?v=20261127-fiscal';
 
 const preview = document.querySelector('[data-region-preview]');
 const metrics = document.querySelector('#preview-metrics');
+const enter = document.querySelector('#preview-enter');
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const rate = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-document.querySelector('[data-region-legend]').textContent = '已開放數據頁：' + window.siteRegions.map(region => region.label).join('、');
 function metric(label, value, period, source) {
   const card = document.createElement('div');
   card.className = 'preview-metric';
@@ -62,19 +62,18 @@ async function selectRegion(id) {
   document.querySelector('#preview-title').textContent = `${region.label} ${region.english}`;
   document.querySelector('#preview-description').textContent = region.summary;
   document.querySelector('#preview-code').textContent = region.id.toUpperCase();
+  enter.href = region.href;
+  enter.textContent = `進入${region.label}完整數據 →`;
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
-    link.setAttribute('aria-label', `選取${item.label}，查看摘要`);
+    link.setAttribute('aria-label', `選取${item.label}，查看摘要；雙擊進入資料頁`);
   });
   try {
     if (id === 'sea') {
       const message = document.createElement('p');
       message.textContent = '東南亞各國資料按各自的期間及統計口徑顯示。';
-      const link = document.createElement('a');
-      link.href = region.href;
-      link.textContent = '查看 11 個國家的數據與比較 ↗';
-      metrics.replaceChildren(message, link);
+      metrics.replaceChildren(message);
       return;
     }
     if (id === 'eu') {
@@ -126,6 +125,11 @@ document.querySelector('[data-world-map]').addEventListener('click', event => {
   event.preventDefault();
   selectRegion(link.dataset.mapRegion);
 });
+document.querySelector('[data-world-map]').addEventListener('dblclick', event => {
+  const link = event.target.closest('[data-map-region]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  window.location.assign(new URL(link.getAttribute('href'), location.href).href);
+});
 
 const mapViewport = document.querySelector('[data-world-map]');
 const mapControls = document.querySelector('[data-map-controls]');
@@ -141,11 +145,13 @@ function paintMap() {
   mapX = Math.max(width * (1 - scale), Math.min(0, mapX));
   mapY = Math.max(height * (1 - scale), Math.min(0, mapY));
   content.style.transform = `translate(${mapX}px, ${mapY}px) scale(${scale})`;
+  content.style.setProperty('--marker-scale', String(1 / scale));
   mapScaleLabel.textContent = `${Math.round(scale * 100)}%`;
   mapControls.querySelector('[data-map-zoom="out"]').disabled = zoomIndex === 0;
   mapControls.querySelector('[data-map-zoom="in"]').disabled = zoomIndex === zoomLevels.length - 1;
   mapControls.querySelector('[data-map-zoom="reset"]').disabled = zoomIndex === 0;
   mapPanControls.hidden = zoomIndex === 0;
+  if (zoomIndex === 0) mapPanControls.open = false;
   document.querySelector('[data-map-hint]').hidden = zoomIndex === 0;
   mapViewport.classList.toggle('is-zoomed', zoomIndex > 0);
 }

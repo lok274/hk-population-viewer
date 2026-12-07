@@ -1,8 +1,17 @@
 import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261203-development-depth';
 import {loadIndicator} from './snapshots.js?v=20261203-development-depth';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261203-development-depth';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261207-ui2';
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);
+const comparisonWhole = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
+const comparisonDecimal = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
+
+function formatComparisonNumber(value, unit) {
+  if (value === null || value === undefined) return '缺數';
+  const whole = unit === '人' || unit === '美元';
+  if (value !== 0 && Math.abs(value) < (whole ? 0.5 : 0.005)) return formatNumber(value);
+  return (whole ? comparisonWhole : comparisonDecimal).format(value);
+}
 
 function fillIndicatorSelect(select, available) {
   select.replaceChildren();
@@ -63,12 +72,12 @@ export function mountWorldIndicators(root) {
     const table = document.createElement('table');
     const caption = document.createElement('caption');
     const period = year ? [year, item.periodLabel].filter(Boolean).join(' · ') : '未有年份';
-    caption.textContent = item.label + '（' + period + '，' + item.unit + '）';
+    caption.textContent = item.label + '（' + period + '）';
     const thead = document.createElement('thead'), header = document.createElement('tr');
     for (const [label, scope] of [['經濟體', 'col'], ['洲別', 'col'], ['收入組別', 'col'], ['數值', 'col'], ['來源狀態', 'col'], ['來源註記', 'col']]) {
       const th = document.createElement('th');
       th.scope = scope;
-      th.textContent = label;
+      th.textContent = label === '數值' ? '數值（' + item.unit + '）' : label;
       header.append(th);
     }
     thead.append(header);
@@ -83,7 +92,7 @@ export function mountWorldIndicators(root) {
       name.append(link);
       const continent = document.createElement('td'); continent.textContent = continentName(country.continent);
       const income = document.createElement('td'); income.textContent = incomeName(country.income);
-      const value = document.createElement('td'); value.textContent = formatNumber(row?.[1]);
+      const value = document.createElement('td'); value.textContent = formatComparisonNumber(row?.[1], item.unit);
       const status = document.createElement('td'); status.textContent = statusLabel(row, provider);
       const footnote = document.createElement('td'); footnote.className = 'sea-footnote'; footnote.textContent = observationNote(item, row);
       tr.append(name, continent, income, value, status, footnote);
@@ -147,7 +156,7 @@ export function mountWorldIndicators(root) {
       const chart = createLineChart(item, rows, name + ' ' + item.label);
       aggregateChart.replaceChildren();
       if (chart) aggregateChart.append(chart);
-      const table = createObservationTableElement(item, rows, name + ' · ' + item.label);
+      const table = createObservationTableElement(item, rows, name + ' · ' + item.label, {formatValue: formatComparisonNumber, unitInHeader: true});
       const source = document.createElement('p');
       const link = document.createElement('a');
       link.href = item.source;

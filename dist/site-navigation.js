@@ -20,7 +20,7 @@ const regions = [
   },
   {
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業及科技', href: './hk-population.html#total',
-    map: {longitude: 114.17, latitude: 22.32},
+    map: {longitude: 114.17, latitude: 22.32, labelOffset: {x: 16, y: 12}, narrowLabelOffset: {x: 8, y: 15}},
     topics: [
       ['生活負擔', './hk-living.html', '收入 住屋 居住 開支 負擔'],
       ['住戶收入', './hk-living.html#income', '收入 中位數 房屋'],
@@ -63,7 +63,7 @@ const regions = [
   },
   {
     id: 'cn', label: '中國內地', english: 'Mainland China', summary: '人口、經濟、行業及社會數據', href: './china.html',
-    map: {longitude: 101, latitude: 39, shape: 'CHN'},
+    map: {longitude: 101, latitude: 39, shape: 'CHN', labelOffset: {x: -110, y: -43}, narrowLabelOffset: {x: -83, y: -31}},
     topics: [
       ['生活負擔', './china-living.html', '收入 住屋 居住 消費 負擔'],
       ['住戶收入', './china-living.html#income', '收入 五等份'],
@@ -87,7 +87,7 @@ const regions = [
   },
   {
     id: 'us', label: '美國', english: 'United States', summary: '全國經濟、行業、各州及社會數據', href: './us-economy.html',
-    map: {longitude: -98.58, latitude: 39.83, shape: 'USA'},
+    map: {longitude: -98.58, latitude: 39.83, shape: 'USA', labelOffset: {x: -36, y: -39}, narrowLabelOffset: {x: -26, y: -31}},
     topics: [
       ['生活負擔', './us-living.html', '收入 貧窮 住屋 租金 負擔'],
       ['住戶收入', './us-living.html#income', '收入 中位數'],
@@ -126,7 +126,7 @@ const regions = [
   },
   {
     id: 'jp', label: '日本', english: 'Japan', summary: '人口、經濟、行業及都道府縣資料', href: './japan.html',
-    map: {longitude: 138, latitude: 36, shape: 'JPN'},
+    map: {longitude: 138, latitude: 36, shape: 'JPN', labelOffset: {x: 16, y: -42}, narrowLabelOffset: {x: -45, y: -30}},
     topics: [
       ['日本概覽', './japan.html', '日本 全國 人口 經濟 社會 Japan'],
       ['日本人口', './japan.html#population', '人口 年齡 性別'],
@@ -172,7 +172,7 @@ const regions = [
   },
   {
     id: 'sea', label: '東南亞', english: 'Southeast Asia', summary: '11 國人口、經濟、行業及社會數據', href: './southeast-asia.html',
-    map: {longitude: 105, latitude: 6},
+    map: {longitude: 105, latitude: 6, labelOffset: {x: -112, y: 17}, narrowLabelOffset: {x: -94, y: 24}},
     topics: [
       ['東南亞各國比較', './southeast-asia.html#comparison', '東盟 ASEAN Southeast Asia 11 國 比較'],
       ...Object.entries(southeastAsiaCountries).map(([code, name]) => [`${name}數據`, `./southeast-asia-${code.toLowerCase()}.html`, `${name} 東南亞 ASEAN ${code} 人口 經濟 民生 教育 行業 科技 健康 環境 能源`])
@@ -180,7 +180,7 @@ const regions = [
   },
   {
     id: 'eu', label: '歐盟', english: 'European Union', summary: '歐盟 27 國人口及經濟數據', href: './eu.html',
-    map: {longitude: 12, latitude: 52},
+    map: {longitude: 12, latitude: 52, labelOffset: {x: -25, y: -43}, narrowLabelOffset: {x: -42, y: 24}},
     topics: [['歐盟概覽', './eu.html', '歐洲 聯盟 Europe EU'], ['歐盟人口', './eu.html#population', '人口 年齡 性別'], ['歐盟經濟', './eu.html#output', 'GDP 增長'], ['歐盟物價', './eu.html#prices', '通脹 HICP'], ['歐盟就業', './eu.html#labour', '就業 失業 工資'], ['歐盟民生', './eu.html#living', '消費 住房'], ['歐盟貿易', './eu.html#trade', '出口 進口'], ['歐盟財政', './eu.html#fiscal', '財政 政府 債務'], ['歐元區政策利率', './eu.html#rates', 'ECB 歐洲央行'],
       ['歐盟生活負擔', './eu-society.html#living', '收入 貧窮 住房'], ['歐盟教育', './eu-society.html#education', '教育 大學 學生'], ['歐盟健康', './eu-society.html#health', '醫療 壽命'], ['歐盟社會保障', './eu-society.html#security', '福利'], ['歐盟環境', './eu-society.html#environment', '排放 氣候'], ['歐盟能源', './eu-society.html#energy', '電力 再生能源'], ['歐盟科技', './eu-society.html#technology', '研發 數碼'], ['歐盟交通', './eu-society.html#transport', '航空'], ['歐盟安全', './eu-society.html#safety', '道路'], ['歐盟文化', './eu-society.html#culture', '文化就業'], ['歐盟行業', './eu-industry.html#industries', '增加值 就業 工資'], ['歐盟企業', './eu-industry.html#companies', 'ASML SAP Airbus'], ['歐盟成員國走勢', './eu-members.html#member-trends', '國家 趨勢'], ['歐盟成員國比較', './eu-members.html#member-comparison', '27國 國家 比較'], ['歐元區概覽', './euro-area.html', '歐元 Euro area EA21'],
       ...Object.entries(euCountryNames).map(([code, name]) => [`${name}數據`, `./eu-country-${code.toLowerCase()}.html`, `${name} 歐盟 成員國 ${code}`])]
@@ -208,12 +208,17 @@ const modules = {
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
 const regionBar = document.querySelector('.global-regions');
-if (regionBar) {
-  const badge = document.createElement('span');
-  badge.className = 'level-badge';
-  badge.textContent = 'L1';
-  badge.setAttribute('aria-hidden', 'true');
-  regionBar.prepend(badge);
+const siteHeader = document.querySelector('.global-header');
+if (siteHeader) {
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--site-header-height', `${Math.ceil(siteHeader.getBoundingClientRect().height)}px`);
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+  else window.addEventListener('resize', updateHeaderHeight);
+  if (location.hash) window.addEventListener('load', () => requestAnimationFrame(() => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    document.getElementById(id)?.scrollIntoView({behavior: 'instant', block: 'start'});
+  }), {once: true});
 }
 if (pageModules) {
   const page = location.pathname.split('/').pop();
@@ -232,7 +237,7 @@ if (pageModules) {
   nav.className = 'hk-module-nav';
   nav.setAttribute('aria-label', `${currentRegion.label}主題`);
   const label = document.createElement('span');
-  label.textContent = 'L2 主題';
+  label.textContent = '主題';
   nav.append(label);
   for (const [name, href] of pageModules) {
     const link = document.createElement('a');
@@ -249,11 +254,11 @@ if (pageModules) {
 for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')) {
   if (chapterNav.classList.contains('page-chapters')) {
     const label = chapterNav.querySelector(':scope > span');
-    if (label) label.textContent = 'L3 指標';
+    if (label) label.textContent = '頁內章節';
   } else {
     const label = document.createElement('span');
     label.className = 'level-chapter-label';
-    label.textContent = 'L3 指標';
+    label.textContent = '頁內章節';
     chapterNav.prepend(label);
   }
   const updateCurrent = () => chapterNav.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -274,9 +279,27 @@ if (regionNav) {
     if (region.id === currentRegion) link.setAttribute('aria-current', 'location');
     regionNav.append(link);
   }
+  if (regionBar) {
+    const switchLabel = document.createElement('label');
+    switchLabel.className = 'region-switch';
+    switchLabel.textContent = '地區';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', '切換國家或地區');
+    for (const [id, label, href] of [['hub', '各地總覽', './index.html#world-economies'], ...regions.map(region => [region.id, region.label, region.href])]) {
+      const option = document.createElement('option');
+      option.value = href;
+      option.textContent = label;
+      option.selected = id === currentRegion;
+      select.append(option);
+    }
+    select.addEventListener('change', () => { location.href = select.value; });
+    switchLabel.append(select);
+    regionBar.after(switchLabel);
+    regionBar.classList.add('has-region-switch');
+  }
 }
 
-const worldMap = document.querySelector('[data-world-map]');
+const worldMap = document.querySelector('.landing-page [data-world-map]');
 if (worldMap) {
   fetch('./world-map.svg?v=20261127')
     .then(response => {
@@ -289,6 +312,12 @@ if (worldMap) {
       const svgNs = 'http://www.w3.org/2000/svg';
       const mapContent = document.createElement('div');
       mapContent.className = 'world-map-content';
+      const setCallout = (marker, name, offset) => {
+        marker.style.setProperty(`--${name}-callout-x`, `${offset.x}px`);
+        marker.style.setProperty(`--${name}-callout-y`, `${offset.y}px`);
+        marker.style.setProperty(`--${name}-leader-length`, `${Math.hypot(offset.x, offset.y)}px`);
+        marker.style.setProperty(`--${name}-leader-angle`, `${Math.atan2(offset.y, offset.x)}rad`);
+      };
       for (const region of regions) {
         if (!region.map) continue;
         if (region.map.shape) {
@@ -296,7 +325,7 @@ if (worldMap) {
           if (shape) {
             const link = document.createElementNS(svgNs, 'a');
             link.setAttribute('href', region.href);
-            link.setAttribute('aria-label', `查看${region.label}`);
+            link.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁`);
             link.dataset.mapRegion = region.id;
             link.classList.add('world-region');
             shape.removeAttribute('aria-hidden');
@@ -309,8 +338,17 @@ if (worldMap) {
         marker.className = 'world-marker';
         marker.style.left = `${(region.map.longitude + 180) / 360 * 100}%`;
         marker.style.top = `${(90 - region.map.latitude) / 180 * 100}%`;
-        marker.textContent = region.label;
-        marker.setAttribute('aria-label', `查看${region.label}`);
+        setCallout(marker, 'desktop', region.map.labelOffset || {x: 14, y: -38});
+        setCallout(marker, 'narrow', region.map.narrowLabelOffset || region.map.labelOffset || {x: 10, y: -30});
+        const dot = document.createElement('span');
+        dot.className = 'world-marker-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.className = 'world-marker-label';
+        label.textContent = region.label;
+        label.setAttribute('aria-hidden', 'true');
+        marker.append(dot, label);
+        marker.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁`);
         marker.dataset.mapRegion = region.id;
         mapContent.append(marker);
       }
@@ -323,7 +361,7 @@ if (worldMap) {
     })
     .catch(() => {
       const mapStatus = document.querySelector('[data-map-status]');
-      if (mapStatus) mapStatus.textContent = '地圖暫時未能載入，請使用頂部 L1 地區導覽。';
+      if (mapStatus) mapStatus.textContent = '地圖暫時未能載入，請使用頂部地區導覽。';
     });
 }
 
@@ -370,3 +408,25 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
   });
   openButton.hidden = false;
 }
+
+const scrollHintSelector = '.hk-module-nav, .page-chapters, .chart-scroll, .table-scroll, .society-table-wrap';
+const hinted = new WeakSet();
+const scrollResizeObserver = 'ResizeObserver' in window ? new ResizeObserver(entries => entries.forEach(({target}) => updateScrollHint(target))) : null;
+function updateScrollHint(element) {
+  element.classList.toggle('has-scroll-right', element.scrollWidth - element.clientWidth - element.scrollLeft > 4);
+}
+function registerScrollHints() {
+  document.querySelectorAll(scrollHintSelector).forEach(element => {
+    if (hinted.has(element)) return;
+    hinted.add(element);
+    element.addEventListener('scroll', () => updateScrollHint(element), {passive: true});
+    scrollResizeObserver?.observe(element);
+    updateScrollHint(element);
+  });
+}
+registerScrollHints();
+let scrollHintFrame = 0;
+new MutationObserver(() => {
+  if (scrollHintFrame) return;
+  scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
+}).observe(document.body, {childList: true, subtree: true});

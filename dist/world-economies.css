@@ -74,7 +74,7 @@
 .continent-links button:focus-visible,
 .world-directory-controls :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 3px; }
 
-.world-directory-controls { display: grid; grid-template-columns: minmax(14rem, 2fr) repeat(2, minmax(12rem, 1fr)); gap: .8rem; margin-block: 1rem; }
+.world-directory-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin-block: 1rem; }
 .world-directory-controls label { display: grid; gap: .35rem; font-weight: 700; }
 .world-directory-controls input,
 .world-directory-controls select { width: 100%; }
@@ -208,4 +208,15 @@
   .world-economy-link:focus-visible,
   .continent-links button:focus-visible,
   .world-directory-controls :focus-visible { outline: 3px solid Highlight; }
+}
+
+.world-data-page main,
+.world-data-page .hk-module-nav {
+  width: min(1120px, calc(100% - 40px));
+  max-width: none;
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  .world-data-page main,
+  .world-data-page .hk-module-nav { width: calc(100% - 36px); }
 }
