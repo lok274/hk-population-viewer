@@ -1,5 +1,5 @@
 export const euroArea = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-07",
   "topics": [
     {
       "id": "population",
@@ -3621,8 +3621,8 @@ export const euroArea = {
           "frequency": "M",
           "geography": "EA21",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 6.5,
+          "period": "2026-10",
+          "value": 6.6,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EA21&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&lastTimePeriod=72",
@@ -3821,7 +3821,7 @@ export const euroArea = {
             },
             {
               "period": "2024-07",
-              "value": 6.4,
+              "value": 6.3,
               "status": "官方數據",
               "flag": ""
             },
@@ -3983,8 +3983,8 @@ export const euroArea = {
             },
             {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 6.6,
+              "status": "官方數據",
               "flag": ""
             }
           ]
@@ -3998,8 +3998,8 @@ export const euroArea = {
           "frequency": "M",
           "geography": "EA21",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 6.4,
+          "period": "2026-10",
+          "value": 6.5,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EA21&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=M&lastTimePeriod=72",
@@ -4150,7 +4150,7 @@ export const euroArea = {
             },
             {
               "period": "2023-11",
-              "value": 6.2,
+              "value": 6.3,
               "status": "官方數據",
               "flag": ""
             },
@@ -4342,26 +4342,26 @@ export const euroArea = {
             },
             {
               "period": "2026-07",
-              "value": 6.3,
-              "status": "官方數據",
-              "flag": ""
-            },
-            {
-              "period": "2026-08",
-              "value": 6.3,
-              "status": "官方數據",
-              "flag": ""
-            },
-            {
-              "period": "2026-09",
               "value": 6.4,
               "status": "官方數據",
               "flag": ""
             },
             {
+              "period": "2026-08",
+              "value": 6.4,
+              "status": "官方數據",
+              "flag": ""
+            },
+            {
+              "period": "2026-09",
+              "value": 6.5,
+              "status": "官方數據",
+              "flag": ""
+            },
+            {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 6.5,
+              "status": "官方數據",
               "flag": ""
             }
           ]
@@ -4375,15 +4375,15 @@ export const euroArea = {
           "frequency": "M",
           "geography": "EA21",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 6.7,
+          "period": "2026-10",
+          "value": 6.6,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EA21&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=F&lastTimePeriod=72",
           "observations": [
             {
               "period": "2021-11",
-              "value": 7.4,
+              "value": 7.5,
               "status": "官方數據",
               "flag": ""
             },
@@ -4575,7 +4575,7 @@ export const euroArea = {
             },
             {
               "period": "2024-07",
-              "value": 6.6,
+              "value": 6.5,
               "status": "官方數據",
               "flag": ""
             },
@@ -4719,26 +4719,26 @@ export const euroArea = {
             },
             {
               "period": "2026-07",
-              "value": 6.7,
+              "value": 6.6,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-08",
-              "value": 6.7,
+              "value": 6.6,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-09",
-              "value": 6.7,
+              "value": 6.6,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 6.6,
+              "status": "官方數據",
               "flag": ""
             }
           ]
@@ -4752,15 +4752,15 @@ export const euroArea = {
           "frequency": "M",
           "geography": "EA21",
           "statName": "Eurostat une_rt_m",
-          "period": "2026-09",
-          "value": 15.4,
+          "period": "2026-10",
+          "value": 15.7,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/une_rt_m",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=EA21&freq=M&s_adj=SA&age=Y_LT25&unit=PC_ACT&sex=T&lastTimePeriod=72",
           "observations": [
             {
               "period": "2021-11",
-              "value": 15.0,
+              "value": 15.1,
               "status": "官方數據",
               "flag": ""
             },
@@ -4814,7 +4814,7 @@ export const euroArea = {
             },
             {
               "period": "2022-08",
-              "value": 14.9,
+              "value": 14.8,
               "status": "官方數據",
               "flag": ""
             },
@@ -4910,19 +4910,19 @@ export const euroArea = {
             },
             {
               "period": "2023-12",
-              "value": 14.7,
+              "value": 14.8,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024-01",
-              "value": 14.7,
+              "value": 14.8,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024-02",
-              "value": 14.8,
+              "value": 14.9,
               "status": "官方數據",
               "flag": ""
             },
@@ -4934,13 +4934,13 @@ export const euroArea = {
             },
             {
               "period": "2024-04",
-              "value": 14.4,
+              "value": 14.5,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024-05",
-              "value": 14.5,
+              "value": 14.6,
               "status": "官方數據",
               "flag": ""
             },
@@ -4958,7 +4958,7 @@ export const euroArea = {
             },
             {
               "period": "2024-08",
-              "value": 15.1,
+              "value": 15.0,
               "status": "官方數據",
               "flag": ""
             },
@@ -5066,7 +5066,7 @@ export const euroArea = {
             },
             {
               "period": "2026-02",
-              "value": 15.2,
+              "value": 15.3,
               "status": "官方數據",
               "flag": ""
             },
@@ -5090,32 +5090,32 @@ export const euroArea = {
             },
             {
               "period": "2026-06",
-              "value": 15.2,
+              "value": 15.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2026-07",
-              "value": 15.1,
-              "status": "官方數據",
-              "flag": ""
-            },
-            {
-              "period": "2026-08",
-              "value": 15.1,
-              "status": "官方數據",
-              "flag": ""
-            },
-            {
-              "period": "2026-09",
               "value": 15.4,
               "status": "官方數據",
               "flag": ""
             },
             {
+              "period": "2026-08",
+              "value": 15.4,
+              "status": "官方數據",
+              "flag": ""
+            },
+            {
+              "period": "2026-09",
+              "value": 15.6,
+              "status": "官方數據",
+              "flag": ""
+            },
+            {
               "period": "2026-10",
-              "value": null,
-              "status": "缺數",
+              "value": 15.7,
+              "status": "官方數據",
               "flag": ""
             }
           ]
