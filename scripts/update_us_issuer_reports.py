@@ -128,9 +128,9 @@ def main():
             previous = old.get(industry, {}).get('reports', [])
             if previous and not set(x['url'] for x in previous).intersection(x['url'] for x in entries):
                 raise ValueError('report list has no overlap with previous snapshot; manual review required')
-            # Walmart's mirrored HTML changes on repeated requests; monitor its filing
+            # Walmart and Prologis mirrors change page chrome; monitor their filing
             # list only, rather than generating spurious content-change alerts.
-            if industry != 'retail':
+            if industry not in ('retail', 'realestate'):
                 for entry in entries:
                     document = fetch(entry['url'])
                     # Issuer mirrors inject random CSP nonces; they are not filing content.
