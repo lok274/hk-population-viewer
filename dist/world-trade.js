@@ -99,7 +99,8 @@ function renderFlow(flow, snapshot) {
   const total = create('div', undefined, 'trade-flow-total');
   total.append(create('span', '官方世界夥伴商品總額'),
     create('strong', moneyFromThousands(snapshot.worldTotal)),
-    create('small', flow === 'exports' ? '出口申報額；一般按 FOB' : '進口申報額；一般按 CIF，個別地區有例外'));
+    create('small', flow === 'exports' ? '出口申報額；一般按 FOB' : '進口申報額；一般按 CIF，個別地區有例外'),
+    create('small', `來源狀態：${snapshot.worldStatus || 'WITS 未列旗標'}`));
   card.append(total);
   const list = create('ol', undefined, 'trade-flow-list');
   list.setAttribute('aria-label', `${snapshot.period} 年${flow === 'exports' ? '出口' : '進口'}主要十個已公布夥伴`);
@@ -122,6 +123,7 @@ function renderFlow(flow, snapshot) {
   card.append(source);
   const details = create('details');
   details.append(create('summary', `完整十項數值及狀態 · 共 ${snapshot.reportedPartnerCount} 個可識別夥伴`));
+  details.append(create('p', `官方世界總額原值：${snapshot.worldTotal} 千美元；來源狀態：${snapshot.worldStatus || 'WITS 未列旗標'}；來源註記：${Object.entries(snapshot.worldNotes || {}).map(([key, value]) => `${key}: ${value}`).join('；') || '—'}`));
   const wrapper = create('div', undefined, 'trade-table-wrap');
   wrapper.tabIndex = 0;
   wrapper.setAttribute('role', 'region');
@@ -136,7 +138,7 @@ function renderFlow(flow, snapshot) {
   const body = create('tbody');
   for (const partner of snapshot.partners) {
     const tr = create('tr'), th = create('th', partnerName(partner)); th.scope = 'row';
-    tr.append(th, create('td', number.format(partner.value)),
+    tr.append(th, create('td', String(partner.value)),
       create('td', percent(partner.value, snapshot.worldTotal)),
       create('td', partner.status || 'WITS 未列旗標'),
       create('td', Object.entries(partner.notes).map(([key, value]) => `${key}: ${value}`).join('；') || '—'));
@@ -158,6 +160,14 @@ async function renderWdi(code, version) {
       card.append(create('small', latest ? `${latest[0]} 年 · WDI · ${item.unit}` : 'WDI 未有可用年度'));
       const source = create('a', '世界銀行 WDI ↗'); source.href = item.source;
       card.append(source);
+      if (latest) {
+        const details = create('details');
+        details.append(create('summary', '原值與來源註記'));
+        details.append(create('p', `原值：${latest[1]} ${item.unit}；狀態：${latest[2] || 'WDI 未列旗標'}；註記：${latest[3] || '—'}`));
+        if (item.sourceNote) details.append(create('p', `官方定義：${item.sourceNote}`));
+        if (item.sourceOrganization) details.append(create('p', `上游來源：${item.sourceOrganization}`));
+        card.append(details);
+      }
       return card;
     });
     wdiPanel.replaceChildren(...cards);

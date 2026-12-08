@@ -28,6 +28,9 @@
 .trade-wdi-card strong,.trade-flow-total strong { display:block; color:var(--trade-ink); font-size:clamp(22px,2.2vw,30px); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .trade-wdi-card small,.trade-flow .trade-period,.trade-flow-total small { color:var(--trade-muted); font-size:12px; }
 .trade-wdi-card a { display:inline-block; margin-top:9px; font-size:12px; }
+.trade-wdi-card details { margin-top:10px; border-top:1px solid var(--trade-line); font-size:12px; overflow-wrap:anywhere; }
+.trade-wdi-card summary { min-height:44px; padding:12px 0; cursor:pointer; }
+.trade-wdi-card details p,.trade-flow details p { color:var(--trade-muted); line-height:1.5; overflow-wrap:anywhere; }
 .trade-flow-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .trade-flow-grid > p { grid-column:1/-1; }
 .trade-flow .trade-period { margin:0 0 14px; }

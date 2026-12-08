@@ -81,6 +81,8 @@ def fetch_partners(reporter, flow, year, names):
     if local(root.tag) != 'StructureSpecificData':
         raise ValueError('Unexpected WITS response type')
     world_total = None
+    world_status = ''
+    world_notes = {}
     partners = []
     seen = set()
     for series in root.iter():
@@ -107,6 +109,9 @@ def fetch_partners(reporter, flow, year, names):
             raise ValueError('Invalid merchandise trade value')
         if code == 'WLD':
             world_total = value
+            world_status = obs.get('OBS_STATUS', '')
+            world_notes = {key: text for key, text in obs.attrib.items()
+                           if key not in {'TIME_PERIOD', 'OBS_VALUE', 'DATASOURCE', 'OBS_STATUS'}}
         elif code in names and code not in UNIDENTIFIED_PARTNERS | {reporter} and value is not None:
             notes = {key: value for key, value in obs.attrib.items()
                      if key not in {'TIME_PERIOD', 'OBS_VALUE', 'DATASOURCE', 'OBS_STATUS'}}
@@ -118,6 +123,7 @@ def fetch_partners(reporter, flow, year, names):
     if partners[0]['value'] > world_total * (1 + 1e-8):
         raise ValueError('Partner value exceeds official world total')
     snapshot = {'status': 'available', 'period': str(year), 'worldTotal': world_total,
+                'worldStatus': world_status, 'worldNotes': world_notes,
                 'reportedPartnerCount': len(partners), 'partners': partners[:10],
                 'sourceUrl': url, 'checkedAt': date.today().isoformat()}
     return snapshot, {item['code'] for item in partners}
