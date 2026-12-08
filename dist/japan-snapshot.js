@@ -1,5 +1,5 @@
 export const japanSnapshot = {
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-08",
   "topics": [
     {
       "id": "population",
@@ -2270,7 +2270,7 @@ export const japanSnapshot = {
         {
           "id": "gdp-growth",
           "label": "實質 GDP 按季年率化增長",
-          "value": -0.1,
+          "value": -0.8,
           "unit": "%",
           "period": "2026-Q3",
           "status": "官方未標速報（可能修訂）",
@@ -2283,25 +2283,25 @@ export const japanSnapshot = {
           "observations": [
             {
               "period": "2016-Q4",
-              "value": -0.0,
+              "value": 0.1,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2017-Q1",
-              "value": 2.9,
+              "value": 2.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2017-Q2",
-              "value": 1.3,
+              "value": 1.4,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2017-Q3",
-              "value": 4.8,
+              "value": 4.6,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -2313,31 +2313,31 @@ export const japanSnapshot = {
             },
             {
               "period": "2018-Q1",
-              "value": -0.7,
+              "value": -0.6,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2018-Q2",
-              "value": 2.4,
+              "value": 2.5,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2018-Q3",
-              "value": -1.7,
+              "value": -1.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2018-Q4",
-              "value": 0.2,
+              "value": 0.1,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2019-Q1",
-              "value": 0.4,
+              "value": 0.5,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -2355,7 +2355,7 @@ export const japanSnapshot = {
             },
             {
               "period": "2019-Q4",
-              "value": -11.1,
+              "value": -11.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -2403,13 +2403,13 @@ export const japanSnapshot = {
             },
             {
               "period": "2021-Q4",
-              "value": 4.8,
+              "value": 4.6,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2022-Q1",
-              "value": -1.8,
+              "value": -1.6,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -2427,97 +2427,97 @@ export const japanSnapshot = {
             },
             {
               "period": "2022-Q4",
-              "value": 1.9,
+              "value": 1.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2023-Q1",
-              "value": 3.5,
+              "value": 2.9,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2023-Q2",
-              "value": 0.3,
+              "value": 0.9,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2023-Q3",
-              "value": -4.7,
+              "value": -4.4,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2023-Q4",
-              "value": 1.6,
+              "value": 1.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2024-Q1",
-              "value": -0.3,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2024-Q2",
-              "value": -0.3,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2024-Q3",
-              "value": 3.5,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2024-Q4",
               "value": 1.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
-              "period": "2025-Q1",
-              "value": 2.1,
+              "period": "2024-Q2",
+              "value": 0.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
-              "period": "2025-Q2",
-              "value": 0.8,
+              "period": "2024-Q3",
+              "value": 3.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
-              "period": "2025-Q3",
-              "value": -1.5,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2025-Q4",
+              "period": "2024-Q4",
               "value": 1.1,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
+              "period": "2025-Q1",
+              "value": 1.4,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-Q2",
+              "value": 2.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-Q3",
+              "value": -0.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2025-Q4",
+              "value": 1.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
               "period": "2026-Q1",
-              "value": 1.9,
+              "value": 2.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2026-Q2",
-              "value": 1.7,
+              "value": 2.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2026-Q3",
-              "value": -0.1,
+              "value": -0.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             }
@@ -2526,7 +2526,7 @@ export const japanSnapshot = {
         {
           "id": "gdp-nominal",
           "label": "名義 GDP",
-          "value": 666437.2,
+          "value": 672084.3,
           "unit": "十億日圓",
           "period": "2025",
           "status": "官方未標速報（可能修訂）",
@@ -2569,31 +2569,31 @@ export const japanSnapshot = {
             },
             {
               "period": "2021",
-              "value": 573687.7,
+              "value": 573702.4,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2022",
-              "value": 584501.3,
+              "value": 584458.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2023",
-              "value": 616659.4,
+              "value": 617311.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2024",
-              "value": 636893.3,
+              "value": 641025.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2025",
-              "value": 666437.2,
+              "value": 672084.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             }
@@ -5914,10 +5914,10 @@ export const japanSnapshot = {
         {
           "id": "earnings",
           "label": "僱員現金工資總額",
-          "value": 310651.0,
+          "value": 310699.0,
           "unit": "日圓",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302020000000010000&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "月度勞動調查的每名僱員平均現金工資，包括特別支付；名義數字，未扣除物價。",
@@ -5925,12 +5925,6 @@ export const japanSnapshot = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 271121.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 282749.0,
@@ -6284,15 +6278,21 @@ export const japanSnapshot = {
               "value": 310651.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 310699.0,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "consumption",
           "label": "兩人或以上住戶消費支出",
-          "value": 289536.0,
+          "value": 310784.0,
           "unit": "日圓",
-          "period": "2026-09",
+          "period": "2026-10",
           "status": "官方未標速報（可能修訂）",
           "sourceUrl": "https://www.stat.go.jp/english/data/kakei/",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0704010101000010000&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
@@ -6301,12 +6301,6 @@ export const japanSnapshot = {
           "statCode": "00200561",
           "statName": "Family Income and Expenditure Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 281996.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 277029.0,
@@ -6658,6 +6652,12 @@ export const japanSnapshot = {
             {
               "period": "2026-09",
               "value": 289536.0,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 310784.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             }
