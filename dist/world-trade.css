@@ -1,0 +1,60 @@
+.world-trade-page {
+  --trade-surface: var(--bg-surface);
+  --trade-soft: var(--bg-subtle);
+  --trade-line: var(--border-subtle);
+  --trade-ink: var(--text-primary);
+  --trade-muted: var(--text-secondary);
+  --trade-accent: var(--data-primary);
+  background: var(--bg-page);
+  color: var(--trade-ink);
+}
+.world-trade-page main { width:100%; max-width:1240px; margin:0 auto; padding:28px 24px 60px; }
+.world-trade-page .us-hero { color:var(--trade-ink); background:transparent; border:0; border-radius:0; padding:12px 0 8px; box-shadow:none; }
+.world-trade-page .us-hero::after { display:none; }
+.world-trade-page .us-hero h1 { color:var(--trade-ink); }
+.world-trade-page .us-hero p { margin:8px 0 0; color:var(--trade-muted); }
+.world-trade-page .us-topic { padding:24px 0; border:0; border-top:1px solid var(--trade-line); background:transparent; }
+.world-trade-page .us-topic > h2 { margin:0 0 6px; color:var(--trade-ink); }
+.world-trade-page .us-topic > p { margin:0 0 14px; color:var(--trade-muted); }
+.world-trade-page a { color:var(--accent-primary); }
+.trade-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.trade-controls label { display:grid; gap:6px; min-width:0; color:var(--trade-ink); font-size:13px; font-weight:700; }
+.trade-controls :is(input,select) { width:100%; min-width:0; min-height:44px; padding:9px 12px; border:1px solid var(--border-strong); border-radius:9px; background:var(--trade-surface); color:var(--trade-ink); font:inherit; font-size:16px; }
+.trade-controls :is(input,select):focus-visible,.world-trade-page :is(a,button,summary):focus-visible { outline:3px solid var(--data-secondary); outline-offset:2px; }
+#trade-selection-status,#agreement-status { color:var(--trade-muted); font-size:13px; }
+.trade-wdi { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.trade-wdi-card,.trade-flow,.agreement-list li { min-width:0; padding:18px; border:1px solid var(--trade-line); border-radius:12px; background:var(--trade-surface); }
+.trade-wdi-card h3,.trade-flow h3 { margin:0 0 8px; font-size:15px; color:var(--trade-ink); }
+.trade-wdi-card strong,.trade-flow-total strong { display:block; color:var(--trade-ink); font-size:clamp(22px,2.2vw,30px); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.trade-wdi-card small,.trade-flow .trade-period,.trade-flow-total small { color:var(--trade-muted); font-size:12px; }
+.trade-wdi-card a { display:inline-block; margin-top:9px; font-size:12px; }
+.trade-flow-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.trade-flow-grid > p { grid-column:1/-1; }
+.trade-flow .trade-period { margin:0 0 14px; }
+.trade-flow-total { margin:0 0 18px; padding:0 0 14px; border-bottom:1px solid var(--trade-line); }
+.trade-flow-total span { display:block; font-size:12px; color:var(--trade-muted); }
+.trade-flow-list { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.trade-flow-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:baseline; font-size:13px; }
+.trade-flow-list li > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.trade-flow-list li > strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.trade-flow-list .trade-track { grid-column:1; height:9px; overflow:hidden; border-radius:9px; background:var(--trade-soft); }
+.trade-flow-list li > small { color:var(--trade-muted); text-align:right; font-variant-numeric:tabular-nums; }
+.trade-track i { display:block; height:100%; border-radius:9px; background:var(--trade-accent); }
+.trade-flow.imports .trade-track i { background:var(--data-secondary); }
+.trade-flow .trade-source { margin:16px 0 0; font-size:12px; }
+.trade-flow details { margin-top:12px; border-top:1px solid var(--trade-line); }
+.trade-flow summary { min-height:44px; padding:12px 0; cursor:pointer; }
+.trade-table-wrap { max-width:100%; overflow:auto; }
+.trade-flow table { width:100%; min-width:540px; border-collapse:collapse; font-size:12px; }
+.trade-flow :is(th,td) { padding:8px; border-bottom:1px solid var(--trade-line); text-align:left; }
+.trade-flow td:nth-child(n+2) { font-variant-numeric:tabular-nums; text-align:right; }
+.agreement-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; padding:0; list-style:none; }
+.agreement-list h3 { margin:0 0 9px; font-size:15px; line-height:1.45; }
+.agreement-list h3 a { display:inline-block; min-height:36px; }
+.agreement-list p { margin:5px 0; color:var(--trade-muted); font-size:12px; line-height:1.5; }
+.agreement-list .agreement-date { color:var(--trade-ink); font-weight:700; font-variant-numeric:tabular-nums; }
+.trade-more { min-height:44px; padding:8px 16px; border:1px solid var(--border-strong); border-radius:9px; background:var(--trade-surface); color:var(--trade-ink); font:inherit; cursor:pointer; }
+.trade-more[hidden] { display:none; }
+.trade-sources p { max-width:82ch; line-height:1.6; }
+@media (max-width:800px) { .trade-flow-grid,.agreement-list { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:600px) { .world-trade-page main { padding-inline:16px; } .trade-controls { grid-template-columns:minmax(0,1fr); } .trade-wdi { grid-template-columns:minmax(0,1fr); } }

@@ -14,6 +14,7 @@ const regions = [
     topics: [
       ['世界與七大洲', './world-economies.html#continents', '全球 世界 七大洲 大洲 continents economies'],
       ['全球同年比較', './world-economies.html#comparison', '國家 比較 指標 年份'],
+      ['國際貿易與 FTA', './world-trade.html', '全球 國際貿易 出口 進口 貿易夥伴 FTA 自由貿易協定 WTO WITS'],
       ['產業專題', './world-industry-studies.html', '全球 產業 供應鏈 五年走勢 企業 半導體 汽車 民航 能源 生物醫藥 交易所'],
       ['世界銀行官方匯總', './world-economies.html#aggregates', '世界 區域 收入組別 匯總']
     ]
@@ -189,7 +190,7 @@ const regions = [
 
 window.siteRegions = regions;
 const modules = {
-  world: [['世界與七大洲', './world-economies.html'], ['同年比較', './world-economies.html#comparison'], ['官方匯總', './world-economies.html#aggregates'], ['產業專題', './world-industry-studies.html']],
+  world: [['世界與七大洲', './world-economies.html'], ['同年比較', './world-economies.html#comparison'], ['國際貿易', './world-trade.html'], ['官方匯總', './world-economies.html#aggregates'], ['產業專題', './world-industry-studies.html']],
   hk: [
     ['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'],
     ['教育', './education.html'], ['行業', './industry.html'], ['科技', './technology.html'],
@@ -217,7 +218,7 @@ const topicPaths = {
   living: '<path d="M2 11 12 3l10 8M5 10v11h14V10M9 21v-7h6v7"/>',
 };
 function moduleIcon(name) {
-  const kind = /人口|家庭/.test(name) ? 'people' : /經濟|比較|匯總|財政|利率/.test(name) ? 'economy' : /教育/.test(name) ? 'education' : /行業|產業|企業/.test(name) ? 'industry' : /科技/.test(name) ? 'technology' : /社會|環境/.test(name) ? 'society' : /生活|負擔/.test(name) ? 'living' : null;
+  const kind = /人口|家庭/.test(name) ? 'people' : /經濟|比較|匯總|財政|利率|貿易/.test(name) ? 'economy' : /教育/.test(name) ? 'education' : /行業|產業|企業/.test(name) ? 'industry' : /科技/.test(name) ? 'technology' : /社會|環境/.test(name) ? 'society' : /生活|負擔/.test(name) ? 'living' : null;
   if (!kind) return null;
   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   icon.setAttribute('viewBox', '0 0 24 24');
@@ -259,7 +260,8 @@ if (pageModules) {
   nav.append(label);
   for (const [name, href] of pageModules) {
     const link = document.createElement('a');
-    link.href = href;
+    link.href = pageRegion === 'world' && countryCode && href === './world-trade.html'
+      ? `./world-trade.html?economy=${countryCode}` : href;
     link.textContent = name;
     const icon = moduleIcon(name);
     if (icon) link.prepend(icon);

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按經濟體查看主要商品貿易夥伴、商品及服務出口進口，以及 WTO 已通報的自由貿易和區域貿易協定。">
+  <title>國際貿易｜各地人口與經濟</title>
+  <link rel="stylesheet" href="./styles.css?v=20261208-trade">
+  <link rel="stylesheet" href="./us-economy.css?v=20261208-trade">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261208-trade">
+  <link rel="stylesheet" href="./dark-mode.css?v=20261208-trade">
+  <link rel="stylesheet" href="./world-trade.css?v=20261208-trade">
+  <script defer src="./site-navigation.js?v=20261208-trade"></script>
+  <script defer src="./theme.js?v=20261207-ui"></script>
+  <script type="module" src="./world-trade.js?v=20261208-trade"></script>
+</head>
+<body class="us-economy-page world-trade-page" data-region="world">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="global-header"><div class="global-header-inner">
+    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
+    <nav class="global-regions" aria-label="國家與地區"><a href="./index.html#world-economies">各地總覽</a><span data-region-links></span></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
+    <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
+  </div></header>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <main id="main" tabindex="-1">
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><h1 id="page-title">國際貿易</h1><p>各地與主要貿易夥伴、商品及服務總額，以及已通報的貿易協定。</p></div></section>
+    <nav class="page-chapters" aria-label="本頁章節"><span>頁內章節</span><a href="#partners">貿易夥伴</a><a href="#agreements">FTA 與協定</a><a href="#trade-sources">口徑與來源</a></nav>
+    <section class="us-topic" id="partners">
+      <h2>主要貿易夥伴</h2>
+      <p>選一個經濟體，查看它申報的商品出口目的地及進口來源；兩個方向分開計算。</p>
+      <div class="trade-controls">
+        <label for="trade-economy-search">搜尋經濟體<input id="trade-economy-search" type="search" autocomplete="off" placeholder="輸入中文、英文或代碼"></label>
+        <label for="trade-economy">經濟體<select id="trade-economy"></select></label>
+      </div>
+      <p id="trade-selection-status" role="status"></p>
+      <div class="trade-wdi" id="trade-wdi"><p>正在載入商品及服務貿易數據…</p></div>
+      <div class="trade-flow-grid" id="trade-flows"><p>正在載入商品貿易夥伴…</p></div>
+    </section>
+    <section class="us-topic" id="agreements">
+      <h2>FTA 與區域貿易協定</h2>
+      <p>WTO 已通報、在生效清單中的協定；協定存在不等於所有貨品零關稅。</p>
+      <div class="trade-controls">
+        <label for="agreement-search">搜尋協定或參與方<input id="agreement-search" type="search" autocomplete="off" placeholder="例如 CPTPP、Hong Kong、Japan"></label>
+        <label for="agreement-type">協定類型<select id="agreement-type"><option value="all">全部類型</option><option value="FTA">自由貿易協定 FTA</option><option value="CU">關稅同盟 CU</option><option value="PSA">優惠貿易協定 PSA</option><option value="EIA">服務經濟整合 EIA</option></select></label>
+      </div>
+      <p id="agreement-status" role="status"></p>
+      <ol class="agreement-list" id="agreement-list"></ol>
+      <button class="trade-more" id="agreement-more" type="button" hidden>顯示更多協定</button>
+    </section>
+    <section class="us-topic trade-sources" id="trade-sources">
+      <h2>口徑與來源</h2>
+      <p><a href="https://wits.worldbank.org/witsapiintro.aspx">WITS／UN Comtrade</a> 的夥伴數字只計商品，單位為當年千美元；出口一般按 FOB、進口一般按 CIF，個別申報者可能採不同估值。未申報不等於零。各經濟體的申報年份可能不同。</p>
+      <p><a href="https://data.worldbank.org/">世界銀行 WDI</a> 的總額同時包括商品及服務，不能與上方 WITS 商品夥伴數字相加或直接比較。</p>
+      <p><a href="https://data.wto.org/dataset/ext_rta">WTO 區域貿易協定資料庫</a>只涵蓋向 WTO 通報的協定；部分協定只對部分參與方生效。優惠稅率取決於具體商品、原產地規則及協定條文。</p>
+    </section>
+    <noscript><p>互動圖表需要 JavaScript。可直接查閱 <a href="https://wits.worldbank.org/witsapiintro.aspx">WITS</a> 與 <a href="https://data.wto.org/dataset/ext_rta">WTO 協定資料庫</a>。</p></noscript>
+  </main>
+</body>
+</html>
