@@ -150,6 +150,11 @@
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 .7rem .7rem; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
+.world-payment-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; margin: 1rem 0; padding: 0; list-style: none; }
+.world-payment-list li { min-width: 0; padding: .85rem; border: 1px solid var(--world-border); border-radius: .7rem; background: var(--world-panel); overflow-wrap: anywhere; }
+.world-payment-list li > a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+.world-payment-list p { margin: .2rem 0; color: var(--world-muted); }
+.world-payment-list :focus-visible { outline: 3px solid var(--us-primary); outline-offset: 3px; }
 .world-year-readings { margin-block: .6rem 1.1rem; }
 .world-year-readings table { min-width: 0; }
 .world-year-readings th,
