@@ -1,5 +1,5 @@
 export const euSociety = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-08",
   "topics": [
     {
       "id": "living",
@@ -1283,7 +1283,7 @@ export const euSociety = {
             },
             {
               "period": "2019",
-              "value": 2.21,
+              "value": 2.2,
               "flag": "e"
             },
             {
@@ -1293,7 +1293,7 @@ export const euSociety = {
             },
             {
               "period": "2021",
-              "value": 2.24,
+              "value": 2.23,
               "flag": "e"
             },
             {
@@ -1308,17 +1308,17 @@ export const euSociety = {
             },
             {
               "period": "2024",
-              "value": 2.26,
+              "value": 2.25,
               "flag": "e"
             },
             {
               "period": "2025",
-              "value": null,
-              "flag": ""
+              "value": 2.23,
+              "flag": "e"
             }
           ],
-          "value": 2.26,
-          "period": "2024",
+          "value": 2.23,
+          "period": "2025",
           "flag": "e"
         },
         {
@@ -1372,17 +1372,17 @@ export const euSociety = {
             },
             {
               "period": "2024",
-              "value": 270598.871,
+              "value": 270598.916,
               "flag": "e"
             },
             {
               "period": "2025",
-              "value": null,
-              "flag": ""
+              "value": 277383.976,
+              "flag": "e"
             }
           ],
-          "value": 270598.871,
-          "period": "2024",
+          "value": 277383.976,
+          "period": "2025",
           "flag": "e"
         },
         {
@@ -1441,12 +1441,12 @@ export const euSociety = {
             },
             {
               "period": "2025",
-              "value": null,
-              "flag": ""
+              "value": 92776.251,
+              "flag": "e"
             }
           ],
-          "value": 87714.797,
-          "period": "2024",
+          "value": 92776.251,
+          "period": "2025",
           "flag": "e"
         },
         {
