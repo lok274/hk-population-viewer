@@ -1,0 +1,26 @@
+# 全球國際貿易資料
+
+網站的 `world-trade.html` 分開呈現三套資料，不能把它們當作同一種貿易額：
+
+- 世界銀行 WDI 的商品及服務出口、進口總額：沿用全球經濟體快照與既有每日更新流程，單位為現價美元，逐項顯示自己的年度。
+- 世界銀行 WITS 整理的 UN Comtrade 商品貿易：每個申報經濟體以最新可用年度顯示出口目的地及進口來源地各十個主要伙伴，以及官方世界伙伴總額。原始單位是當年千美元。出口一般按離岸價 FOB，進口一般按到岸價 CIF，但個別申報者可能採不同估值。商品數據不包含服務，也不應與 WDI 總額相加。WITS 名單外、未申報及來源失敗均不是零。
+- WTO 已通報並列於在生效清單的區域貿易協定，包括 FTA、關稅同盟、優惠貿易協定及服務經濟整合協定。從官方 `AllRTAs.xlsx` 讀取名稱、類型、涵蓋範圍、當前參與方、商品與服務生效日及最近變更日期。加入通知不是另一份獨立協定，已排除重複的 accession 行。`In force for at least one Party` 仍需查逐方生效日期。未向 WTO 通報的安排不在資料內；協定存在不代表所有貨品零關稅。
+
+## 來源與範圍
+
+[WITS API](https://wits.worldbank.org/witsapiintro.aspx) · [WITS 商品貿易定義](https://wits.worldbank.org/CountryProfile/Metadata/en/Indicator/Trade) · [WTO RTA 資料集](https://data.wto.org/dataset/ext_rta) · [WTO 官方 XLSX](https://rtais.wto.org/UI/ExportAllRTAList.aspx)
+
+全球網站有 217 個經濟體。2026-12-08 的 WITS 官方申報者名單與資料可用性核對後，193 個有出口和進口夥伴快照；其餘經濟體仍可查 WDI 總額。WITS 沿用四個已核對的舊代碼：COD→ZAR、MNE→MNT、ROU→ROM、TLS→TMP。SER 同時含歷史塞爾維亞／黑山名稱，未自動當作現代塞爾維亞。每個經濟體的最新年不同，不能用較新國家的年份代替。2026-12-08 快照中委內瑞拉只到 2013 年。
+
+WITS 取單一申報者、最新可用年度、所有夥伴、全商品及指定出口或進口指標；每次由官方 availability API 決定年度，不猜最新年份。只納入 WITS 名錄標為個別夥伴的地區，排除世界匯總、申報者自己、船舶燃料、未指定及其他亞洲未分類項。份額以同一 WITS 回應的官方世界總額為分母；橫條和十個主要夥伴只作同年同方向比較。保留每項原始狀態與其他觀測註記、查詢網址、申報年度、核對日及可識別夥伴數目。
+
+## 更新
+
+```powershell
+python scripts/update_world_trade_partners.py --write
+python scripts/update_world_trade_agreements.py --write
+```
+
+第二個命令需要 `openpyxl==3.1.5`。WITS 程式將資料按洲存入 `dist/world-trade-data/`，頁面只按所選經濟體載入一洲；WTO 協定存於 `dist/world-trade-agreements.js`。瀏覽器不直接呼叫外部 API。
+
+兩個更新器每日由 `.github/workflows/refresh-world-trade.yml` 執行。只有官方數值、年份、協定狀態或參與方等欄位真的改變才建立待審 PR；核對日期本身不造成 PR。來源錯誤、WITS 世界總額失效、舊夥伴無故消失、WTO 欄位變更或舊協定無法核實時，保留該來源的上次快照並讓工作流報錯。其他可核實的候選仍保存為 Actions artifact，可在人工核對後合併。審核時應對照來源頁、最新與舊年度、FOB/CIF、WTO 生效狀態及個別參與方日期。
