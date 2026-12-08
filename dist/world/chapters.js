@@ -5,6 +5,7 @@ import {createYearReadings, developmentChapters} from './development-chapters.js
 import {createSeriesCard} from '../world-economy-ui.js?v=20261203-more-survival';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261203-more-survival';
+import {paymentChapter} from './fast-payments.js?v=20261208';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
@@ -111,7 +112,7 @@ export function mountEconomyChapters(root, economy) {
   }
 
   function createChapter(chapter) {
-    const {id, label, description, sections, createCase, createSupplement} = chapter;
+    const {id, label, description, sections, createCase, createSupplement, render} = chapter;
     const details = document.createElement('details');
     details.className = 'world-topic-details';
     details.id = id;
@@ -123,7 +124,9 @@ export function mountEconomyChapters(root, economy) {
     const supplement = createSupplement?.();
     if (supplement) details.append(supplement);
     details.append(panel);
-    if (sections) {
+    if (render) {
+      panel.append(render(economy.code));
+    } else if (sections) {
       const intro = document.createElement('p');
       intro.textContent = description;
       panel.append(intro);
@@ -137,7 +140,7 @@ export function mountEconomyChapters(root, economy) {
     return details;
   }
 
-  const chapterTopics = [...developmentChapters, ...developmentDepthChapters(economy.code), ...standardChapters];
+  const chapterTopics = [...developmentChapters, ...developmentDepthChapters(economy.code), ...standardChapters, paymentChapter];
   for (const chapter of chapterTopics) {
     const details = createChapter(chapter);
     content.append(details);
