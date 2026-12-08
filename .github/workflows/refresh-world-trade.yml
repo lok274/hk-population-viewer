@@ -1,0 +1,103 @@
+name: Refresh world trade and agreements
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-world-trade.yml'
+      - 'scripts/update_world_trade_partners.py'
+      - 'scripts/update_world_trade_agreements.py'
+      - 'dist/world-trade-data/**'
+      - 'dist/world-trade-agreements.js'
+  schedule:
+    - cron: '9 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-world-trade
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install official workbook reader
+        run: python -m pip install openpyxl==3.1.5
+      - name: Refresh WITS merchandise partners
+        id: partners
+        shell: bash
+        run: |
+          if ! python scripts/update_world_trade_partners.py --write; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! git diff --quiet -- dist/world-trade-data; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh WTO notified agreements
+        id: agreements
+        shell: bash
+        run: |
+          if ! python scripts/update_world_trade_agreements.py --write; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! git diff --quiet -- dist/world-trade-agreements.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.partners.outputs.changed == 'true' || steps.agreements.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-trade-candidate
+          path: |
+            dist/world-trade-data/*.js
+            dist/world-trade-agreements.js
+          if-no-files-found: error
+      - name: Propose data update
+        if: steps.partners.outputs.changed == 'true' || steps.agreements.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.ref | startswith("automation/world-trade/")) | .html_url'); then
+            echo '::error::Unable to check existing PRs; candidate retained as artifact.'
+            exit 1
+          fi
+          if [[ -n "$existing" ]]; then
+            printf 'A world trade PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/world-trade/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/world-trade-data dist/world-trade-agreements.js
+          git commit -m 'Refresh WITS partners and WTO trade agreements'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對全球商品貿易夥伴與 WTO 協定更新' \
+            --body '請核對 WITS 最新申報年度、世界總額、主要夥伴、千美元與 FOB/CIF 口徑，並核對 WTO 協定狀態、參與方、商品／服務生效日及修訂。不同來源失敗時保留舊快照；候選只供人工審查。'; then
+            echo '::error::Unable to create review PR; candidate retained as artifact.'
+            exit 1
+          fi
+      - name: Report source errors
+        if: steps.partners.outputs.source_failed == 'true' || steps.agreements.outputs.source_failed == 'true'
+        run: |
+          echo '::error::A WITS or WTO source could not be validated; the previous snapshot was retained for that source.'
+          exit 1
