@@ -1,5 +1,5 @@
 export const euCore = {
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-08",
   "topics": [
     {
       "id": "population",
@@ -483,7 +483,7 @@ export const euCore = {
           "geography": "EU27_2020",
           "statName": "Eurostat nama_10_gdp",
           "period": "2025",
-          "value": 18884566.3,
+          "value": 18885192.6,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_gdp",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=EU27_2020&freq=A&unit=CP_MEUR&na_item=B1GQ&lastTimePeriod=12",
@@ -532,19 +532,19 @@ export const euCore = {
             },
             {
               "period": "2023",
-              "value": 17299254.1,
+              "value": 17299271.8,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 18131204.8,
+              "value": 18131222.3,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 18884566.3,
+              "value": 18885192.6,
               "status": "官方數據",
               "flag": ""
             }
@@ -698,7 +698,7 @@ export const euCore = {
             },
             {
               "period": "2019-Q1",
-              "value": 0.8,
+              "value": 0.7,
               "status": "官方數據",
               "flag": ""
             },
@@ -848,7 +848,7 @@ export const euCore = {
             },
             {
               "period": "2025-Q2",
-              "value": 0.1,
+              "value": 0.2,
               "status": "官方數據",
               "flag": ""
             },
@@ -866,7 +866,7 @@ export const euCore = {
             },
             {
               "period": "2026-Q1",
-              "value": 0.1,
+              "value": 0.0,
               "status": "官方數據",
               "flag": ""
             },
@@ -894,7 +894,7 @@ export const euCore = {
           "geography": "EU27_2020",
           "statName": "Eurostat nama_10_gdp",
           "period": "2025",
-          "value": 9956009.8,
+          "value": 9956055.7,
           "status": "官方數據",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_gdp",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=EU27_2020&freq=A&unit=CP_MEUR&na_item=P31_S14_S15&lastTimePeriod=12",
@@ -943,19 +943,19 @@ export const euCore = {
             },
             {
               "period": "2023",
-              "value": 9151880.7,
+              "value": 9151892.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 9565082.2,
+              "value": 9565109.1,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2025",
-              "value": 9956009.8,
+              "value": 9956055.7,
               "status": "官方數據",
               "flag": ""
             }
