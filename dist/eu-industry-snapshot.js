@@ -1,5 +1,5 @@
 export const euIndustry = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-08",
   "industries": {
     "A": "農業、林業及漁業",
     "B-E": "工業（不含建造）",
@@ -19,7 +19,7 @@ export const euIndustry = {
       "label": "現價增加值",
       "unit": "百萬歐元",
       "dataset": "nama_10_a10",
-      "sourceUpdated": "2026-11-30T23:00:00+0100",
+      "sourceUpdated": "2026-12-07T23:00:00+0100",
       "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table?lang=en",
       "rows": [
         {
@@ -369,47 +369,47 @@ export const euIndustry = {
           "year": "2023",
           "values": {
             "A": {
-              "value": 281399.9,
+              "value": 281400.6,
               "status": ""
             },
             "B-E": {
-              "value": 3153036.8,
+              "value": 3153038.6,
               "status": ""
             },
             "C": {
-              "value": 2570542.1,
+              "value": 2570542.2,
               "status": ""
             },
             "F": {
-              "value": 861747.9,
+              "value": 861748.1,
               "status": ""
             },
             "G-I": {
-              "value": 2940909.1,
+              "value": 2940914.5,
               "status": ""
             },
             "J": {
-              "value": 839809.5,
+              "value": 839809.6,
               "status": ""
             },
             "K": {
-              "value": 707407.6,
+              "value": 707406.8,
               "status": ""
             },
             "L": {
-              "value": 1713787.0,
+              "value": 1713797.3,
               "status": ""
             },
             "M_N": {
-              "value": 1823752.6,
+              "value": 1823753.0,
               "status": ""
             },
             "O-Q": {
-              "value": 2846277.8,
+              "value": 2846279.6,
               "status": ""
             },
             "R-U": {
-              "value": 468897.0,
+              "value": 468894.7,
               "status": ""
             }
           }
@@ -418,47 +418,47 @@ export const euIndustry = {
           "year": "2024",
           "values": {
             "A": {
-              "value": 288916.6,
+              "value": 288916.5,
               "status": ""
             },
             "B-E": {
-              "value": 3164298.5,
+              "value": 3164300.0,
               "status": ""
             },
             "C": {
-              "value": 2618871.2,
+              "value": 2618870.7,
               "status": ""
             },
             "F": {
-              "value": 906525.1,
+              "value": 906525.5,
               "status": ""
             },
             "G-I": {
-              "value": 3050208.0,
+              "value": 3050208.8,
               "status": ""
             },
             "J": {
-              "value": 892871.9,
+              "value": 892872.1,
               "status": ""
             },
             "K": {
-              "value": 748848.5,
+              "value": 748845.5,
               "status": ""
             },
             "L": {
-              "value": 1800225.4,
+              "value": 1800234.8,
               "status": ""
             },
             "M_N": {
-              "value": 1920968.8,
+              "value": 1920968.0,
               "status": ""
             },
             "O-Q": {
-              "value": 3046674.0,
+              "value": 3046682.5,
               "status": ""
             },
             "R-U": {
-              "value": 494541.0,
+              "value": 494541.6,
               "status": ""
             }
           }
@@ -467,47 +467,47 @@ export const euIndustry = {
           "year": "2025",
           "values": {
             "A": {
-              "value": 311406.2,
+              "value": 311528.8,
               "status": ""
             },
             "B-E": {
-              "value": 3225496.9,
+              "value": 3225199.9,
               "status": ""
             },
             "C": {
-              "value": 2676130.0,
+              "value": 2675695.0,
               "status": ""
             },
             "F": {
-              "value": 955651.6,
+              "value": 955686.4,
               "status": ""
             },
             "G-I": {
-              "value": 3148030.1,
+              "value": 3148163.0,
               "status": ""
             },
             "J": {
-              "value": 951228.1,
+              "value": 951315.0,
               "status": ""
             },
             "K": {
-              "value": 775147.3,
+              "value": 775150.5,
               "status": ""
             },
             "L": {
-              "value": 1849187.4,
+              "value": 1849538.2,
               "status": ""
             },
             "M_N": {
-              "value": 2009484.0,
+              "value": 2009592.4,
               "status": ""
             },
             "O-Q": {
-              "value": 3209615.4,
+              "value": 3209647.0,
               "status": ""
             },
             "R-U": {
-              "value": 514261.3,
+              "value": 514303.1,
               "status": ""
             }
           }
@@ -1019,7 +1019,7 @@ export const euIndustry = {
       "label": "就業人數",
       "unit": "千人",
       "dataset": "nama_10_a10_e",
-      "sourceUpdated": "2026-11-30T23:00:00+0100",
+      "sourceUpdated": "2026-12-07T11:00:00+0100",
       "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10_e/default/table?lang=en",
       "rows": [
         {
@@ -1405,11 +1405,11 @@ export const euIndustry = {
               "status": ""
             },
             "O-Q": {
-              "value": 52419.03,
+              "value": 52419.28,
               "status": ""
             },
             "R-U": {
-              "value": 12961.0,
+              "value": 12961.03,
               "status": ""
             }
           }
@@ -1442,7 +1442,7 @@ export const euIndustry = {
               "status": ""
             },
             "K": {
-              "value": 4985.32,
+              "value": 4985.36,
               "status": ""
             },
             "L": {
@@ -1454,11 +1454,11 @@ export const euIndustry = {
               "status": ""
             },
             "O-Q": {
-              "value": 53293.46,
+              "value": 53293.6,
               "status": ""
             },
             "R-U": {
-              "value": 13123.01,
+              "value": 13123.07,
               "status": ""
             }
           }
@@ -1467,47 +1467,47 @@ export const euIndustry = {
           "year": "2025",
           "values": {
             "A": {
-              "value": 8290.07,
+              "value": 8290.17,
               "status": ""
             },
             "B-E": {
-              "value": 33356.37,
+              "value": 33367.83,
               "status": ""
             },
             "C": {
-              "value": 29868.28,
+              "value": 29879.86,
               "status": ""
             },
             "F": {
-              "value": 14730.41,
+              "value": 14731.31,
               "status": ""
             },
             "G-I": {
-              "value": 53118.08,
+              "value": 53127.32,
               "status": ""
             },
             "J": {
-              "value": 7613.29,
+              "value": 7613.34,
               "status": ""
             },
             "K": {
-              "value": 5010.97,
+              "value": 5011.94,
               "status": ""
             },
             "L": {
-              "value": 2432.81,
+              "value": 2432.76,
               "status": ""
             },
             "M_N": {
-              "value": 28735.97,
+              "value": 28735.73,
               "status": ""
             },
             "O-Q": {
-              "value": 53946.67,
+              "value": 53948.81,
               "status": ""
             },
             "R-U": {
-              "value": 13322.42,
+              "value": 13323.17,
               "status": ""
             }
           }
@@ -1519,7 +1519,7 @@ export const euIndustry = {
       "label": "僱員工資及薪金總額",
       "unit": "百萬歐元",
       "dataset": "nama_10_a10",
-      "sourceUpdated": "2026-11-30T23:00:00+0100",
+      "sourceUpdated": "2026-12-07T23:00:00+0100",
       "source": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table?lang=en",
       "rows": [
         {
@@ -1889,7 +1889,7 @@ export const euIndustry = {
               "status": ""
             },
             "J": {
-              "value": 363378.1,
+              "value": 363378.2,
               "status": ""
             },
             "K": {
@@ -1905,11 +1905,11 @@ export const euIndustry = {
               "status": ""
             },
             "O-Q": {
-              "value": 1688140.7,
+              "value": 1688142.4,
               "status": ""
             },
             "R-U": {
-              "value": 242389.4,
+              "value": 242387.2,
               "status": ""
             }
           }
@@ -1918,15 +1918,15 @@ export const euIndustry = {
           "year": "2024",
           "values": {
             "A": {
-              "value": 60819.8,
+              "value": 60820.1,
               "status": ""
             },
             "B-E": {
-              "value": 1263023.6,
+              "value": 1263024.5,
               "status": ""
             },
             "C": {
-              "value": 1125476.7,
+              "value": 1125477.6,
               "status": ""
             },
             "F": {
@@ -1934,11 +1934,11 @@ export const euIndustry = {
               "status": ""
             },
             "G-I": {
-              "value": 1392826.1,
+              "value": 1392826.2,
               "status": ""
             },
             "J": {
-              "value": 385592.6,
+              "value": 385592.7,
               "status": ""
             },
             "K": {
@@ -1950,15 +1950,15 @@ export const euIndustry = {
               "status": ""
             },
             "M_N": {
-              "value": 924672.9,
+              "value": 924673.1,
               "status": ""
             },
             "O-Q": {
-              "value": 1813704.5,
+              "value": 1813712.4,
               "status": ""
             },
             "R-U": {
-              "value": 255877.1,
+              "value": 255877.7,
               "status": ""
             }
           }
@@ -1967,47 +1967,47 @@ export const euIndustry = {
           "year": "2025",
           "values": {
             "A": {
-              "value": 63956.1,
+              "value": 63956.0,
               "status": ""
             },
             "B-E": {
-              "value": 1306103.9,
+              "value": 1306099.7,
               "status": ""
             },
             "C": {
-              "value": 1159131.6,
+              "value": 1159128.1,
               "status": ""
             },
             "F": {
-              "value": 414225.3,
+              "value": 414221.7,
               "status": ""
             },
             "G-I": {
-              "value": 1462084.6,
+              "value": 1462101.1,
               "status": ""
             },
             "J": {
-              "value": 402241.4,
+              "value": 402239.2,
               "status": ""
             },
             "K": {
-              "value": 290044.0,
+              "value": 290042.5,
               "status": ""
             },
             "L": {
-              "value": 75994.4,
+              "value": 75994.8,
               "status": ""
             },
             "M_N": {
-              "value": 970422.3,
+              "value": 970363.6,
               "status": ""
             },
             "O-Q": {
-              "value": 1916465.2,
+              "value": 1916500.8,
               "status": ""
             },
             "R-U": {
-              "value": 268001.4,
+              "value": 268032.4,
               "status": ""
             }
           }
