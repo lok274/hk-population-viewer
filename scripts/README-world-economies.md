@@ -8,6 +8,12 @@
 
 各來源的 Python 更新程式負責各自的下載和驗證。`scripts/world_snapshot.py` 共用快照路徑、讀寫格式和十年期間計算。`scripts/generate_world_economy_pages.py` 讀取共用目錄，並組合地理、產業、事件和文化的各自輸出。世界銀行自然資源系列定義集中在 `scripts/world_resource_wdi.py`，由 WDI 更新器統一驗證及擷取。新增自然資源來源時，在對應更新程式加入定義，再在 `resource-sections.js` 登記快照。GitHub Pages 直接發布 `dist/`。
 
+## 即時零售支付
+
+逐經濟體頁的 `#fast-payments` 使用 `dist/world/fast-payments.js` 的 2026-12-08 人工核對名錄。主要來源是[世界銀行 FASTT 全球名錄](https://fastpayments.worldbank.org/global-tracker)及其逐系統條目；香港 FPS 另以[香港金管局](https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/faster-payment-system-fps)核對，巴西 Pix 另以[巴西中央銀行](https://www.bcb.gov.br/en/financialstability/pix_en)核對。FASTT 列出系統、安排及部分尚未公布資料的項目，列名不能直接當作已營運；名錄未列出名稱也不等於當地沒有服務。此章節沒有支付量、滲透率或跨境可用性指標。
+
+FASTT 網站的資料下載端點在更新器環境回傳 403，現時不自動刷新此名錄。更新時從官方名錄和主管機關條目逐項核對經濟體代碼、系統名稱、營運狀態及連結，透過待審 PR 修改本地快照；不能憑名錄頁的新增項目自行標示已投入使用。
+
 ## 經濟體與洲別
 
 世界銀行 /country 端點列出各經濟體和匯總類別。全球逐國頁只包括有官方區域分類的 217 個經濟體；不把匯總組別當作國家。洲別依聯合國 M49 地理區域表：非洲、亞洲、歐洲、大洋洲、北美洲、南美洲和南極洲。中美洲及加勒比地區歸入北美洲。世界銀行的 Channel Islands 及 Kosovo 代碼分別用 CHI、XKX；因 M49 沒有相同的合併代碼，在對照表內明確歸入歐洲。新增的世界銀行經濟體若沒有 M49 對照，更新會失敗並保留舊資料，須先核對官方地理分類。
