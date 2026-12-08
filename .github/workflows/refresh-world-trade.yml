@@ -6,8 +6,10 @@ on:
     paths:
       - '.github/workflows/refresh-world-trade.yml'
       - 'scripts/update_world_trade_partners.py'
+      - 'scripts/update_world_trade_products.py'
       - 'scripts/update_world_trade_agreements.py'
       - 'dist/world-trade-data/**'
+      - 'dist/world-trade-products/**'
       - 'dist/world-trade-agreements.js'
   schedule:
     - cron: '9 5 * * *'
@@ -57,17 +59,28 @@ jobs:
           if ! git diff --quiet -- dist/world-trade-agreements.js; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Refresh WITS merchandise sectors
+        id: products
+        shell: bash
+        run: |
+          if ! python scripts/update_world_trade_products.py --write; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! git diff --quiet -- dist/world-trade-products; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Keep validated candidate
-        if: steps.partners.outputs.changed == 'true' || steps.agreements.outputs.changed == 'true'
+        if: steps.partners.outputs.changed == 'true' || steps.agreements.outputs.changed == 'true' || steps.products.outputs.changed == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: world-trade-candidate
           path: |
             dist/world-trade-data/*.js
+            dist/world-trade-products/*.js
             dist/world-trade-agreements.js
           if-no-files-found: error
       - name: Propose data update
-        if: steps.partners.outputs.changed == 'true' || steps.agreements.outputs.changed == 'true'
+        if: steps.partners.outputs.changed == 'true' || steps.agreements.outputs.changed == 'true' || steps.products.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
@@ -86,18 +99,18 @@ jobs:
           branch="automation/world-trade/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/world-trade-data dist/world-trade-agreements.js
-          git commit -m 'Refresh WITS partners and WTO trade agreements'
+          git add -- dist/world-trade-data dist/world-trade-products dist/world-trade-agreements.js
+          git commit -m 'Refresh WITS merchandise and WTO trade agreements'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '核對全球商品貿易夥伴與 WTO 協定更新' \
-            --body '請核對 WITS 最新申報年度、世界總額、主要夥伴、千美元與 FOB/CIF 口徑，並核對 WTO 協定狀態、參與方、商品／服務生效日及修訂。不同來源失敗時保留舊快照；候選只供人工審查。'; then
+            --title '核對全球商品分類、貿易夥伴與 WTO 協定更新' \
+            --body '請核對 WITS 最新申報年度、16 個 H0 商品大類、官方全商品總額、主要夥伴、千美元與 FOB/CIF 口徑，並核對 WTO 協定狀態、參與方、商品／服務生效日及修訂。不同來源失敗時保留舊快照；候選只供人工審查。'; then
             echo '::error::Unable to create review PR; candidate retained as artifact.'
             exit 1
           fi
       - name: Report source errors
-        if: steps.partners.outputs.source_failed == 'true' || steps.agreements.outputs.source_failed == 'true'
+        if: steps.partners.outputs.source_failed == 'true' || steps.agreements.outputs.source_failed == 'true' || steps.products.outputs.source_failed == 'true'
         run: |
           echo '::error::A WITS or WTO source could not be validated; the previous snapshot was retained for that source.'
           exit 1
