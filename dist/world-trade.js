@@ -7,6 +7,7 @@ const economySearch = document.querySelector('#trade-economy-search');
 const selectionStatus = document.querySelector('#trade-selection-status');
 const wdiPanel = document.querySelector('#trade-wdi');
 const flowGrid = document.querySelector('#trade-flows');
+const productGrid = document.querySelector('#trade-products');
 const agreementSearch = document.querySelector('#agreement-search');
 const agreementType = document.querySelector('#agreement-type');
 const agreementStatus = document.querySelector('#agreement-status');
@@ -18,6 +19,7 @@ const economyByCode = new Map(economies.map(item => [item.code, item]));
 const witsToWorld = {ZAR:'COD', MNT:'MNE', ROM:'ROU', TMP:'TLS'};
 const wtoAliases = {HKG:'Hong Kong, China', USA:'United States of America', KOR:'Korea, Republic of', CHN:'China', JPN:'Japan'};
 const countryCache = new Map();
+const productCache = new Map();
 let currentRequest = 0;
 let selectedCode = 'HKG';
 let initialAnchorPending = true;
@@ -78,6 +80,17 @@ async function loadCountry(code) {
       .then(module => module.worldTradePartners.countries));
   }
   return (await countryCache.get(continent))[code];
+}
+
+async function loadProducts(code) {
+  const economy = economyByCode.get(code);
+  if (!economy) throw new Error('Unknown economy');
+  const continent = economy.continent;
+  if (!productCache.has(continent)) {
+    productCache.set(continent, import('./world-trade-products/' + continent + '.js?v=20261208-products')
+      .then(module => module.worldTradeProducts.countries));
+  }
+  return (await productCache.get(continent))[code];
 }
 
 function partnerName(partner) {
@@ -148,6 +161,75 @@ function renderFlow(flow, snapshot) {
   return card;
 }
 
+function renderProductCard(flow, snapshot) {
+  const card = create('article', undefined, 'trade-flow ' + flow);
+  card.append(create('h3', flow === 'exports' ? '商品出口類別' : '商品進口類別'));
+  if (snapshot?.status !== 'available') {
+    const reason = snapshot?.status === 'not-reporter' ? 'WITS 沒有將此地列為商品貿易申報者。'
+      : snapshot?.status === 'no-data' ? 'WITS 沒有此地的可用年度商品分類。'
+        : '官方商品分類暫未能核實。';
+    card.append(create('p', reason));
+    return card;
+  }
+  card.append(create('p', `${snapshot.period} 年 · WITS／UN Comtrade · 當年千美元 · ${snapshot.checkedAt} 核對`, 'trade-period'));
+  const total = create('div', undefined, 'trade-flow-total');
+  total.append(create('span', '官方全商品總額'), create('strong', moneyFromThousands(snapshot.worldTotal)),
+    create('small', `已公布 ${snapshot.reportedCategoryCount}／16 類；${flow === 'exports' ? '出口一般按 FOB' : '進口一般按 CIF，個別地區有例外'}`));
+  card.append(total);
+  const ranked = snapshot.items.filter(item => Number.isFinite(item.value))
+    .sort((a, b) => b.value - a.value).slice(0, 10);
+  const list = create('ol', undefined, 'trade-flow-list');
+  list.setAttribute('aria-label', `${snapshot.period} 年${flow === 'exports' ? '出口' : '進口'}主要商品大類`);
+  for (const item of ranked) {
+    const li = create('li'), track = create('span', undefined, 'trade-track'), fill = create('i');
+    fill.style.width = `${Math.max(0, Math.min(100, item.value / snapshot.worldTotal * 100))}%`;
+    track.append(fill);
+    li.append(create('span', item.labelZh), create('strong', moneyFromThousands(item.value)),
+      track, create('small', percent(item.value, snapshot.worldTotal)));
+    list.append(li);
+  }
+  card.append(list);
+  const source = create('p', undefined, 'trade-source'), link = create('a', 'WITS 官方查詢 ↗');
+  link.href = snapshot.sourceUrl; source.append(link); card.append(source);
+  const details = create('details');
+  details.append(create('summary', '查看 16 類原值及來源'));
+  details.append(create('p', `官方全商品總額原值：${snapshot.worldTotal} 千美元；來源狀態：${snapshot.worldStatus || 'WITS 未列旗標'}；來源註記：${Object.entries(snapshot.worldNotes || {}).map(([key, value]) => `${key}: ${value}`).join('；') || '—'}`));
+  const wrapper = create('div', undefined, 'trade-table-wrap');
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', '進出口商品分類原值表');
+  const table = create('table'), head = create('thead'), headRow = create('tr');
+  table.append(create('caption', `${snapshot.period} 年${flow === 'exports' ? '出口' : '進口'}商品大類；單位千美元`));
+  for (const name of ['商品類別', '千美元', '佔全商品總額', '來源狀態', '來源註記']) {
+    const th = create('th', name); th.scope = 'col'; headRow.append(th);
+  }
+  head.append(headRow); table.append(head);
+  const body = create('tbody');
+  for (const item of snapshot.items) {
+    const tr = create('tr'), th = create('th', item.labelZh); th.scope = 'row';
+    tr.append(th, create('td', item.value === null ? '缺數' : String(item.value)),
+      create('td', item.value === null ? '—' : percent(item.value, snapshot.worldTotal)),
+      create('td', item.value === null ? '未公布' : (item.status || 'WITS 未列旗標')),
+      create('td', Object.entries(item.notes).map(([key, value]) => `${key}: ${value}`).join('；') || '—'));
+    body.append(tr);
+  }
+  table.append(body); wrapper.append(table); details.append(wrapper); card.append(details);
+  return card;
+}
+
+async function renderProducts(code, version) {
+  try {
+    const profile = await loadProducts(code);
+    if (version !== currentRequest) return;
+    if (!profile) throw new Error('Country missing from product snapshot');
+    productGrid.replaceChildren(renderProductCard('exports', profile.exports),
+      renderProductCard('imports', profile.imports));
+  } catch (error) {
+    if (version === currentRequest) productGrid.textContent = '商品分類快照暫時未能載入。';
+    console.error(error);
+  }
+}
+
 async function renderWdi(code, version) {
   try {
     const series = await Promise.all(['exports', 'imports'].map(id => loadIndicator({id, topic:'economy'})));
@@ -188,7 +270,9 @@ async function renderEconomy() {
   selectionStatus.textContent = `${name} · 夥伴資料按申報者實際年份顯示。`;
   wdiPanel.textContent = '正在載入商品及服務總額…';
   flowGrid.textContent = '正在載入商品夥伴…';
+  productGrid.textContent = '正在載入商品分類…';
   const wdi = renderWdi(code, version);
+  const products = renderProducts(code, version);
   try {
     const profile = await loadCountry(code);
     if (version !== currentRequest) return;
@@ -198,10 +282,10 @@ async function renderEconomy() {
     if (version === currentRequest) flowGrid.textContent = '貿易夥伴快照暫時未能載入；仍可使用上方 WDI 總額。';
     console.error(error);
   }
-  await wdi;
+  await Promise.all([wdi, products]);
   if (version === currentRequest && initialAnchorPending) {
     initialAnchorPending = false;
-    const target = ['#partners', '#agreements', '#trade-sources'].includes(location.hash)
+    const target = ['#partners', '#products', '#agreements', '#trade-sources'].includes(location.hash)
       ? document.querySelector(location.hash) : null;
     if (target) requestAnimationFrame(() => target.scrollIntoView({behavior:'instant', block:'start'}));
   }
