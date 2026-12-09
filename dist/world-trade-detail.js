@@ -30,6 +30,14 @@ function money(value) {
   return `${dollars.format(value)} 美元`;
 }
 
+function itemLabel(item) {
+  return `${item.code} · ${item.code === '999999' ? '未按種類分類的商品' : item.label}`;
+}
+
+function reportingLabel(item) {
+  return item.isReported === false ? '非該地直接申報' : '';
+}
+
 function sourceUrl(profile, period, flow, partner = 0, code = 'TOTAL') {
   const url = new URL('https://comtrade.un.org/en/trade-statistics');
   url.search = new URLSearchParams({
@@ -92,12 +100,12 @@ function table(flow, items, profile, period, partner) {
   table.append(thead);
   const body = node('tbody');
   for (const item of items) {
-    const tr = node('tr'), th = node('th', `${item.code} · ${item.label}`);
+    const tr = node('tr'), th = node('th', itemLabel(item));
     th.scope = 'row';
     const weight = Number.isFinite(item.netWeightKg)
       ? `${dollars.format(item.netWeightKg)}${item.weightEstimated ? '（估算）' : ''}` : '—';
     tr.append(th, node('td', dollars.format(item.value)), node('td', weight),
-      node('td', `isReported=${item.isReported}; estimationFlag=${item.estimationFlag ?? '—'}`));
+      node('td', `${reportingLabel(item) || '該地直接申報'}；isReported=${item.isReported}; estimationFlag=${item.estimationFlag ?? '—'}`));
     body.append(tr);
   }
   table.append(body); wrap.append(table); details.append(wrap);
@@ -126,7 +134,8 @@ function flowCard(flow, profile, period, partner) {
   const list = node('ol', undefined, 'trade-flow-list');
   list.setAttribute('aria-label', `${period} 年${title} HS6 排名`);
   for (const item of items) {
-    const li = node('li'), label = node('span', `${item.code} · ${item.label}`);
+    const li = node('li'), label = node('span', itemLabel(item));
+    if (reportingLabel(item)) label.append(node('small', ` · ${reportingLabel(item)}`));
     const bar = node('span', undefined, 'trade-track'), fill = node('i');
     const share = total > 0 ? item.value / total * 100 : null;
     fill.style.width = `${Math.min(100, Math.max(0, share || 0))}%`;
@@ -149,14 +158,14 @@ function renderTrend() {
   const latest = activeProfile.world?.[flow]?.[activeProfile.latestPeriod];
   const top = latest?.items?.slice(0, 10) || [];
   const selected = trendProduct.value;
-  trendProduct.replaceChildren(...top.map(item => new Option(`${item.code} · ${item.label}`, item.code)));
+  trendProduct.replaceChildren(...top.map(item => new Option(itemLabel(item), item.code)));
   trendProduct.value = top.some(item => item.code === selected) ? selected : top[0]?.code || '';
   const code = trendProduct.value;
   const values = latest?.trends?.[code] || [];
   const current = top.find(item => item.code === code);
   const max = Math.max(1, ...values.map(([, value]) => value || 0));
   const title = trendPanel.querySelector('h4');
-  title.textContent = current ? `${code} · ${current.label}` : '貨品走勢';
+  title.textContent = current ? itemLabel(current) : '貨品走勢';
   const list = trendPanel.querySelector('.trade-trend-list');
   list.replaceChildren();
   for (const [year, value] of values) {
