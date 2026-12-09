@@ -3,6 +3,7 @@ import {economies, economyName} from './world/catalog.js?v=20261203-development-
 const byCode = new Map(economies.map(item => [item.code, item]));
 const cache = new Map();
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
+const euMembers = new Set('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' '));
 const panel = document.querySelector('#trade-tariffs');
 const status = document.querySelector('#trade-tariffs-status');
 let request = 0;
@@ -31,10 +32,11 @@ function rateLabel(item) {
 }
 
 function render(profile) {
+  const eu = profile.customsTerritory === 'EUN';
   const max = Math.max(1, ...profile.examples.map(item => item.ratePercent || 0));
   const card = node('article', undefined, 'trade-flow');
-  card.append(node('h3', `${profile.period} 年 MFN 稅率示例`));
-  card.append(node('p', `HS ${profile.classification} · 只計有百分比的從價稅目簡單平均 · ${profile.checkedAt} 核對`, 'trade-period'));
+  card.append(node('h3', `${profile.period} 年${eu ? '歐盟共同' : ''} MFN 稅率示例`));
+  card.append(node('p', `HS ${profile.classification} · ${eu ? '歐盟共同對外關稅 · ' : ''}只計有百分比的從價稅目簡單平均 · ${profile.checkedAt} 核對`, 'trade-period'));
   const list = node('ol', undefined, 'trade-flow-list trade-tariff-list');
   list.setAttribute('aria-label', `${profile.period} 年十種 HS6 貨品最惠國稅率示例`);
   for (const item of profile.examples) {
@@ -91,11 +93,15 @@ export function mountTradeTariffs() {
     try {
       const profile = await load(code);
       if (version !== request) return;
+      if (euMembers.has(code) && profile?.customsTerritory !== 'EUN') {
+        status.textContent = `${economyName(code)}的關稅須按歐盟共同對外關稅核對；舊成員國歷史檔暫不顯示。`;
+        return;
+      }
       if (!profile || profile.status !== 'available') {
         status.textContent = `${economyName(code)}暫未有已核對的 TRAINS 稅率示例。可從 WTO 查閱其他官方關稅資料。`;
         return;
       }
-      status.textContent = `${economyName(code)} · ${profile.period} 年 · 這是歷史 MFN 稅率示例，不代表今天對任何夥伴的實際應繳稅。FTA 優惠取決於協定、貨品和原產地規則。`;
+      status.textContent = `${economyName(code)} · ${profile.period} 年 · ${profile.customsTerritory === 'EUN' ? '採歐盟共同對外關稅；成員國之間不徵收關稅。' : ''}這是歷史 MFN 稅率示例，不代表今天對任何夥伴的實際應繳稅。FTA 優惠取決於協定、貨品和原產地規則。`;
       render(profile);
     } catch (error) {
       if (version === request) status.textContent = '關稅快照暫時未能載入；其他貿易數據仍可使用。';

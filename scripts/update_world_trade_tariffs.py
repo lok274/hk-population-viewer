@@ -23,6 +23,8 @@ API = 'https://wits.worldbank.org/API/V1/SDMX/V21/datasource/TRN/'
 CONTINENTS = ('africa', 'asia', 'europe', 'north-america', 'south-america', 'oceania')
 PRIORITY = ('HKG', 'USA', 'CHN', 'JPN', 'DEU', 'GBR', 'FRA', 'IND', 'KOR', 'SGP',
             'BRA', 'CAN', 'MEX', 'AUS', 'ZAF')
+EU_MEMBERS = frozenset('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA '
+                       'LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split())
 PRODUCTS = {
     '090111': '未烘焙咖啡', '100630': '精米及半精米', '180100': '可可豆',
     '270900': '原油', '300490': '零售包裝藥物', '740311': '精煉銅陰極',
@@ -178,12 +180,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--max-reporters', type=int, default=20)
-    parser.add_argument('--reporter', help='Check one ISO3 reporter')
+    parser.add_argument('--reporter', help='Check one or more comma-separated ISO3 economies')
     args = parser.parse_args()
     if not 1 <= args.max_reporters <= 100:
         parser.error('--max-reporters must be 1–100')
-    if args.reporter and not re.fullmatch(r'[A-Za-z]{3}', args.reporter):
-        parser.error('--reporter must be ISO3')
+    if args.reporter and not re.fullmatch(r'[A-Za-z]{3}(,[A-Za-z]{3})*', args.reporter):
+        parser.error('--reporter must be comma-separated ISO3 codes')
+    requested = set(args.reporter.upper().split(',')) if args.reporter else None
     economies = read_catalog()
     source = availability()
     old = {continent: read_existing(continent) for continent in CONTINENTS}
@@ -193,8 +196,13 @@ def main():
         code, continent = economy['code'], economy['continent']
         if continent not in current:
             continue
-        info = source.get(code) or source.get(ALIASES.get(code, ''))
-        if info and (not args.reporter or code == args.reporter.upper()):
+        if requested and code not in requested:
+            continue
+        info = source.get('EUN') if code in EU_MEMBERS else (
+            source.get(code) or source.get(ALIASES.get(code, '')))
+        if code in EU_MEMBERS and not info:
+            raise ValueError('WITS TRAINS European Union customs territory disappeared')
+        if info:
             eligible.append((economy, info))
         elif old[continent].get(code, {}).get('status') == 'available':
             raise ValueError(f'Previously available WITS TRAINS reporter disappeared: {code}')
@@ -213,10 +221,15 @@ def main():
             start = ((date.today().toordinal() - 1) * args.max_reporters) % len(eligible)
             eligible = (eligible + eligible)[start:start + args.max_reporters]
     changed, errors = set(), []
+    territory_cache = {}
     for economy, info in eligible:
         code, continent = economy['code'], economy['continent']
         try:
-            profile = fetch_profile(economy, info)
+            territory_key = tuple(info[key] for key in ('reporterCode', 'year', 'classification', 'sourceUpdated'))
+            if territory_key not in territory_cache:
+                territory_cache[territory_key] = fetch_profile(economy, info)
+            profile = dict(territory_cache[territory_key])
+            profile['customsTerritory'] = 'EUN' if code in EU_MEMBERS else code
             prior = old[continent].get(code)
             if prior and prior.get('period', '0') > profile['period']:
                 raise ValueError('WITS TRAINS year regressed')
