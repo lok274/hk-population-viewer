@@ -44,7 +44,7 @@ jobs:
           REPORTER: ${{ inputs.reporter }}
         shell: bash
         run: |
-          args=(--write --max-calls 336)
+          args=(--write --max-calls 150)
           if [[ -n "$REPORTER" ]]; then args+=(--reporter "$REPORTER"); fi
           if ! python scripts/update_world_trade_detail.py "${args[@]}"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"

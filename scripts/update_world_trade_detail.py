@@ -296,11 +296,11 @@ def build_profile(economy, source, key, names, partners):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
-    parser.add_argument('--max-calls', type=int, default=336)
+    parser.add_argument('--max-calls', type=int, default=150)
     parser.add_argument('--reporter', help='Limit to one ISO3 economy for manual review')
     args = parser.parse_args()
-    if not 6 <= args.max_calls <= 350:
-        parser.error('--max-calls must be 6–350')
+    if not 6 <= args.max_calls <= 150:
+        parser.error('--max-calls must be 6–150')
     if args.reporter and not re.fullmatch(r'[A-Za-z]{3}', args.reporter):
         parser.error('--reporter must be a three-letter economy code')
     key = os.environ.get('UN_COMTRADE_API_KEY', '').strip()
