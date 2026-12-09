@@ -8,7 +8,7 @@
 
 - `.openai/hosting.json`：舊有 Sites 專案設定；目前公開網站由 GitHub Pages 發佈。
 - `dist/index.html`：世界地圖入口；`dist/hk-population.html`：香港人口圖表。舊首頁人口章節網址轉向新頁。
-- `dist/site-navigation.js`：地區清單、地圖標記和網站搜尋；`dist/landing.js`：地區摘要，直接讀取各自數據來源及期間。
+- `dist/site-navigation.js`：地區清單、地圖標記、網站搜尋及頁內章節分類；新增世界經濟體章節時，同步設定其分類。`dist/landing.js`：地區摘要，直接讀取各自數據來源及期間。
 - `dist/styles.css`：版面、顏色及手機版樣式。
 - `dist/app.js`：圖表繪製及互動。
 - `dist/population-snapshot.js`：官方年中人口快照；`dist/population-data.js` 驗證資料及保留人口公告中的常住／流動居民。

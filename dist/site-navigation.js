@@ -290,6 +290,75 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
   updateCurrent();
   window.addEventListener('hashchange', updateCurrent);
 }
+const chapterCategories = [
+  ['context', '地區與發展'],
+  ['people', '人口與社會'],
+  ['economy', '經濟與金融'],
+  ['industry', '產業與貿易'],
+  ['resources', '環境與治理']
+];
+const worldChapterCategories = {
+  highlights: 'context', 'geography-development': 'context', 'major-events': 'context',
+  'growth-living': 'context', opportunity: 'context', 'long-term-wealth': 'context',
+  population: 'people', living: 'people', education: 'people', health: 'people',
+  'culture-development': 'people', economy: 'economy', prices: 'economy', labour: 'economy',
+  fiscal: 'economy', 'sector-debt': 'economy', 'fast-payments': 'economy',
+  'industry-profile': 'industry', industry: 'industry', technology: 'industry',
+  'trade-value-chain': 'industry', 'enterprise-dynamics': 'industry',
+  environment: 'resources', energy: 'resources', resources: 'resources', governance: 'resources'
+};
+function categoryForChapter(link) {
+  const id = link.hash.slice(1).toLowerCase();
+  if (pageRegion === 'world' && document.body.dataset.economyCode && worldChapterCategories[id]) return worldChapterCategories[id];
+  if (/population|age|sex|resident|household|living|livelihood|income|health|education|culture|safety|poverty|welfare|family|work/.test(id)) return 'people';
+  if (/environment|energy|resource|governance|climate/.test(id)) return 'resources';
+  if (/industry|technology|trade|production|business|compan|enterprise|research|transport/.test(id)) return 'industry';
+  if (/economy|output|price|inflation|labour|unemployment|earnings|retail|rate|fiscal|finance|debt|housing|consumption/.test(id)) return 'economy';
+  return 'context';
+}
+for (const nav of document.querySelectorAll('.page-chapters, .us-topics')) {
+  let directory, summary, groups;
+  const observer = new MutationObserver(adoptLinks);
+  function adoptLinks() {
+    const links = [...nav.children].filter(child => child.tagName === 'A');
+    if (!directory && (links.length < 6 || new Set(links.map(categoryForChapter)).size < 2)) return;
+    if (!links.length && directory) return;
+    observer.disconnect();
+    if (!directory) {
+      nav.classList.add('category-directory');
+      directory = document.createElement('details');
+      directory.open = matchMedia('(min-width: 901px)').matches;
+      summary = document.createElement('summary');
+      const grid = document.createElement('div');
+      grid.className = 'category-grid';
+      groups = new Map();
+      for (const [id, label] of chapterCategories) {
+        const section = document.createElement('section');
+        section.hidden = true;
+        const heading = document.createElement('h3');
+        heading.textContent = label;
+        const list = document.createElement('ul');
+        section.append(heading, list);
+        grid.append(section);
+        groups.set(id, {section, list});
+      }
+      directory.append(summary, grid);
+      nav.append(directory);
+    }
+    for (const link of links) {
+      const group = groups.get(categoryForChapter(link));
+      const item = document.createElement('li');
+      item.append(link);
+      group.list.append(item);
+      group.section.hidden = false;
+      if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
+    }
+    summary.textContent = `按類別瀏覽 ${directory.querySelectorAll('a').length} 項資料`;
+    observer.observe(nav, {childList: true});
+  }
+  observer.observe(nav, {childList: true});
+  adoptLinks();
+}
 const regionNav = document.querySelector('[data-region-links]');
 const currentRegion = document.body.dataset.region;
 if (regionNav) {
