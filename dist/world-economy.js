@@ -1,5 +1,6 @@
 import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261203-development-depth';
-import {mountEconomyChapters} from './world/chapters.js?v=20261208-payments';
+import {mountEconomyChapters} from './world/chapters.js?v=20261209-visual';
+import {renderWorldHighlights} from './world/highlights.js?v=20261209';
 
 const code = document.body.dataset.economyCode;
 const economy = economies.find(item => item.code === code);
@@ -26,4 +27,5 @@ if (!economy) {
     detailSlot.hidden = false;
   }
   mountEconomyChapters(main, economy);
+  renderWorldHighlights(main.querySelector('#world-highlights'), code);
 }

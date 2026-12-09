@@ -73,15 +73,19 @@ function historyDetail(item) {
   details.append(node('p', item.id === 'library-loans'
     ? '按各年官方公報原列數字展示；原表精度不同，不以四捨五入數字重算增長。歷史修訂須人工核對。'
     : '每年數字按該年官方公報原列；歷史修訂須人工核對。'));
-  details.append(bars(rows, title), table(title, rows));
-  return details;
+  details.append(table(title, rows));
+  return [bars(rows, title), details];
 }
 function dataCard(item) {
   const card = node('article', undefined, 'society-card');
   card.append(node('h3', item.label), node('p', valueText(item), 'society-stat'), node('p', `${periodText(item.period)} · ${item.status} · 核對 ${item.checkedAt || chinaSnapshot.checkedAt}`, 'china-metadata'));
-  if (item.description) card.append(node('p', item.description));
+  if (item.description) {
+    const explanation = node('details');
+    explanation.append(node('summary', '查看統計口徑'), node('p', item.description));
+    card.append(explanation);
+  }
   const source = node('p'); source.append(sourceLink(item.sourceUrl)); card.append(source);
-  const history = historyDetail(item); if (history) card.append(history);
+  const history = historyDetail(item); if (history) card.append(...history);
   return card;
 }
 function groupCard(name, items) {
@@ -89,10 +93,11 @@ function groupCard(name, items) {
   const status = items.every(item => item.status === items[0].status) ? items[0].status : '狀態見數據表';
   card.append(node('h3', name), node('p', `${periodText(items[0].period)} · ${status} · ${items[0].unit}；各項核對日期見數據表。橫條由零開始，最長一條代表圖中最大數值。`));
   card.append(bars(items, name));
-  for (const item of items) if (item.description) card.append(node('p', `${item.label}：${item.description}`, 'china-metadata'));
-  const details = node('details'); details.append(node('summary', '查看數據表及來源'), table(name, items)); card.append(details);
+  const details = node('details'); details.append(node('summary', '查看數據、口徑及來源'));
+  for (const item of items) if (item.description) details.append(node('p', `${item.label}：${item.description}`, 'china-metadata'));
+  details.append(table(name, items)); card.append(details);
   const rail = items.find(item => item.id === 'rail-passengers');
-  if (rail) { const history = historyDetail(rail); if (history) card.append(history); }
+  if (rail) { const history = historyDetail(rail); if (history) card.append(...history); }
   return card;
 }
 try {
@@ -101,9 +106,9 @@ try {
   const population = chinaPopulation.population.map(item => ({...item, label: item.period, unit: '萬人', checkedAt: chinaPopulation.checkedAt}));
   if (!population.length) throw new Error('Missing population');
   const chart = node('article', undefined, 'society-card population-chart');
-  chart.append(node('h3', '年末人口走勢'), node('p', chinaSnapshot.populationNote), node('p', `人口快照核對日期 ${chinaPopulation.checkedAt}；有更新時先建立待審 PR。橫條由零開始；歷史數字依官方表列版本，可能修訂。`));
+  chart.append(node('h3', '年末人口走勢'));
   chart.append(bars(population, '年末人口走勢'));
-  const details = node('details'); details.append(node('summary', '查看年末人口數據表及來源'), table('年末人口', population)); chart.append(details);
+  const details = node('details'); details.append(node('summary', '查看年末人口數據表及口徑'), node('p', chinaSnapshot.populationNote), node('p', `人口快照核對日期 ${chinaPopulation.checkedAt}；有更新時先建立待審 PR。橫條由零開始；歷史數字依官方表列版本，可能修訂。`), table('年末人口', population)); chart.append(details);
   document.querySelector('#population-chart').append(chart);
   for (const topic of chinaSnapshot.topics) {
     const container = document.querySelector(`[data-topic="${topic.id}"]`);

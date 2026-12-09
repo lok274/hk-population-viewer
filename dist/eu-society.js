@@ -14,10 +14,7 @@ const status = (flag, value) => {
   return `${value === null ? '缺數；' : ''}${codes.map(code => descriptions[code] || code).join('、')}（${flag}）`;
 };
 
-function details(item) {
-  const detail = node('details');
-  detail.append(node('summary', '查看圖表及完整數據表'));
-  detail.append(node('p', '橫條以零為基準；數值缺失時留空，官方標記保留在下方表格。'));
+function chart(item) {
   const chart = node('div', undefined, 'japan-chart');
   chart.setAttribute('aria-hidden', 'true');
   const max = Math.max(1, ...item.observations.map(row => Math.abs(row.value ?? 0)));
@@ -32,7 +29,14 @@ function details(item) {
     line.append(node('span', row.period), track, node('span', fmt(row.value, item.unit)));
     chart.append(line);
   }
-  detail.append(chart);
+  return chart;
+}
+
+function details(item) {
+  const detail = node('details');
+  detail.append(node('summary', '查看口徑及完整數據表'));
+  detail.append(node('p', item.description));
+  detail.append(node('p', '橫條以零為基準；數值缺失時留空，官方標記保留在下方表格。'));
   const wrapper = node('div', undefined, 'japan-table-wrap');
   wrapper.tabIndex = 0;
   wrapper.setAttribute('role', 'region');
@@ -63,7 +67,7 @@ try {
       try {
         if (!Array.isArray(item.observations) || !item.observations.length || !Number.isFinite(item.value)) throw new Error('Invalid series');
         const card = node('article', undefined, 'society-card');
-        card.append(node('h3', item.label), node('p', fmt(item.value, item.unit), 'society-stat'), node('p', `${item.period} · ${status(item.flag, item.value)}`, 'china-metadata'), node('p', item.description));
+        card.append(node('h3', item.label), node('p', fmt(item.value, item.unit), 'society-stat'), node('p', `${item.period} · ${status(item.flag, item.value)}`, 'china-metadata'), node('p', '近期走勢 · 以零為基準', 'visual-chart-note'), chart(item));
         const source = new URL(item.sourceUrl), data = new URL(item.dataUrl);
         if (source.protocol !== 'https:' || source.hostname !== 'ec.europa.eu' || data.protocol !== 'https:' || data.hostname !== 'ec.europa.eu') throw new Error('Unknown source');
         const links = node('p'), official = node('a', 'Eurostat 原始資料'), api = node('a', '資料查詢');

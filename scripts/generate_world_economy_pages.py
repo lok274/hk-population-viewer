@@ -1,6 +1,7 @@
 """Generate one static HTML entry point for each World Bank economy."""
 import argparse
 from html import escape
+import json
 import re
 
 from world_industry_profiles import read_profiles, render_profile
@@ -12,6 +13,13 @@ from world_snapshot import ROOT, read_catalog as read_catalog_snapshot
 TEMPLATE = ROOT / 'scripts/world-economy-template.html'
 STUDY_TEMPLATE = ROOT / 'scripts/world-industry-studies-template.html'
 STUDY_PAGE = ROOT / 'dist/world-industry-studies.html'
+HIGHLIGHTS = ROOT / 'dist/world-economy-highlights.js'
+HIGHLIGHT_SERIES = (
+    ('population', 'population', 'population'),
+    ('economy', 'gdp-growth', 'economy'),
+    ('prices', 'inflation', 'prices'),
+    ('labour', 'unemployment', 'labour'),
+)
 SECTION_LINKS = {
     'GEOGRAPHY': ('geography-development', '地理與發展'),
     'PROFILE': ('industry-profile', '特色產業與企業'),
@@ -31,6 +39,34 @@ def read_catalog():
             raise ValueError('Invalid or duplicate economy page code')
         seen.add(code)
     return economies
+
+
+def render_highlights(economies):
+    snapshots = {}
+    for topic, _, _ in HIGHLIGHT_SERIES:
+        path = ROOT / 'dist/world-economy-data' / f'{topic}.js'
+        content = path.read_text(encoding='utf-8').strip()
+        prefix = 'export const worldEconomyTopics = '
+        if not content.startswith(prefix) or not content.endswith(';'):
+            raise ValueError(f'Invalid WDI topic module: {topic}')
+        snapshots[topic] = json.loads(content[len(prefix):-1])
+    result = {}
+    for economy in economies:
+        code = economy['code']
+        cards = []
+        for topic, series_id, anchor in HIGHLIGHT_SERIES:
+            snapshot = snapshots[topic]
+            series = snapshot['series'][series_id]
+            rows = series['data'].get(code)
+            if not isinstance(rows, list):
+                raise ValueError(f'Missing WDI highlight: {code}/{series_id}')
+            cards.append({
+                'label': series['label'], 'unit': series['unit'], 'topic': anchor,
+                'source': series['source'], 'checkedAt': snapshot['checkedAt'],
+                'rows': rows,
+            })
+        result[code] = cards
+    return 'export const worldEconomyHighlights = ' + json.dumps(result, ensure_ascii=False, separators=(',', ':')) + ';\n'
 
 
 def render(template, economy, profile, geography, histories, studies, events, culture):
@@ -102,6 +138,11 @@ def main():
                 histories.setdefault(code, {})[company['id']] = history(company, study)
             related_studies.setdefault(code, {})[study['id']] = study
     changed = []
+    highlights = render_highlights(economies)
+    if not HIGHLIGHTS.exists() or HIGHLIGHTS.read_text(encoding='utf-8') != highlights:
+        changed.append(HIGHLIGHTS)
+        if args.write:
+            HIGHLIGHTS.write_text(highlights, encoding='utf-8')
     for economy in economies:
         path = ROOT / 'dist' / f"world-economy-{economy['code'].lower()}.html"
         code = economy['code']

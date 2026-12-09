@@ -1,4 +1,4 @@
-import {createSeriesCard} from '../world-economy-ui.js?v=20261203-us-bed-survival';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261209-visual';
 import {createYearReadings} from './development-chapters.js?v=20261203-development-depth';
 
 const scopes = {
