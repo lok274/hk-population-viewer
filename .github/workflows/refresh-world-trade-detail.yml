@@ -1,6 +1,9 @@
 name: Refresh UN Comtrade detailed goods
 
 on:
+  push:
+    branches:
+      - codex/comtrade-probe-deu
   schedule:
     - cron: '17 7 * * *'
   workflow_dispatch:
@@ -35,10 +38,10 @@ jobs:
         id: goods
         env:
           UN_COMTRADE_API_KEY: ${{ secrets.UN_COMTRADE_API_KEY }}
-          REPORTER: ${{ inputs.reporter }}
+          REPORTER: ${{ github.ref_name == 'codex/comtrade-probe-deu' && 'DEU' || inputs.reporter }}
         shell: bash
         run: |
-          args=(--write --max-calls 140)
+          args=(--write --max-calls 7)
           if [[ -n "$REPORTER" ]]; then args+=(--reporter "$REPORTER"); fi
           if ! python scripts/update_world_trade_detail.py "${args[@]}"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
