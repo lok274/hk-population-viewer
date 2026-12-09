@@ -138,6 +138,7 @@ def query(reporter, periods, flow, partner=None, command=None, key=None):
         'reporterCode': reporter,
         'period': ','.join(map(str, periods)),
         'flowCode': flow,
+        'partner2Code': 0,
         'customsCode': 'C00',
         'motCode': '0',
         'maxRecords': MAX_ROWS,
