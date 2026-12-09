@@ -6,14 +6,14 @@
   <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f9">
-  <meta name="description" content="探索全球 217 個經濟體及 6 大深度官方數據專區，直觀查看人口、經濟、物價、就業與生活負擔。">
+  <meta name="description" content="在世界地圖直接預覽全球 217 個經濟體的人口與經濟數據，並按七大洲探索官方資料。">
   <title>各地人口與經濟｜官方數據視覺入口</title>
   <script>function redirectLegacy(){const h=location.hash;if(['#total','#age','#sex','#residents','#top'].includes(h))location.replace('./hk-population.html'+h);else if(['#economy','#inflation','#unemployment','#earnings','#trade'].includes(h))location.replace('./hk-economy.html'+h)}redirectLegacy();window.addEventListener('hashchange',redirectLegacy);</script>
   <link rel="stylesheet" href="./styles.css?v=20261209-redesign">
   <link rel="stylesheet" href="./site-navigation.css?v=20261209-redesign">
-  <link rel="stylesheet" href="./landing.css?v=20261209-redesign">
-  <script defer src="./site-navigation.js?v=20261209-redesign"></script>
-  <script type="module" src="./landing.js?v=20261209-redesign"></script>
+  <link rel="stylesheet" href="./landing.css?v=20261209-preview">
+  <script defer src="./site-navigation.js?v=20261209-preview"></script>
+  <script type="module" src="./landing.js?v=20261209-preview"></script>
   <link rel="stylesheet" href="./dark-mode.css?v=20261209-redesign">
   <script defer src="./theme.js?v=20261207-ui"></script>
 </head>
@@ -22,9 +22,9 @@
   <header class="global-header">
     <div class="global-header-inner">
       <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
-      <nav class="global-regions" aria-label="核心地區與全球">
+      <nav class="global-regions" aria-label="各地總覽、全球與七大洲">
         <a href="./index.html#world-economies" aria-current="page">總覽</a>
-        <span data-region-links><a href="./world-economies.html">全球</a><a href="./hk-population.html#total">香港</a><a href="./china.html">中國內地</a><a href="./us-economy.html">美國</a><a href="./japan.html">日本</a><a href="./eu.html">歐盟</a><a href="./southeast-asia.html">東南亞</a></span>
+        <span data-region-links><a href="./world-economies.html">全球</a><a href="./world-economies.html?continent=africa#countries">非洲</a><a href="./world-economies.html?continent=asia#countries">亞洲</a><a href="./world-economies.html?continent=europe#countries">歐洲</a><a href="./world-economies.html?continent=north-america#countries">北美洲</a><a href="./world-economies.html?continent=south-america#countries">南美洲</a><a href="./world-economies.html?continent=oceania#countries">大洋洲</a><a href="./world-economies.html?continent=antarctica#countries">南極洲</a></span>
       </nav>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
       <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">國家、指標或主題</span></button>
@@ -45,18 +45,15 @@
           <h1 id="landing-title">探索各地人口與經濟</h1>
           <p class="landing-subtitle">217 個經濟體全球可比數據 ＋ 6 大地區官方深度專頁，全部標明期間、口徑與官方來源。</p>
         </div>
-        <button type="button" class="hero-search-bar" data-hero-search aria-label="開啟全站數據搜尋">
-          <span class="hero-search-text">搜尋任何國家、地區或指標（如：印度、人均 GDP、香港通脹）…</span>
-          <kbd>Ctrl K</kbd>
-        </button>
       </div>
 
       <div class="landing-layout">
         <section class="map-stage" aria-labelledby="map-title">
-          <div class="map-toolbar"><h2 id="map-title">重點專區互動地圖</h2><span>點選地區切換右側摘要</span></div>
-          <p class="map-status" data-map-status>正在載入地圖；你亦可使用下方快速入口。</p>
+          <div class="map-toolbar"><h2 id="map-title">世界經濟體地圖</h2><span>點選地圖，右側即時預覽</span></div>
+          <div class="economy-picker"><label for="economy-preview-search">搜尋經濟體</label><input id="economy-preview-search" type="search" list="economy-preview-options" autocomplete="off" placeholder="輸入名稱或代碼，例如巴西、BRA"><datalist id="economy-preview-options"></datalist><span data-economy-search-status role="status"></span></div>
+          <p class="map-status" data-map-status>正在載入地圖；也可搜尋經濟體查看摘要。</p>
           <div class="map-canvas">
-            <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選地區查看摘要；雙擊直接進入，亦可用摘要下方按鈕進入"></div>
+            <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選經濟體查看摘要；雙擊直接進入，亦可用摘要下方按鈕進入"></div>
             <div class="map-mode" role="group" aria-label="地圖數據指標">
               <button type="button" data-map-mode="population" aria-pressed="true">人口</button>
               <button type="button" data-map-mode="growth" aria-pressed="false">GDP 增長</button>
@@ -75,7 +72,6 @@
               </details>
             </div>
           </div>
-          <div class="map-quick-links" data-map-quick-links role="group" aria-label="快速切換重點地區摘要"></div>
           <p class="map-data-caption" data-map-data-caption role="status">正在載入世界銀行數據…</p>
           <div class="map-data-legend" data-map-data-legend hidden aria-label="地圖相對色階"><span>較低</span><i></i><i></i><i></i><i></i><span>較高</span></div>
           <p class="map-hint" data-map-hint hidden>放大後可拖動地圖，或用箭嘴移動；在地圖外滑動可捲動頁面。</p>
@@ -90,7 +86,7 @@
           <div class="preview-sources" id="preview-sources"></div>
         </aside>
       </div>
-      <noscript><p>地圖摘要需要 JavaScript；可使用頁頂與下方的地區連結進入資料頁。</p></noscript>
+      <noscript><p>地圖摘要需要 JavaScript；可直接進入<a href="./hk-population.html#total">香港</a>、<a href="./china.html">中國內地</a>、<a href="./us-economy.html">美國</a>、<a href="./japan.html">日本</a>、<a href="./eu.html">歐盟</a>及<a href="./southeast-asia.html">東南亞</a>專頁。</p></noscript>
     </section>
 
     <!-- Clear Site-Wide Data Discovery Portals -->
@@ -99,7 +95,7 @@
         <h2 id="global-portal-title">全球跨國比較與專題</h2>
         <p>一鍵進入 217 個經濟體排行地圖、七大洲目錄、國際貿易協定與產業供應鏈研究。</p>
       </div>
-      <div class="portal-grid-3">
+      <div class="portal-grid">
         <article class="portal-card portal-card-accent">
           <h3><a href="./world-economies.html#comparison">全球指標同年比較 →</a></h3>
           <p>用世界地圖與排行榜比較 217 個經濟體的 162 項 WDI 及國際指標。</p>
@@ -113,23 +109,9 @@
         </article>
 
         <article class="portal-card">
-          <h3><a href="./world-economies.html#countries">按七大洲探索 217 經濟體 →</a></h3>
-          <p>按洲別或世界銀行收入組別瀏覽全球每個經濟體的獨立指標頁。</p>
-          <div class="portal-chips">
-            <a href="./world-economies.html?continent=asia#countries">亞洲</a>
-            <a href="./world-economies.html?continent=europe#countries">歐洲</a>
-            <a href="./world-economies.html?continent=north-america#countries">北美洲</a>
-            <a href="./world-economies.html?continent=south-america#countries">南美洲</a>
-            <a href="./world-economies.html?continent=africa#countries">非洲</a>
-            <a href="./world-economies.html?continent=oceania#countries">大洋洲</a>
-          </div>
-        </article>
-
-        <article class="portal-card">
           <h3><a href="./world-trade.html">貿易、官方匯總與產業專題 →</a></h3>
           <p>深入查閱進出口商品夥伴、WTO 貿易協定、區域趨勢與龍頭企業五年走勢。</p>
           <div class="portal-chips">
-            <a href="./world-trade.html">國際貿易與 FTA</a>
             <a href="./world-industry-studies.html">全球產業專題</a>
             <a href="./world-economies.html#aggregates">世銀官方匯總</a>
           </div>
@@ -137,80 +119,6 @@
       </div>
     </section>
 
-    <section class="home-portals home-hubs" aria-labelledby="hubs-portal-title">
-      <div class="portal-section-head">
-        <h2 id="hubs-portal-title">六大深度官方統計專區</h2>
-        <p>直連各地政府統計處、央行與官方機構原始資料，按主題快速直達。</p>
-      </div>
-      <div class="portal-grid-3">
-        <article class="portal-card">
-          <h3><a href="./hk-population.html#total">香港 Hong Kong →</a></h3>
-          <p>政府統計處年中人口、GDP、通脹、失業率、住屋負擔、教育與行業。</p>
-          <div class="portal-chips">
-            <a href="./hk-population.html#total">人口結構</a>
-            <a href="./hk-economy.html">香港經濟</a>
-            <a href="./hk-living.html">生活負擔</a>
-            <a href="./industry.html">行業</a>
-            <a href="./hk-society.html">社會環境</a>
-          </div>
-        </article>
-
-        <article class="portal-card">
-          <h3><a href="./china.html">中國內地 Mainland China →</a></h3>
-          <p>國家統計局人口、GDP、物價、城鄉收入、行業增加值與代表企業。</p>
-          <div class="portal-chips">
-            <a href="./china.html">全國概覽</a>
-            <a href="./china-industry.html">行業總覽</a>
-            <a href="./china-living.html">生活負擔</a>
-          </div>
-        </article>
-
-        <article class="portal-card">
-          <h3><a href="./us-economy.html">美國 United States →</a></h3>
-          <p>BEA、BLS、聯儲局與財政部官方數據，涵蓋全國 10 主題與 50 州比較。</p>
-          <div class="portal-chips">
-            <a href="./us-economy.html">全國經濟</a>
-            <a href="./us-states.html">50 州比較</a>
-            <a href="./us-living.html">生活負擔</a>
-            <a href="./us-industry.html">行業發展</a>
-          </div>
-        </article>
-
-        <article class="portal-card">
-          <h3><a href="./japan.html">日本 Japan →</a></h3>
-          <p>日本統計局、日本銀行及厚生勞動省統計，涵蓋 47 都道府縣與工資物價。</p>
-          <div class="portal-chips">
-            <a href="./japan.html">日本概覽</a>
-            <a href="./japan-economy-detail.html">經濟與工資</a>
-            <a href="./japan-fiscal.html">財政利率</a>
-            <a href="./japan-prefectures.html">都道府縣</a>
-          </div>
-        </article>
-
-        <article class="portal-card">
-          <h3><a href="./eu.html">歐盟與歐元區 European Union →</a></h3>
-          <p>Eurostat 與歐洲央行統計，含歐盟整體、歐元區及 27 成員國獨立專頁。</p>
-          <div class="portal-chips">
-            <a href="./eu.html">歐盟概覽</a>
-            <a href="./euro-area.html">歐元區</a>
-            <a href="./eu-members.html">27 國比較</a>
-            <a href="./eu-industry.html">行業企業</a>
-          </div>
-        </article>
-
-        <article class="portal-card">
-          <h3><a href="./southeast-asia.html">東南亞 11 國 Southeast Asia →</a></h3>
-          <p>東盟及東南亞 11 國跨國比較、貿易、外資、勞工及各國獨立數據頁。</p>
-          <div class="portal-chips">
-            <a href="./southeast-asia.html">11 國比較</a>
-            <a href="./southeast-asia-sg.html">新加坡</a>
-            <a href="./southeast-asia-my.html">馬來西亞</a>
-            <a href="./southeast-asia-vn.html">越南</a>
-            <a href="./southeast-asia-th.html">泰國</a>
-          </div>
-        </article>
-      </div>
-    </section>
   </main>
 </body>
 </html>

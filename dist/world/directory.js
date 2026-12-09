@@ -4,13 +4,10 @@ function normalizedText(value) {
   return String(value || '').trim().toLocaleLowerCase();
 }
 
-const browseContinents = ['asia', 'europe', 'north-america', 'south-america', 'africa', 'oceania'];
-
 export function mountWorldDirectory(root, onContinentChange) {
   const search = root.querySelector('#economy-search');
   const incomeFilter = root.querySelector('#income-filter');
   const deepOnlyFilter = root.querySelector('#deep-only-filter');
-  const continentBar = root.querySelector('[data-continent-pills]');
   const directory = root.querySelector('[data-economy-list]');
   const directorySummary = root.querySelector('[data-directory-summary]');
 
@@ -25,35 +22,6 @@ export function mountWorldDirectory(root, onContinentChange) {
     } else {
       titleEl.textContent = '全球經濟體';
       document.title = '全球經濟體｜各地人口與經濟';
-    }
-  }
-
-  function renderContinentPills() {
-    if (!continentBar) return;
-    const counts = new Map();
-    for (const c of economies) counts.set(c.continent, (counts.get(c.continent) || 0) + 1);
-    continentBar.replaceChildren();
-    const items = [['all', `全部 (${economies.length})`], ...browseContinents.map(code => [code, `${continentName(code)} (${counts.get(code) || 0})`])];
-    for (const [code, label] of items) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pill-btn';
-      btn.dataset.continentPill = code;
-      btn.setAttribute('aria-pressed', String(code === activeContinent));
-      btn.textContent = label;
-      btn.addEventListener('click', () => {
-        activeContinent = code;
-        continentBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.continentPill === activeContinent)));
-        const params = new URLSearchParams(location.search);
-        if (activeContinent === 'all') params.delete('continent');
-        else params.set('continent', activeContinent);
-        const queryStr = params.toString();
-        history.replaceState(null, '', location.pathname + (queryStr ? '?' + queryStr : '') + '#countries');
-        updateTitleForContinent();
-        if (onContinentChange) onContinentChange(activeContinent);
-        renderCountryList();
-      });
-      continentBar.append(btn);
     }
   }
 
@@ -117,7 +85,6 @@ export function mountWorldDirectory(root, onContinentChange) {
   }
 
   fillDirectoryFilters();
-  renderContinentPills();
   updateTitleForContinent();
   if (activeContinent !== 'all' && onContinentChange) onContinentChange(activeContinent);
   search.addEventListener('input', renderCountryList);

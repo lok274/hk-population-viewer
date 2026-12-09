@@ -1,5 +1,5 @@
 import {compareEconomies, continentName, dataCheckedAt, economies, economyHref, economyName, localDetail} from './world/catalog.js?v=20261209-redesign';
-import {mountWorldDirectory} from './world/directory.js?v=20261209-redesign';
+import {mountWorldDirectory} from './world/directory.js?v=20261209-preview';
 import {mountWorldIndicators} from './world/indicators.js?v=20261209-redesign';
 
 const main = document.querySelector('#main');
