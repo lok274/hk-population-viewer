@@ -11,9 +11,16 @@
       "year": 2025
     },
     "hospital-authority": {
-      "sha256": "ca6be45ef8b713025f5f2a3aaea1c11fe862fccbc5edb093ecc9ccc22eacae9f",
-      "url": "https://www3.ha.org.hk/CC_Publication/HA_Annual_Report_2024-25.pdf",
-      "year": 2025
+      "previousReports": [
+        {
+          "sha256": "ca6be45ef8b713025f5f2a3aaea1c11fe862fccbc5edb093ecc9ccc22eacae9f",
+          "url": "https://www3.ha.org.hk/CC_Publication/HA_Annual_Report_2024-25.pdf",
+          "year": 2025
+        }
+      ],
+      "sha256": "290b1aadbb4fe8ce9a082e1f121f03cccf2d705c28cf2a05c7ad2484d00d60c2",
+      "url": "https://www3.ha.org.hk/CC_Publication/HA_Annual_Report_2025-26.pdf",
+      "year": 2026
     },
     "kfbg": {
       "sha256": "2640269ff9edfd0b4825d4d740606d591ee0ca5b28c63609d3743472d0c60301",
@@ -21,9 +28,16 @@
       "year": 2026
     },
     "ocean-park": {
-      "sha256": "cdeeeb01aed2b0e7025a948f222213bfe2840192cea7cd808eed079b7182090f",
-      "url": "https://api.oceanpark.com.hk/media/qblnfr4n/ophk_ar24-25_fr.pdf",
-      "year": 2025
+      "previousReports": [
+        {
+          "sha256": "cdeeeb01aed2b0e7025a948f222213bfe2840192cea7cd808eed079b7182090f",
+          "url": "https://api.oceanpark.com.hk/media/qblnfr4n/ophk_ar24-25_fr.pdf",
+          "year": 2025
+        }
+      ],
+      "sha256": "1bf870ca94440efc66db49ca5797a848bc6445da22404449a2c066e31a5582ca",
+      "url": "https://api.oceanpark.com.hk/media/vzjpyuql/ophk_ar25-26_fr.pdf",
+      "year": 2026
     },
     "polyu": {
       "sha256": "bf31c3b57a4bec4e66fed98094df6e47d71196e3666bb7eb43a647e022c4635f",
