@@ -233,7 +233,10 @@ def main():
             prior = old[continent].get(code)
             if prior and prior.get('period', '0') > profile['period']:
                 raise ValueError('WITS TRAINS year regressed')
-            if prior and {key: value for key, value in prior.items() if key != 'checkedAt'} == {
+            prior_data = {key: value for key, value in prior.items() if key != 'checkedAt'} if prior else None
+            if prior_data is not None and code not in EU_MEMBERS:
+                prior_data.setdefault('customsTerritory', code)
+            if prior_data == {
                     key: value for key, value in profile.items() if key != 'checkedAt'}:
                 continue
             current[continent][code] = profile
