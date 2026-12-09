@@ -12,7 +12,7 @@ const regions = [
   {
     id: 'world', label: '全球', english: 'World', summary: '世界與七大洲經濟體人口、經濟及社會指標', href: './world-economies.html',
     topics: [
-      ['世界與七大洲', './world-economies.html#continents', '全球 世界 七大洲 大洲 continents economies'],
+      ['七大洲經濟體目錄', './world-economies.html#countries', '全球 世界 七大洲 大洲 continents economies'],
       ['全球同年比較', './world-economies.html#comparison', '國家 比較 指標 年份'],
       ['國際貿易與 FTA', './world-trade.html', '全球 國際貿易 出口 進口 貿易夥伴 FTA 自由貿易協定 WTO WITS'],
       ['產業專題', './world-industry-studies.html', '全球 產業 供應鏈 五年走勢 企業 半導體 汽車 民航 能源 生物醫藥 交易所'],
@@ -189,8 +189,14 @@ const regions = [
 ];
 
 window.siteRegions = regions;
+const continents = [
+  ['africa', '非洲'], ['asia', '亞洲'], ['europe', '歐洲'],
+  ['north-america', '北美洲'], ['south-america', '南美洲'],
+  ['oceania', '大洋洲'], ['antarctica', '南極洲']
+];
+const continentByRegion = {hk: 'asia', cn: 'asia', us: 'north-america', jp: 'asia', sea: 'asia', eu: 'europe'};
 const modules = {
-  world: [['世界與七大洲', './world-economies.html'], ['同年比較', './world-economies.html#comparison'], ['國際貿易', './world-trade.html'], ['官方匯總', './world-economies.html#aggregates'], ['產業專題', './world-industry-studies.html']],
+  world: [['經濟體目錄', './world-economies.html#countries'], ['同年比較', './world-economies.html#comparison'], ['國際貿易', './world-trade.html'], ['官方匯總', './world-economies.html#aggregates'], ['產業專題', './world-industry-studies.html']],
   hk: [
     ['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'],
     ['教育', './education.html'], ['行業', './industry.html'], ['科技', './technology.html'],
@@ -363,25 +369,34 @@ for (const nav of document.querySelectorAll('.page-chapters, .us-topics')) {
 const regionNav = document.querySelector('[data-region-links]');
 const currentRegion = document.body.dataset.region;
 if (regionNav) {
+  const requestedContinent = new URLSearchParams(location.search).get('continent');
+  const currentContinent = currentRegion === 'world' && continents.some(([code]) => code === requestedContinent)
+    ? requestedContinent : continentByRegion[currentRegion];
+  const navigation = [
+    ['world', '全球', './world-economies.html'],
+    ...continents.map(([code, label]) => [code, label, `./world-economies.html?continent=${code}#countries`])
+  ];
   regionNav.replaceChildren();
-  for (const region of regions) {
+  for (const [id, label, href] of navigation) {
     const link = document.createElement('a');
-    link.href = region.href;
-    link.textContent = region.label;
-    if (region.id === currentRegion) link.setAttribute('aria-current', 'location');
+    link.href = href;
+    link.textContent = label;
+    if (id !== 'world') link.dataset.continent = id;
+    if (id === currentContinent || (id === 'world' && currentRegion === 'world' && !currentContinent)) link.setAttribute('aria-current', 'location');
     regionNav.append(link);
   }
   if (regionBar) {
+    regionBar.setAttribute('aria-label', '按大洲瀏覽');
     const switchLabel = document.createElement('label');
     switchLabel.className = 'region-switch';
-    switchLabel.textContent = '地區';
+    switchLabel.textContent = '大洲';
     const select = document.createElement('select');
-    select.setAttribute('aria-label', '切換國家或地區');
-    for (const [id, label, href] of [['hub', '各地總覽', './index.html#world-economies'], ...regions.map(region => [region.id, region.label, region.href])]) {
+    select.setAttribute('aria-label', '切換大洲或全球資料');
+    for (const [id, label, href] of [['hub', '各地總覽', './index.html#world-economies'], ...navigation]) {
       const option = document.createElement('option');
       option.value = href;
       option.textContent = label;
-      option.selected = id === currentRegion;
+      option.selected = id === (currentContinent || currentRegion);
       select.append(option);
     }
     select.addEventListener('change', () => { location.href = select.value; });
