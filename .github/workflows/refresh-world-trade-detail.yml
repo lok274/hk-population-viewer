@@ -1,0 +1,96 @@
+name: Refresh UN Comtrade detailed goods
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-world-trade-detail.yml'
+      - 'scripts/update_world_trade_detail.py'
+      - 'dist/world-trade-detail/**'
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+    inputs:
+      reporter:
+        description: 'Optional three-letter economy code for a manual source check'
+        required: false
+        type: string
+
+concurrency:
+  group: refresh-world-trade-detail
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Refresh selected HS6 goods
+        id: goods
+        env:
+          UN_COMTRADE_API_KEY: ${{ secrets.UN_COMTRADE_API_KEY }}
+          REPORTER: ${{ inputs.reporter }}
+        shell: bash
+        run: |
+          args=(--write --max-calls 336)
+          if [[ -n "$REPORTER" ]]; then args+=(--reporter "$REPORTER"); fi
+          if ! python scripts/update_world_trade_detail.py "${args[@]}"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! git diff --quiet -- dist/world-trade-detail || [[ -n "$(git ls-files --others --exclude-standard dist/world-trade-detail)" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep validated candidate
+        if: steps.goods.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: comtrade-detail-candidate
+          path: dist/world-trade-detail/*.js
+          if-no-files-found: error
+      - name: Propose reviewed data update
+        if: steps.goods.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.ref | startswith("automation/world-trade-detail/")) | .html_url'); then
+            echo '::error::Unable to check existing data PRs; candidate retained as artifact.'
+            exit 1
+          fi
+          if [[ -n "$existing" ]]; then
+            printf 'A Comtrade data PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/world-trade-detail/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/world-trade-detail
+          git commit -m 'Refresh selected UN Comtrade HS6 goods'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對全球 HS6 商品與雙邊流向更新' \
+            --body '請逐項核對 Comtrade 申報者、年份、HS 分類版本、前列商品與夥伴、美元金額、估算旗標及缺值。資料由完整 Data API 擷取；來源異常時保留舊快照。本 PR 只供人工審查，合併後才發布。'; then
+            echo '::error::Unable to create review PR; candidate retained as artifact.'
+            exit 1
+          fi
+      - name: Report source errors
+        if: steps.goods.outputs.source_failed == 'true'
+        run: |
+          echo '::error::UN Comtrade source could not be validated; the previous snapshot was retained.'
+          exit 1
