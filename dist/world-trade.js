@@ -3,7 +3,7 @@ import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
 import {mountTradeDetail} from './world-trade-detail.js?v=20261209-detail';
 import {mountTradeServices} from './world-trade-services.js?v=20261209-services';
-import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-tariffs';
+import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-eu';
 
 const select = document.querySelector('#trade-economy');
 const economySearch = document.querySelector('#trade-economy-search');
