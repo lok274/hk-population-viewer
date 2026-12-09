@@ -28,6 +28,8 @@ PRIORITY = ('HKG', 'USA', 'CHN', 'JPN', 'DEU', 'GBR', 'FRA', 'IND', 'KOR', 'SGP'
 MAIN_SECTORS = tuple('S' + letter for letter in 'ABCDEFGHIJKL')
 FLOW_NAMES = {'X': 'exports', 'M': 'imports'}
 MAX_BYTES = 3_000_000
+REQUEST_INTERVAL = 3.0
+last_request = 0.0
 
 
 class NoData(Exception):
@@ -35,7 +37,12 @@ class NoData(Exception):
 
 
 def fetch_csv(url):
-    for attempt in range(4):
+    global last_request
+    for attempt in range(5):
+        wait = REQUEST_INTERVAL - (time.monotonic() - last_request)
+        if wait > 0:
+            time.sleep(wait)
+        last_request = time.monotonic()
         try:
             with urlopen(Request(url, headers={
                     'Accept': 'text/csv',
@@ -52,12 +59,17 @@ def fetch_csv(url):
         except HTTPError as error:
             if error.code == 404:
                 raise NoData from error
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 4:
                 raise ValueError(f'OECD BaTiS HTTP {error.code}') from error
-        except URLError as error:
-            if attempt == 3:
+            backoff = min(80, (10 if error.code == 429 else 3) * 2 ** attempt)
+            retry_after = error.headers.get('Retry-After', '')
+            if retry_after.isdigit():
+                backoff = max(backoff, min(120, int(retry_after)))
+            time.sleep(backoff)
+        except (URLError, TimeoutError) as error:
+            if attempt == 4:
                 raise ValueError('OECD BaTiS network unavailable') from error
-        time.sleep(min(30, 3 * 2 ** attempt))
+            time.sleep(min(30, 3 * 2 ** attempt))
     raise AssertionError('Unreachable')
 
 
