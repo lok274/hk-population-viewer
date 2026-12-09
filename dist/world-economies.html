@@ -7,22 +7,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="按七大洲探索全球 217 個經濟體，比較 162 項世界銀行 WDI 人口、經濟及社會指標。">
   <title>全球經濟體｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261209-redesign">
+  <link rel="stylesheet" href="./styles.css?v=20261209-single-nav">
   <link rel="stylesheet" href="./us-economy.css?v=20261209-redesign">
   <link rel="stylesheet" href="./us-states.css">
-  <link rel="stylesheet" href="./site-navigation.css?v=20261209-redesign">
+  <link rel="stylesheet" href="./site-navigation.css?v=20261209-single-nav">
   <link rel="stylesheet" href="./dark-mode.css?v=20261209-redesign">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261209-preview">
+  <link rel="stylesheet" href="./world-economies.css?v=20261209-single-nav">
   <link rel="stylesheet" href="./visual-pages.css?v=20261209-redesign">
-  <script defer src="./site-navigation.js?v=20261209-preview"></script>
+  <script defer src="./site-navigation.js?v=20261209-single-nav"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-economies.js?v=20261209-preview"></script>
+  <script type="module" src="./world-economies.js?v=20261209-single-nav"></script>
 </head>
 <body class="us-economy-page world-data-page world-hub-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="global-header"><div class="global-header-inner">
-    <a class="global-brand" href="./index.html#world-economies"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></a>
+    <span class="global-brand"><span class="global-brand-mark" aria-hidden="true">▥</span><span>各地人口與經濟</span></span>
     <nav class="global-regions" aria-label="核心地區與全球"><a href="./index.html#world-economies">總覽</a><span data-region-links></span></nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button><button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">國家、指標或主題</span></button>
   </div></header>
@@ -34,43 +34,21 @@
         <h1 id="page-title">全球經濟體</h1>
         <p class="us-version" id="snapshot-date">正在載入資料快照…</p>
       </div>
-      <div class="world-quick-jump">
-        <label for="hub-quick-economy" class="visually-hidden">快速前往任何經濟體</label>
-        <input id="hub-quick-economy" type="search" autocomplete="off" spellcheck="false" placeholder="直達經濟體（如：印度、日本、英國、HKG）…">
-        <ul class="quick-jump-results" id="hub-quick-results" hidden></ul>
-      </div>
     </section>
-
-    <div class="world-workspace-bar" role="region" aria-label="全球數據工作區切換">
-      <div class="world-workspace-tabs" role="tablist" aria-label="資料視圖">
-        <button type="button" role="tab" id="tab-comparison" data-world-tab="comparison" aria-controls="comparison" aria-selected="true">指標比較與地圖</button>
-        <button type="button" role="tab" id="tab-countries" data-world-tab="countries" aria-controls="countries" aria-selected="false">217 經濟體目錄</button>
-        <button type="button" role="tab" id="tab-aggregates" data-world-tab="aggregates" aria-controls="aggregates" aria-selected="false">世界與區域趨勢</button>
-      </div>
-      <div class="world-companion-links">
-        <a href="./world-trade.html">國際貿易與 FTA →</a>
-        <a href="./world-industry-studies.html">產業專題 →</a>
-      </div>
-    </div>
 
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；仍可使用經濟體目錄及官方來源連結。</p>
 
     <!-- Workspace 1: Cross-Economy Comparison -->
-    <section class="us-topic world-panel" id="comparison" role="tabpanel" aria-labelledby="tab-comparison">
+    <section class="us-topic world-panel" id="comparison" aria-labelledby="comparison-title" tabindex="-1">
       <div class="panel-top-row">
         <div>
-          <h2>全球同年比較</h2>
+          <h2 id="comparison-title">全球同年比較</h2>
           <p class="panel-subtitle">快速點選熱門指標或按主題篩選，只比較同一年，缺數不補值。</p>
         </div>
         <div class="comparison-view-switch" role="group" aria-label="比較顯示方式">
           <button type="button" data-comparison-view="visual" aria-pressed="true">地圖與排行</button>
           <button type="button" data-comparison-view="table" aria-pressed="false">完整表格</button>
         </div>
-      </div>
-
-      <div class="quick-pills-row" aria-label="熱門指標快捷鍵">
-        <span class="pills-label">熱門指標</span>
-        <div class="quick-pills" data-quick-indicators></div>
       </div>
 
       <div class="category-pills-row" aria-label="按主題篩選指標">
@@ -120,26 +98,11 @@
     </section>
 
     <!-- Workspace 2: 217 Economies Directory -->
-    <section class="us-topic world-panel" id="countries" role="tabpanel" aria-labelledby="tab-countries" hidden>
+    <section class="us-topic world-panel" id="countries" aria-labelledby="countries-title" tabindex="-1" hidden>
       <div id="continents" aria-hidden="true"></div>
-      <div class="featured-hubs-block">
-        <div class="featured-hubs-head">
-          <h2>深度官方數據專區</h2>
-          <p>除世界銀行全球可比口徑外，以下 6 個地區備有多主題當地官方統計專頁。</p>
-        </div>
-        <div class="featured-hubs-grid">
-          <a class="featured-hub-card" href="./hk-population.html#total"><strong>香港</strong><span>人口、經濟、教育、行業、科技、社會、生活負擔（7 頁）</span></a>
-          <a class="featured-hub-card" href="./china.html"><strong>中國內地</strong><span>人口、經濟、行業總覽、民生與生活負擔（3 頁）</span></a>
-          <a class="featured-hub-card" href="./us-economy.html"><strong>美國</strong><span>全國經濟、50 州比較、行業、人口、教育科技、生活負擔（7 頁）</span></a>
-          <a class="featured-hub-card" href="./japan.html"><strong>日本</strong><span>人口、經濟細分、財政利率、都道府縣、行業企業（8 頁）</span></a>
-          <a class="featured-hub-card" href="./eu.html"><strong>歐盟與歐元區</strong><span>歐盟整體、歐元區、27 個成員國獨立專頁</span></a>
-          <a class="featured-hub-card" href="./southeast-asia.html"><strong>東南亞 11 國</strong><span>東盟跨國比較與 11 國獨立數據專頁</span></a>
-        </div>
-      </div>
-
       <div class="directory-header">
         <div>
-          <h2>全球 217 個經濟體目錄</h2>
+          <h2 id="countries-title">全球 217 個經濟體目錄</h2>
           <p class="panel-subtitle">按大洲、收入組別或關鍵字即時篩選；洲別依<a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49</a>（中美洲及加勒比歸入北美洲）。</p>
         </div>
         <a class="back-map-link" href="./index.html#world-economies">← 返回互動世界地圖</a>
@@ -155,17 +118,12 @@
     </section>
 
     <!-- Workspace 3: World Bank Official Aggregates -->
-    <section class="us-topic world-panel" id="aggregates" role="tabpanel" aria-labelledby="tab-aggregates" hidden>
+    <section class="us-topic world-panel" id="aggregates" aria-labelledby="aggregates-title" tabindex="-1" hidden>
       <div class="panel-top-row">
         <div>
-          <h2>世界銀行官方匯總趨勢</h2>
+          <h2 id="aggregates-title">世界銀行官方匯總趨勢</h2>
           <p class="panel-subtitle">世界、區域及收入組別數字直接取自世界銀行 WDI 官方匯總，不自行加總各國。</p>
         </div>
-      </div>
-
-      <div class="quick-pills-row" aria-label="常用官方匯總組別">
-        <span class="pills-label">常用組別</span>
-        <div class="quick-pills" data-quick-aggregates></div>
       </div>
 
       <div class="world-control-strip world-aggregate-controls">

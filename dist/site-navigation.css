@@ -414,6 +414,7 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   border-radius: 999px;
   background: transparent;
   color: var(--text-primary);
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
