@@ -34,47 +34,17 @@
 }
 .landing-heading h1 { font-size: clamp(22px, 2vw + 13px, 31px); color: var(--landing-text); margin: 0 0 4px; line-height: 1.2; }
 .landing-subtitle { margin: 0; color: var(--landing-muted); font-size: 13.5px; }
-.hero-search-bar {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex: 1 1 300px;
-  min-width: 0;
-  max-width: 470px;
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 12px;
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 13.5px;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 2px 10px #0f172a08;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-.hero-search-bar:hover { border-color: var(--accent-primary); color: var(--text-primary); box-shadow: 0 3px 14px #0f5c4318; }
-.hero-search-bar:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
-.hero-search-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hero-search-bar kbd {
-  flex: none;
-  padding: 2px 6px;
-  border: 1px solid var(--border-strong);
-  border-radius: 5px;
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  font: 600 11px/1.3 ui-monospace, monospace;
-}
 .landing-layout { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); align-items: start; gap: 18px; }
 .landing-layout > * { min-width: 0; }
 .map-stage { border: 1px solid var(--landing-line); border-radius: 18px; padding: 16px; background: var(--landing-surface); color: var(--landing-text); }
 .map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .map-toolbar h2 { margin: 0; color: var(--landing-text); font-size: 16px; }
 .map-toolbar span, .map-credit { color: var(--landing-muted); font-size: 12px; }
+.economy-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; font-size: 12px; }
+.economy-picker label { font-weight: 700; white-space: nowrap; }
+.economy-picker input { flex: 1 1 220px; min-width: 0; min-height: 40px; padding: 7px 10px; border: 1px solid var(--landing-line); border-radius: 9px; background: var(--landing-surface); color: var(--landing-text); font: inherit; font-size: 14px; }
+.economy-picker input:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.economy-picker [role="status"] { color: var(--landing-muted); }
 .map-canvas { position: relative; min-width: 0; margin-top: 14px; }
 .map-stage .world-map { margin-top: 0; }
 .map-credit { margin: 12px 0 0; }
@@ -120,6 +90,7 @@
 @media (max-width: 1199px) {
   .landing-layout { grid-template-columns: minmax(0,1fr); }
   .preview-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; margin-top: 16px; }
+  .preview-metrics.is-world-economy { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 14px; }
   .preview-metrics > p { grid-column: 1 / -1; }
   .preview-metric {
     grid-template-columns: minmax(0,1fr);
@@ -131,6 +102,8 @@
   }
   .preview-metric:first-child { padding-left: 0; }
   .preview-metric:last-child { border-right: 0; padding-right: 0; }
+  .is-world-economy .preview-metric:nth-child(2) { border-right: 0; }
+  .is-world-economy .preview-metric:nth-child(3) { padding-left: 0; }
   .preview-metric > small { text-align: left; }
   .preview-metric strong, .preview-metric:first-child strong { font-size: 25px; }
 }
@@ -138,9 +111,8 @@
   .landing-page main { padding: 16px 16px 36px; }
   .landing-heading { align-items: stretch; flex-direction: column; gap: 10px; }
   .landing-heading > div { min-width: 0; }
-  .hero-search-bar { flex: 0 0 auto; width: 100%; max-width: 100%; }
-  .hero-search-bar kbd { display: none; }
   .preview-metrics { grid-template-columns: minmax(0,1fr); gap: 0; margin-top: 4px; }
+  .preview-metrics.is-world-economy { grid-template-columns: minmax(0,1fr); row-gap: 0; }
   .preview-metric {
     grid-template-columns: minmax(0,1fr) auto;
     grid-template-areas: "label period" "value value" "change change" "source source";
@@ -173,39 +145,14 @@
 .map-pan-buttons { position:absolute; bottom:calc(100% + 8px); left:0; display:grid; grid-template-columns:repeat(2,44px); gap:4px; padding:5px; border:1px solid var(--landing-line); border-radius:10px; background:var(--landing-surface); box-shadow:0 3px 14px #0f172a25; }
 .map-pan-controls:not([open]) .map-pan-buttons { display:none; }
 .map-hint { margin:8px 0 0; color:var(--landing-muted); font-size:12px; }
-.map-quick-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-}
-.map-quick-links:empty { display: none; }
-.map-quick-links button {
-  min-width: 0;
-  min-height: 36px;
-  padding: 5px 13px;
-  border: 1px solid var(--landing-line);
-  border-radius: 999px;
-  background: var(--landing-soft);
-  color: var(--landing-text);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
-}
-.map-quick-links button:hover { border-color: var(--landing-primary); background: var(--accent-soft); color: var(--landing-link); }
-.map-quick-links button[aria-pressed="true"] { background: var(--landing-primary); border-color: var(--landing-primary); color: var(--bg-surface); }
-.map-quick-links button:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
-
 /* Homepage Data Discovery Portals */
 .home-portals { margin-top: 28px; }
 .portal-section-head { margin-bottom: 14px; }
 .portal-section-head h2 { margin: 0 0 4px; font-size: 19px; color: var(--text-primary); }
 .portal-section-head p { margin: 0; font-size: 13px; color: var(--text-secondary); }
-.portal-grid-3 {
+.portal-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 .portal-card {
@@ -246,11 +193,10 @@
 }
 .portal-chips a:hover { background: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-primary); }
 @media (max-width: 980px) {
-  .portal-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portal-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .portal-grid-3 { grid-template-columns: minmax(0, 1fr); }
-  .hero-search-bar { max-width: none; }
+  .portal-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1023px) {
   .world-marker { width: 20px; height: 20px; }
@@ -268,9 +214,6 @@
   .map-controls { position:relative; bottom:auto; right:auto; width:max-content; margin:8px 0 0 auto; box-shadow:none; }
   .map-pan-buttons { left:auto; right:0; }
 }
-@media (max-width: 560px) and (min-width: 341px) {
-  .map-quick-links { grid-template-columns: repeat(3,minmax(0,1fr)); }
-}
 @media (max-width: 340px) {
   .landing-heading h1 { font-size: 22px; }
   .map-toolbar span { display: none; }
@@ -279,7 +222,6 @@
   .preview-metric { grid-template-columns: minmax(0,1fr); grid-template-areas: "label" "period" "value" "change" "source"; }
   .preview-metric > small { text-align: left; }
   .preview-metric strong, .preview-metric:first-child strong { font-size: 18px; }
-  .map-quick-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin-top: 10px; }
   .map-controls { display: grid; grid-template-columns: repeat(2,44px); width: fit-content; max-width: 100%; margin-inline: auto; }
   .map-controls [data-map-zoom="reset"] { padding-inline: 2px; font-size: 12px; white-space: nowrap; }
   .map-pan-controls { grid-column: 1 / -1; }
@@ -307,6 +249,8 @@
 .landing-page .world-region[data-map-level="2"] .world-land { fill: var(--map-scale-2); }
 .landing-page .world-region[data-map-level="3"] .world-land { fill: var(--map-scale-3); }
 .landing-page .world-region[data-map-level="4"] .world-land { fill: var(--map-scale-4); }
+.landing-page .world-economy-region .world-land { cursor: pointer; }
+.landing-page .world-economy-region:is(:hover, :focus-visible, .is-selected) .world-land { fill: var(--accent-primary-hover); stroke: var(--map-border); stroke-width: 2; }
 .landing-page .world-marker[data-map-level="1"] .world-marker-dot { background: var(--map-scale-1); }
 .landing-page .world-marker[data-map-level="2"] .world-marker-dot { background: var(--map-scale-2); }
 .landing-page .world-marker[data-map-level="3"] .world-marker-dot { background: var(--map-scale-3); }

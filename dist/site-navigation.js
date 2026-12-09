@@ -206,8 +206,8 @@ const regions = [
 
 window.siteRegions = regions;
 const continents = [
-  ['asia', '亞洲'], ['europe', '歐洲'], ['north-america', '北美洲'],
-  ['south-america', '南美洲'], ['africa', '非洲'], ['oceania', '大洋洲']
+  ['africa', '非洲'], ['asia', '亞洲'], ['europe', '歐洲'], ['north-america', '北美洲'],
+  ['south-america', '南美洲'], ['oceania', '大洋洲'], ['antarctica', '南極洲']
 ];
 const continentLabels = {
   africa: '非洲', asia: '亞洲', europe: '歐洲', 'north-america': '北美洲',
@@ -373,10 +373,13 @@ if (pageModules) {
   }
 }
 
-/* Top bar: clear direct access to Overview, Global, and all 6 flagship official regions */
+/* Top bar: overview, global data, and seven geographic continents */
 const regionNav = document.querySelector('[data-region-links]');
 const currentRegion = document.body.dataset.region;
 if (regionNav) {
+  const requestedContinent = new URLSearchParams(location.search).get('continent');
+  const regionContinent = {hk: 'asia', cn: 'asia', jp: 'asia', sea: 'asia', us: 'north-america', eu: 'europe'}[currentRegion];
+  const activeContinent = requestedContinent || regionContinent;
   const overviewLink = regionBar?.querySelector(':scope > a');
   if (overviewLink) {
     overviewLink.textContent = '總覽';
@@ -384,41 +387,45 @@ if (regionNav) {
     else overviewLink.removeAttribute('aria-current');
   }
   regionNav.replaceChildren();
-  for (const region of regions) {
+  const globalLink = document.createElement('a');
+  globalLink.href = './world-economies.html';
+  globalLink.textContent = '全球';
+  if (currentRegion === 'world' && !activeContinent) globalLink.setAttribute('aria-current', 'page');
+  regionNav.append(globalLink);
+  for (const [code, label] of continents) {
     const link = document.createElement('a');
-    link.href = region.href;
-    link.textContent = region.label;
-    link.dataset.regionId = region.id;
-    if (region.id === currentRegion) link.setAttribute('aria-current', 'page');
+    link.href = `./world-economies.html?continent=${code}#countries`;
+    link.textContent = label;
+    link.dataset.continent = code;
+    if (code === activeContinent) link.setAttribute('aria-current', 'page');
     regionNav.append(link);
   }
   if (regionBar) {
-    regionBar.setAttribute('aria-label', '核心地區與全球');
+    regionBar.setAttribute('aria-label', '全球與七大洲');
     const switchLabel = document.createElement('label');
     switchLabel.className = 'region-switch';
-    switchLabel.textContent = '地區';
+    switchLabel.textContent = '大洲';
     const select = document.createElement('select');
-    select.setAttribute('aria-label', '切換地區或大洲');
+    select.setAttribute('aria-label', '切換全球或大洲');
 
     const coreGroup = document.createElement('optgroup');
-    coreGroup.label = '核心專區與全球';
-    for (const [id, label, href] of [['hub', '總覽地圖', './index.html#world-economies'], ...regions.map(r => [r.id, r.label, r.href])]) {
+    coreGroup.label = '總覽與全球';
+    for (const [id, label, href] of [['hub', '總覽地圖', './index.html#world-economies'], ['world', '全球經濟體', './world-economies.html']]) {
       const option = document.createElement('option');
       option.value = href;
       option.textContent = label;
-      option.selected = id === currentRegion;
+      option.selected = id === currentRegion && !activeContinent;
       coreGroup.append(option);
     }
     select.append(coreGroup);
 
     const contGroup = document.createElement('optgroup');
     contGroup.label = '按大洲瀏覽 217 經濟體';
-    const requestedContinent = new URLSearchParams(location.search).get('continent');
     for (const [code, label] of continents) {
       const option = document.createElement('option');
       option.value = `./world-economies.html?continent=${code}#countries`;
       option.textContent = `${label}經濟體`;
-      if (currentRegion === 'world' && requestedContinent === code) option.selected = true;
+      if (activeContinent === code) option.selected = true;
       contGroup.append(option);
     }
     select.append(contGroup);
@@ -427,6 +434,16 @@ if (regionNav) {
     switchLabel.append(select);
     regionBar.after(switchLabel);
     regionBar.classList.add('has-region-switch');
+    if (currentRegion === 'world' && document.body.dataset.economyCode) {
+      import('./world/catalog.js?v=20261209-redesign').then(({economies}) => {
+        const code = document.body.dataset.economyCode;
+        const continent = economies.find(item => item.code === code)?.continent;
+        if (!continent) return;
+        globalLink.removeAttribute('aria-current');
+        regionNav.querySelector(`[data-continent="${continent}"]`)?.setAttribute('aria-current', 'page');
+        select.value = `./world-economies.html?continent=${continent}#countries`;
+      }).catch(() => {});
+    }
   }
 }
 
@@ -621,17 +638,36 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
 /* Homepage World Map SVG loader */
 const worldMap = document.querySelector('.landing-page [data-world-map]');
 if (worldMap) {
-  fetch('./world-map.svg?v=20261127')
-    .then(response => {
+  Promise.all([
+    fetch('./world-map.svg?v=20261127').then(response => {
       if (!response.ok) throw new Error('Map unavailable');
       return response.text();
-    })
-    .then(text => {
+    }),
+    import('./world/catalog.js?v=20261209-redesign')
+  ])
+    .then(([text, {economies, economyHref, economyName}]) => {
       const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
       if (svg.localName !== 'svg') throw new Error('Invalid map');
       const svgNs = 'http://www.w3.org/2000/svg';
       const mapContent = document.createElement('div');
       mapContent.className = 'world-map-content';
+      const byCode = new Map(economies.map(item => [item.code, item]));
+      const mapCodeAliases = {PSE: 'PSX', SSD: 'SDS'};
+      for (const shape of svg.querySelectorAll('[data-map-code]')) {
+        const code = mapCodeAliases[shape.dataset.mapCode] || shape.dataset.mapCode;
+        if (!byCode.has(code)) continue;
+        const link = document.createElementNS(svgNs, 'a');
+        link.setAttribute('href', economyHref(code));
+        link.setAttribute('aria-label', `預覽${economyName(code)}的世界銀行數據；雙擊進入完整資料頁`);
+        link.setAttribute('tabindex', '-1');
+        link.dataset.mapEconomy = code;
+        link.classList.add('world-economy-region');
+        const title = document.createElementNS(svgNs, 'title');
+        title.textContent = economyName(code);
+        shape.removeAttribute('aria-hidden');
+        shape.before(link);
+        link.append(title, shape);
+      }
       const setCallout = (marker, name, offset) => {
         marker.style.setProperty(`--${name}-callout-x`, `${offset.x}px`);
         marker.style.setProperty(`--${name}-callout-y`, `${offset.y}px`);
@@ -643,14 +679,17 @@ if (worldMap) {
         if (region.map.shape) {
           const shape = [...svg.querySelectorAll('[data-map-code]')].find(path => path.dataset.mapCode === region.map.shape);
           if (shape) {
-            const link = document.createElementNS(svgNs, 'a');
+            const link = shape.closest('a') || document.createElementNS(svgNs, 'a');
             link.setAttribute('href', region.href);
             link.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁`);
+            link.setAttribute('tabindex', '-1');
             link.dataset.mapRegion = region.id;
             link.classList.add('world-region');
             shape.removeAttribute('aria-hidden');
-            shape.before(link);
-            link.append(shape);
+            if (!shape.closest('a')) {
+              shape.before(link);
+              link.append(shape);
+            }
           }
         }
         const marker = document.createElement('a');
@@ -681,7 +720,7 @@ if (worldMap) {
     })
     .catch(() => {
       const mapStatus = document.querySelector('[data-map-status]');
-      if (mapStatus) mapStatus.textContent = '地圖暫時未能載入，請使用頂部地區導覽。';
+      if (mapStatus) mapStatus.textContent = '地圖暫時未能載入，仍可搜尋經濟體查看摘要。';
     });
 }
 

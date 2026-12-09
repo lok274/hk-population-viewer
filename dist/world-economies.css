@@ -200,8 +200,7 @@ body.world-data-page .world-panel {
   white-space: nowrap;
 }
 .quick-pills,
-.category-pills,
-.continent-pills {
+.category-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -622,7 +621,6 @@ body.world-data-page .world-panel {
 }
 .back-map-link:hover { background: var(--accent-soft); }
 
-.continent-pills { margin-bottom: 12px; }
 .world-directory-controls {
   display: grid;
   grid-template-columns: minmax(200px, 1.4fr) minmax(170px, 1fr) auto;
