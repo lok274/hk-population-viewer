@@ -4,6 +4,7 @@ const economyByCode = new Map(economies.map(item => [item.code, item]));
 const dollars = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
 const short = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const cache = new Map();
+const snapshotVersion = Date.now();
 let request = 0;
 let activeProfile = null;
 let activeCode = '';
@@ -53,7 +54,7 @@ async function load(code) {
   const continent = economyByCode.get(code)?.continent;
   if (!continent) return null;
   if (!cache.has(continent)) {
-    cache.set(continent, import('./world-trade-detail/' + continent + '.js?v=20261209-detail')
+    cache.set(continent, import('./world-trade-detail/' + continent + '.js?v=' + snapshotVersion)
       .then(module => module.worldTradeDetail.countries));
   }
   return (await cache.get(continent))[code] || null;
