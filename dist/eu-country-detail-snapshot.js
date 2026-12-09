@@ -1,5 +1,5 @@
 export const euCountryDetailSnapshot = {
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-09",
   "series": {
     "male": {
       "id": "male",
@@ -68954,8 +68954,8 @@ export const euCountryDetailSnapshot = {
       "topic": "living",
       "label": "擠迫居住人口比例",
       "dataset": "ilc_lvho05a",
-      "datasetUpdated": "2026-10-20T23:00:00+0200",
-      "structureVersion": "75.0",
+      "datasetUpdated": "2026-12-08T23:00:00+0100",
+      "structureVersion": "76.0",
       "filters": {
         "unit": "PC",
         "rskpovth": "TOTAL",
@@ -70378,8 +70378,8 @@ export const euCountryDetailSnapshot = {
       "topic": "living",
       "label": "住屋成本過重人口比例",
       "dataset": "ilc_lvho07a",
-      "datasetUpdated": "2026-10-29T23:00:00+0100",
-      "structureVersion": "78.0",
+      "datasetUpdated": "2026-12-08T23:00:00+0100",
+      "structureVersion": "79.0",
       "filters": {
         "unit": "PC",
         "rskpovth": "TOTAL",
@@ -71802,8 +71802,8 @@ export const euCountryDetailSnapshot = {
       "topic": "education",
       "label": "小學在學人數",
       "dataset": "educ_uoe_enra01",
-      "datasetUpdated": "2026-11-26T11:00:00+0100",
-      "structureVersion": "62.0",
+      "datasetUpdated": "2026-12-07T23:00:00+0100",
+      "structureVersion": "63.0",
       "filters": {
         "unit": "NR",
         "worktime": "TOTAL",
@@ -72540,7 +72540,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
+            540838,
             ""
           ]
         ],
@@ -73227,8 +73227,8 @@ export const euCountryDetailSnapshot = {
       "topic": "education",
       "label": "初中在學人數",
       "dataset": "educ_uoe_enra01",
-      "datasetUpdated": "2026-11-26T11:00:00+0100",
-      "structureVersion": "62.0",
+      "datasetUpdated": "2026-12-07T23:00:00+0100",
+      "structureVersion": "63.0",
       "filters": {
         "unit": "NR",
         "worktime": "TOTAL",
@@ -73965,7 +73965,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
+            253953,
             ""
           ]
         ],
@@ -74652,8 +74652,8 @@ export const euCountryDetailSnapshot = {
       "topic": "education",
       "label": "高中在學人數",
       "dataset": "educ_uoe_enra01",
-      "datasetUpdated": "2026-11-26T11:00:00+0100",
-      "structureVersion": "62.0",
+      "datasetUpdated": "2026-12-07T23:00:00+0100",
+      "structureVersion": "63.0",
       "filters": {
         "unit": "NR",
         "worktime": "TOTAL",
@@ -75390,7 +75390,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
+            281065,
             ""
           ]
         ],
@@ -90308,8 +90308,8 @@ export const euCountryDetailSnapshot = {
       "topic": "technology",
       "label": "研發支出佔 GDP",
       "dataset": "rd_e_gerdtot",
-      "datasetUpdated": "2026-11-03T23:00:00+0100",
-      "structureVersion": "41.1",
+      "datasetUpdated": "2026-12-07T23:00:00+0100",
+      "structureVersion": "42.0",
       "filters": {
         "sectperf": "TOTAL",
         "unit": "PC_GDP"
@@ -90357,12 +90357,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023",
-            3.22,
+            3.21,
             ""
           ],
           [
             "2024",
-            3.34,
+            3.3,
             "e"
           ],
           [
@@ -90409,12 +90409,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023",
-            3.24,
+            3.23,
             ""
           ],
           [
             "2024",
-            3.25,
+            3.26,
             "e"
           ],
           [
@@ -90446,7 +90446,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2020",
-            0.85,
+            0.84,
             ""
           ],
           [
@@ -90466,7 +90466,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            0.77,
+            0.76,
             ""
           ],
           [
@@ -90488,37 +90488,37 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2018",
-            0.95,
+            0.94,
             ""
           ],
           [
             "2019",
-            1.08,
+            1.07,
             ""
           ],
           [
             "2020",
-            1.24,
+            1.23,
             ""
           ],
           [
             "2021",
-            1.24,
+            1.23,
             ""
           ],
           [
             "2022",
-            1.42,
+            1.41,
             ""
           ],
           [
             "2023",
-            1.37,
+            1.36,
             ""
           ],
           [
             "2024",
-            1.41,
+            1.39,
             ""
           ],
           [
@@ -90565,12 +90565,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023",
-            0.66,
+            0.64,
             ""
           ],
           [
             "2024",
-            0.64,
+            0.61,
             ""
           ],
           [
@@ -90768,7 +90768,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022",
-            2.98,
+            2.99,
             ""
           ],
           [
@@ -90934,7 +90934,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            1.53,
+            1.52,
             ""
           ],
           [
@@ -90976,7 +90976,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022",
-            1.39,
+            1.4,
             "d"
           ],
           [
@@ -91043,7 +91043,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            1.49,
+            1.18,
             "p"
           ]
         ],
@@ -91055,7 +91055,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2017",
-            1.36,
+            1.37,
             ""
           ],
           [
@@ -91090,7 +91090,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            1.41,
+            1.4,
             ""
           ],
           [
@@ -91142,7 +91142,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            0.94,
+            0.93,
             ""
           ],
           [
@@ -91169,12 +91169,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2019",
-            0.99,
+            0.98,
             ""
           ],
           [
             "2020",
-            1.12,
+            1.1,
             ""
           ],
           [
@@ -91184,17 +91184,17 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2022",
-            1.06,
+            1.08,
             ""
           ],
           [
             "2023",
-            1.04,
+            1.03,
             ""
           ],
           [
             "2024",
-            1.12,
+            1.11,
             ""
           ],
           [
@@ -91246,7 +91246,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            1.04,
+            1.02,
             ""
           ],
           [
@@ -91454,7 +91454,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            1.73,
+            1.72,
             ""
           ],
           [
@@ -91491,12 +91491,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2021",
-            0.47,
+            0.48,
             ""
           ],
           [
             "2022",
-            0.46,
+            0.47,
             ""
           ],
           [
@@ -91553,12 +91553,12 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023",
-            1.04,
+            1.03,
             ""
           ],
           [
             "2024",
-            0.98,
+            0.97,
             ""
           ],
           [
@@ -91610,7 +91610,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            2.14,
+            2.13,
             ""
           ],
           [
@@ -91657,7 +91657,7 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2023",
-            1.49,
+            1.5,
             ""
           ],
           [
@@ -91667,8 +91667,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            1.5,
+            "p"
           ]
         ],
         "SE": [
@@ -91730,8 +91730,8 @@ export const euCountryDetailSnapshot = {
       "topic": "technology",
       "label": "企業研發支出",
       "dataset": "rd_e_gerdtot",
-      "datasetUpdated": "2026-11-03T23:00:00+0100",
-      "structureVersion": "41.1",
+      "datasetUpdated": "2026-12-07T23:00:00+0100",
+      "structureVersion": "42.0",
       "filters": {
         "sectperf": "BES",
         "unit": "MIO_EUR"
@@ -91789,8 +91789,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            11986.541,
+            "p"
           ]
         ],
         "BE": [
@@ -91841,8 +91841,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            15176.303,
+            "p"
           ]
         ],
         "BG": [
@@ -91893,8 +91893,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            528.217,
+            "p"
           ]
         ],
         "HR": [
@@ -91945,8 +91945,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            644.367,
+            "p"
           ]
         ],
         "CY": [
@@ -91992,13 +91992,13 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2024",
-            100,
+            100.045,
             ""
           ],
           [
             "2025",
-            null,
-            ""
+            100.5,
+            "p"
           ]
         ],
         "CZ": [
@@ -92049,8 +92049,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            4078.28,
+            "p"
           ]
         ],
         "DK": [
@@ -92101,8 +92101,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            8207.86,
+            "ep"
           ]
         ],
         "EE": [
@@ -92153,8 +92153,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            490.165,
+            "p"
           ]
         ],
         "FI": [
@@ -92205,8 +92205,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            6309.183,
+            "p"
           ]
         ],
         "FR": [
@@ -92257,8 +92257,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            42914.604,
+            "p"
           ]
         ],
         "DE": [
@@ -92309,8 +92309,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            92916,
+            "p"
           ]
         ],
         "EL": [
@@ -92361,8 +92361,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            2205.054,
+            "p"
           ]
         ],
         "HU": [
@@ -92413,8 +92413,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            2124.835,
+            "p"
           ]
         ],
         "IE": [
@@ -92465,8 +92465,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            5855.726,
+            "p"
           ]
         ],
         "IT": [
@@ -92517,8 +92517,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            17116.418,
+            "p"
           ]
         ],
         "LV": [
@@ -92569,8 +92569,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            160.088,
+            "p"
           ]
         ],
         "LT": [
@@ -92621,8 +92621,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            390.687,
+            "p"
           ]
         ],
         "LU": [
@@ -92673,8 +92673,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            400.251,
+            "p"
           ]
         ],
         "MT": [
@@ -92725,8 +92725,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            68.653,
+            "p"
           ]
         ],
         "NL": [
@@ -92777,8 +92777,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            19834.501,
+            "p"
           ]
         ],
         "PL": [
@@ -92829,8 +92829,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            8999.48,
+            "p"
           ]
         ],
         "PT": [
@@ -92881,8 +92881,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            3560.024,
+            "p"
           ]
         ],
         "RO": [
@@ -92933,8 +92933,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            1351.414,
+            "p"
           ]
         ],
         "SK": [
@@ -92985,8 +92985,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            819.777,
+            "p"
           ]
         ],
         "SI": [
@@ -93037,8 +93037,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            1175.681,
+            "p"
           ]
         ],
         "ES": [
@@ -93089,8 +93089,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            14487.367,
+            "p"
           ]
         ],
         "SE": [
@@ -93141,8 +93141,8 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2025",
-            null,
-            ""
+            15472.301,
+            "p"
           ]
         ]
       }
