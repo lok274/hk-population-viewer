@@ -1,7 +1,7 @@
-import {continentCodes, continentName} from './world/catalog.js?v=20261203-development-depth';
-import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261203-development-depth';
+import {continentCodes, continentName} from './world/catalog.js?v=20261209-redesign';
+import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261209-redesign';
 
-export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261203-development-depth';
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261209-redesign';
 export {createLineChart};
 export {loadWorldTopic} from './world/snapshots.js?v=20261203-development-depth';
 

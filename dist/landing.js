@@ -168,6 +168,24 @@ async function selectRegion(id) {
   document.querySelector('#preview-description').textContent = region.summary;
   enter.href = region.href;
   enter.textContent = `進入${region.label}完整數據 →`;
+  const quickTopics = document.querySelector('#preview-quick-topics');
+  if (quickTopics) {
+    quickTopics.replaceChildren();
+    const regionQuickLinks = {
+      hk: [['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'], ['生活負擔', './hk-living.html'], ['行業', './industry.html']],
+      cn: [['全國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
+      us: [['全國經濟', './us-economy.html'], ['50 州比較', './us-states.html'], ['生活負擔', './us-living.html'], ['行業發展', './us-industry.html']],
+      jp: [['日本概覽', './japan.html'], ['經濟細分', './japan-economy-detail.html'], ['財政利率', './japan-fiscal.html'], ['都道府縣', './japan-prefectures.html']],
+      eu: [['歐盟概覽', './eu.html'], ['歐元區', './euro-area.html'], ['27 國比較', './eu-members.html'], ['行業企業', './eu-industry.html']],
+      sea: [['11 國比較', './southeast-asia.html'], ['新加坡', './southeast-asia-sg.html'], ['馬來西亞', './southeast-asia-my.html'], ['越南', './southeast-asia-vn.html']]
+    };
+    for (const [label, href] of (regionQuickLinks[id] || [])) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = label;
+      quickTopics.append(a);
+    }
+  }
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
@@ -375,4 +393,11 @@ mapViewport.addEventListener('pointercancel', () => { drag = null; });
 mapViewport.addEventListener('click', event => {
   if (suppressMapClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressMapClick = false; }
 }, true);
+const heroSearchBtn = document.querySelector('[data-hero-search]');
+if (heroSearchBtn) {
+  heroSearchBtn.addEventListener('click', () => {
+    if (typeof window.openSiteSearch === 'function') window.openSiteSearch('', 'all');
+    else document.querySelector('[data-open-search]')?.click();
+  });
+}
 window.addEventListener('resize', paintMap);

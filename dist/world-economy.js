@@ -1,5 +1,5 @@
-import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261203-development-depth';
-import {mountEconomyChapters} from './world/chapters.js?v=20261209-visual';
+import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261209-redesign';
+import {mountEconomyChapters} from './world/chapters.js?v=20261209-redesign';
 import {renderWorldHighlights} from './world/highlights.js?v=20261209';
 
 const code = document.body.dataset.economyCode;
@@ -14,16 +14,28 @@ if (!economy) {
   document.title = name + '｜全球經濟體數據';
   main.querySelector('#page-title').textContent = name + '數據';
   main.querySelector('#snapshot-date').textContent = '資料核對：' + dataCheckedAt + ' · ' + continentName(economy.continent);
+
   const crumb = document.querySelector('.level-breadcrumb');
-  if (crumb) crumb.textContent = '各地總覽 / 全球 / 世界與七大洲 / ' + name;
+  if (crumb && typeof window.buildSiteBreadcrumb === 'function') {
+    const freshCrumb = window.buildSiteBreadcrumb([
+      ['總覽', './index.html#world-economies'],
+      ['全球', './world-economies.html'],
+      [continentName(economy.continent), `./world-economies.html?continent=${economy.continent}#countries`],
+      [name, null]
+    ]);
+    crumb.replaceWith(freshCrumb);
+  } else if (crumb) {
+    crumb.textContent = '總覽 / 全球 / ' + continentName(economy.continent) + ' / ' + name;
+  }
+
   const detail = localDetail(code);
   const detailSlot = main.querySelector('#regional-detail-link');
   if (detail) {
     const link = document.createElement('a');
     const [url, label] = detail;
     link.href = url;
-    link.textContent = '前往' + label + ' ↗';
-    detailSlot.append(link);
+    link.textContent = '此經濟體備有當地官方深度專頁：前往' + label + ' ↗';
+    detailSlot.replaceChildren(link);
     detailSlot.hidden = false;
   }
   mountEconomyChapters(main, economy);

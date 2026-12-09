@@ -1,10 +1,10 @@
-/* Shared visual hierarchy for the data pages; Hong Kong's dashboard remains the reference. */
-body.us-economy-page main { width: min(100%, 1240px); min-width: 0; padding-inline: clamp(14px, 3vw, 30px); }
+/* Shared visual hierarchy for the data pages; compact above-the-fold data discovery. */
+body.us-economy-page main { width: min(100%, 1240px); min-width: 0; padding-inline: clamp(14px, 3vw, 24px); }
 body.us-economy-page .us-hero {
   display: grid;
-  gap: 12px;
-  padding: 28px 0 22px;
-  margin: 0 0 22px;
+  gap: 8px;
+  padding: 16px 0 14px;
+  margin: 0 0 16px;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--border-subtle);
@@ -12,54 +12,54 @@ body.us-economy-page .us-hero {
   box-shadow: none;
   color: var(--text-primary);
 }
-body.us-economy-page .us-hero h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
-body.us-economy-page .us-hero .us-kicker { color: var(--accent-primary); }
-body.us-economy-page .us-hero .us-version { margin: 0; color: var(--text-secondary); }
-body.us-economy-page .us-hero .us-headlines { margin-block: 12px 0; }
+body.us-economy-page .us-hero h1 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; }
+body.us-economy-page .us-hero .us-kicker { color: var(--accent-primary); font-size: 12px; font-weight: 800; }
+body.us-economy-page .us-hero .us-version { margin: 0; color: var(--text-secondary); font-size: 13px; }
+body.us-economy-page .us-hero .us-headlines { margin-block: 10px 0; }
 
 body.us-economy-page .us-topic,
 body.us-economy-page .society-section {
   min-width: 0;
-  margin-block: 20px;
-  padding: clamp(18px, 2.5vw, 30px);
+  margin-block: 16px;
+  padding: clamp(16px, 2.2vw, 24px);
   border: 1px solid var(--border-subtle);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--bg-surface);
-  box-shadow: 0 4px 18px rgb(20 62 53 / 4%);
-  scroll-margin-top: 9rem;
+  box-shadow: 0 2px 12px rgb(20 62 53 / 4%);
+  scroll-margin-top: 6rem;
 }
-body.us-economy-page :is(.us-topic, .society-section) > h2 { margin: 0 0 16px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
-body.us-economy-page :is(.us-topic, .society-section) > p:not(.us-kicker) { max-width: 70ch; color: var(--text-secondary); }
+body.us-economy-page :is(.us-topic, .society-section) > h2 { margin: 0 0 12px; font-size: clamp(1.2rem, 2.1vw, 1.5rem); }
+body.us-economy-page :is(.us-topic, .society-section) > p:not(.us-kicker) { max-width: 72ch; color: var(--text-secondary); }
 body.us-economy-page :is(.state-grid, .society-grid) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 12px;
   align-items: stretch;
 }
 body.us-economy-page :is(.state-card, .society-card) {
   min-width: 0;
-  padding: clamp(16px, 2vw, 22px);
+  padding: clamp(14px, 1.8vw, 18px);
   border: 1px solid var(--border-subtle);
-  border-radius: 15px;
+  border-radius: 13px;
   background: var(--bg-surface);
   color: var(--text-primary);
   overflow-wrap: anywhere;
 }
-body.us-economy-page :is(.state-card, .society-card) > h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
+body.us-economy-page :is(.state-card, .society-card) > h3 { margin: 0 0 6px; font-size: .95rem; line-height: 1.4; }
 body.us-economy-page :is(.state-card .state-value, .society-card .society-stat) {
-  margin: 8px 0 4px;
+  margin: 6px 0 4px;
   color: var(--text-primary);
-  font-size: clamp(1.6rem, 2.7vw, 2.1rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
   font-weight: 800;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-body.us-economy-page :is(.state-card, .society-card) > p:not(.state-value, .society-stat) { margin-block: 6px 12px; color: var(--text-secondary); font-size: .88rem; }
+body.us-economy-page :is(.state-card, .society-card) > p:not(.state-value, .society-stat) { margin-block: 5px 10px; color: var(--text-secondary); font-size: .86rem; }
 body.us-economy-page :is(.state-card, .society-card) a { color: var(--accent-primary); }
-body.us-economy-page :is(.state-card, .society-card) > details { margin-top: 12px; border-top: 1px solid var(--border-subtle); }
-body.us-economy-page :is(.state-card, .society-card) > details > summary { min-height: 44px; display: flex; align-items: center; color: var(--accent-primary); cursor: pointer; }
+body.us-economy-page :is(.state-card, .society-card) > details { margin-top: 10px; border-top: 1px solid var(--border-subtle); }
+body.us-economy-page :is(.state-card, .society-card) > details > summary { min-height: 40px; display: flex; align-items: center; color: var(--accent-primary); font-size: .88rem; cursor: pointer; }
 body.us-economy-page :is(.state-card, .society-card) :focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 3px; }
 
-body.us-economy-page .state-chart { display: block; width: 100%; max-width: 100%; height: auto; min-height: 105px; margin-block: 12px 4px; }
+body.us-economy-page .state-chart { display: block; width: 100%; max-width: 100%; height: auto; min-height: 100px; margin-block: 10px 4px; }
 body.us-economy-page .japan-chart { max-height: 14rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-inline-end: 6px; }
 body.us-economy-page .japan-row { min-width: 0; grid-template-columns: minmax(4.5rem, 5.5rem) minmax(2rem, 1fr) minmax(4rem, auto); }
 body.us-economy-page .japan-row > span:last-child { text-align: right; overflow-wrap: anywhere; }
@@ -68,21 +68,25 @@ body.us-economy-page .japan-fill { background: var(--data-primary); }
 
 body.us-economy-page .visual-highlight-card { display: flex; flex-direction: column; }
 body.world-data-page .world-highlights .state-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.world-data-page main.has-side-toc .world-highlights .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1220px) {
+  body.world-data-page main.has-side-toc .world-highlights .state-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 body.us-economy-page .visual-highlight-period { margin: 0; }
-body.us-economy-page .visual-mini-trend { display: block; width: 100%; height: auto; margin-block: auto 8px; padding-top: 10px; }
-body.us-economy-page .visual-mini-trend path { fill: none; stroke: var(--data-primary); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-body.us-economy-page .visual-mini-trend text { fill: var(--text-secondary); font: 12px system-ui, sans-serif; }
-body.us-economy-page .visual-highlight-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 8px; }
-body.us-economy-page .visual-highlight-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; font-weight: 700; }
+body.us-economy-page .visual-mini-trend { display: block; width: 100%; height: auto; margin-block: auto 8px; padding-top: 8px; }
+body.us-economy-page .visual-mini-trend path { fill: none; stroke: var(--data-primary); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+body.us-economy-page .visual-mini-trend text { fill: var(--text-secondary); font: 11.5px system-ui, sans-serif; }
+body.us-economy-page .visual-highlight-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 6px; }
+body.us-economy-page .visual-highlight-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: .84rem; font-weight: 700; }
 
 @media (max-width: 960px) {
   body.world-data-page .world-highlights .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
 @media (max-width: 700px) {
-  body.us-economy-page .us-hero { padding-top: 18px; }
-  body.us-economy-page :is(.us-topic, .society-section) { padding: 16px; }
+  body.us-economy-page .us-hero { padding-top: 12px; }
+  body.us-economy-page :is(.us-topic, .society-section) { padding: 14px; }
   body.us-economy-page :is(.state-grid, .society-grid) { grid-template-columns: minmax(0, 1fr); }
-  body.world-data-page .world-highlights .state-grid { grid-template-columns: minmax(0, 1fr); }
+  body.world-data-page .world-highlights .state-grid,
+  body.world-data-page main.has-side-toc .world-highlights .state-grid { grid-template-columns: minmax(0, 1fr); }
   body.us-economy-page .japan-row { grid-template-columns: minmax(0, 4.5rem) minmax(1rem, 1fr) minmax(0, 5rem); font-size: .75rem; }
 }

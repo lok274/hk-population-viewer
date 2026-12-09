@@ -1,8 +1,8 @@
-import {indicatorTopics} from './catalog.js?v=20261203-development-depth';
+import {indicatorTopics} from './catalog.js?v=20261209-redesign';
 import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-more-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261209-visual';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261209-redesign';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261203-more-survival';
 import {paymentChapter} from './fast-payments.js?v=20261208';
