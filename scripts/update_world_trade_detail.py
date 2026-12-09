@@ -29,6 +29,8 @@ DATA = API + '/data/v1/get/C/A/HS'
 REFERENCE = API + '/files/v1/app/reference/'
 FLOWS = {'exports': 'X', 'imports': 'M'}
 CONTINENTS = ('africa', 'asia', 'europe', 'north-america', 'south-america', 'oceania')
+PRIORITY = ('HKG', 'USA', 'CHN', 'JPN', 'DEU', 'GBR', 'FRA', 'IND', 'KOR', 'SGP',
+            'BRA', 'CAN', 'MEX', 'AUS', 'ZAF')
 REQUEST_INTERVAL = 1.1
 MAX_ROWS = 100_000
 last_request = 0.0
@@ -333,6 +335,8 @@ def main():
             continue
         work.append((economy, source))
         classifications.update(source[year]['classificationCode'] for year in years)
+    work.sort(key=lambda entry: (0, PRIORITY.index(entry[0]['code']))
+              if entry[0]['code'] in PRIORITY else (1, entry[0]['code']))
     names = reference_names(classifications) if work else {}
     partners = partner_names() if work else {}
     done = []
