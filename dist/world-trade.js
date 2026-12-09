@@ -1,6 +1,7 @@
 import {economies, economyHref, economyName, continentName} from './world/catalog.js?v=20261203-development-depth';
 import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
+import {mountTradeDetail} from './world-trade-detail.js?v=20261209-detail';
 
 const select = document.querySelector('#trade-economy');
 const economySearch = document.querySelector('#trade-economy-search');
@@ -23,6 +24,7 @@ const productCache = new Map();
 let currentRequest = 0;
 let selectedCode = 'HKG';
 let initialAnchorPending = true;
+const renderTradeDetail = mountTradeDetail();
 
 function create(tag, text, className) {
   const element = document.createElement(tag);
@@ -273,6 +275,7 @@ async function renderEconomy() {
   productGrid.textContent = '正在載入商品分類…';
   const wdi = renderWdi(code, version);
   const products = renderProducts(code, version);
+  renderTradeDetail(code);
   try {
     const profile = await loadCountry(code);
     if (version !== currentRequest) return;

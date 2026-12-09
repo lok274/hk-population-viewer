@@ -59,5 +59,21 @@
 .trade-more { min-height:44px; padding:8px 16px; border:1px solid var(--border-strong); border-radius:9px; background:var(--trade-surface); color:var(--trade-ink); font:inherit; cursor:pointer; }
 .trade-more[hidden] { display:none; }
 .trade-sources p { max-width:82ch; line-height:1.6; }
+.trade-detail { margin-top:28px; padding-top:24px; border-top:1px solid var(--trade-line); }
+.trade-detail h3 { margin:0 0 6px; color:var(--trade-ink); }
+.trade-detail > p,.trade-trend-note { color:var(--trade-muted); font-size:13px; }
+.trade-detail .trade-flow-list li > span:first-child { white-space:normal; overflow:visible; text-overflow:clip; }
+.trade-detail .trade-flow-list li { align-items:start; }
+.trade-detail .trade-flow h4 { margin:0 0 8px; color:var(--trade-ink); }
+.trade-detail .trade-flow details { margin-top:14px; }
+.trade-trend { margin-top:18px; padding:16px; border:1px solid var(--trade-line); border-radius:12px; background:var(--trade-surface); }
+.trade-trend[hidden] { display:none; }
+.trade-trend h4 { margin:0 0 12px; color:var(--trade-ink); }
+.trade-trend-list { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.trade-trend-list li { display:grid; grid-template-columns:48px minmax(0,1fr) minmax(100px,auto); gap:10px; align-items:center; font-size:13px; }
+.trade-trend-track { height:10px; overflow:hidden; border-radius:10px; background:var(--trade-soft); }
+.trade-trend-track i { display:block; height:100%; background:var(--trade-accent); border-radius:10px; }
+.trade-trend-list strong { text-align:right; font-variant-numeric:tabular-nums; }
 @media (max-width:800px) { .trade-flow-grid,.trade-products-grid,.agreement-list { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:600px) { .world-trade-page main { padding-inline:16px; } .trade-controls { grid-template-columns:minmax(0,1fr); } .trade-wdi { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:420px) { .trade-trend-list li { grid-template-columns:42px minmax(0,1fr); } .trade-trend-list strong { grid-column:2; text-align:left; } }
