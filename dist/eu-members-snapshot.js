@@ -1,5 +1,5 @@
 export const euMembersSnapshot = {
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-09",
   "series": {
     "population": {
       "id": "population",
@@ -20613,8 +20613,8 @@ export const euMembersSnapshot = {
       "id": "income",
       "label": "等價可支配收入中位數",
       "dataset": "ilc_di03",
-      "datasetUpdated": "2026-10-20T11:00:00+0200",
-      "structureVersion": "81.0",
+      "datasetUpdated": "2026-12-08T23:00:00+0100",
+      "structureVersion": "82.0",
       "filters": {
         "unit": "PPS",
         "age": "TOTAL",
@@ -22036,8 +22036,8 @@ export const euMembersSnapshot = {
       "id": "poverty",
       "label": "貧窮或社會排斥風險",
       "dataset": "ilc_peps01n",
-      "datasetUpdated": "2026-10-20T23:00:00+0200",
-      "structureVersion": "83.0",
+      "datasetUpdated": "2026-12-08T23:00:00+0100",
+      "structureVersion": "84.0",
       "filters": {
         "unit": "PC",
         "age": "TOTAL",
