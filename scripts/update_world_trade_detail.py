@@ -1,11 +1,12 @@
 """Refresh selected HS6 goods and bilateral flows from UN Comtrade.
 
-The free API is limited to 500 calls/day. Each reporter uses at most six data
+The free API is limited to 500 calls/day. Each reporter uses at most seven data
 calls; repeated runs fill the catalog in batches and revisit revised datasets.
 """
 
 import argparse
 from datetime import date
+import gzip
 import json
 import math
 import os
@@ -33,6 +34,7 @@ PRIORITY = ('HKG', 'USA', 'CHN', 'JPN', 'DEU', 'GBR', 'FRA', 'IND', 'KOR', 'SGP'
             'BRA', 'CAN', 'MEX', 'AUS', 'ZAF')
 REQUEST_INTERVAL = 1.1
 MAX_ROWS = 100_000
+MAX_BYTES = 180_000_000
 last_request = 0.0
 
 
@@ -44,6 +46,7 @@ def fetch_json(url, key=None):
             time.sleep(wait)
         request = Request(url, headers={
             'Accept': 'application/json',
+            'Accept-Encoding': 'gzip',
             'User-Agent': 'hk-population-viewer/1.0 (official trade snapshot)',
             **({'Ocp-Apim-Subscription-Key': key} if key else {}),
         })
@@ -52,8 +55,15 @@ def fetch_json(url, key=None):
             with urlopen(request, timeout=120) as response:
                 if response.status != 200:
                     raise ValueError(f'UN Comtrade HTTP {response.status}')
-                raw = response.read(75_000_001)
-            if len(raw) > 75_000_000:
+                encoding = response.headers.get('Content-Encoding', '').lower()
+                if encoding == 'gzip':
+                    with gzip.GzipFile(fileobj=response) as stream:
+                        raw = stream.read(MAX_BYTES + 1)
+                elif encoding in ('', 'identity'):
+                    raw = response.read(MAX_BYTES + 1)
+                else:
+                    raise ValueError(f'Unsupported UN Comtrade content encoding: {encoding}')
+            if len(raw) > MAX_BYTES:
                 raise ValueError('UN Comtrade response exceeded size limit')
             value = json.loads(raw)
             if not isinstance(value, dict):
@@ -170,9 +180,9 @@ def item(row, classification, names):
     }
 
 
-def top_items(rows, reporter, years, flow, info, names, partner):
+def top_items(rows, reporter, years, flow, info, names, partner, world_totals=None):
     found = {}
-    totals = {}
+    totals = dict(world_totals or {})
     for row in rows:
         check_row(row, reporter, years, flow)
         year = str(row['period'])
@@ -183,8 +193,8 @@ def top_items(rows, reporter, years, flow, info, names, partner):
             raise ValueError('Unexpected UN Comtrade HS classification')
         code = str(row.get('cmdCode', ''))
         if code == 'TOTAL':
-            if year in totals:
-                raise ValueError('Duplicate UN Comtrade total')
+            if year in totals and totals[year] != row.get('primaryValue'):
+                raise ValueError('Conflicting UN Comtrade total')
             totals[year] = row.get('primaryValue')
         elif re.fullmatch(r'\d{6}', code) and row.get('primaryValue') is not None:
             key = year, code
@@ -260,6 +270,29 @@ def partner_names():
     return found
 
 
+def fetch_world_totals(reporter, years, source, key):
+    rows, _ = query(reporter, years, 'X,M', partner=[0], command='TOTAL', key=key)
+    totals = {flow: {} for flow in FLOWS.values()}
+    expected_years = {str(year) for year in years}
+    for row in rows:
+        flow = row.get('flowCode')
+        if flow not in totals:
+            raise ValueError('Unexpected UN Comtrade total flow')
+        check_row(row, reporter, expected_years, flow)
+        year = str(row['period'])
+        value = row.get('primaryValue')
+        if (row.get('cmdCode') != 'TOTAL' or row.get('partnerCode') != 0
+                or row.get('partner2Code') not in (0, None)
+                or row.get('classificationCode') != source[int(year)]['classificationCode']
+                or not isinstance(value, (int, float)) or value <= 0
+                or year in totals[flow]):
+            raise ValueError('Invalid UN Comtrade world total')
+        totals[flow][year] = value
+    if any(set(values) != expected_years for values in totals.values()):
+        raise ValueError('Incomplete UN Comtrade world totals')
+    return totals
+
+
 def build_profile(economy, source, key, names, partners):
     reporter = source[max(source)]['reporterCode']
     years = sorted(source)[-5:]
@@ -275,15 +308,17 @@ def build_profile(economy, source, key, names, partners):
         'source': 'https://comtrade.un.org/en/trade-statistics',
         'checkedAt': date.today().isoformat(),
     }
+    totals = fetch_world_totals(reporter, years, source, key)
     for label, flow in FLOWS.items():
-        world_rows, _ = query(reporter, years, flow, partner=[0], key=key)
+        world_rows, _ = query(reporter, years, flow, partner=[0], command='AG6', key=key)
         profile['world'][label] = top_items(world_rows, reporter, {str(y) for y in years},
-                                             flow, source, names, 0)
+                                             flow, source, names, 0, totals[flow])
         partner_rows, _ = query(reporter, [year], flow, command='TOTAL', key=key)
         ranked = top_partners(partner_rows, reporter, year, flow, partners)
         profile['partners'][label] = ranked
         codes = [entry['code'] for entry in ranked[:5]]
-        detail_rows, _ = query(reporter, [year], flow, partner=codes, key=key)
+        detail_rows, _ = query(reporter, [year], flow, partner=codes,
+                               command='AG6', key=key)
         by_partner = {}
         for code in codes:
             subset = [row for row in detail_rows if row.get('partnerCode') == code]
@@ -296,11 +331,11 @@ def build_profile(economy, source, key, names, partners):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
-    parser.add_argument('--max-calls', type=int, default=150)
+    parser.add_argument('--max-calls', type=int, default=140)
     parser.add_argument('--reporter', help='Limit to one ISO3 economy for manual review')
     args = parser.parse_args()
-    if not 6 <= args.max_calls <= 150:
-        parser.error('--max-calls must be 6–150')
+    if not 7 <= args.max_calls <= 140:
+        parser.error('--max-calls must be 7–140')
     if args.reporter and not re.fullmatch(r'[A-Za-z]{3}', args.reporter):
         parser.error('--reporter must be a three-letter economy code')
     key = os.environ.get('UN_COMTRADE_API_KEY', '').strip()
@@ -343,10 +378,10 @@ def main():
     errors = []
     calls = 0
     for economy, source in work:
-        if calls + 6 > args.max_calls:
+        if calls + 7 > args.max_calls:
             break
         code, continent = economy['code'], economy['continent']
-        calls += 6
+        calls += 7
         try:
             current[continent][code] = build_profile(economy, source, key, names, partners)
             done.append(code)
