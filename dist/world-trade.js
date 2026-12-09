@@ -1,9 +1,12 @@
 import {economies, economyHref, economyName, continentName} from './world/catalog.js?v=20261203-development-depth';
 import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
-import {mountTradeDetail} from './world-trade-detail.js?v=20261209-detail';
-import {mountTradeServices} from './world-trade-services.js?v=20261209-services';
-import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-eu';
+import {mountTradeDetail} from './world-trade-detail.js?v=20261209-fresh';
+import {mountTradeServices} from './world-trade-services.js?v=20261209-fresh';
+import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-fresh';
+
+// The snapshot files change independently of this page when reviewed data PRs merge.
+const snapshotVersion = Date.now();
 
 const select = document.querySelector('#trade-economy');
 const economySearch = document.querySelector('#trade-economy-search');
@@ -82,7 +85,7 @@ async function loadCountry(code) {
   if (!economy) throw new Error('Unknown economy');
   const continent = economy.continent;
   if (!countryCache.has(continent)) {
-    countryCache.set(continent, import('./world-trade-data/' + continent + '.js?v=20261208-trade')
+    countryCache.set(continent, import('./world-trade-data/' + continent + '.js?v=' + snapshotVersion)
       .then(module => module.worldTradePartners.countries));
   }
   return (await countryCache.get(continent))[code];
@@ -93,7 +96,7 @@ async function loadProducts(code) {
   if (!economy) throw new Error('Unknown economy');
   const continent = economy.continent;
   if (!productCache.has(continent)) {
-    productCache.set(continent, import('./world-trade-products/' + continent + '.js?v=20261208-products')
+    productCache.set(continent, import('./world-trade-products/' + continent + '.js?v=' + snapshotVersion)
       .then(module => module.worldTradeProducts.countries));
   }
   return (await productCache.get(continent))[code];

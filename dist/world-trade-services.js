@@ -2,6 +2,7 @@ import {economies, economyName} from './world/catalog.js?v=20261203-development-
 
 const byCode = new Map(economies.map(item => [item.code, item]));
 const cache = new Map();
+const snapshotVersion = Date.now();
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 const short = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const mainLabels = {
@@ -33,7 +34,7 @@ async function load(code) {
   const continent = byCode.get(code)?.continent;
   if (!continent) return null;
   if (!cache.has(continent)) {
-    cache.set(continent, import('./world-trade-services/' + continent + '.js?v=20261209-services')
+    cache.set(continent, import('./world-trade-services/' + continent + '.js?v=' + snapshotVersion)
       .then(module => module.worldTradeServices.countries));
   }
   return (await cache.get(continent))[code] || null;

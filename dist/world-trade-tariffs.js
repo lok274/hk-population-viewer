@@ -2,6 +2,7 @@ import {economies, economyName} from './world/catalog.js?v=20261203-development-
 
 const byCode = new Map(economies.map(item => [item.code, item]));
 const cache = new Map();
+const snapshotVersion = Date.now();
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 const euMembers = new Set('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' '));
 const panel = document.querySelector('#trade-tariffs');
@@ -19,7 +20,7 @@ async function load(code) {
   const continent = byCode.get(code)?.continent;
   if (!continent) return null;
   if (!cache.has(continent)) {
-    cache.set(continent, import('./world-trade-tariffs/' + continent + '.js?v=20261209-tariffs')
+    cache.set(continent, import('./world-trade-tariffs/' + continent + '.js?v=' + snapshotVersion)
       .then(module => module.worldTradeTariffs.countries));
   }
   return (await cache.get(continent))[code] || null;
