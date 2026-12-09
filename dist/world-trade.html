@@ -5,17 +5,17 @@
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按經濟體查看進出口商品類別、主要貿易夥伴、商品及服務總額，以及 WTO 已通報的貿易協定。">
+  <meta name="description" content="按經濟體查看進出口商品、主要貿易夥伴、關稅、服務貿易及 WTO 已通報的協定。">
   <title>國際貿易｜各地人口與經濟</title>
   <link rel="stylesheet" href="./styles.css?v=20261209-single-nav">
   <link rel="stylesheet" href="./us-economy.css?v=20261208-trade">
   <link rel="stylesheet" href="./site-navigation.css?v=20261209-single-nav">
   <link rel="stylesheet" href="./dark-mode.css?v=20261209-redesign">
-  <link rel="stylesheet" href="./world-trade.css?v=20261208-products">
+  <link rel="stylesheet" href="./world-trade.css?v=20261209-detail">
   <link rel="stylesheet" href="./visual-pages.css?v=20261209-redesign">
   <script defer src="./site-navigation.js?v=20261209-single-nav"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-trade.js?v=20261208-products"></script>
+  <script type="module" src="./world-trade.js?v=20261209-detail"></script>
 </head>
 <body class="us-economy-page world-trade-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -44,6 +44,23 @@
       <h2>進出口商品</h2>
       <p>同一個經濟體對全世界買賣的商品大類；金額是當年千美元，不是貨物重量。</p>
       <div class="trade-products-grid" id="trade-products"><p>正在載入商品分類…</p></div>
+      <div class="trade-detail" aria-labelledby="trade-hs6-title">
+        <h3 id="trade-hs6-title">具體貨品與雙邊流向</h3>
+        <p>UN Comtrade 的 HS6 細項與上方 WITS 大類分開；各地按實際申報年份顯示。</p>
+        <div class="trade-controls">
+          <label for="trade-detail-partner">貿易夥伴<select id="trade-detail-partner"><option value="0">全世界</option></select></label>
+          <label for="trade-detail-year">年度<select id="trade-detail-year" disabled><option>待載入</option></select></label>
+        </div>
+        <p id="trade-detail-status" role="status">正在載入商品細項…</p>
+        <div class="trade-flow-grid" id="trade-detail-flows"></div>
+        <div class="trade-trend" id="trade-detail-trend" hidden>
+          <div class="trade-controls">
+            <label for="trade-detail-trend-flow">方向<select id="trade-detail-trend-flow"><option value="exports">出口</option><option value="imports">進口</option></select></label>
+            <label for="trade-detail-trend-product">商品<select id="trade-detail-trend-product"></select></label>
+          </div>
+          <h4>貨品走勢</h4><ol class="trade-trend-list"></ol><p class="trade-trend-note"></p>
+        </div>
+      </div>
     </section>
     <section class="us-topic" id="agreements">
       <h2>FTA 與區域貿易協定</h2>
