@@ -166,8 +166,8 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   value.textContent = latest ? formatValue(latest[1]) + ' ' + series.unit : '—';
   const detail = document.createElement('p');
   detail.textContent = latest
-    ? (series.periodLabel || '所列期間最新') + '：' + latest[0] + ' · ' + statusLabel(latest, provider) + '。' + series.description
-    : '所列期間沒有數據。' + series.description;
+    ? (series.periodLabel || '所列期間最新') + '：' + latest[0] + ' · ' + statusLabel(latest, provider)
+    : '所列期間沒有數據。';
   if (highFreshwaterShare(series, latest)) detail.append(' ' + freshwaterShareWarning);
   if (latest && isIncomeDistribution(series)) detail.append(' 折線只連接有註明相同口徑的相鄰年份。');
   article.append(heading, value, detail);
@@ -180,8 +180,13 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   if (chart) article.append(chart);
   const disclosure = document.createElement('details');
   const summary = document.createElement('summary');
-  summary.textContent = rows.length === 10 ? '查看十年數據及來源' : rows.length ? '查看數據及來源' : '查看資料定義及來源';
+  summary.textContent = rows.length === 10 ? '查看十年數據、口徑及來源' : rows.length ? '查看數據、口徑及來源' : '查看資料定義及來源';
   disclosure.append(summary);
+  if (series.description) {
+    const explanation = document.createElement('p');
+    explanation.textContent = series.description;
+    disclosure.append(explanation);
+  }
   if (rows.length) disclosure.append(createObservationTable(series, rows, series.label, {provider, bounds}));
   const source = document.createElement('div');
   source.className = 'world-wdi-source';

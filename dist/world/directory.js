@@ -1,5 +1,5 @@
 import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName} from './catalog.js?v=20261203-development-depth';
-import {fillContinentSelect} from '../world-economy-ui.js?v=20261203-development-depth';
+import {fillContinentSelect} from '../world-economy-ui.js?v=20261209-visual';
 
 function normalizedText(value) {
   return String(value || '').trim().toLocaleLowerCase();

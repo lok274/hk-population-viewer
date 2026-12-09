@@ -219,7 +219,7 @@ jobs:
       - name: Detect candidate changes
         id: candidate
         run: |
-          if [[ -n "$(git status --porcelain -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html dist/world-industry-studies.html)" ]]; then
+          if [[ -n "$(git status --porcelain -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-highlights.js dist/world-economy-*.html dist/world-industry-studies.html)" ]]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Keep validated candidate
@@ -230,6 +230,7 @@ jobs:
           path: |
             dist/world-economies-catalog.js
             dist/world-economy-data
+            dist/world-economy-highlights.js
             dist/world-economy-*.html
             dist/world-industry-studies.html
           if-no-files-found: error
@@ -255,7 +256,7 @@ jobs:
           branch="automation/world-economies/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-*.html dist/world-industry-studies.html
+          git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-highlights.js dist/world-economy-*.html dist/world-industry-studies.html
           git commit -m 'Refresh global economy data'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
