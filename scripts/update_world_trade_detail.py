@@ -286,7 +286,13 @@ def fetch_world_totals(reporter, years, source, key):
                 or row.get('classificationCode') != source[int(year)]['classificationCode']
                 or not isinstance(value, (int, float)) or value <= 0
                 or year in totals[flow]):
-            raise ValueError('Invalid UN Comtrade world total')
+            raise ValueError('Invalid UN Comtrade world total: '
+                             f"period={year}, flow={flow}, "
+                             f"class={row.get('classificationCode')}, "
+                             f"expected={source[int(year)]['classificationCode']}, "
+                             f"partner={row.get('partnerCode')}, "
+                             f"partner2={row.get('partner2Code')}, "
+                             f"duplicate={year in totals[flow]}")
         totals[flow][year] = value
     if any(set(values) != expected_years for values in totals.values()):
         raise ValueError('Incomplete UN Comtrade world totals')
