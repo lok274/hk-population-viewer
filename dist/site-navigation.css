@@ -304,4 +304,15 @@ main[id], main [id] { scroll-margin-top: calc(var(--site-header-height) + 18px) 
 .category-directory .category-grid a:hover,
 .category-directory .category-grid a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); }
 .category-directory .category-grid a:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+/* Keep the Hong Kong topic row and its short chapter row in one visual unit. */
+body[data-region="hk"]:has(> main > .page-chapters:first-child) > .hk-module-nav {
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+body[data-region="hk"] > main:has(> .page-chapters:first-child) { padding-top: 0; }
+body[data-region="hk"] > main > .page-chapters:first-child {
+  width: 100%;
+  margin: 0 0 22px;
+  border-radius: 0 0 14px 14px;
+}
 @media print { .global-header, .hk-module-nav, .page-chapters, .site-search, .us-topics.category-directory { display: none; } }
