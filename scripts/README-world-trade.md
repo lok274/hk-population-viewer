@@ -7,10 +7,12 @@
 - WITS 另按 HS 1988/92 的 16 個互不重疊商品大類呈現各經濟體對全世界的出口和進口金額。每個方向使用同一回應的官方 `Total` 作份額分母；分類缺數保留 `null`，不補成零或聲稱已涵蓋全部商品。這是商品大類，不是半導體等具體貨品，也不是重量。
 - WTO 已通報並列於在生效清單的區域貿易協定，包括 FTA、關稅同盟、優惠貿易協定及服務經濟整合協定。從官方 `AllRTAs.xlsx` 讀取名稱、類型、涵蓋範圍、當前參與方、商品與服務生效日及最近變更日期。加入通知不是另一份獨立協定，已排除重複的 accession 行。`In force for at least one Party` 仍需查逐方生效日期。未向 WTO 通報的安排不在資料內；協定存在不代表所有貨品零關稅。
 - UN Comtrade 商品細項按每個申報者最新五個可用年度的原始 HS 分類，保留進出口各自前 20 項 HS6、最新年度各方向前十夥伴，以及前五夥伴各自前十項 HS6。商品原值為美元，淨重為公斤；來源的 `isReported`、估算旗標和分類代碼逐項保留。不同 HS 版本的相同六位碼不能直接接成走勢，版本不一致的年份留空。
+- OECD／WTO BaTiS 服務貿易使用 BPM6／EBOPS 2010 的平衡後數值，逐地保留最近三個可用年度的服務類別、最近年度的十大雙邊夥伴及 OECD 原始狀態旗標。官方原值是百萬美元。父類與子類會重複，圖表只比較十二個主要類別；部分數值為估算，不能當成申報者原始報告或與 WDI 總額相加。
+- WITS／UNCTAD TRAINS 歷史關稅示例只列十種 HS6 貨品的最惠國（MFN）從價稅率。每個經濟體按官方最近可用年份及 HS 版本，保存國內稅目簡單平均、最低／最高和從價／非從價稅目數。零條從價稅目時，即使來源 `OBS_VALUE=0` 亦顯示缺少可比較百分比。這不是當日海關應繳稅率，亦不是 FTA 優惠稅率。
 
 ## 來源與範圍
 
-[WITS API](https://wits.worldbank.org/witsapiintro.aspx) · [WITS 商品貿易定義](https://wits.worldbank.org/CountryProfile/Metadata/en/Indicator/Trade) · [UN Comtrade API](https://comtrade.un.org/en/api-docs) · [WTO RTA 資料集](https://data.wto.org/dataset/ext_rta) · [WTO 官方 XLSX](https://rtais.wto.org/UI/ExportAllRTAList.aspx)
+[WITS API](https://wits.worldbank.org/witsapiintro.aspx) · [WITS 商品貿易定義](https://wits.worldbank.org/CountryProfile/Metadata/en/Indicator/Trade) · [UN Comtrade API](https://comtrade.un.org/en/api-docs) · [WITS TRAINS](https://wits.worldbank.org/data/public/WITSAPI_UserGuide.pdf) · [OECD／WTO BaTiS](https://data.wto.org/dataset/batis) · [WTO RTA 資料集](https://data.wto.org/dataset/ext_rta) · [WTO 官方 XLSX](https://rtais.wto.org/UI/ExportAllRTAList.aspx)
 
 全球網站有 217 個經濟體。2026-12-08 的 WITS 官方申報者名單與資料可用性核對後，193 個有出口和進口夥伴快照；其餘經濟體仍可查 WDI 總額。WITS 沿用四個已核對的舊代碼：COD→ZAR、MNE→MNT、ROU→ROM、TLS→TMP。SER 同時含歷史塞爾維亞／黑山名稱，未自動當作現代塞爾維亞。每個經濟體的最新年不同，不能用較新國家的年份代替。2026-12-08 快照中委內瑞拉只到 2013 年。
 
@@ -35,3 +37,16 @@ python scripts/update_world_trade_agreements.py --write
 `UN_COMTRADE_API_KEY` 只存放在 GitHub Actions repository secret。`scripts/update_world_trade_detail.py --write` 用完整 Data API，不使用最多 500 筆的公開預覽資料作快照；金鑰只放在要求標頭，不寫入檔案或日誌。每日最多 336 次需金鑰的資料呼叫，每個新申報者最多六次；因此首次覆蓋 217 個經濟體會分批，先處理香港及主要貿易經濟體，其餘依代碼排序，沒有申報資料者保持缺數。工作流 `.github/workflows/refresh-world-trade-detail.yml` 只把有改動的候選提交待審 PR，來源異常則保留舊值並報錯。
 
 官方可用性表的 `datasetChecksum`、`lastReleased` 及原始 `classificationCode` 用來發現新年度和同年度修訂。再次擷取時核對申報者、年份、進出口、世界或夥伴、HS 分類、商品總額與分類表。不同年份和不同來源的數值分開顯示；不能把 Comtrade 商品原值與 WITS 或 WDI 總額直接相加。前列項目並非所有商品或所有夥伴；缺少的經濟體不代表沒有貿易。審查 PR 時，抽查各新增申報者的首末年、最大貨品與夥伴、淨重和旗標，並核對同年度修訂是否有數值改變。
+
+### 服務與關稅
+
+```powershell
+python scripts/update_world_trade_services.py --write
+python scripts/update_world_trade_tariffs.py --write
+```
+
+兩個命令讀取官方公開 API，不需新的金鑰。BaTiS 每次最多處理 40 個經濟體，分開查世界服務類別和雙邊總額；新經濟體先處理，全部建檔後按日輪流重新下載以偵測同年度修訂。正常 404 記錄為無資料，先前有資料的地區突然消失則報錯。TRAINS 先按官方可用性表找每地區最新年份，每次最多處理 20 個有新增、修訂或未建檔的地區；全部建檔後輪流重新下載。最新年份可很舊，2026-12-09 官方 API 的全球可用年份最高只到 2021 年，墨西哥示例只到 2018 年。對同一貨品只在官方 HS 版本內顯示百分比，非從價稅目另列。
+
+首批各有 15 個經核對的 BaTiS 及 TRAINS 經濟體快照。新工作流 `.github/workflows/refresh-world-trade-deep.yml` 每日檢查，有數值或來源狀態變動時建立待審 PR；核對日期本身不造成 PR。來源或結構錯誤時保留受影響地區的舊快照並報錯，其他可核實候選保存為 Actions artifact。審查時核對服務類別、世界總額、主要夥伴、OECD 的 `I` 估算旗標，以及關稅年份、HS 版本、從價與非從價稅目。
+
+國際貿易頁另連到各經濟體已發布的 `#trade-value-chain`，查看 UNCTAD 出口集中度與 OECD TiVA 的本地／外地出口增加值；其來源及自動更新由 [全球資料與更新規則](README-world-economies.md#增長與民生對外依賴與價值鏈) 維護。

@@ -74,6 +74,16 @@
 .trade-trend-track { height:10px; overflow:hidden; border-radius:10px; background:var(--trade-soft); }
 .trade-trend-track i { display:block; height:100%; background:var(--trade-accent); border-radius:10px; }
 .trade-trend-list strong { text-align:right; font-variant-numeric:tabular-nums; }
+#trade-services .trade-flow h4 { margin:18px 0 10px; color:var(--trade-ink); }
+#trade-services .trade-flow details { margin-top:16px; }
+#trade-services .trade-service-partners .trade-flow-list { margin-top:12px; }
+#trade-services .trade-flow details > a { display:inline-block; margin-top:12px; }
+#trade-tariffs .trade-flow { max-width:100%; }
+#trade-tariffs .trade-flow details { margin-top:16px; }
+#trade-tariffs .trade-flow details > a { display:inline-block; margin-top:12px; }
+.trade-tariff-list li > span:first-child { white-space:normal; overflow:visible; text-overflow:clip; }
+.trade-tariff-list li > strong { white-space:normal; text-align:right; }
+.trade-related { margin:0 0 20px; padding:0 12px; }
 @media (max-width:800px) { .trade-flow-grid,.trade-products-grid,.agreement-list { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:600px) { .world-trade-page main { padding-inline:16px; } .trade-controls { grid-template-columns:minmax(0,1fr); } .trade-wdi { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:420px) { .trade-trend-list li { grid-template-columns:42px minmax(0,1fr); } .trade-trend-list strong { grid-column:2; text-align:left; } }
