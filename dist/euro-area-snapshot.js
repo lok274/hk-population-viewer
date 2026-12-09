@@ -1,5 +1,5 @@
 export const euroArea = {
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-09",
   "topics": [
     {
       "id": "population",
@@ -5220,56 +5220,56 @@ export const euroArea = {
           "observations": [
             {
               "period": "2016",
-              "value": null,
-              "status": "缺數",
+              "value": 17994,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2017",
-              "value": null,
-              "status": "缺數",
+              "value": 18076,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2018",
-              "value": null,
-              "status": "缺數",
+              "value": 18381,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2019",
-              "value": null,
-              "status": "缺數",
+              "value": 18855,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2020",
-              "value": null,
-              "status": "缺數",
+              "value": 19295,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2021",
-              "value": null,
-              "status": "缺數",
+              "value": 19263,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2022",
-              "value": null,
-              "status": "缺數",
+              "value": 19853,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2023",
-              "value": null,
-              "status": "缺數",
+              "value": 20955,
+              "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": null,
-              "status": "缺數",
+              "value": 22284,
+              "status": "官方數據",
               "flag": ""
             },
             {
@@ -5297,13 +5297,13 @@ export const euroArea = {
           "observations": [
             {
               "period": "2016",
-              "value": 11.1,
+              "value": 11.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2017",
-              "value": 10.3,
+              "value": 10.4,
               "status": "官方數據",
               "flag": ""
             },
@@ -5315,25 +5315,25 @@ export const euroArea = {
             },
             {
               "period": "2019",
-              "value": 9.9,
+              "value": 10.0,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2020",
-              "value": 8.1,
+              "value": 8.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2021",
-              "value": 9.3,
+              "value": 9.4,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2022",
-              "value": 8.9,
+              "value": 9.0,
               "status": "官方數據",
               "flag": ""
             },
@@ -5528,43 +5528,43 @@ export const euroArea = {
           "observations": [
             {
               "period": "2016",
-              "value": 13.3,
+              "value": 12.9,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2017",
-              "value": 13.0,
+              "value": 12.7,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2018",
-              "value": 13.2,
+              "value": 12.9,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2019",
-              "value": 13.5,
+              "value": 13.2,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2020",
-              "value": 14.0,
+              "value": 13.8,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2021",
-              "value": 14.2,
+              "value": 13.9,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2022",
-              "value": 13.7,
+              "value": 13.5,
               "status": "官方數據",
               "flag": ""
             },
@@ -6397,8 +6397,8 @@ export const euroArea = {
           "frequency": "A",
           "geography": "EA21",
           "statName": "Eurostat rd_e_gerdtot",
-          "period": "2024",
-          "value": 2.31,
+          "period": "2025",
+          "value": 2.27,
           "status": "估算（e）",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/rd_e_gerdtot",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=EN&geo=EA21&freq=A&sectperf=TOTAL&unit=PC_GDP&lastTimePeriod=12",
@@ -6423,7 +6423,7 @@ export const euroArea = {
             },
             {
               "period": "2019",
-              "value": 2.23,
+              "value": 2.22,
               "status": "官方數據",
               "flag": ""
             },
@@ -6435,7 +6435,7 @@ export const euroArea = {
             },
             {
               "period": "2021",
-              "value": 2.26,
+              "value": 2.25,
               "status": "官方數據",
               "flag": ""
             },
@@ -6447,21 +6447,21 @@ export const euroArea = {
             },
             {
               "period": "2023",
-              "value": 2.28,
+              "value": 2.27,
               "status": "官方數據",
               "flag": ""
             },
             {
               "period": "2024",
-              "value": 2.31,
+              "value": 2.29,
               "status": "估算（e）",
               "flag": "e"
             },
             {
               "period": "2025",
-              "value": null,
-              "status": "缺數",
-              "flag": ""
+              "value": 2.27,
+              "status": "估算（e）",
+              "flag": "e"
             }
           ]
         },
@@ -6474,8 +6474,8 @@ export const euroArea = {
           "frequency": "A",
           "geography": "EA21",
           "statName": "Eurostat rd_e_gerdtot",
-          "period": "2024",
-          "value": 233635.171,
+          "period": "2025",
+          "value": 237140.107,
           "status": "估算（e）",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/rd_e_gerdtot",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=EN&geo=EA21&freq=A&sectperf=BES&unit=MIO_EUR&lastTimePeriod=12",
@@ -6530,15 +6530,15 @@ export const euroArea = {
             },
             {
               "period": "2024",
-              "value": 233635.171,
+              "value": 233635.216,
               "status": "估算（e）",
               "flag": "e"
             },
             {
               "period": "2025",
-              "value": null,
-              "status": "缺數",
-              "flag": ""
+              "value": 237140.107,
+              "status": "估算（e）",
+              "flag": "e"
             }
           ]
         },
@@ -6551,8 +6551,8 @@ export const euroArea = {
           "frequency": "A",
           "geography": "EA21",
           "statName": "Eurostat rd_e_gerdtot",
-          "period": "2024",
-          "value": 73200.227,
+          "period": "2025",
+          "value": 77206.349,
           "status": "估算（e）",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/product/view/rd_e_gerdtot",
           "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=EN&geo=EA21&freq=A&sectperf=HES&unit=MIO_EUR&lastTimePeriod=12",
@@ -6613,9 +6613,9 @@ export const euroArea = {
             },
             {
               "period": "2025",
-              "value": null,
-              "status": "缺數",
-              "flag": ""
+              "value": 77206.349,
+              "status": "估算（e）",
+              "flag": "e"
             }
           ]
         }
