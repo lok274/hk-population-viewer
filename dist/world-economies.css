@@ -66,6 +66,25 @@
 .world-economy-map .world-country:focus-visible .world-land { fill: var(--map-land-active); stroke: var(--map-border); stroke-width: 2; }
 .world-economy-map .world-country:focus-visible { outline: none; }
 .world-economy-map .world-country[hidden] { display: none; }
+.global-economy-map .world-country .world-land { cursor: pointer; transition: fill .12s ease, stroke-width .12s ease; }
+.global-economy-map .world-country:hover .world-land,
+.global-economy-map .world-country:focus-visible .world-land { fill: var(--map-land-active); stroke: var(--map-border); stroke-width: 2; }
+.global-economy-map .world-country:focus-visible { outline: none; }
+.global-economy-map .world-map-tooltip {
+  position: absolute;
+  z-index: 1;
+  max-width: calc(100% - 16px);
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: 0 3px 12px #001a1033;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.global-economy-map .world-map-tooltip[hidden] { display: none; }
 .world-map-source a { color: var(--us-primary); text-underline-offset: 3px; }
 
 .continent-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }

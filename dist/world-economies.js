@@ -1,5 +1,5 @@
 import {dataCheckedAt} from './world/catalog.js?v=20261203-development-depth';
-import {mountWorldDirectory} from './world/directory.js?v=20261203-development-depth';
+import {mountWorldDirectory} from './world/directory.js?v=20261209-map-hover';
 import {mountWorldIndicators} from './world/indicators.js?v=20261207-visual';
 
 const main = document.querySelector('#main');
