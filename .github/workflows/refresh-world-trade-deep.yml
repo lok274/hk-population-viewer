@@ -1,0 +1,102 @@
+name: Refresh tariff and services detail
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-world-trade-deep.yml'
+      - 'scripts/update_world_trade_tariffs.py'
+      - 'scripts/update_world_trade_services.py'
+      - 'dist/world-trade-tariffs/**'
+      - 'dist/world-trade-services/**'
+  schedule:
+    - cron: '37 8 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-world-trade-deep
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Refresh balanced services
+        id: services
+        shell: bash
+        run: |
+          if ! python scripts/update_world_trade_services.py --write --max-reporters 40; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh historical MFN tariffs
+        id: tariffs
+        shell: bash
+        run: |
+          if ! python scripts/update_world_trade_tariffs.py --write --max-reporters 20; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check candidate
+        id: candidate
+        shell: bash
+        run: |
+          if ! git diff --quiet -- dist/world-trade-services dist/world-trade-tariffs || \
+             [[ -n "$(git ls-files --others --exclude-standard dist/world-trade-services dist/world-trade-tariffs)" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep verified candidate
+        if: steps.candidate.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-trade-deep-candidate
+          path: |
+            dist/world-trade-services/*.js
+            dist/world-trade-tariffs/*.js
+          if-no-files-found: error
+      - name: Propose pending data update
+        if: steps.candidate.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.ref | startswith("automation/world-trade-deep/")) | .html_url'); then
+            echo '::error::Unable to check existing trade data PRs; candidate retained as artifact.'
+            exit 1
+          fi
+          if [[ -n "$existing" ]]; then
+            printf 'A tariff/services data PR is already open: %s\n' "$existing"
+            exit 0
+          fi
+          branch="automation/world-trade-deep/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/world-trade-services dist/world-trade-tariffs
+          git commit -m 'Refresh BaTiS services and TRAINS tariff examples'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '核對服務貿易及歷史關稅更新' \
+            --body '請核對 BaTiS 平衡值、估算旗標、服務類別、雙邊夥伴與年份；另核對 TRAINS MFN 稅率的年份、HS 版本、從價及非從價稅目。來源異常時沿用舊快照。本 PR 只供人工審查，合併後才發布。'; then
+            echo '::error::Unable to create review PR; candidate retained as artifact.'
+            exit 1
+          fi
+      - name: Report source errors
+        if: steps.services.outputs.source_failed == 'true' || steps.tariffs.outputs.source_failed == 'true'
+        run: |
+          echo '::error::An official source could not be validated; the previous affected snapshot was retained.'
+          exit 1
