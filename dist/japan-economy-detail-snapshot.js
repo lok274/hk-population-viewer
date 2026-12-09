@@ -1,5 +1,5 @@
 export const japanEconomyDetail = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-08",
   "topics": [
     {
       "id": "prices",
@@ -4502,10 +4502,10 @@ export const japanEconomyDetail = {
         {
           "id": "fulltime-pay",
           "label": "一般僱員現金工資總額",
-          "value": 400408.0,
+          "value": 399402.0,
           "unit": "日圓",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302020000000110010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "月度勞動調查每名一般僱員平均現金工資，名義金額，包括特別支付；不等於工資中位數。",
@@ -4513,12 +4513,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 350609.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 367758.0,
@@ -4872,16 +4866,22 @@ export const japanEconomyDetail = {
               "value": 400408.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 399402.0,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "parttime-pay",
           "label": "短時間僱員現金工資總額",
-          "value": 114465.0,
+          "value": 115919.0,
           "unit": "日圓",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302020000000110020&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "月度勞動調查每名短時間僱員平均現金工資，名義金額；工時與一般僱員不同，不能直接解作同工差距。",
@@ -4889,12 +4889,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 98130.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 99649.0,
@@ -5248,16 +5242,22 @@ export const japanEconomyDetail = {
               "value": 114465.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 115919.0,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "scheduled",
           "label": "所定內現金工資",
-          "value": 279048.0,
+          "value": 281167.0,
           "unit": "日圓",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302020002000010000&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "每名僱員平均名義經常性所定內工資，不包括加班工資和特別支付。",
@@ -5265,12 +5265,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 246806.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 245848.0,
@@ -5624,16 +5618,22 @@ export const japanEconomyDetail = {
               "value": 279048.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 281167.0,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "overtime",
           "label": "所定外現金工資",
-          "value": 20229.0,
+          "value": 21427.0,
           "unit": "日圓",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302020003000010010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "每名僱員平均所定外現金工資，包括加班等；名義日圓。",
@@ -5641,12 +5641,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 18096.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 18606.0,
@@ -6000,16 +5994,22 @@ export const japanEconomyDetail = {
               "value": 20229.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 21427.0,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "special",
           "label": "特別支付工資",
-          "value": 11374.0,
+          "value": 8105.0,
           "unit": "日圓",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302020004000010010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "每名僱員平均特別支付，含獎金等；月度金額可能因發放時間波動。",
@@ -6017,12 +6017,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 6219.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 18295.0,
@@ -6376,16 +6370,22 @@ export const japanEconomyDetail = {
               "value": 11374.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 8105.0,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "real-wage",
           "label": "實質工資指數按年變動",
-          "value": 2.0,
+          "value": 0.9,
           "unit": "%",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302030201010030010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "實質現金工資總額指數與上年同月比較；價格調整後並非個別僱員加薪。",
@@ -6393,12 +6393,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 0.1,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 0.1,
@@ -6752,16 +6746,22 @@ export const japanEconomyDetail = {
               "value": 2.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 0.9,
+              "status": "速報",
+              "note": ""
             }
           ]
         },
         {
           "id": "nominal-wage",
           "label": "名義工資指數按年變動",
-          "value": 4.4,
+          "value": 3.6,
           "unit": "%",
-          "period": "2026-09",
-          "status": "官方未標速報（可能修訂）",
+          "period": "2026-10",
+          "status": "速報",
           "sourceUrl": "https://www.mhlw.go.jp/toukei/list/30-1.html",
           "dataUrl": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0302030202010030010&RegionCode=00000&Cycle=1&RegionalRank=2&IsSeasonalAdjustment=1&TimeFrom=20210100&MetaGetFlg=Y",
           "description": "名義現金工資總額指數與上年同月比較，未扣除物價。",
@@ -6769,12 +6769,6 @@ export const japanEconomyDetail = {
           "statCode": "00450071",
           "statName": "Monthly Labour Survey",
           "observations": [
-            {
-              "period": "2021-10",
-              "value": 0.2,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
             {
               "period": "2021-11",
               "value": 0.8,
@@ -7127,6 +7121,12 @@ export const japanEconomyDetail = {
               "period": "2026-09",
               "value": 4.4,
               "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2026-10",
+              "value": 3.6,
+              "status": "速報",
               "note": ""
             }
           ]
@@ -7522,7 +7522,7 @@ export const japanEconomyDetail = {
         {
           "id": "domestic",
           "label": "實質國內需求增長貢獻",
-          "value": 0.6,
+          "value": 0.5,
           "unit": "百分點",
           "period": "2026-Q3",
           "status": "官方未標速報（可能修訂）",
@@ -7553,7 +7553,7 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2017-Q3",
-              "value": 0.7,
+              "value": 0.6,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7565,7 +7565,7 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2018-Q1",
-              "value": -0.4,
+              "value": -0.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7643,7 +7643,7 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2021-Q2",
-              "value": 1.0,
+              "value": 0.9,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7661,7 +7661,7 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2022-Q1",
-              "value": -0.4,
+              "value": -0.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7679,43 +7679,43 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2022-Q4",
-              "value": 0.4,
+              "value": 0.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2023-Q1",
-              "value": 0.7,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2023-Q2",
-              "value": -1.0,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2023-Q3",
-              "value": -1.3,
-              "status": "官方未標速報（可能修訂）",
-              "note": ""
-            },
-            {
-              "period": "2023-Q4",
               "value": 0.6,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
+              "period": "2023-Q2",
+              "value": -0.9,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-Q3",
+              "value": -1.2,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
+              "period": "2023-Q4",
+              "value": 0.7,
+              "status": "官方未標速報（可能修訂）",
+              "note": ""
+            },
+            {
               "period": "2024-Q1",
-              "value": -0.3,
+              "value": 0.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2024-Q2",
-              "value": 0.5,
+              "value": 0.4,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7733,19 +7733,19 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2025-Q1",
-              "value": 1.1,
+              "value": 1.0,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2025-Q2",
-              "value": 0.2,
+              "value": 0.4,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2025-Q3",
-              "value": -0.3,
+              "value": -0.1,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7757,19 +7757,19 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2026-Q1",
-              "value": 0.1,
+              "value": 0.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2026-Q2",
-              "value": -0.2,
+              "value": -0.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2026-Q3",
-              "value": 0.6,
+              "value": 0.5,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             }
@@ -7778,7 +7778,7 @@ export const japanEconomyDetail = {
         {
           "id": "netexports",
           "label": "實質商品及服務淨出口增長貢獻",
-          "value": -0.6,
+          "value": -0.7,
           "unit": "百分點",
           "period": "2026-Q3",
           "status": "官方未標速報（可能修訂）",
@@ -7947,7 +7947,7 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2023-Q2",
-              "value": 1.1,
+              "value": 1.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7959,25 +7959,25 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2023-Q4",
-              "value": -0.2,
+              "value": -0.3,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2024-Q1",
-              "value": 0.2,
+              "value": 0.1,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2024-Q2",
-              "value": -0.5,
+              "value": -0.4,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2024-Q3",
-              "value": -0.0,
+              "value": -0.1,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -7989,13 +7989,13 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2025-Q1",
-              "value": -0.6,
+              "value": -0.7,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2025-Q2",
-              "value": 0.0,
+              "value": 0.2,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
@@ -8019,13 +8019,13 @@ export const japanEconomyDetail = {
             },
             {
               "period": "2026-Q2",
-              "value": 0.6,
+              "value": 0.8,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             },
             {
               "period": "2026-Q3",
-              "value": -0.6,
+              "value": -0.7,
               "status": "官方未標速報（可能修訂）",
               "note": ""
             }
