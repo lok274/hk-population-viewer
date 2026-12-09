@@ -35,7 +35,7 @@ python scripts/update_world_trade_agreements.py --write
 
 ### UN Comtrade 商品細項
 
-`UN_COMTRADE_API_KEY` 只存放在 GitHub Actions repository secret。`scripts/update_world_trade_detail.py --write` 用完整 Data API，不使用最多 500 筆的公開預覽資料作快照；金鑰只放在要求標頭，不寫入檔案或日誌。每輪最多 150 次需金鑰的資料呼叫，每個新申報者最多六次，因此每輪最多 25 地；首次覆蓋 217 個經濟體會分批，先處理香港及主要貿易經濟體，其餘依代碼排序，沒有申報資料者保持缺數。此上限亦讓同一免費 API 日額內仍能重試。工作流 `.github/workflows/refresh-world-trade-detail.yml` 只把有改動的候選提交待審 PR，來源異常則保留舊值並報錯。
+`UN_COMTRADE_API_KEY` 只存放在 GitHub Actions repository secret。`scripts/update_world_trade_detail.py --write` 用完整 Data API，不使用最多 500 筆的公開預覽資料作快照；金鑰只放在要求標頭，不寫入檔案或日誌。世界總額另取同年度的官方 `TOTAL`，商品及雙邊細項只取 `AG6` 六位碼；回應使用 gzip，解壓後設 180 MB 上限。每輪最多 140 次需金鑰的資料呼叫，每個新申報者最多七次，因此每輪最多 20 地；首次覆蓋 217 個經濟體會分批，先處理香港及主要貿易經濟體，其餘依代碼排序，沒有申報資料者保持缺數。工作流 `.github/workflows/refresh-world-trade-detail.yml` 每日排程及手動指定申報者時運行，避免同一天多次合併觸發而超出免費 API 日額；只把有改動的候選提交待審 PR，來源異常則保留舊值並報錯。
 
 官方可用性表的 `datasetChecksum`、`lastReleased` 及原始 `classificationCode` 用來發現新年度和同年度修訂。再次擷取時核對申報者、年份、進出口、世界或夥伴、HS 分類、商品總額與分類表。不同年份和不同來源的數值分開顯示；不能把 Comtrade 商品原值與 WITS 或 WDI 總額直接相加。前列項目並非所有商品或所有夥伴；缺少的經濟體不代表沒有貿易。審查 PR 時，抽查各新增申報者的首末年、最大貨品與夥伴、淨重和旗標，並核對同年度修訂是否有數值改變。
 
