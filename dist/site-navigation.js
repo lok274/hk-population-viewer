@@ -333,9 +333,10 @@ for (const nav of document.querySelectorAll('.page-chapters, .us-topics')) {
       grid.className = 'category-grid';
       groups = new Map();
       for (const [id, label] of chapterCategories) {
-        const section = document.createElement('section');
+        const section = document.createElement('details');
+        section.open = directory.open;
         section.hidden = true;
-        const heading = document.createElement('h3');
+        const heading = document.createElement('summary');
         heading.textContent = label;
         const list = document.createElement('ul');
         section.append(heading, list);

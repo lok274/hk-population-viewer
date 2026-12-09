@@ -288,12 +288,17 @@ main[id], main [id] { scroll-margin-top: calc(var(--site-header-height) + 18px) 
 .category-directory > span { display: none; }
 .category-directory > details { border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-surface); }
 .category-directory > details > summary { min-height: 48px; display: flex; align-items: center; padding: 10px 18px; color: var(--text-primary); cursor: pointer; font-weight: 800; }
+.category-directory > details > summary::after,
+.category-directory .category-grid > details > summary::after { content: '+'; margin-inline-start: auto; padding-inline-start: 8px; font-size: 1rem; }
+.category-directory > details[open] > summary::after,
+.category-directory .category-grid > details[open] > summary::after { content: '−'; }
 .category-directory > details > summary:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 3px; }
 .category-directory .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; padding: 0 16px 16px; }
-.category-directory .category-grid > section { min-width: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-subtle); }
-.category-directory .category-grid > section[hidden] { display: none; }
-.category-directory .category-grid h3 { margin: 0 0 8px; color: var(--accent-primary); font-size: .86rem; line-height: 1.4; }
-.category-directory .category-grid ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.category-directory .category-grid > details { min-width: 0; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-subtle); }
+.category-directory .category-grid > details[hidden] { display: none; }
+.category-directory .category-grid > details > summary { min-height: 36px; display: flex; align-items: center; color: var(--accent-primary); font-size: .86rem; font-weight: 800; line-height: 1.4; cursor: pointer; }
+.category-directory .category-grid > details > summary:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.category-directory .category-grid ul { display: grid; gap: 3px; margin: 4px 0 0; padding: 0; list-style: none; }
 .page-chapters.category-directory .category-grid a,
 .us-economy-page .us-topics.category-directory .category-grid a { display: flex; align-items: center; min-height: 40px; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text-primary); font-size: .85rem; font-weight: 600; line-height: 1.4; text-decoration: none; white-space: normal; }
 .category-directory .category-grid a:hover,
