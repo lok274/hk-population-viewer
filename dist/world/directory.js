@@ -77,6 +77,33 @@ export function mountWorldDirectory(root, onContinentChange) {
   function populateMap() {
     const viewport = root.querySelector('[data-world-map]');
     const status = root.querySelector('[data-map-status]');
+    const tooltip = document.createElement('span');
+    tooltip.className = 'world-map-tooltip';
+    tooltip.setAttribute('aria-hidden', 'true');
+    tooltip.hidden = true;
+
+    function showMapName(link, x, y) {
+      const bounds = viewport.getBoundingClientRect();
+      tooltip.textContent = link.dataset.mapName;
+      tooltip.hidden = false;
+      tooltip.style.left = `${Math.max(8, Math.min(x - bounds.left + 12, bounds.width - tooltip.offsetWidth - 8))}px`;
+      tooltip.style.top = `${Math.max(8, y - bounds.top - tooltip.offsetHeight - 10)}px`;
+    }
+
+    viewport.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const link = event.target.closest('.world-country');
+      if (link) showMapName(link, event.clientX, event.clientY);
+      else tooltip.hidden = true;
+    });
+    viewport.addEventListener('pointerleave', () => { tooltip.hidden = true; });
+    viewport.addEventListener('focusin', event => {
+      const link = event.target.closest('.world-country');
+      if (!link) return;
+      const bounds = link.getBoundingClientRect();
+      showMapName(link, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+    });
+    viewport.addEventListener('focusout', () => { tooltip.hidden = true; });
     fetch('./world-map.svg?v=20261127')
       .then(response => {
         if (!response.ok) throw new Error('Map unavailable');
@@ -87,7 +114,7 @@ export function mountWorldDirectory(root, onContinentChange) {
         const svg = document.importNode(parsed.documentElement, true);
         if (svg.localName !== 'svg') throw new Error('Invalid Natural Earth map');
         const paths = [...svg.querySelectorAll('[data-map-code]')];
-        const mapCodes = {XKX: 'KOS'};
+        const mapCodes = {XKX: 'KOS', PSE: 'PSX', SSD: 'SDS'};
         for (const country of economies) {
           const mapCode = mapCodes[country.code] || country.code;
           const shape = paths.find(path => path.dataset.mapCode === mapCode);
@@ -95,13 +122,14 @@ export function mountWorldDirectory(root, onContinentChange) {
           const link = document.createElementNS('http://www.w3.org/2000/svg', 'a');
           link.setAttribute('href', economyHref(country.code));
           link.setAttribute('aria-label', '查看' + economyName(country.code) + '經濟體數據');
+          link.dataset.mapName = economyName(country.code);
           link.classList.add('world-country');
           link.dataset.continent = country.continent;
           shape.removeAttribute('aria-hidden');
           shape.before(link);
           link.append(shape);
         }
-        viewport.replaceChildren(svg);
+        viewport.replaceChildren(svg, tooltip);
         viewport.hidden = false;
         status.hidden = true;
       })
