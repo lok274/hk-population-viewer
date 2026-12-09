@@ -43,5 +43,5 @@ export async function loadIndicator(meta) {
   const snapshot = await loadWorldTopic(meta.snapshot ?? meta.topic);
   const item = snapshot.series[meta.id];
   if (!item) throw new Error('Series missing: ' + meta.id);
-  return {item, databaseUpdatedAt: snapshot.databaseUpdatedAt};
+  return {item, databaseUpdatedAt: item.databaseUpdatedAt || snapshot.databaseUpdatedAt};
 }

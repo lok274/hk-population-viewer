@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="./site-navigation.css?v=20261209-categories2">
   <link rel="stylesheet" href="./dark-mode.css?v=20261207-visual">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261209-map-hover">
+  <link rel="stylesheet" href="./world-economies.css?v=20261209-single-map">
   <link rel="stylesheet" href="./visual-pages.css?v=20261209">
-  <script defer src="./site-navigation.js?v=20261209-categories2"></script>
+  <script defer src="./site-navigation.js?v=20261209-continents"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-economies.js?v=20261209-map-hover"></script>
+  <script type="module" src="./world-economies.js?v=20261209-single-map"></script>
 </head>
 <body class="us-economy-page world-data-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -30,17 +30,6 @@
   <main id="main" tabindex="-1">
     <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><h1 id="page-title">全球經濟體</h1><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
     <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；仍可使用經濟體目錄及官方來源連結。</p>
-    <nav class="page-chapters" aria-label="全球資料主題"><span>指標</span><a href="#continents">七大洲</a><a href="#comparison">同年比較</a><a href="./world-trade.html">國際貿易</a><a href="#aggregates">世界銀行匯總</a><a href="#countries">經濟體目錄</a></nav>
-    <section class="us-topic" id="continents">
-      <h2>按七大洲探索</h2>
-      <p>中美洲和加勒比地區歸入北美洲。下方世界銀行匯總使用另一套分組。</p>
-      <div class="continent-links" data-continent-links aria-label="七大洲目錄"></div>
-      <div class="global-map-shell">
-        <p class="map-status" data-map-status>正在載入世界地圖；你亦可搜尋或篩選下方經濟體目錄。</p>
-        <div class="world-map global-economy-map" data-world-map hidden role="region" aria-label="可點選經濟體的世界地圖" tabindex="0"></div>
-        <p class="world-map-source">地圖邊界來自 <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth 1:110m cultural vectors</a>；洲別使用 <a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49 地理分類</a>。</p>
-      </div>
-    </section>
     <section class="us-topic" id="comparison">
       <h2>全球同年比較</h2>
       <p>只比較同一年；缺數不補值。</p>
@@ -67,10 +56,11 @@
       <div data-aggregate-table class="sea-table world-table" role="region" aria-label="世界銀行官方匯總數據表" tabindex="0"></div>
     </section>
     <section class="us-topic" id="countries">
+      <div id="continents" aria-hidden="true"></div>
       <h2>經濟體目錄</h2>
+      <p>按上方大洲或下方條件篩選；洲別依<a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49</a>，中美洲及加勒比地區歸入北美洲。<a href="./index.html#world-economies">返回互動地圖</a></p>
       <search class="world-directory-controls" aria-label="搜尋和篩選全球經濟體">
         <label for="economy-search">搜尋國家或地區<input id="economy-search" type="search" autocomplete="off" spellcheck="false"></label>
-        <label for="continent-filter">洲別<select id="continent-filter"></select></label>
         <label for="income-filter">世界銀行收入組別<select id="income-filter"></select></label>
       </search>
       <p data-directory-summary role="status"></p>
@@ -80,7 +70,7 @@
       <h2>資料來源</h2>
       <p>共同指標包括世界銀行 WDI、聯合國及 OECD；各項實際來源見指標連結。不同國家的統計口徑和年份可能不同，缺數不補值。<a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI ↗</a></p>
     </section>
-    <noscript><p class="us-notice">互動地圖和比較表需要 JavaScript。你仍可查閱 <a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI</a>。</p></noscript>
+    <noscript><p class="us-notice">洲別篩選和比較表需要 JavaScript。你仍可查閱 <a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI</a>。</p></noscript>
   </main>
 </body>
 </html>

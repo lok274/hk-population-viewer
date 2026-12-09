@@ -66,13 +66,17 @@ def links(url):
 
 
 def report_url():
+    index_links = links(INDEX)
+    archives = {url for url in index_links if url.endswith('/files/kako_top.html')}
+    if len(archives) != 1:
+        raise ValueError('Official annual accounts archive link is missing or ambiguous')
     found = []
-    for url in links(INDEX):
+    for url in index_links + links(archives.pop()):
         match = re.search(r'/files/(\d{4})/\1annual_report_e\.html$', url)
         if match:
             found.append((int(match[1]), url))
     if not found:
-        raise ValueError('Annual accounts report not found on official index')
+        raise ValueError('Full annual accounts report not found on official archive')
     return max(found)
 
 
