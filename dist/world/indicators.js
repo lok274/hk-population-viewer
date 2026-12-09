@@ -6,30 +6,6 @@ const wdiIndicators = indicators.filter(item => item.comparable !== false);
 const comparisonWhole = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
 const comparisonDecimal = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 
-const QUICK_INDICATORS = [
-  ['population', '年中人口'],
-  ['gdp-growth', '實質 GDP 增長'],
-  ['gdp-per-capita', '人均 GDP'],
-  ['gdp', '現價 GDP'],
-  ['inflation', '通脹 (CPI)'],
-  ['unemployment', '失業率'],
-  ['life-expectancy', '預期壽命'],
-  ['emissions', '溫室氣體排放'],
-  ['rd', '研發支出']
-];
-
-const QUICK_AGGREGATES = [
-  ['WLD', '世界'],
-  ['HIC', '高收入'],
-  ['UMC', '中高收入'],
-  ['LMC', '中低收入'],
-  ['LIC', '低收入'],
-  ['EUU', '歐盟'],
-  ['EMU', '歐元區'],
-  ['EAS', '東亞及太平洋'],
-  ['OED', '經合組織 (OECD)']
-];
-
 const CATEGORY_GROUPS = [
   ['all', '全部', null],
   ['population', '人口', ['population']],
@@ -99,7 +75,6 @@ export function mountWorldIndicators(root) {
   const comparisonIndicator = root.querySelector('#comparison-indicator');
   const comparisonIndicatorFilter = root.querySelector('#comparison-indicator-filter');
   const indicatorCountEl = root.querySelector('[data-indicator-count]');
-  const quickIndicatorsBar = root.querySelector('[data-quick-indicators]');
   const categoryBar = root.querySelector('[data-indicator-categories]');
   const comparisonPeriod = root.querySelector('#comparison-period');
   const comparisonContinent = root.querySelector('#comparison-continent');
@@ -113,7 +88,6 @@ export function mountWorldIndicators(root) {
   const comparisonSummary = root.querySelector('[data-comparison-summary]');
   const comparisonDefinition = root.querySelector('[data-comparison-definition]');
 
-  const quickAggregatesBar = root.querySelector('[data-quick-aggregates]');
   const aggregateIndicator = root.querySelector('#aggregate-indicator');
   const aggregateGroup = root.querySelector('#aggregate-group');
   const aggregateSummary = root.querySelector('[data-aggregate-summary]');
@@ -128,14 +102,6 @@ export function mountWorldIndicators(root) {
   let rankDirection = 'top';
   let latestComparisonContext = null;
   const requestedIndicator = new URLSearchParams(location.search).get('indicator');
-
-  function syncQuickIndicatorPills() {
-    if (!quickIndicatorsBar) return;
-    const current = comparisonIndicator.value;
-    quickIndicatorsBar.querySelectorAll('button').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.quickIndicator === current));
-    });
-  }
 
   function refreshIndicatorSelect({keepSelection = true} = {}) {
     const prev = comparisonIndicator.value;
@@ -152,31 +118,6 @@ export function mountWorldIndicators(root) {
     } else if (comparisonIndicator.options.length && comparisonIndicator.options[0].value) {
       comparisonIndicator.value = comparisonIndicator.options[0].value;
       renderComparison(true);
-    }
-    syncQuickIndicatorPills();
-  }
-
-  function renderQuickIndicatorPills() {
-    if (!quickIndicatorsBar) return;
-    quickIndicatorsBar.replaceChildren();
-    for (const [id, label] of QUICK_INDICATORS) {
-      if (!comparableIndicators.has(id)) continue;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pill-btn';
-      btn.dataset.quickIndicator = id;
-      btn.setAttribute('aria-pressed', String(comparisonIndicator.value === id));
-      btn.textContent = label;
-      btn.addEventListener('click', () => {
-        activeCategory = 'all';
-        if (comparisonIndicatorFilter) comparisonIndicatorFilter.value = '';
-        categoryBar?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.categoryId === 'all')));
-        refreshIndicatorSelect({keepSelection: false});
-        comparisonIndicator.value = id;
-        syncQuickIndicatorPills();
-        renderComparison(true);
-      });
-      quickIndicatorsBar.append(btn);
     }
   }
 
@@ -493,7 +434,6 @@ export function mountWorldIndicators(root) {
     const continent = comparisonContinent.value;
     const subset = economies.filter(country => continent === 'all' || country.continent === continent);
     comparisonSummary.textContent = '正在載入 ' + meta.label + '…';
-    syncQuickIndicatorPills();
     try {
       const {item} = await loadIndicator(meta);
       if (version !== comparisonRequest) return;
@@ -524,14 +464,6 @@ export function mountWorldIndicators(root) {
     }
   }
 
-  function syncQuickAggregatePills() {
-    if (!quickAggregatesBar) return;
-    const current = aggregateGroup.value;
-    quickAggregatesBar.querySelectorAll('button').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.quickAgg === current));
-    });
-  }
-
   function populateAggregateControls() {
     const sorted = [...aggregates].sort((a, b) => {
       if (a.code === 'WLD') return -1;
@@ -551,24 +483,6 @@ export function mountWorldIndicators(root) {
     aggregateGroup.replaceChildren(incomeGrp, regionGrp);
     aggregateGroup.value = aggregates.some(group => group.code === 'WLD') ? 'WLD' : aggregates[0]?.code;
 
-    if (quickAggregatesBar) {
-      quickAggregatesBar.replaceChildren();
-      for (const [code, label] of QUICK_AGGREGATES) {
-        if (!aggregates.some(g => g.code === code)) continue;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pill-btn';
-        btn.dataset.quickAgg = code;
-        btn.setAttribute('aria-pressed', String(aggregateGroup.value === code));
-        btn.textContent = label;
-        btn.addEventListener('click', () => {
-          aggregateGroup.value = code;
-          syncQuickAggregatePills();
-          renderAggregate();
-        });
-        quickAggregatesBar.append(btn);
-      }
-    }
   }
 
   async function renderAggregate() {
@@ -576,7 +490,6 @@ export function mountWorldIndicators(root) {
     const meta = comparableIndicators.get(aggregateIndicator.value);
     const code = aggregateGroup.value;
     if (!meta || !code) return;
-    syncQuickAggregatePills();
     aggregateSummary.textContent = '正在載入官方匯總…';
     try {
       const {item, databaseUpdatedAt} = await loadIndicator(meta);
@@ -640,7 +553,6 @@ export function mountWorldIndicators(root) {
   }
   if (comparableIndicators.has('gdp-growth')) aggregateIndicator.value = 'gdp-growth';
 
-  renderQuickIndicatorPills();
   renderCategoryPills();
   if (indicatorCountEl) indicatorCountEl.textContent = `（共 ${comparableIndicators.size} 項）`;
 

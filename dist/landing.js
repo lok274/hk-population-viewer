@@ -8,6 +8,7 @@ import {compareEconomies, continentName, economies, economyHref, economyName, in
 const preview = document.querySelector('[data-region-preview]');
 const metrics = document.querySelector('#preview-metrics');
 const enter = document.querySelector('#preview-enter');
+const officialLink = document.querySelector('#preview-official');
 const economySearch = document.querySelector('#economy-preview-search');
 const economySearchStatus = document.querySelector('[data-economy-search-status]');
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
@@ -180,29 +181,12 @@ async function selectRegion(id) {
   document.querySelector('#preview-description').textContent = region.summary;
   enter.href = region.href;
   enter.textContent = `進入${region.label}完整數據 →`;
-  const quickTopics = document.querySelector('#preview-quick-topics');
-  if (quickTopics) {
-    quickTopics.replaceChildren();
-    const regionQuickLinks = {
-      hk: [['經濟', './hk-economy.html'], ['生活負擔', './hk-living.html'], ['行業', './industry.html']],
-      cn: [['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
-      us: [['50 州比較', './us-states.html'], ['生活負擔', './us-living.html'], ['行業發展', './us-industry.html']],
-      jp: [['經濟細分', './japan-economy-detail.html'], ['財政利率', './japan-fiscal.html'], ['都道府縣', './japan-prefectures.html']],
-      eu: [['歐元區', './euro-area.html'], ['27 國比較', './eu-members.html'], ['行業企業', './eu-industry.html']],
-      sea: [['新加坡', './southeast-asia-sg.html'], ['馬來西亞', './southeast-asia-my.html'], ['越南', './southeast-asia-vn.html']]
-    };
-    for (const [label, href] of (regionQuickLinks[id] || [])) {
-      const a = document.createElement('a');
-      a.href = href;
-      a.textContent = label;
-      quickTopics.append(a);
-    }
-  }
+  officialLink.hidden = true;
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
-    link.setAttribute('aria-label', `選取${item.label}，查看摘要；雙擊進入資料頁${link.dataset.mapDescription ? '；' + link.dataset.mapDescription : ''}`);
-    if (!link.dataset.mapLevel) link.title = item.label;
+    link.setAttribute('aria-label', `選取${item.label}，查看摘要；再按右側主按鈕進入資料頁${link.dataset.mapDescription ? '；' + link.dataset.mapDescription : ''}`);
+    if (!link.dataset.mapLevel) link.setAttribute('title', item.label);
   });
   document.querySelectorAll('[data-map-economy]:not([data-map-region])').forEach(link => link.classList.remove('is-selected'));
   try {
@@ -266,15 +250,12 @@ async function selectEconomy(code) {
   document.querySelector('#preview-description').textContent = `${continentName(country.continent)} · ${incomeName(country.income)} · 世界銀行 WDI 可比數據`;
   enter.href = economyHref(code);
   enter.textContent = `查看${name}完整數據 →`;
-  const quickTopics = document.querySelector('#preview-quick-topics');
-  quickTopics.replaceChildren();
   const detail = localDetail(code);
   if (detail) {
-    const link = document.createElement('a');
-    link.href = detail[0];
-    link.textContent = detail[1] + ' ↗';
-    quickTopics.append(link);
+    officialLink.href = detail[0];
+    officialLink.textContent = detail[1] + ' ↗';
   }
+  officialLink.hidden = !detail;
   document.querySelectorAll('[data-map-region]').forEach(link => link.classList.remove('is-selected'));
   document.querySelectorAll('[data-map-economy]').forEach(link => link.classList.toggle('is-selected', link.dataset.mapEconomy === code));
   metrics.replaceChildren(document.createTextNode('正在載入世界銀行數據…'));
@@ -334,14 +315,14 @@ async function showMapMode(mode) {
         if (Number.isFinite(value)) {
           link.dataset.mapLevel = String(levels[id]);
           link.dataset.mapDescription = `${year} 年${item.label} ${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}`;
-          link.title = `${window.siteRegions.find(region => region.id === id).label}：${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}（${year}）`;
+          link.setAttribute('title', `${window.siteRegions.find(region => region.id === id).label}：${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}（${year}）`);
         } else {
           delete link.dataset.mapLevel;
           link.dataset.mapDescription = '此指標無可比數據';
-          link.title = `${window.siteRegions.find(region => region.id === id).label}：此指標沒有可比較的區域匯總`;
+          link.setAttribute('title', `${window.siteRegions.find(region => region.id === id).label}：此指標沒有可比較的區域匯總`);
         }
         const region = window.siteRegions.find(region => region.id === id);
-        link.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁；${link.dataset.mapDescription}`);
+        link.setAttribute('aria-label', `選取${region.label}，查看摘要；再按右側主按鈕進入資料頁；${link.dataset.mapDescription}`);
       });
     };
     show();
@@ -370,12 +351,6 @@ document.querySelector('[data-world-map]').addEventListener('click', event => {
   if (link.dataset.mapRegion) selectRegion(link.dataset.mapRegion);
   else selectEconomy(link.dataset.mapEconomy);
 });
-document.querySelector('[data-world-map]').addEventListener('dblclick', event => {
-  const link = event.target.closest('[data-map-region], [data-map-economy]');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  window.location.assign(new URL(link.getAttribute('href'), location.href).href);
-});
-
 const mapViewport = document.querySelector('[data-world-map]');
 const mapControls = document.querySelector('[data-map-controls]');
 const mapScaleLabel = document.querySelector('[data-map-scale]');

@@ -645,7 +645,7 @@ if (worldMap) {
     }),
     import('./world/catalog.js?v=20261209-redesign')
   ])
-    .then(([text, {economies, economyHref, economyName}]) => {
+    .then(([text, {economies, economyName}]) => {
       const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
       if (svg.localName !== 'svg') throw new Error('Invalid map');
       const svgNs = 'http://www.w3.org/2000/svg';
@@ -656,17 +656,17 @@ if (worldMap) {
       for (const shape of svg.querySelectorAll('[data-map-code]')) {
         const code = mapCodeAliases[shape.dataset.mapCode] || shape.dataset.mapCode;
         if (!byCode.has(code)) continue;
-        const link = document.createElementNS(svgNs, 'a');
-        link.setAttribute('href', economyHref(code));
-        link.setAttribute('aria-label', `預覽${economyName(code)}的世界銀行數據；雙擊進入完整資料頁`);
-        link.setAttribute('tabindex', '-1');
-        link.dataset.mapEconomy = code;
-        link.classList.add('world-economy-region');
+        const button = document.createElementNS(svgNs, 'g');
+        button.setAttribute('role', 'button');
+        button.setAttribute('aria-label', `選取${economyName(code)}，查看右側世界銀行數據摘要`);
+        button.setAttribute('tabindex', '-1');
+        button.dataset.mapEconomy = code;
+        button.classList.add('world-economy-region');
         const title = document.createElementNS(svgNs, 'title');
         title.textContent = economyName(code);
         shape.removeAttribute('aria-hidden');
-        shape.before(link);
-        link.append(title, shape);
+        shape.before(button);
+        button.append(title, shape);
       }
       const setCallout = (marker, name, offset) => {
         marker.style.setProperty(`--${name}-callout-x`, `${offset.x}px`);
@@ -679,21 +679,21 @@ if (worldMap) {
         if (region.map.shape) {
           const shape = [...svg.querySelectorAll('[data-map-code]')].find(path => path.dataset.mapCode === region.map.shape);
           if (shape) {
-            const link = shape.closest('a') || document.createElementNS(svgNs, 'a');
-            link.setAttribute('href', region.href);
-            link.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁`);
-            link.setAttribute('tabindex', '-1');
-            link.dataset.mapRegion = region.id;
-            link.classList.add('world-region');
+            const button = shape.closest('[data-map-economy]') || document.createElementNS(svgNs, 'g');
+            button.setAttribute('role', 'button');
+            button.setAttribute('aria-label', `選取${region.label}，查看右側摘要`);
+            button.setAttribute('tabindex', '-1');
+            button.dataset.mapRegion = region.id;
+            button.classList.add('world-region');
             shape.removeAttribute('aria-hidden');
-            if (!shape.closest('a')) {
-              shape.before(link);
-              link.append(shape);
+            if (!shape.closest('[data-map-economy]')) {
+              shape.before(button);
+              button.append(shape);
             }
           }
         }
-        const marker = document.createElement('a');
-        marker.href = region.href;
+        const marker = document.createElement('button');
+        marker.type = 'button';
         marker.className = 'world-marker';
         marker.style.left = `${(region.map.longitude + 180) / 360 * 100}%`;
         marker.style.top = `${(90 - region.map.latitude) / 180 * 100}%`;
@@ -707,7 +707,7 @@ if (worldMap) {
         label.textContent = region.label;
         label.setAttribute('aria-hidden', 'true');
         marker.append(dot, label);
-        marker.setAttribute('aria-label', `選取${region.label}，查看摘要；雙擊進入資料頁`);
+        marker.setAttribute('aria-label', `選取${region.label}，查看右側摘要`);
         marker.dataset.mapRegion = region.id;
         mapContent.append(marker);
       }
@@ -765,18 +765,6 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
     scopeBar.append(btn);
   }
   input.after(scopeBar);
-
-  const quickShortcuts = [
-    {label: '全球指標同年比較與地圖', href: './world-economies.html#comparison', context: '全球', badge: '熱門', kind: 'topic'},
-    {label: '217 個經濟體目錄（按七大洲）', href: './world-economies.html#countries', context: '全球', badge: '目錄', kind: 'topic'},
-    {label: '香港人口結構與年齡分布', href: './hk-population.html#total', context: '香港', badge: '深度專頁', kind: 'topic'},
-    {label: '香港經濟（GDP / 通脹 / 失業）', href: './hk-economy.html', context: '香港', badge: '深度專頁', kind: 'topic'},
-    {label: '美國全國經濟概覽', href: './us-economy.html', context: '美國', badge: '深度專頁', kind: 'topic'},
-    {label: '日本人口、經濟與物價', href: './japan.html', context: '日本', badge: '深度專頁', kind: 'topic'},
-    {label: '中國內地人口與經濟', href: './china.html', context: '中國內地', badge: '深度專頁', kind: 'topic'},
-    {label: '國際貿易夥伴與 FTA', href: './world-trade.html', context: '全球', badge: '專題', kind: 'topic'},
-    {label: '全球產業與企業五年走勢', href: './world-industry-studies.html', context: '全球', badge: '專題', kind: 'topic'}
-  ];
 
   const topicEntries = regions.flatMap(region => [
     {label: region.label, href: region.href, terms: `${region.english} ${region.summary}`, context: '深度專區', badge: '專區', kind: 'topic', priority: 2},
@@ -848,11 +836,10 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
     highlightedIndex = -1;
     results.replaceChildren();
 
-    if (!words.length && activeScope === 'all') {
+    if (!words.length) {
       status.textContent = catalogLoaded
-        ? `熱門直達入口 · 可搜尋 ${economyEntries.length} 個經濟體、${indicatorEntries.length} 項全球指標及 ${topicEntries.length} 項專區主題`
-        : '熱門直達入口 · 輸入關鍵字搜尋國家、地區或統計指標';
-      for (const entry of quickShortcuts) appendResultItem(entry);
+        ? `輸入關鍵字搜尋 ${economyEntries.length} 個經濟體、${indicatorEntries.length} 項全球指標及專區主題`
+        : '輸入關鍵字搜尋國家、地區或統計指標';
       return;
     }
 
@@ -861,6 +848,7 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
       : activeScope === 'indicator' ? indicatorEntries
       : [...economyEntries, ...indicatorEntries, ...topicEntries];
 
+    const seenDestinations = new Set();
     const matches = pool
       .map(entry => {
         const title = entry.label.toLocaleLowerCase();
@@ -874,7 +862,13 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
       })
       .filter(Boolean)
       .sort((a, b) => b.score - a.score)
-      .map(x => x.entry);
+      .map(x => x.entry)
+      .filter(entry => {
+        const destination = new URL(entry.href, location.href).href;
+        if (seenDestinations.has(destination)) return false;
+        seenDestinations.add(destination);
+        return true;
+      });
 
     const shown = matches.slice(0, 48);
     for (const entry of shown) appendResultItem(entry);
