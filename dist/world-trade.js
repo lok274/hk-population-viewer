@@ -2,6 +2,8 @@ import {economies, economyHref, economyName, continentName} from './world/catalo
 import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
 import {mountTradeDetail} from './world-trade-detail.js?v=20261209-detail';
+import {mountTradeServices} from './world-trade-services.js?v=20261209-services';
+import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-tariffs';
 
 const select = document.querySelector('#trade-economy');
 const economySearch = document.querySelector('#trade-economy-search');
@@ -25,6 +27,8 @@ let currentRequest = 0;
 let selectedCode = 'HKG';
 let initialAnchorPending = true;
 const renderTradeDetail = mountTradeDetail();
+const renderTradeServices = mountTradeServices();
+const renderTradeTariffs = mountTradeTariffs();
 
 function create(tag, text, className) {
   const element = document.createElement(tag);
@@ -265,6 +269,7 @@ async function renderEconomy() {
   const code = select.value;
   if (!economyByCode.has(code)) return;
   selectedCode = code;
+  document.querySelector('#trade-value-chain-link').href = economyHref(code) + '#trade-value-chain';
   const version = ++currentRequest;
   const name = economyName(code);
   const url = new URL(location.href); url.searchParams.set('economy', code);
@@ -276,6 +281,8 @@ async function renderEconomy() {
   const wdi = renderWdi(code, version);
   const products = renderProducts(code, version);
   renderTradeDetail(code);
+  renderTradeServices(code);
+  renderTradeTariffs(code);
   try {
     const profile = await loadCountry(code);
     if (version !== currentRequest) return;
@@ -288,7 +295,7 @@ async function renderEconomy() {
   await Promise.all([wdi, products]);
   if (version === currentRequest && initialAnchorPending) {
     initialAnchorPending = false;
-    const target = ['#partners', '#products', '#agreements', '#trade-sources'].includes(location.hash)
+    const target = ['#partners', '#products', '#services', '#tariffs', '#agreements', '#trade-sources'].includes(location.hash)
       ? document.querySelector(location.hash) : null;
     if (target) requestAnimationFrame(() => target.scrollIntoView({behavior:'instant', block:'start'}));
   }
