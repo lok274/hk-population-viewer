@@ -74,7 +74,7 @@ export async function getAnalysisReadings(region, theme) {
     return [reading('renter-burden', '租金佔收入至少 30% 的租住單位', '%', rows.map(row => ({
       period: row.period,
       value: Math.round(row.renterBurdened / (row.renterTotal - row.renterNotComputed) * 1000) / 10,
-      note: `分子 ${row.renterBurdened}；可計算比例的分母 ${row.renterTotal - row.renterNotComputed}`
+      note: `分子 ${row.renterBurdened}；可計算比例的分母 ${row.renterTotal - row.renterNotComputed}；來源 ${row.sources.B25070}`
     })), 'overlapping-five-year', rows.at(-1).sources.B25070)];
   }
   if (region === 'cn' && theme === 'population') {
