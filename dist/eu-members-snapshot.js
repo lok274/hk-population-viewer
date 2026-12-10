@@ -1,5 +1,5 @@
 export const euMembersSnapshot = {
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-10",
   "series": {
     "population": {
       "id": "population",
@@ -1427,8 +1427,8 @@ export const euMembersSnapshot = {
       "id": "gdp",
       "label": "名義 GDP",
       "dataset": "nama_10_gdp",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1GQ"
@@ -2848,8 +2848,8 @@ export const euMembersSnapshot = {
       "id": "gdp_growth",
       "label": "實質 GDP 按年增長",
       "dataset": "nama_10_gdp",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1GQ"
