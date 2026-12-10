@@ -150,14 +150,14 @@ function lineChart(title, plots) {
   const ticks = Array.from({length: 4}, (_, index) => {
     const value = low - padding + index / 3 * (high - low + padding * 2);
     const py = y(value).toFixed(2);
-    return '<line x1="62" x2="460" y1="' + py + '" y2="' + py + '"/><text x="54" y="' + py + '" text-anchor="end" dominant-baseline="middle">' + axis.format(value) + '</text>';
+    return '<line x1="62" x2="460" y1="' + py + '" y2="' + py + '"/><text class="' + (index === 0 || index === 3 ? '' : 'mobile-secondary-label') + '" x="54" y="' + py + '" text-anchor="end" dominant-baseline="middle">' + axis.format(value) + '</text>';
   }).join('');
   const labels = [start, (start + end) / 2, end].map((time, index) => {
     const date = new Date(time);
     const label = index === 1 ? date.getUTCFullYear() : plots[0].frequency === 'monthly'
       ? date.toISOString().slice(0, 7)
       : date.getUTCFullYear();
-    return '<text x="' + [62, 261, 460][index] + '" y="178" text-anchor="' + ['start', 'middle', 'end'][index] + '">' + label + '</text>';
+    return '<text class="' + (index === 1 ? 'mobile-secondary-label' : '') + '" x="' + [62, 261, 460][index] + '" y="178" text-anchor="' + ['start', 'middle', 'end'][index] + '">' + label + '</text>';
   }).join('');
   return '<figure class="us-chart"><figcaption><h3>' + escapeHtml(title) + '</h3><p>單位 · ' + escapeHtml(plots[0].unit) + '</p></figcaption>'
     + '<svg class="us-plot" viewBox="0 0 480 188" aria-hidden="true" focusable="false"><g class="us-axis">' + ticks + labels + '</g>' + seriesMarkup + '</svg>'
@@ -203,9 +203,9 @@ function targetSteps(lowSeries, highSeries, cutoffAt) {
   const path = positions => positions.map(point => point.map(value => value.toFixed(2)).join(',')).join(' ');
   const lows = corners(low);
   const highs = corners(high);
-  const ticks = [0, top / 3, top * 2 / 3, top].map(value => {
+  const ticks = [0, top / 3, top * 2 / 3, top].map((value, index) => {
     const py = y(value).toFixed(2);
-    return '<line x1="62" x2="460" y1="' + py + '" y2="' + py + '"/><text x="54" y="' + py + '" text-anchor="end" dominant-baseline="middle">' + axis.format(value) + '</text>';
+    return '<line x1="62" x2="460" y1="' + py + '" y2="' + py + '"/><text class="' + (index === 0 || index === 3 ? '' : 'mobile-secondary-label') + '" x="54" y="' + py + '" text-anchor="end" dominant-baseline="middle">' + axis.format(value) + '</text>';
   }).join('');
   const value = dollar.format(low.at(-1).value) + '–' + dollar.format(high.at(-1).value) + '%';
   return '<figure class="us-chart"><figcaption><h3>聯邦基金目標區間</h3><p>單位 · % · 按生效日期</p></figcaption>'
