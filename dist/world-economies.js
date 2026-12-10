@@ -1,6 +1,6 @@
-import {dataCheckedAt, economies} from './world/catalog.js?v=20261209-redesign';
-import {mountWorldDirectory} from './world/directory.js?v=20261209-preview';
-import {mountWorldIndicators} from './world/indicators.js?v=20261210-read-world';
+import {dataCheckedAt, economies} from './world/catalog.js?v=20261210-world-five';
+import {mountWorldDirectory} from './world/directory.js?v=20261210-world-five';
+import {mountWorldIndicators} from './world/indicators.js?v=20261210-world-five';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');

@@ -1,4 +1,4 @@
-import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261203-development-depth';
+import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261210-world-five';
 
 export const {economies, aggregates, indicators, dataCheckedAt} = worldEconomyCatalog;
 

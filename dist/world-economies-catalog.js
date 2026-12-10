@@ -3825,6 +3825,24 @@ export const worldEconomyCatalog = {
       "source": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
     },
     {
+      "id": "food-insecurity-moderate-severe",
+      "topic": "living",
+      "label": "中度或嚴重糧食不足人口比例",
+      "indicator": "SN.ITK.MSFI.ZS",
+      "unit": "%",
+      "description": "FAO 糧食不安全體驗量表估計；衡量人口中生活於中度或嚴重糧食不足住戶的比例。",
+      "source": "https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS"
+    },
+    {
+      "id": "intentional-homicides",
+      "topic": "living",
+      "label": "故意殺人受害率",
+      "indicator": "VC.IHR.PSRC.P5",
+      "unit": "人／十萬人口",
+      "description": "聯合國毒品和犯罪問題辦公室彙編的故意殺人受害者，按每十萬人口表示。各地登記制度和完整度可能不同。",
+      "source": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"
+    },
+    {
       "id": "government-interest-revenue-share",
       "topic": "fiscal",
       "label": "中央政府利息開支佔收入",
@@ -4052,6 +4070,6 @@ export const worldEconomyCatalog = {
       "source": "https://data.worldbank.org/indicator/ER.H2O.FWIN.ZS"
     }
   ],
-  "checkedAt": "2026-12-03",
-  "dataCheckedAt": "2026-12-03"
+  "checkedAt": "2026-12-10",
+  "dataCheckedAt": "2026-12-10"
 };

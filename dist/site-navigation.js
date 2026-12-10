@@ -458,10 +458,10 @@ const chapterCategories = [
 const worldChapterCategories = {
   highlights: 'context', 'geography-development': 'context', 'major-events': 'context',
   'growth-living': 'context', opportunity: 'context', 'long-term-wealth': 'context',
-  population: 'people', living: 'people', education: 'people', health: 'people',
+  population: 'people', 'migration-partners': 'people', living: 'people', education: 'people', health: 'people',
   'culture-development': 'people', economy: 'economy', prices: 'economy', labour: 'economy',
-  fiscal: 'economy', 'sector-debt': 'economy', 'fast-payments': 'economy',
-  'industry-profile': 'industry', industry: 'industry', technology: 'industry',
+  fiscal: 'economy', 'financial-access': 'economy', 'sector-debt': 'economy', 'fast-payments': 'economy',
+  'industry-profile': 'industry', industry: 'industry', technology: 'industry', logistics: 'industry',
   'trade-value-chain': 'industry', 'enterprise-dynamics': 'industry',
   environment: 'resources', energy: 'resources', resources: 'resources', governance: 'resources'
 };
@@ -832,7 +832,7 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
     if (catalogLoaded || catalogLoading) return;
     catalogLoading = true;
     try {
-      const {worldEconomyCatalog} = await import('./world-economies-catalog.js?v=20261203-development-depth');
+      const {worldEconomyCatalog} = await import('./world-economies-catalog.js?v=20261210-world-five');
       const displayNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['zh-Hant'], {type: 'region'}) : null;
       economyEntries = worldEconomyCatalog.economies.map(country => {
         let zhName = country.name;
