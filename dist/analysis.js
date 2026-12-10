@@ -1,9 +1,10 @@
-import {comparableChange} from './metric-overview.js';
+import {comparableChange} from './metric-overview.js?v=20261210-analysis-precision';
 import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js';
 
 const region = document.body.dataset.region;
 const page = location.pathname.split('/').at(-1) || 'index.html';
-const number = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 5});
+const exactNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4});
+const approximateNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -40,10 +41,13 @@ function periodLabel(period) {
 function metricSentence(series) {
   const latest = latestObservation(series);
   if (!latest) return null;
-  const displayed = `${number.format(latest.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`;
-  const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period);
+  const rounded = region === 'world';
+  const formatter = rounded ? approximateNumber : exactNumber;
+  const displayed = `${rounded ? '約 ' : ''}${formatter.format(latest.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`;
+  const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period, formatter);
   const status = latest.status === 'published' ? '已公布' : latest.status || '來源未列狀態旗標';
-  return `${series.label}：${periodLabel(latest.period)}為 ${displayed}（${status}）${change ? '；' + change : ''}。`;
+  const comparable = rounded ? change?.replace(/(上升|下降) /, '$1約 ') : change;
+  return `${series.label}：${periodLabel(latest.period)}為 ${displayed}（${status}）${comparable ? '；' + comparable : ''}。`;
 }
 
 function miniTrend(series) {
@@ -80,10 +84,11 @@ function paragraph(label, content) {
   return p;
 }
 
-function renderAnalysis(entry, readings, checkedAt) {
+function renderAnalysis(theme, entry, readings, checkedAt) {
   const section = document.getElementById(entry.section);
   if (!section) return;
   const box = element('aside', undefined, 'analysis-card');
+  box.dataset.analysisTheme = theme;
   box.setAttribute('aria-label', entry.title);
   box.append(element('h3', entry.title));
   if (region === 'world') box.append(element('p', '世界 WLD 固定速覽；下方可切換的匯總圖可能顯示其他指標或組別。', 'analysis-context'));
@@ -118,7 +123,11 @@ function renderAnalysis(entry, readings, checkedAt) {
   details.append(body);
   box.append(details);
   const heading = section.querySelector(':scope > .section-heading, :scope > .panel-top-row, :scope > h2');
-  if (heading) heading.after(box);
+  if (heading) {
+    const population = section.querySelector('.analysis-card[data-analysis-theme="population"]');
+    if (region === 'world' && theme === 'economy' && population) population.after(box);
+    else heading.after(box);
+  }
   else section.prepend(box);
 }
 
@@ -130,7 +139,7 @@ try {
     if (entry.page !== page) continue;
     const mount = async () => {
       try {
-        renderAnalysis(entry, await getAnalysisReadings(region, theme), content.reviewedAt);
+        renderAnalysis(theme, entry, await getAnalysisReadings(region, theme), content.reviewedAt);
       } catch (error) {
         console.error(`Analysis unavailable: ${region}/${theme}`, error);
       }

@@ -28,7 +28,7 @@ function hasBreak(row) {
   return /[bd]/i.test(row.flag || '') || /(?:序列中斷|定義不同|口徑中斷|口徑改變)/.test(row.status || '');
 }
 
-export function comparableChange(observations, unit, adjustment = 'unknown', currentPeriod = null) {
+export function comparableChange(observations, unit, adjustment = 'unknown', currentPeriod = null, formatter = number) {
   if (!Array.isArray(observations)) return null;
   const current = currentPeriod ? observations.find(row => row.period === currentPeriod) : observations.at(-1);
   if (!current || !Number.isFinite(current.value) || hasBreak(current)) return null;
@@ -42,7 +42,7 @@ export function comparableChange(observations, unit, adjustment = 'unknown', cur
   const difference = current.value - baseline.value;
   const direction = difference > 0 ? '上升' : difference < 0 ? '下降' : '持平';
   const isPercentage = /%|百分比|百分率/.test(unit);
-  const amount = difference === 0 ? '' : ` ${number.format(Math.abs(difference))} ${isPercentage ? '個百分點' : unit}`;
+  const amount = difference === 0 ? '' : ` ${formatter.format(Math.abs(difference))} ${isPercentage ? '個百分點' : unit}`;
   return `較 ${baselinePeriod} ${direction}${amount}`;
 }
 
