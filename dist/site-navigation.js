@@ -985,4 +985,4 @@ new MutationObserver(() => {
   scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
 }).observe(document.body, {childList: true, subtree: true});
 
-if (['hk', 'us', 'cn', 'jp', 'eu', 'sea'].includes(document.body.dataset.region)) import('./metric-overview.js');
+if (['hk', 'us', 'cn', 'jp', 'eu', 'sea'].includes(document.body.dataset.region)) import('./metric-overview.js?v=20261210-all-regions');

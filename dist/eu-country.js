@@ -1,4 +1,4 @@
-import {comparableChange} from './metric-overview.js';
+import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
 
 const countries = {
   AT:'奧地利', BE:'比利時', BG:'保加利亞', HR:'克羅地亞', CY:'塞浦路斯', CZ:'捷克', DK:'丹麥',

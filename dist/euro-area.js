@@ -1,4 +1,4 @@
-import {appendMetricChange} from './metric-overview.js';
+import {appendMetricChange} from './metric-overview.js?v=20261210-all-regions';
 
 const el = (tag, text, className) => {
   const node = document.createElement(tag);

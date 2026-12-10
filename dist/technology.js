@@ -1,4 +1,4 @@
-import {comparableChange} from './metric-overview.js';
+import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const roleLabels = { 'hk-rd': '香港研發', 'hk-application': '香港使用', mixed: '香港研發及使用' };
