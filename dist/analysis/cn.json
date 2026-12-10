@@ -57,6 +57,44 @@
       "basis": {
         "disposable-income": "35dc9eba"
       }
+    },
+    "employment": {
+      "page": "china.html",
+      "section": "economy",
+      "title": "城鎮調查失業率",
+      "takeaway": "這是城鎮調查的失業率；不能拿來代表全體農村人口或所有沒有工作的人。",
+      "observation": "本卡列出國家統計局最新公布的單月比率，與全年 GDP 增長率的期間及分母完全不同。",
+      "background": "職位需求、求職行為及勞動人口構成都可能影響比率；單一月度值不足以判斷變動原因。",
+      "impact": "了解工作機會時，宜配合城鄉就業、收入及行業資料，不以一個全國平均率推斷每個地方。",
+      "limitations": "目前快照只有最新一個月，無可靠相連歷史值可作自動變化句；官方修訂須重新覆核。",
+      "sources": [
+        {
+          "label": "國家統計局月度國民經濟發布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html"
+        }
+      ],
+      "basis": {
+        "urban-unemployment": "77ffe708"
+      }
+    },
+    "affordability": {
+      "page": "china-living.html",
+      "section": "housing",
+      "title": "人均居住消費支出",
+      "takeaway": "居住消費是每人全年平均支出，不等於房價、租金或家庭住屋負擔比例。",
+      "observation": "這個金額來自全國居民消費調查的居住類別；城市與農村的住戶情況可能不同。",
+      "background": "住屋條件、價格與人均消費量都可能影響金額；單一類別金額不能判斷哪一項主導。",
+      "impact": "評估生活負擔時，可連同收入、食品及其他消費支出閱讀，不把人均金額當作每戶實際租金。",
+      "limitations": "名義人民幣金額未扣除價格變化；快照只有一個年度，不能計算可靠的年度變化。",
+      "sources": [
+        {
+          "label": "國家統計局 2025 年居民收支",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html"
+        }
+      ],
+      "basis": {
+        "housing-outlay": "3636c676"
+      }
     }
   }
 }

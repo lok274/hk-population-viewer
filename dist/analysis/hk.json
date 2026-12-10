@@ -57,6 +57,44 @@
       "basis": {
         "household-income": "858c5356"
       }
+    },
+    "employment": {
+      "page": "hk-economy.html",
+      "section": "unemployment",
+      "title": "失業率與求職情況",
+      "takeaway": "失業率只涵蓋勞動人口中的失業者；沒有工作但不在勞動人口內的人不算在分母。",
+      "observation": "這裏是經季節調整的連續三個月失業率，不是一個月的失業率。相鄰期間有兩個月重疊。",
+      "background": "招聘需求及求職人數都可能影響比率；單看失業率不能確定職位數或工資為何變動。",
+      "impact": "看就業機會時，可一併查看就業人數、勞動人口參與和工資，避免只憑單一百分比判斷。",
+      "limitations": "最新期間為臨時數字，之後可能修訂；重疊三個月期間不顯示自動前期差額。",
+      "sources": [
+        {
+          "label": "政府統計處失業率表 210-06101",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=210-06101"
+        }
+      ],
+      "basis": {
+        "unemployment": "cbfd35f1"
+      }
+    },
+    "affordability": {
+      "page": "hk-living.html",
+      "section": "housing",
+      "title": "住屋開支與負擔",
+      "takeaway": "平均住屋開支是住戶支出金額，不是租金或按揭佔收入的比例。",
+      "observation": "全部住戶平均數混合不同住屋類型；下方圖表另列公營、資助及私人房屋。",
+      "background": "住屋類型、住戶大小及調查估算方式均可能影響平均數；不能把兩個住屋類型的金額差全歸因於租金。",
+      "impact": "判斷個別家庭負擔時，應查看相同住屋類型的收入與實際支出，並考慮住戶人數。",
+      "limitations": "調查包含設算租金，不等於每戶實際支付的現金；目前快照只有一個調查期間，不產生變化句。",
+      "sources": [
+        {
+          "label": "政府統計處住戶開支表 140-09006",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=140-09006"
+        }
+      ],
+      "basis": {
+        "housing-outlay": "49599fda"
+      }
     }
   }
 }

@@ -34,6 +34,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
       - name: Check sources independently
         id: refresh
         run: |
@@ -59,23 +62,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed }}
         run: |
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url --jq '.[] | select(.headRefName | startswith("automation/japan-living/")) | .url')
-          if [[ -n "$existing" ]]; then
-            printf 'An update is already under review: %s\n' "$existing"
-            exit 0
-          fi
-          branch="automation/japan-living/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/japan-living-snapshot.js
-          git commit -m 'Refresh Japan living indicators'
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" --title '核對日本生活負擔數據更新' --body '請核對日本官方來源、住戶調查對象、住屋口徑、期間、單位及修訂後才合併。失敗來源保留舊值；已有同類 PR 時候選保存為 artifact。'; then
-            echo '::error::PR creation failed; candidate retained as artifact.'
-            exit 1
-          fi
+          bash scripts/propose_snapshot_pr.sh \
+            automation/japan-living/ 'Refresh Japan living indicators' \
+            '核對日本生活負擔數據更新' jp affordability \
+            '請核對日本官方來源、住戶調查對象、住屋口徑、期間、單位、修訂及分析待覆核提示後才合併。失敗來源保留舊值。' \
+            dist/japan-living-snapshot.js
       - name: Report source errors
         if: steps.refresh.outputs.source_failed == 'true'
         run: |

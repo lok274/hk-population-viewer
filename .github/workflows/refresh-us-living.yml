@@ -33,6 +33,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
       - name: Read official Census data
         id: refresh
         run: |
@@ -58,23 +61,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed }}
         run: |
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/us-living/")) | .url')
-          if [[ -n "$existing" ]]; then
-            printf 'A living-cost PR is already open: %s\n' "$existing"
-            exit 0
-          fi
-          branch="automation/us-living/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/us-living-snapshot.js
-          git commit -m 'Refresh US living costs'
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '核對美國生活負擔數據更新' \
-            --body '候選資料來自美國人口普查局 ACS 五年期詳細表。請核對調查期間、收入幣值及基尼系數、貧窮人口和住屋分母、住戶社會保障與食物補助、醫療保險、網絡、通勤、教育及工作範圍、數據修訂及原始來源；來源失敗時保留上次可用數值，詳見工作流記錄。'
+          bash scripts/propose_snapshot_pr.sh \
+            automation/us-living/ 'Refresh US living costs' \
+            '核對美國生活負擔數據更新' us affordability \
+            '候選資料來自美國人口普查局 ACS 五年期詳細表。請核對期間、住屋分母、收入幣值、修訂及分析待覆核提示；來源失敗時保留上次可用數值。' \
+            dist/us-living-snapshot.js
       - name: Report unavailable sources
         if: steps.refresh.outputs.source_failed == 'true'
         run: |

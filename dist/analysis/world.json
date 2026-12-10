@@ -51,6 +51,48 @@
         "gdp": "051a208e",
         "gdp-per-capita": "45acbe94"
       }
+    },
+    "employment": {
+      "page": "world-economies.html",
+      "section": "aggregates",
+      "title": "世界失業率怎樣看",
+      "takeaway": "世界值是 ILO 模型估計的官方匯總，並非把各地公布的失業率直接平均。",
+      "observation": "世界銀行 WDI 的 WLD 失業率以勞動人口為分母，與不同國家的原始住戶調查結果不一定完全同口徑。",
+      "background": "各地的就業變化和勞動人口組成都可能影響世界匯總；世界平均下降不能保證每個經濟體都下降。",
+      "impact": "比較求職機會時，應選同一年並查看各地數字及勞動人口規模，避免以世界平均代替本地情況。",
+      "limitations": "這是模型估計值，可隨新資料修訂；小幅變化不等於每個地區的勞動市場同步變化。",
+      "sources": [
+        {
+          "label": "世界銀行 WDI 失業率（ILO 模型估計）",
+          "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+        }
+      ],
+      "basis": {
+        "unemployment": "18e3c50f"
+      }
+    },
+    "affordability": {
+      "page": "world-economies.html",
+      "section": "aggregates",
+      "title": "全球食物取得壓力",
+      "takeaway": "中度或嚴重糧食不安全比例反映取得足夠食物的困難；它不是物價指數，也不是全球租金負擔率。",
+      "observation": "本卡使用世界銀行 WDI 發布、以 FAO 資料為基礎的 WLD 官方匯總。",
+      "background": "收入、糧價、供應和社會保障均可能與食物取得有關；單一比例不能證明哪個因素造成變化。",
+      "impact": "衡量生活壓力時，宜再看貧窮、收入及食品價格；世界值不能代替地區或家庭的處境。",
+      "limitations": "FAO FIES 指標使用重疊三年期間的估計；相鄰年份差額只表示已發布估計的變化，不能當作互不重疊的年度調查結果。",
+      "sources": [
+        {
+          "label": "世界銀行 WDI 中度或嚴重糧食不安全",
+          "url": "https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS"
+        },
+        {
+          "label": "世界銀行指標定義",
+          "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SN.ITK.MSFI.ZS"
+        }
+      ],
+      "basis": {
+        "food-insecurity-moderate-severe": "c5d73ca4"
+      }
     }
   }
 }

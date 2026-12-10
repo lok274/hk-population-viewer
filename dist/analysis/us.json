@@ -57,6 +57,48 @@
       "basis": {
         "disposable-income": "f4d4a762"
       }
+    },
+    "employment": {
+      "page": "us-economy.html",
+      "section": "labour",
+      "title": "失業率與勞動人口",
+      "takeaway": "U-3 失業率是正在找工作且可工作的失業者佔勞動人口比例，不能代表所有沒有工作的人。",
+      "observation": "本圖使用 BLS 月度經季節調整的住戶調查系列；同頁非農職位變化來自另一項企業調查。",
+      "background": "職位需求與求職人數都可能改變失業率；兩種調查的對象和方法不同，數字不必同方向變動。",
+      "impact": "理解找工情況時，宜同看勞動人口參與率及非農就業，不只看失業率。",
+      "limitations": "住戶調查估計有抽樣誤差並可能修訂；2025 年 10 月原有調查缺值保持空白。",
+      "sources": [
+        {
+          "label": "BLS 就業情況發布",
+          "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+        },
+        {
+          "label": "BLS 住戶調查定義",
+          "url": "https://www.bls.gov/cps/definitions.htm"
+        }
+      ],
+      "basis": {
+        "unemployment": "c1bf092a"
+      }
+    },
+    "affordability": {
+      "page": "us-living.html",
+      "section": "housing",
+      "title": "租金負擔怎樣計算",
+      "takeaway": "此比率的分母只包含能計算租金佔收入比例的租住單位；不是全國所有家庭的比例。",
+      "observation": "ACS B25070 以租金及估計水電燃料費佔住戶收入至少 30% 作為門檻，不能計算比例的租住單位不放進分母。",
+      "background": "收入、租金及住戶組成均可能改變這個比例；單看比率不能辨認哪一項造成變動。",
+      "impact": "比較地區住屋壓力時，應連同租金、收入及自置住戶資料看，並留意分母不同。",
+      "limitations": "這是互相重疊的 ACS 五年期估計，不應把相鄰年份當作獨立年度變化；網站只顯示最新值。",
+      "sources": [
+        {
+          "label": "美國人口普查局 ACS B25070 表",
+          "url": "https://api.census.gov/data/2024/acs/acs5/groups/B25070.html"
+        }
+      ],
+      "basis": {
+        "renter-burden": "91e41e76"
+      }
     }
   }
 }
