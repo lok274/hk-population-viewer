@@ -79,11 +79,11 @@ function openHashTarget() {
 
 function enhanceGrid(grid) {
   if (grid.closest('[data-metric-remaining]')) return;
-  const direct = [...grid.children];
+  const old = enhanced.get(grid);
+  const direct = [...grid.children].filter(child => child !== old?.empty);
   const chartGrid = grid.classList.contains('us-chart-grid');
   const selector = chartGrid ? '.us-chart' : 'article';
   if (!direct.length || direct.some(child => !child.matches(selector))) return;
-  const old = enhanced.get(grid);
   if (old && direct.length === old.visible.length && direct.every((node, i) => node === old.visible[i])) return;
   const appended = old && old.visible.every(node => direct.includes(node));
   const all = appended ? [...old.all, ...direct.filter(node => !old.all.includes(node))] : direct;
