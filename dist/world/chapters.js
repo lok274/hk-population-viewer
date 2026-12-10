@@ -140,6 +140,10 @@ export function mountEconomyChapters(root, economy) {
     }
     details.dataset.loaded = String(messages.length === 0);
     details.dataset.loading = 'false';
+    if (details.dataset.hashScrollPending === 'true' && location.hash === '#' + details.id) {
+      delete details.dataset.hashScrollPending;
+      requestAnimationFrame(() => details.scrollIntoView());
+    }
   }
 
   function bindChapter(chapter, details, panel) {
@@ -197,6 +201,7 @@ export function mountEconomyChapters(root, economy) {
   function openTopicFromHash() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.matches('details.world-topic-details')) return;
+    if (target.dataset.loaded !== 'true') target.dataset.hashScrollPending = 'true';
     for (let chapter = target; chapter; chapter = chapter.parentElement.closest('details.world-topic-details')) {
       chapter.open = true;
     }
