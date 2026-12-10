@@ -233,8 +233,11 @@ export async function getAnalysisReadings(region, theme) {
     return Promise.all(specs.map(async ([moduleName, id]) => {
       const module = await import(`../world-economy-data/${moduleName}.js`);
       const item = module.worldEconomyTopics.series[id];
-      return reading(id, item.label, item.unit, (item.data.WLD || []).map(([period, value, status, note]) =>
-        ({period, value, status, note})), 'unknown', item.source);
+      const series = reading(id, theme === 'industry' ? `${item.label}（佔 GDP）` : item.label,
+        theme === 'industry' ? '%' : item.unit, (item.data.WLD || []).map(([period, value, status, note]) =>
+          ({period, value, status, note})), 'unknown', item.source);
+      if (theme === 'industry') series.comparisonAllowed = false;
+      return series;
     }));
   }
   if (region === 'world' && ['population', 'economy', 'employment', 'affordability'].includes(theme)) {
