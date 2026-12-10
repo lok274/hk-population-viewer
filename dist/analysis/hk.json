@@ -1,0 +1,62 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "hk-population.html",
+      "section": "total",
+      "title": "人口變化怎樣理解",
+      "takeaway": "總人口是服務需求的起點；年齡結構才更能幫助判斷學額、醫療和安老需要。",
+      "observation": "這裏使用年中人口，同頁年齡圖可再看幼年與長者比例。總量相近的兩年，服務需求仍可能不同。",
+      "background": "出生、死亡及人口流動都可能改變總量。這張總人口圖本身不能分辨各因素的貢獻，不能把變化歸因於單一政策。",
+      "impact": "規劃學校、住房及醫療服務時，可把人口總量與年齡分布一同查看。",
+      "limitations": "2026 年數字含暫定資料，之後可能修訂；年中數字不等於年末人口。",
+      "sources": [
+        {
+          "label": "政府統計處人口表 110-01001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=110-01001"
+        }
+      ],
+      "basis": {
+        "population": "974e5b92"
+      }
+    },
+    "economy": {
+      "page": "hk-economy.html",
+      "section": "economy",
+      "title": "經濟增長怎樣理解",
+      "takeaway": "實質 GDP 增長率說明全港產出相對上年的變化，不等於家庭收入的變化。",
+      "observation": "圖中年度增長已扣除價格影響；增長率上升或下降，與 GDP 總量上升或下降是兩件事。",
+      "background": "消費、投資、政府開支與對外需求都可能影響產出；這張增長率圖不能獨自確認哪個因素主導。",
+      "impact": "判斷生活是否改善時，還要看下方的物價、就業，以及家庭住戶的收入。",
+      "limitations": "年度增長率與季度按季或按年增長的基準不同；官方修訂後，舊年度增長率也可能改變。",
+      "sources": [
+        {
+          "label": "政府統計處 GDP 表 310-30001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+        }
+      ],
+      "basis": {
+        "gdp-growth": "f9914e73"
+      }
+    },
+    "income": {
+      "page": "hk-living.html",
+      "section": "income",
+      "title": "家庭入息怎樣理解",
+      "takeaway": "住戶入息中位數把家庭按收入排序後取中間一戶；不代表每戶可支配的金額。",
+      "observation": "圖表按房屋類型列出不同住戶的每月現金入息。中位數反映分布中間，與平均收入及人均收入不同。",
+      "background": "就業情況、住戶人數與其他現金收入都可能影響入息；單靠中位數不能判斷每戶變化或經濟增長的成因。",
+      "impact": "評估住屋負擔時，宜把同一類住戶的收入與租金或按揭開支一同看。",
+      "limitations": "這是名義港元，未扣除物價；快照只提供一個年度，沒有可靠的自動變化句。",
+      "sources": [
+        {
+          "label": "政府統計處住戶入息表 130-06610",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=130-06610"
+        }
+      ],
+      "basis": {
+        "household-income": "858c5356"
+      }
+    }
+  }
+}

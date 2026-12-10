@@ -1,0 +1,56 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "world-economies.html",
+      "section": "aggregates",
+      "title": "世界人口匯總",
+      "takeaway": "世界人口是世界銀行公布的官方匯總值；不同地區增減可能互相抵消，不能由世界總數推斷每個地方的走勢。",
+      "observation": "本卡使用 WDI 的 WLD 系列，速覽換算為億人；要看原始人數及各年資料，請在下方選擇「年中人口」及「世界」。",
+      "background": "世界人口受各地出生和死亡變化影響；國際遷移會改變地區分布，但不增加世界人口總量。這裏未把各國數字自行加總。",
+      "impact": "理解教育、糧食或醫療需求時，需要配合區域和年齡分布；世界平均值不能代替地方規劃。",
+      "limitations": "全球匯總與個別經濟體的來源及修訂時間可能不同；並非所有其他 WDI 指標都有完整全球覆蓋。",
+      "sources": [
+        {
+          "label": "世界銀行 WDI 總人口指標",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+        },
+        {
+          "label": "世界銀行匯總方法",
+          "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906531-methodologies"
+        }
+      ],
+      "basis": {
+        "population": "803e2d11"
+      }
+    },
+    "economy": {
+      "page": "world-economies.html",
+      "section": "aggregates",
+      "title": "世界產出與人均值",
+      "takeaway": "世界 GDP 量度總產出；人均 GDP 是產出除以人口，不等於居民收入或典型家庭生活水平。",
+      "observation": "本卡直接使用 WDI 的 WLD 官方匯總，沒有自行加總經濟體；速覽把美元總量換算為萬億美元。總量與人均值是兩種不同指標。",
+      "background": "美元現價 GDP 亦受價格和匯率影響；名義總量上升不能單獨證明實際產量或家庭收入增加。",
+      "impact": "要比較民生，應另看實質人均增長、收入分布及物價，並留意各地年份是否一致。",
+      "limitations": "目前共同快照沒有可與 GDP 同口徑的世界居民收入總量；本卡不把人均 GDP 稱作收入。",
+      "sources": [
+        {
+          "label": "世界銀行 WDI 現價 GDP",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+        },
+        {
+          "label": "世界銀行 WDI 人均 GDP",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
+        },
+        {
+          "label": "世界銀行匯總方法",
+          "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906531-methodologies"
+        }
+      ],
+      "basis": {
+        "gdp": "051a208e",
+        "gdp-per-capita": "45acbe94"
+      }
+    }
+  }
+}

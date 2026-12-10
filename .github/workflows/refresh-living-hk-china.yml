@@ -58,19 +58,14 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           REGION: ${{ matrix.region }}
         run: |
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq ".[] | select(.headRefName | startswith(\"automation/living-$REGION/\")) | .url")
-          if [[ -n "$existing" ]]; then
-            printf 'A review PR already exists: %s\n' "$existing"
-            exit 0
+          analysis_region=cn
+          analysis_theme=''
+          if [[ "$REGION" == 'hk' ]]; then
+            analysis_region=hk
+            analysis_theme=income
           fi
-          branch="automation/living-$REGION/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "dist/$REGION-living-snapshot.js"
-          git commit -m "Refresh $REGION living observations"
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title "Review $REGION household living data" \
-            --body 'Review the official source, period, units, statistical definitions and revisions before merging. If this job fails, the published snapshot stays unchanged.'
+          bash scripts/propose_snapshot_pr.sh \
+            "automation/living-$REGION/" "Refresh $REGION living observations" \
+            "Review $REGION household living data" "$analysis_region" "$analysis_theme" \
+            'Review the official source, period, units, statistical definitions and revisions before merging. If this job fails, the published snapshot stays unchanged.' \
+            "dist/$REGION-living-snapshot.js"

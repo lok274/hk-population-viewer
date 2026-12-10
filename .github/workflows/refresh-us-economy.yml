@@ -57,22 +57,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/us-economy/")) | .url')
-          if [[ -n "$existing" ]]; then
-            printf 'A data PR is already open: %s\n' "$existing"
-            exit 0
-          fi
-          branch="automation/us-economy/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/us-economy-snapshot.js
-          git commit -m 'Refresh U.S. economic observations'
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title 'Refresh U.S. economic observations' \
-            --body 'Updates the static snapshot from official sources. The workflow validated the snapshot. Review the observations and publication statuses before merging.'; then
-            echo '::error::Could not open the data PR. Check that repository Actions settings allow pull request creation. The validated snapshot is available as a workflow artifact.'
-            exit 1
-          fi
+          bash scripts/propose_snapshot_pr.sh \
+            automation/us-economy/ 'Refresh U.S. economic observations' \
+            'Refresh U.S. economic observations' us '' \
+            'Updates the static snapshot from official sources. The workflow validated the snapshot. Review the observations and publication statuses before merging.' \
+            dist/us-economy-snapshot.js

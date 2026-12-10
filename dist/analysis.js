@@ -1,0 +1,150 @@
+import {comparableChange} from './metric-overview.js';
+import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js';
+
+const region = document.body.dataset.region;
+const page = location.pathname.split('/').at(-1) || 'index.html';
+const number = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 5});
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function officialLink(source) {
+  const url = new URL(source.url);
+  if (url.protocol !== 'https:') throw new Error('Analysis source must use HTTPS');
+  const link = element('a', source.label + ' ↗');
+  link.href = url.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function latestObservation(series) {
+  return [...series.observations].reverse().find(row => Number.isFinite(row.value));
+}
+
+function periodLabel(period) {
+  if (/^\d{4}$/.test(period)) return `${period} 年`;
+  const quarter = /^(\d{4})-Q([1-4])$/.exec(period);
+  if (quarter) return `${quarter[1]} 年第 ${quarter[2]} 季`;
+  const month = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
+  if (month) return `${month[1]} 年 ${Number(month[2])} 月`;
+  const partial = /^(\d{4})-Q1–Q([23])$/.exec(period);
+  if (partial) return `${partial[1]} 年首${partial[2] === '2' ? '兩' : '三'}季`;
+  return period;
+}
+
+function metricSentence(series) {
+  const latest = latestObservation(series);
+  if (!latest) return null;
+  const displayed = `${number.format(latest.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`;
+  const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period);
+  const status = latest.status === 'published' ? '已公布' : latest.status || '來源未列狀態旗標';
+  return `${series.label}：${periodLabel(latest.period)}為 ${displayed}（${status}）${change ? '；' + change : ''}。`;
+}
+
+function miniTrend(series) {
+  const rows = series.observations;
+  const valid = rows.filter(row => Number.isFinite(row.value));
+  if (valid.length < 2) return null;
+  const values = valid.map(row => row.value);
+  const low = Math.min(...values), span = Math.max(...values) - low || 1;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('analysis-mini-trend');
+  svg.setAttribute('viewBox', '0 0 260 82');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${series.label}：${rows[0].period} 至 ${rows.at(-1).period} 走勢；單位 ${series.unit}。`);
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  const points = [];
+  let previous = null;
+  rows.forEach((row, index) => {
+    if (!Number.isFinite(row.value)) { previous = null; return; }
+    const x = 8 + index * 244 / Math.max(rows.length - 1, 1);
+    const y = 62 - (row.value - low) / span * 48;
+    const broken = /\b[bd]\b|統計斷點|時間序列斷點/i.test(`${row.flag} ${row.status} ${row.note}`);
+    const connected = previous && Number(row.period) - Number(previous.period) === 1 && !broken;
+    points.push(`${connected ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`);
+    previous = row;
+  });
+  path.setAttribute('d', points.join(' '));
+  svg.append(path);
+  return svg;
+}
+
+function paragraph(label, content) {
+  const p = element('p');
+  p.append(element('strong', label + '：'), document.createTextNode(content));
+  return p;
+}
+
+function renderAnalysis(entry, readings, checkedAt) {
+  const section = document.getElementById(entry.section);
+  if (!section) return;
+  const box = element('aside', undefined, 'analysis-card');
+  box.setAttribute('aria-label', entry.title);
+  box.append(element('h3', entry.title));
+  if (region === 'world') box.append(element('p', '世界 WLD 固定速覽；下方可切換的匯總圖可能顯示其他指標或組別。', 'analysis-context'));
+  const quick = element('div', undefined, 'analysis-quick');
+  for (const series of readings) {
+    const sentence = metricSentence(series);
+    if (sentence) quick.append(element('p', sentence));
+    if (region === 'world') {
+      const trend = miniTrend(series);
+      if (trend) quick.append(trend);
+    }
+  }
+  quick.append(element('p', entry.takeaway));
+  box.append(quick);
+  if (readings.some(series => entry.basis?.[series.id] !== readingFingerprint(series))) {
+    box.append(element('p', '資料觀測已更新；以下人工解讀待覆核。', 'analysis-review-warning'));
+  }
+  const details = element('details');
+  details.append(element('summary', '深入理解'));
+  const body = element('div', undefined, 'analysis-detail');
+  body.append(
+    paragraph('觀察', entry.observation),
+    paragraph('背景與可能機制', entry.background),
+    paragraph('對生活／決策的意義', entry.impact),
+    paragraph('統計限制', entry.limitations),
+    element('p', `人工解讀核對：${checkedAt} · 依據指標：${readings.map(series => series.label).join('、')}`, 'analysis-meta')
+  );
+  const sources = element('p', undefined, 'analysis-sources');
+  sources.append(element('strong', '官方來源：'));
+  for (const source of entry.sources) sources.append(officialLink(source));
+  body.append(sources);
+  details.append(body);
+  box.append(details);
+  const heading = section.querySelector(':scope > .section-heading, :scope > .panel-top-row, :scope > h2');
+  if (heading) heading.after(box);
+  else section.prepend(box);
+}
+
+try {
+  const response = await fetch(new URL(`./analysis/${region}.json`, import.meta.url));
+  if (!response.ok) throw new Error('Analysis content unavailable');
+  const content = await response.json();
+  for (const [theme, entry] of Object.entries(content.themes)) {
+    if (entry.page !== page) continue;
+    const mount = async () => {
+      try {
+        renderAnalysis(entry, await getAnalysisReadings(region, theme), content.reviewedAt);
+      } catch (error) {
+        console.error(`Analysis unavailable: ${region}/${theme}`, error);
+      }
+    };
+    const section = document.getElementById(entry.section);
+    if (region === 'world' && section?.hidden) {
+      const onTabChange = event => {
+        if (event.detail?.tab !== 'aggregates') return;
+        removeEventListener('world-tab-change', onTabChange);
+        mount();
+      };
+      addEventListener('world-tab-change', onTabChange);
+    } else mount();
+  }
+} catch (error) {
+  console.error('Analysis content unavailable', error);
+}

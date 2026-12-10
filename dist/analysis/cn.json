@@ -1,0 +1,62 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "china.html",
+      "section": "population",
+      "title": "人口總量與年齡負擔",
+      "takeaway": "人口總數顯示規模；年齡分項才能幫助理解勞動年齡人口與長者服務的變化。",
+      "observation": "這裏使用國家統計局年末人口。普查時點人口和年末估計並非同一觀測。",
+      "background": "出生、死亡與人口流動均可能改變分項；僅憑總量不能判定變化成因或政策效果。",
+      "impact": "評估養老、教育和住房需求時，應再看年齡及城鄉分布，而非按人口總數等比例推算。",
+      "limitations": "官方全國人口定義不包括港澳台居民及在內地居住的外籍人士；2025 年為初步數字。",
+      "sources": [
+        {
+          "label": "國家統計局 2025 年國民經濟和社會發展統計公報",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+        }
+      ],
+      "basis": {
+        "population": "662be669"
+      }
+    },
+    "economy": {
+      "page": "china.html",
+      "section": "economy",
+      "title": "全年 GDP 增長",
+      "takeaway": "實質 GDP 增長說明全國產出變化；不能直接當作居民收入增長。",
+      "observation": "本圖的全年增長率按不變價格計；同頁季度增長採不同期間，應分開閱讀。",
+      "background": "消費、資本形成與淨出口都可能影響 GDP；要判斷貢獻，應看公報的支出法分項。",
+      "impact": "若想了解家庭是否受惠，還要看居民收入、物價及城鄉差異。",
+      "limitations": "2025 年 GDP 是初步核算，之後可修訂；增長率不是每人的實際增收。",
+      "sources": [
+        {
+          "label": "國家統計局 2025 年統計公報",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+        }
+      ],
+      "basis": {
+        "gdp-growth": "dacdad00"
+      }
+    },
+    "income": {
+      "page": "china.html",
+      "section": "livelihood",
+      "title": "居民人均可支配收入",
+      "takeaway": "人均可支配收入是平均值，不能代表每個人所得；同頁中位數與城鄉分項可補充收入分布。",
+      "observation": "這裏使用 2026 年首三季累計人均收入金額，不是單季收入，也不是一個增長百分比。",
+      "background": "工資、經營、財產及轉移收入都可能改變總額；需要官方來源分項才能判斷各渠道貢獻。",
+      "impact": "看生活購買力時，宜配合實質收入增長及物價，不以名義人民幣金額直接判斷改善。",
+      "limitations": "這是人均平均值，不代表典型家庭；首三季累計數不可直接與全年數相減。",
+      "sources": [
+        {
+          "label": "國家統計局 2026 年前三季度居民收支",
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965612.html"
+        }
+      ],
+      "basis": {
+        "disposable-income": "35dc9eba"
+      }
+    }
+  }
+}
