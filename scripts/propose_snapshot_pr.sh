@@ -25,6 +25,16 @@ if [[ "$existing" == *$'\n'* ]]; then
 fi
 if [[ -n "$existing" ]]; then
   IFS=$'\t' read -r pr_number branch previous_sha <<< "$existing"
+  if [[ "${SOURCE_FAILED:-false}" == 'true' ]]; then
+    echo 'A source failed; existing reviewed candidate remains unchanged. Inspect the new artifact.'
+    exit 0
+  fi
+  manual=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr_number/commits" \
+    --jq '.[] | select(.commit.author.name != "github-actions[bot]") | .sha')
+  if [[ -n "$manual" ]]; then
+    echo 'The existing data PR has human commits; candidate retained as artifact for manual reconciliation.' >&2
+    exit 1
+  fi
 else
   branch="$prefix$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 fi

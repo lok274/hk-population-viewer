@@ -3,6 +3,9 @@
 .analysis-quick { display: grid; gap: 6px; }
 .analysis-quick p { margin: 0; line-height: 1.55; }
 .analysis-quick p:last-child { color: var(--text-secondary, #4a5d55); }
+.analysis-context { margin: 0 0 10px; color: var(--text-secondary, #4a5d55); font-size: .88rem; }
+.analysis-mini-trend { width: min(100%, 320px); height: auto; color: var(--accent-primary, #0d6046); }
+.analysis-mini-trend path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .analysis-card details { margin-top: 14px; border-top: 1px solid var(--border-subtle, #dce4df); padding-top: 10px; }
 .analysis-card summary { width: fit-content; color: var(--accent-primary, #0d6046); font-weight: 700; cursor: pointer; }
 .analysis-card summary:focus-visible, .analysis-card a:focus-visible { outline: 3px solid var(--accent-primary, #0d6046); outline-offset: 3px; }

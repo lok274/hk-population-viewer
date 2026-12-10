@@ -21,7 +21,7 @@
         }
       ],
       "basis": {
-        "population": "b22443e6"
+        "population": "803e2d11"
       }
     },
     "economy": {
@@ -48,8 +48,8 @@
         }
       ],
       "basis": {
-        "gdp": "84d57dfa",
-        "gdp-per-capita": "78340abd"
+        "gdp": "051a208e",
+        "gdp-per-capita": "45acbe94"
       }
     }
   }

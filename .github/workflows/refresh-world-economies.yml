@@ -294,6 +294,16 @@ jobs:
           fi
           if [[ -n "$existing" ]]; then
             IFS=$'\t' read -r pr_number branch previous_sha <<< "$existing"
+            if [[ "$SOURCE_FAILED" == 'true' ]]; then
+              echo 'A source failed; existing reviewed candidate remains unchanged. Inspect the new artifact.'
+              exit 0
+            fi
+            manual=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr_number/commits" \
+              --jq '.[] | select(.commit.author.name != "github-actions[bot]") | .sha')
+            if [[ -n "$manual" ]]; then
+              echo '::error::Existing data PR has human commits; candidate retained as artifact.'
+              exit 1
+            fi
           else
             branch="automation/world-economies/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           fi
@@ -338,7 +348,7 @@ jobs:
             fi
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
+        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1

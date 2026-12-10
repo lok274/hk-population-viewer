@@ -17,31 +17,45 @@
         }
       ],
       "basis": {
-        "population": "a1598fe8"
+        "population": "662be669"
       }
     },
     "economy": {
       "page": "china.html",
       "section": "economy",
-      "title": "產出增長與居民收入",
-      "takeaway": "GDP 增長與居民可支配收入回答不同問題；收入還要分清平均值、中位數和城鄉差異。",
-      "observation": "全年 GDP 增長率與首三季累計人均收入並非同一期間；不能以兩個百分比作直接差額。",
-      "background": "產出變化可能經工資、經營收入、財產收入及轉移收入傳至居民；各渠道作用大小要看收入來源表，不能從 GDP 一項推出。",
-      "impact": "理解居民實際購買力時，應同時查看收入的實質增長和物價。",
-      "limitations": "GDP 為初步核算，之後可修訂；人均收入是平均值，不代表每個人的收入。",
+      "title": "全年 GDP 增長",
+      "takeaway": "實質 GDP 增長說明全國產出變化；不能直接當作居民收入增長。",
+      "observation": "本圖的全年增長率按不變價格計；同頁季度增長採不同期間，應分開閱讀。",
+      "background": "消費、資本形成與淨出口都可能影響 GDP；要判斷貢獻，應看公報的支出法分項。",
+      "impact": "若想了解家庭是否受惠，還要看居民收入、物價及城鄉差異。",
+      "limitations": "2025 年 GDP 是初步核算，之後可修訂；增長率不是每人的實際增收。",
       "sources": [
         {
           "label": "國家統計局 2025 年統計公報",
           "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
-        },
-        {
-          "label": "國家統計局居民收支資料",
-          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202601/t20260119_1962321.html"
         }
       ],
       "basis": {
-        "gdp-growth": "b7607692",
-        "disposable-income": "4897d2b6"
+        "gdp-growth": "dacdad00"
+      }
+    },
+    "income": {
+      "page": "china.html",
+      "section": "livelihood",
+      "title": "居民人均可支配收入",
+      "takeaway": "人均可支配收入是平均值，不能代表每個人所得；同頁中位數與城鄉分項可補充收入分布。",
+      "observation": "這裏使用 2026 年首三季累計人均收入金額，不是單季收入，也不是一個增長百分比。",
+      "background": "工資、經營、財產及轉移收入都可能改變總額；需要官方來源分項才能判斷各渠道貢獻。",
+      "impact": "看生活購買力時，宜配合實質收入增長及物價，不以名義人民幣金額直接判斷改善。",
+      "limitations": "這是人均平均值，不代表典型家庭；首三季累計數不可直接與全年數相減。",
+      "sources": [
+        {
+          "label": "國家統計局 2026 年前三季度居民收支",
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965612.html"
+        }
+      ],
+      "basis": {
+        "disposable-income": "35dc9eba"
       }
     }
   }

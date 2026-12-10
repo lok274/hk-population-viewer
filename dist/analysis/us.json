@@ -17,31 +17,45 @@
         }
       ],
       "basis": {
-        "population": "14264334"
+        "population": "5d8861f9"
       }
     },
     "economy": {
       "page": "us-economy.html",
       "section": "output",
-      "title": "GDP 與可支配收入",
-      "takeaway": "實質 GDP 增長反映產出；實質可支配個人收入更接近居民可用於消費或儲蓄的資源。",
-      "observation": "GDP 顯示年度增長率；收入是每月公布、經季調並以年率表示的實質金額。兩者單位與頻率不同，不可直接比較高低。",
-      "background": "BEA 國民帳可分辨消費、投資、政府和淨出口對 GDP 的貢獻。即使 GDP 增長，同期個人收入也可能因稅收、轉移支付或價格而有不同走勢。",
-      "impact": "要理解家庭購買力，應同時看收入、物價及儲蓄率，而非只看 GDP。",
-      "limitations": "個人收入總量不是典型家庭收入；國民帳會修訂。季度年率化增長與年度按年增長不能接成同一條線。",
+      "title": "產出增長怎樣理解",
+      "takeaway": "實質 GDP 增長反映全國產出變動；不能直接代表每戶的收入或購買力。",
+      "observation": "本圖使用 BEA 年度實質增長率。季度按季年率化增長採另一比較基準，不能與年度數值接成同一條線。",
+      "background": "BEA 國民帳可分辨消費、投資、政府和淨出口對 GDP 的貢獻；只看總增長率不能判斷每項貢獻。",
+      "impact": "理解家庭購買力時，還要看本頁收入、物價及儲蓄率圖。",
+      "limitations": "國民帳會修訂；增長率的升跌只是增長速度的變化，不必然等於 GDP 水平升跌。",
       "sources": [
         {
           "label": "BEA 國內生產總值",
           "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
-        },
+        }
+      ],
+      "basis": {
+        "gdp-growth": "b75c064d"
+      }
+    },
+    "income": {
+      "page": "us-economy.html",
+      "section": "households",
+      "title": "可支配收入與消費",
+      "takeaway": "實質可支配個人收入是扣稅後、按固定價格計的全國總量；與典型家庭收入不同。",
+      "observation": "本頁收入圖是每月公布、經季節調整並按年率表示的水平，與當月實收總額不同。",
+      "background": "工資、轉移收入及稅項都可能影響可支配收入；單看一條總量線不能辨認各來源的貢獻。",
+      "impact": "與消費、物價和儲蓄率一起看，較能理解居民資源如何變化。",
+      "limitations": "年度化水平不等於一個月的實際收入，亦非每戶平均數；BEA 會修訂歷史數字。",
+      "sources": [
         {
           "label": "BEA 個人收入與支出",
           "url": "https://www.bea.gov/data/income-saving/personal-income"
         }
       ],
       "basis": {
-        "gdp-growth": "27f3d559",
-        "disposable-income": "276b861a"
+        "disposable-income": "f4d4a762"
       }
     }
   }

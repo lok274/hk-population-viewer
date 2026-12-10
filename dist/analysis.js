@@ -26,12 +26,52 @@ function latestObservation(series) {
   return [...series.observations].reverse().find(row => Number.isFinite(row.value));
 }
 
+function periodLabel(period) {
+  if (/^\d{4}$/.test(period)) return `${period} 年`;
+  const quarter = /^(\d{4})-Q([1-4])$/.exec(period);
+  if (quarter) return `${quarter[1]} 年第 ${quarter[2]} 季`;
+  const month = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
+  if (month) return `${month[1]} 年 ${Number(month[2])} 月`;
+  const partial = /^(\d{4})-Q1–Q([23])$/.exec(period);
+  if (partial) return `${partial[1]} 年首${partial[2] === '2' ? '兩' : '三'}季`;
+  return period;
+}
+
 function metricSentence(series) {
   const latest = latestObservation(series);
   if (!latest) return null;
   const displayed = `${number.format(latest.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`;
   const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period);
-  return `${series.label}：${latest.period} 為 ${displayed}${change ? '；' + change : ''}。`;
+  const status = latest.status === 'published' ? '已公布' : latest.status || '來源未列狀態旗標';
+  return `${series.label}：${periodLabel(latest.period)}為 ${displayed}（${status}）${change ? '；' + change : ''}。`;
+}
+
+function miniTrend(series) {
+  const rows = series.observations;
+  const valid = rows.filter(row => Number.isFinite(row.value));
+  if (valid.length < 2) return null;
+  const values = valid.map(row => row.value);
+  const low = Math.min(...values), span = Math.max(...values) - low || 1;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('analysis-mini-trend');
+  svg.setAttribute('viewBox', '0 0 260 82');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${series.label}：${rows[0].period} 至 ${rows.at(-1).period} 走勢；單位 ${series.unit}。`);
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  const points = [];
+  let previous = null;
+  rows.forEach((row, index) => {
+    if (!Number.isFinite(row.value)) { previous = null; return; }
+    const x = 8 + index * 244 / Math.max(rows.length - 1, 1);
+    const y = 62 - (row.value - low) / span * 48;
+    const broken = /\b[bd]\b|統計斷點|時間序列斷點/i.test(`${row.flag} ${row.status} ${row.note}`);
+    const connected = previous && Number(row.period) - Number(previous.period) === 1 && !broken;
+    points.push(`${connected ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`);
+    previous = row;
+  });
+  path.setAttribute('d', points.join(' '));
+  svg.append(path);
+  return svg;
 }
 
 function paragraph(label, content) {
@@ -46,10 +86,15 @@ function renderAnalysis(entry, readings, checkedAt) {
   const box = element('aside', undefined, 'analysis-card');
   box.setAttribute('aria-label', entry.title);
   box.append(element('h3', entry.title));
+  if (region === 'world') box.append(element('p', '世界 WLD 固定速覽；下方可切換的匯總圖可能顯示其他指標或組別。', 'analysis-context'));
   const quick = element('div', undefined, 'analysis-quick');
   for (const series of readings) {
     const sentence = metricSentence(series);
     if (sentence) quick.append(element('p', sentence));
+    if (region === 'world') {
+      const trend = miniTrend(series);
+      if (trend) quick.append(trend);
+    }
   }
   quick.append(element('p', entry.takeaway));
   box.append(quick);
