@@ -15,6 +15,34 @@ export function readingFingerprint(series) {
   return (hash >>> 0).toString(16).padStart(8, '0');
 }
 
+async function societyCard(region, title, bars = false) {
+  const html = typeof document === 'undefined'
+    ? await (await import('node:fs/promises')).readFile(new URL(`../${region}-society.html`, import.meta.url), 'utf8')
+    : document.documentElement.outerHTML;
+  const marker = `<h3>${title}</h3>`;
+  const index = html.indexOf(marker);
+  const start = html.lastIndexOf('<article', index);
+  const end = html.indexOf('</article>', index);
+  if (index < 0 || start < 0 || end < 0) throw new Error(`Society card not found: ${region}/${title}`);
+  const card = html.slice(start, end);
+  const source = /<a href="(https:[^"]+)"/.exec(card)?.[1];
+  if (!source) throw new Error(`Society source missing: ${region}/${title}`);
+  const scope = [...card.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)]
+    .map(match => match[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim())
+    .filter(Boolean).slice(0, 2).join('；');
+  const status = /最終/.test(scope) ? '官方最終數字' : /估算|估計/.test(scope) ? '官方估算' : '來源未列發布狀態';
+  if (bars) {
+    const observations = [...card.matchAll(/<span>(\d{4})<\/span>\s*<strong>([\d,.]+)/g)]
+      .map(match => ({period: match[1], value: Number(match[2].replaceAll(',', '')), status, note: scope}));
+    if (!observations.length) throw new Error(`Society observations missing: ${region}/${title}`);
+    return {source, observations};
+  }
+  const period = /data-observed-period="(\d{4})"/.exec(card)?.[1];
+  const value = /class="society-stat"[^>]*>\s*([\d,.]+)/.exec(card)?.[1];
+  if (!period || !value) throw new Error(`Society observation missing: ${region}/${title}`);
+  return {source, observations: [{period, value: Number(value.replaceAll(',', '')), status, note: scope}]};
+}
+
 export async function getAnalysisReadings(region, theme) {
   if (region === 'hk' && theme === 'population') {
     const {records} = await import('../population-data.js');
@@ -46,6 +74,19 @@ export async function getAnalysisReadings(region, theme) {
     const all = housing.rows.find(row => row.label === '全部住戶');
     return [reading('housing-outlay', '全部住戶平均每月住屋開支', housing.unit,
       [{period: housing.period, value: all?.value ?? null, status: all?.status}], 'unknown', housing.source)];
+  }
+  if (region === 'hk' && theme === 'industry') {
+    const {getIndicator} = await import('../indicator-data.js');
+    const trade = getIndicator('trade');
+    return ['exports', 'imports'].map(id => reading(id, id === 'exports' ? '商品整體出口（離岸價）' : '商品進口（到岸價）',
+      '百萬港元', trade.monthly.map(row => ({period: `${row[id].period.year}-${String(row[id].period.month).padStart(2, '0')}`,
+        value: row[id].value, status: row[id].status, note: row[id].basis})), 'unknown', trade.monthly.at(-1)[id].source.url));
+  }
+  if (region === 'hk' && theme === 'environment') {
+    const emissions = await societyCard('hk', '溫室氣體排放總量');
+    const infant = await societyCard('hk', '嬰兒死亡率');
+    return [reading('emissions', '溫室氣體排放總量', '千公噸 CO₂ 當量', emissions.observations, 'unknown', emissions.source),
+      reading('infant-mortality', '嬰兒死亡率', '每千名登記活產', infant.observations, 'unknown', infant.source)];
   }
   if (region === 'us' && theme === 'population') {
     globalThis.window ||= globalThis;
@@ -79,6 +120,19 @@ export async function getAnalysisReadings(region, theme) {
       note: `分子 ${row.renterBurdened}；可計算比例的分母 ${row.renterTotal - row.renterNotComputed}；來源 ${row.sources.B25070}`
     })), 'overlapping-five-year', rows.at(-1).sources.B25070)];
   }
+  if (region === 'us' && theme === 'industry') {
+    const {getTopic} = await import('../us-economy-data.js');
+    const exports = getTopic('trade').series.exports;
+    const production = getTopic('production').series.industry;
+    return [exports, production].map(item => reading(item.id, item.labelZh, item.unit,
+      item.observations, item.seasonalAdjustment, item.source.url, `${item.source.code}|${item.source.dataUrl}`));
+  }
+  if (region === 'us' && theme === 'environment') {
+    const emissions = await societyCard('us', '溫室氣體排放總量', true);
+    const infant = await societyCard('us', '嬰兒死亡率');
+    return [reading('emissions', '溫室氣體排放總量', '百萬公噸 CO₂ 當量', emissions.observations, 'unknown', emissions.source),
+      reading('infant-mortality', '嬰兒死亡率', '每十萬活產', infant.observations, 'unknown', infant.source)];
+  }
   if (region === 'cn' && theme === 'population') {
     const {chinaPopulation} = await import('../china-population-snapshot.js');
     return [reading('population', '年末人口', '萬人', chinaPopulation.population, 'unknown', chinaPopulation.population.at(-1).sourceUrl)];
@@ -106,6 +160,22 @@ export async function getAnalysisReadings(region, theme) {
     const row = housing.rows.find(row => row.label === '人均居住消費支出');
     return [reading('housing-outlay', row.label, housing.unit,
       [{period: housing.period, value: row.value, status: row.status}], 'unknown', housing.source)];
+  }
+  if (region === 'cn' && theme === 'industry') {
+    const {chinaSnapshot} = await import('../china-snapshot.js');
+    const items = chinaSnapshot.topics.find(topic => topic.id === 'economy').series;
+    return ['exports', 'secondary-gdp'].map(id => {
+      const item = items.find(item => item.id === id);
+      return reading(id, item.label, item.unit, [item], 'unknown', item.sourceUrl);
+    });
+  }
+  if (region === 'cn' && theme === 'environment') {
+    const {chinaSnapshot} = await import('../china-snapshot.js');
+    const items = ['environment', 'health'].map(id => chinaSnapshot.topics.find(topic => topic.id === id).series);
+    return ['pm25', 'life-expectancy'].map((id, index) => {
+      const item = items[index].find(item => item.id === id);
+      return reading(id, item.label, item.unit, [item], 'unknown', item.sourceUrl);
+    });
   }
   if (region === 'jp' && theme === 'population') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
@@ -138,6 +208,34 @@ export async function getAnalysisReadings(region, theme) {
       return reading(id, `${item.label}（兩人或以上住戶，名義）`, item.unit, item.observations,
         'unknown', item.sourceUrl, `${item.statCode}|${item.dataUrl}`);
     });
+  }
+  if (region === 'jp' && theme === 'industry') {
+    const {japanSnapshot} = await import('../japan-snapshot.js');
+    const items = japanSnapshot.topics.find(topic => topic.id === 'economy').items;
+    return ['exports', 'imports'].map(id => {
+      const item = items.find(item => item.id === id);
+      return reading(id, item.label, item.unit, item.observations, 'unknown', item.sourceUrl,
+        `${item.statCode}|${item.dataUrl}`);
+    });
+  }
+  if (region === 'jp' && theme === 'environment') {
+    const {japanSnapshot} = await import('../japan-snapshot.js');
+    const topics = japanSnapshot.topics;
+    return [['environment', 'emissions'], ['health', 'physicians']].map(([topic, id]) => {
+      const item = topics.find(row => row.id === topic).items.find(row => row.id === id);
+      return reading(id, item.label, item.unit, item.observations, 'unknown', item.sourceUrl,
+        `${item.statCode}|${item.dataUrl}`);
+    });
+  }
+  if (region === 'world' && (theme === 'industry' || theme === 'environment')) {
+    const specs = theme === 'industry' ? [['economy', 'trade'], ['industry', 'manufacturing']]
+      : [['environment', 'emissions'], ['health', 'life-expectancy']];
+    return Promise.all(specs.map(async ([moduleName, id]) => {
+      const module = await import(`../world-economy-data/${moduleName}.js`);
+      const item = module.worldEconomyTopics.series[id];
+      return reading(id, item.label, item.unit, (item.data.WLD || []).map(([period, value, status, note]) =>
+        ({period, value, status, note})), 'unknown', item.source);
+    }));
   }
   if (region === 'world' && ['population', 'economy', 'employment', 'affordability'].includes(theme)) {
     const moduleName = {employment: 'labour', affordability: 'living'}[theme] || theme;
