@@ -261,3 +261,16 @@ h1{font-size:43px;letter-spacing:-.035em;line-height:1.3;margin:0 0 14px;font-we
   .education-spending-year h3 small{display:block}
 }
 
+/* Data reading scale for Hong Kong topic pages. */
+body[data-region="hk"] { font-size: 1rem; line-height: 1.6; }
+body[data-region="hk"] :is(.section-lead,.section-note,.chart-explainer,.series-note,.small-note,.source-foot,.source-link,.method-note p,.page-end,.card-change,.card-foot,.economy-period,.indicator-basis,.age-labels,.mini-data,.ratio-explainer,.gauge-key) { font-size: .875rem; }
+body[data-region="hk"] :is(.economy-card h4,.panel-heading h3,.age-card h3,.resident-heading h3,.resident-metric h4) { font-size: .9375rem; }
+body[data-region="hk"] :is(.data-table,.data-table .table-basis,.data-details summary) { font-size: .875rem; }
+body:is(.education-page,.industry-page,.technology-page) :is(.education-school-history dl>div,.education-definition p,.education-attainment-legend,.education-spending-line) { font-size: .875rem; }
+@media (max-width: 600px) {
+  body[data-region="hk"] .section-heading { flex-wrap: wrap; }
+  body[data-region="hk"] .section-note { padding-top: 0; max-width: none; flex-basis: 100%; }
+  body[data-region="hk"] :is(.total-cards,.age-grid,.economy-side .metric-cards,.indicator-layout>.chart-panel>.metric-cards) { grid-template-columns: minmax(0,1fr); }
+  body[data-region="hk"] .chart-svg .mobile-secondary-label { display: none; }
+}
+
