@@ -1,5 +1,5 @@
 import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261209-redesign';
-import {mountEconomyChapters} from './world/chapters.js?v=20261210-preview';
+import {mountEconomyChapters} from './world/chapters.js?v=20261210-anchor';
 import {renderWorldHighlights} from './world/highlights.js?v=20261209';
 
 const code = document.body.dataset.economyCode;
@@ -40,4 +40,5 @@ if (!economy) {
   }
   mountEconomyChapters(main, economy);
   renderWorldHighlights(main.querySelector('#world-highlights'), code);
+  if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
