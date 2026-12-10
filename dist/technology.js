@@ -1,3 +1,5 @@
+import {comparableChange} from './metric-overview.js';
+
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const roleLabels = { 'hk-rd': '香港研發', 'hk-application': '香港使用', mixed: '香港研發及使用' };
 const stageLabels = { research: '研究', prototype: '原型', trial: '試行', applied: '已應用' };
@@ -86,7 +88,9 @@ import('./technology-statistics.js?v=20261130-rd-statistics').then(({ default: s
     const series = snapshot.series[key];
     const latest = series.observations.at(-1);
     const format = value => value === null ? '未有數據' : new Intl.NumberFormat('zh-HK', {maximumFractionDigits: 1}).format(value);
-    return `<section class="technology-metric"><h3>${escapeHtml(series.label)}</h3><strong>${escapeHtml(format(latest.value))} ${escapeHtml(series.unit)}</strong><p>${escapeHtml(latest.year)} 年 · ${escapeHtml(latest.status)}</p><p>${escapeHtml(note)}</p><details><summary>查看歷年數據及來源</summary><div class="technology-statistics-table" role="region" tabindex="0" aria-label="${escapeHtml(series.label)}歷年數據"><table><caption>${escapeHtml(series.label)}（${escapeHtml(series.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${[...series.observations].reverse().map(row => `<tr><th scope="row">${escapeHtml(row.year)}</th><td>${escapeHtml(format(row.value))}</td><td>${escapeHtml(row.status)}</td></tr>`).join('')}</tbody></table></div><p><a href="${escapeHtml(series.source)}" target="_blank" rel="noopener noreferrer">政府統計處官方統計表 ↗</a></p></details></section>`;
+    const change = key === 'expenditure' && Number(latest.year) <= 2019 ? null : comparableChange(
+      series.observations.map(row => ({period:String(row.year), value:row.value, status:row.status})), series.unit, 'unknown', String(latest.year));
+    return `<section class="technology-metric"><h3>${escapeHtml(series.label)}</h3><strong>${escapeHtml(format(latest.value))} ${escapeHtml(series.unit)}</strong>${change ? `<p class="metric-change">${escapeHtml(change)}</p>` : ''}<p>${escapeHtml(latest.year)} 年 · ${escapeHtml(latest.status)}</p><p>${escapeHtml(note)}</p><details><summary>查看歷年數據及來源</summary><div class="technology-statistics-table" role="region" tabindex="0" aria-label="${escapeHtml(series.label)}歷年數據"><table><caption>${escapeHtml(series.label)}（${escapeHtml(series.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${[...series.observations].reverse().map(row => `<tr><th scope="row">${escapeHtml(row.year)}</th><td>${escapeHtml(format(row.value))}</td><td>${escapeHtml(row.status)}</td></tr>`).join('')}</tbody></table></div><p><a href="${escapeHtml(series.source)}" target="_blank" rel="noopener noreferrer">政府統計處官方統計表 ↗</a></p></details></section>`;
   }).join('')}</div>`;
 }).catch(() => { document.getElementById('technology-statistics').textContent = '研發統計暫時未能載入；科技案例仍可閱讀。'; });
 

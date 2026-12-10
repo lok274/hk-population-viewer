@@ -1,4 +1,5 @@
 import snapshot from './us-states-snapshot.js';
+import {comparableChange} from './metric-overview.js';
 
 const metrics = {
   realGdp: ['實質 GDP', '百萬鏈式美元（2017 年）', '年度實質產出', 'https://www.bea.gov/data/gdp/gdp-state'],
@@ -22,6 +23,8 @@ function chart(key, rows) {
   const rawSource = key === 'permits' ? 'https://www2.census.gov/econ/bps/State/' : ['unemployment', 'employed'].includes(key) ? `https://data.bls.gov/timeseries/LASST${stateSelect.value}00000000000${key === 'unemployment' ? '03' : '05'}` : ['manufacturing', 'information', 'health', 'construction'].includes(key) ? 'https://apps.bea.gov/regional/zip/SAGDP.zip' : 'https://apps.bea.gov/regional/zip/SASUMMARY.zip';
   const available = rows.filter(row => row[1] !== null);
   const latest = available.at(-1);
+  const change = latest ? comparableChange(rows.map(([period, value, state]) => ({period, value, status:state})), unit,
+    ['unemployment', 'employed'].includes(key) ? 'seasonally-adjusted' : 'unknown', latest[0]) : null;
   const values = available.map(row => row[1]);
   const min = Math.min(...values), max = Math.max(...values);
   const range = max - min || 1;
@@ -35,7 +38,7 @@ function chart(key, rows) {
     return command + x.toFixed(1) + ' ' + y.toFixed(1);
   }).join(' ');
   const tableRows = [...rows].reverse().map(([period, value, state]) => `<tr><th scope="row">${esc(period)}</th><td>${fmt(value)}</td><td>${esc(status(state))}</td></tr>`).join('');
-  return `<article class="state-card"><h3>${esc(label)}</h3><p class="state-value">${latest ? fmt(latest[1]) : '缺數'} <small>${esc(unit)}</small></p><p>${latest ? esc(latest[0]) + ' · ' + esc(status(latest[2])) : '沒有數據'} · ${esc(explanation)}</p>
+  return `<article class="state-card"><h3>${esc(label)}</h3><p class="state-value">${latest ? fmt(latest[1]) : '缺數'} <small>${esc(unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? esc(latest[0]) + ' · ' + esc(status(latest[2])) : '沒有數據'} · ${esc(explanation)}</p>
     <svg class="state-chart" viewBox="0 0 300 100" aria-hidden="true" focusable="false"><path d="${path}" /></svg>
     <p class="state-range">${esc(rows[0][0])} <span>${esc(rows.at(-1)[0])}</span></p><p>圖表範圍：${fmt(min)} 至 ${fmt(max)} ${esc(unit)}</p>
     <details><summary>查看數據與來源</summary><p><a href="${source}">官方資料及定義 ↗</a> · <a href="${rawSource}">官方原始資料 ↗</a></p>
