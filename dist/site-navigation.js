@@ -547,9 +547,12 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
   window.addEventListener('hashchange', updateCurrent);
 
   const refreshSpy = attachScrollSpy(chapterNav);
-  let directory, summary, groups, filterInput;
+  let directory, summary, tocBody, groups, filterInput, flatList;
   const observer = new MutationObserver(adoptLinks);
   const desktopQuery = matchMedia('(min-width: 1080px)');
+  chapterNav.addEventListener('click', event => {
+    if (!desktopQuery.matches && directory && event.target.closest('a[href^="#"]')) directory.open = false;
+  });
 
   function applyTocFilter() {
     if (!filterInput || !groups) return;
@@ -568,10 +571,7 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
 
   function adoptLinks() {
     const links = [...chapterNav.children].filter(child => child.tagName === 'A');
-    if (!directory && (links.length < 6 || new Set(links.map(categoryForChapter)).size < 2)) {
-      refreshSpy();
-      return;
-    }
+    if (!directory && !links.length) { refreshSpy(); return; }
     if (!links.length && directory) return;
     observer.disconnect();
     if (!directory) {
@@ -579,10 +579,15 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
       directory = document.createElement('details');
       directory.open = desktopQuery.matches;
       summary = document.createElement('summary');
-
-      const body = document.createElement('div');
-      body.className = 'toc-body';
-
+      tocBody = document.createElement('div');
+      tocBody.className = 'toc-body';
+      directory.append(summary, tocBody);
+      chapterNav.append(directory);
+      desktopQuery.addEventListener?.('change', e => { directory.open = e.matches; });
+    }
+    const allLinks = [...(flatList?.querySelectorAll('a[href^="#"]') || []), ...links];
+    const needsGroups = allLinks.length >= 6 && new Set(allLinks.map(categoryForChapter)).size >= 2;
+    if (needsGroups && !groups) {
       filterInput = document.createElement('input');
       filterInput.type = 'search';
       filterInput.className = 'toc-filter-input';
@@ -604,27 +609,22 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
         grid.append(section);
         groups.set(id, {section, list});
       }
-      body.append(filterInput, grid);
-      directory.append(summary, body);
-      chapterNav.append(directory);
-
+      tocBody.append(filterInput, grid);
       mountSideTocLayout(chapterNav);
-
-      desktopQuery.addEventListener?.('change', e => {
-        directory.open = e.matches;
-      });
+    } else if (!groups && !flatList) {
+      flatList = document.createElement('ul');
+      flatList.className = 'toc-short-list';
+      tocBody.append(flatList);
     }
-    for (const link of links) {
-      const group = groups.get(categoryForChapter(link));
+    for (const link of needsGroups && flatList ? allLinks : links) {
+      const list = groups ? groups.get(categoryForChapter(link)).list : flatList;
       const item = document.createElement('li');
       item.append(link);
-      group.list.append(item);
-      group.section.hidden = false;
+      list.append(item);
+      if (groups) groups.get(categoryForChapter(link)).section.hidden = false;
       if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
-      link.addEventListener('click', () => {
-        if (!desktopQuery.matches && directory) directory.open = false;
-      });
     }
+    if (groups && flatList) { flatList.remove(); flatList = null; }
     const count = directory.querySelectorAll('a').length;
     summary.textContent = `本頁目錄（${count} 項）`;
     applyTocFilter();
