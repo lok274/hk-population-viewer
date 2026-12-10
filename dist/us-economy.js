@@ -1,3 +1,5 @@
+import {comparableChange} from './metric-overview.js';
+
 const statusLabels = {
   published: '官方表列',
   estimate: '估算',
@@ -243,14 +245,20 @@ function topicContent(charts, tables) {
     + tables.map(entry => sourceTable(...(Array.isArray(entry) ? entry : [entry]))).join('') + '</details>';
 }
 
-function headline(id, value, period) {
+function headline(id, value, period, change = null) {
   document.getElementById('headline-' + id).textContent = value;
   document.getElementById('period-' + id).textContent = period;
+  if (change) {
+    const note = document.createElement('span');
+    note.className = 'metric-change';
+    note.textContent = change;
+    document.getElementById('period-' + id).after(note);
+  }
 }
 
 function renderOutput({gdpNominal, gdpPerCapita, gdpAnnual, gdpQuarter, gdpConsumption, gdpInvestment, gdpGovernment, gdpNetExports, contributionConsumption, contributionInvestment, contributionGovernment, contributionNetExports}) {
   const latest = gdpQuarter.observations.at(-1);
-  headline('gdp', formatted(latest.value, '%'), periodLabel(latest.period, gdpQuarter.frequency) + ' · 按季年率化 · ' + statusLabels[latest.status]);
+  headline('gdp', formatted(latest.value, '%'), periodLabel(latest.period, gdpQuarter.frequency) + ' · 按季年率化 · ' + statusLabels[latest.status], comparableChange(gdpQuarter.observations, '%', gdpQuarter.seasonalAdjustment, latest.period));
   return topicContent([
     signedBars('季度實質 GDP · 按季年率化', levels(gdpQuarter)),
     signedBars('年度實質 GDP · 按年增長', levels(gdpAnnual)),
@@ -293,7 +301,7 @@ function renderLabour({medianWeekly, medianWeeklyMen, medianWeeklyWomen, unemplo
   const professionalChange = changes(jobsProfessional, 1);
   const governmentChange = changes(jobsGovernment, 1);
   const latest = unemployment.observations.at(-1);
-  headline('jobs', formatted(latest.value, '%'), periodLabel(latest.period, unemployment.frequency) + ' · 住戶調查');
+  headline('jobs', formatted(latest.value, '%'), periodLabel(latest.period, unemployment.frequency) + ' · 住戶調查', comparableChange(unemployment.observations, '%', unemployment.seasonalAdjustment, latest.period));
   return topicContent([
     lineChart('失業率 U-3', [levels(unemployment)]),
     lineChart('勞動人口參與率', [levels(participation)]),

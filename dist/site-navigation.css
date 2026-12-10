@@ -606,3 +606,11 @@ body[data-region="hk"] > main > .page-chapters:first-child {
   .global-header, .site-subnav-wrap, .hk-module-nav, .page-chapters, .site-search, .toc-rail { display: none; }
   .toc-layout { display: block; }
 }
+
+.metric-more { margin-top: 16px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--bg-surface); color: var(--text-primary); }
+.metric-more > summary { min-height: 44px; padding: 12px 16px; cursor: pointer; font-weight: 700; }
+.metric-more > summary:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.metric-more > [data-metric-remaining] { padding: 0 12px 12px; }
+.metric-change { margin: 4px 0 10px; color: var(--text-secondary); font-size: .9rem; font-weight: 650; }
+.us-economy-page .us-headline > .metric-change { color: var(--text-secondary); font-size: .8rem; font-weight: 650; }
+.metric-empty { color: var(--text-secondary); }
