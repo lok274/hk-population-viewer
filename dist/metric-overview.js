@@ -41,7 +41,7 @@ export function comparableChange(observations, unit, adjustment = 'unknown', cur
   if (observations.some(row => row.period > baselinePeriod && row.period < current.period && hasBreak(row))) return null;
   const difference = current.value - baseline.value;
   const direction = difference > 0 ? '上升' : difference < 0 ? '下降' : '持平';
-  const isPercentage = unit.trim() === '%' || /[（(]%[）)]$/.test(unit.trim());
+  const isPercentage = /%|百分比|百分率/.test(unit);
   const amount = difference === 0 ? '' : ` ${number.format(Math.abs(difference))} ${isPercentage ? '個百分點' : unit}`;
   return `較 ${baselinePeriod} ${direction}${amount}`;
 }
