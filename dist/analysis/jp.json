@@ -61,6 +61,45 @@
       "basis": {
         "earnings": "c509f20e"
       }
+    },
+    "employment": {
+      "page": "japan.html",
+      "section": "economy",
+      "title": "完全失業率與求職",
+      "takeaway": "完全失業率以勞動人口為分母；沒有工作但沒有求職的人不列入失業者。",
+      "observation": "這裏使用日本勞動力調查的季節調整月度比率，與本節年度 GDP 的期間不同。",
+      "background": "招聘、求職與勞動人口參與都可能影響失業率；單一比率不能解釋工資如何變化。",
+      "impact": "了解工作市場時，宜配合就業人數、不同年齡群組及工資資料閱讀。",
+      "limitations": "快照未把季節調整方式存為可驗證欄位，故不自動顯示月度差額；新發布可能修訂舊值。",
+      "sources": [
+        {
+          "label": "日本統計局勞動力調查",
+          "url": "https://www.stat.go.jp/english/data/roudou/"
+        }
+      ],
+      "basis": {
+        "unemployment": "be799b3d"
+      }
+    },
+    "affordability": {
+      "page": "japan-living.html",
+      "section": "spending",
+      "title": "食品與住屋開支",
+      "takeaway": "這是兩人或以上住戶的月均名義支出；上方收入資料使用另一類住戶，不能相減計算負擔。",
+      "observation": "食物和住屋是兩個支出類別，住屋支出混合自置與租住形式，並非租戶平均租金。",
+      "background": "金額變化可能來自價格、購買量或住戶構成；名義支出增加不必然代表生活質素改善或惡化。",
+      "impact": "想判斷購買力，還要對照物價及同一調查對象的收入，不把不同住戶群組硬湊成比率。",
+      "limitations": "年度值是全年平均的每月支出；名義金額未扣除物價，也不代表每個家庭實際支出。",
+      "sources": [
+        {
+          "label": "日本統計局家計調查 2025 年報",
+          "url": "https://www.stat.go.jp/english/data/kakei/156index.htm"
+        }
+      ],
+      "basis": {
+        "food": "81fb17f8",
+        "housingcost": "741720bf"
+      }
     }
   }
 }

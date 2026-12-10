@@ -62,7 +62,6 @@ jobs:
           analysis_theme=''
           if [[ "$REGION" == 'hk' ]]; then
             analysis_region=hk
-            analysis_theme=income
           fi
           bash scripts/propose_snapshot_pr.sh \
             "automation/living-$REGION/" "Refresh $REGION living observations" \

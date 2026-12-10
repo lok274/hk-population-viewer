@@ -5,6 +5,7 @@ const region = document.body.dataset.region;
 const page = location.pathname.split('/').at(-1) || 'index.html';
 const exactNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4});
 const approximateNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
+const themeOrder = ['population', 'economy', 'income', 'employment', 'affordability', 'industry', 'environment'];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -35,6 +36,8 @@ function periodLabel(period) {
   if (month) return `${month[1]} 年 ${Number(month[2])} 月`;
   const partial = /^(\d{4})-Q1–Q([23])$/.exec(period);
   if (partial) return `${partial[1]} 年首${partial[2] === '2' ? '兩' : '三'}季`;
+  const rolling = /^(\d{4})-(\d{2})–(\d{4})-(\d{2})$/.exec(period);
+  if (rolling) return `${rolling[1]} 年 ${Number(rolling[2])} 月至 ${rolling[3]} 年 ${Number(rolling[4])} 月`;
   return period;
 }
 
@@ -47,7 +50,7 @@ function metricSentence(series) {
   const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period, formatter);
   const status = latest.status === 'published' ? '已公布' : latest.status || '來源未列狀態旗標';
   const comparable = rounded ? change?.replace(/(上升|下降) /, '$1約 ') : change;
-  return `${series.label}：${periodLabel(latest.period)}為 ${displayed}（${status}）${comparable ? '；' + comparable : ''}。`;
+  return `${series.label}：${periodLabel(latest.period)}為${rounded ? '' : ' '}${displayed}（${status}）${comparable ? '；' + comparable : ''}。`;
 }
 
 function miniTrend(series) {
@@ -123,12 +126,10 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   details.append(body);
   box.append(details);
   const heading = section.querySelector(':scope > .section-heading, :scope > .panel-top-row, :scope > h2');
-  if (heading) {
-    const population = section.querySelector('.analysis-card[data-analysis-theme="population"]');
-    if (region === 'world' && theme === 'economy' && population) population.after(box);
-    else heading.after(box);
-  }
-  else section.prepend(box);
+  const cards = [...section.querySelectorAll(':scope > .analysis-card'), box]
+    .sort((a, b) => themeOrder.indexOf(a.dataset.analysisTheme) - themeOrder.indexOf(b.dataset.analysisTheme));
+  if (heading) heading.after(...cards);
+  else section.prepend(...cards);
 }
 
 try {
