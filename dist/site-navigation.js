@@ -984,3 +984,6 @@ new MutationObserver(() => {
   if (scrollHintFrame) return;
   scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
 }).observe(document.body, {childList: true, subtree: true});
+
+const metricOverviewPages = new Set(['hk-population.html', 'hk-economy.html', 'china.html', 'japan.html', 'eu.html', 'euro-area.html', 'southeast-asia.html', 'us-economy.html']);
+if (metricOverviewPages.has(location.pathname.split('/').at(-1))) import('./metric-overview.js');

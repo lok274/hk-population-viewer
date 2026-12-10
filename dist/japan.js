@@ -1,4 +1,5 @@
 import { japanSnapshot } from './japan-snapshot.js';
+import { appendMetricChange } from './metric-overview.js';
 
 const el = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -63,6 +64,7 @@ try {
         if (!Array.isArray(item.observations) || !item.observations.length || (item.value !== null && !Number.isFinite(item.value))) throw new Error('Invalid series');
         const card = el('article', undefined, 'society-card');
         card.append(el('h3', item.label), el('p', display(item.value, item.unit), 'society-stat'), el('p', `${period(item.period)} · ${item.status}`, 'china-metadata'), el('p', `官方統計：${item.statName}`, 'china-metadata'));
+        appendMetricChange(card, item.observations, item.unit, item.seasonalAdjustment, item.period);
         const source = el('p'); source.append(link(item.sourceUrl, '原始統計說明'), document.createTextNode(' · '), link(item.dataUrl, item.statCode === 'customs-year' ? '海關年度數據' : '統計 Dashboard 數據')); card.append(el('p', '最近最多 12 期 · 以零為基準', 'visual-chart-note'), chart(item), source, details(item)); container.append(card);
       } catch (error) {
         console.error(error);
