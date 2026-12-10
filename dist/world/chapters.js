@@ -1,12 +1,13 @@
 import {indicatorTopics} from './catalog.js?v=20261210-world-five';
-import {loadChapterSources} from './snapshots.js?v=20261210-world-five';
+import {loadChapterSources} from './snapshots.js?v=20261210-outcomes';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-more-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261210-world-five';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261210-outcomes';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261203-more-survival';
 import {paymentChapter} from './fast-payments.js?v=20261208';
 import {migrationChapter} from './migration-chapter.js?v=20261210-world-five';
+import {ethnicityChapter} from './ethnicity.js?v=20261210-outcomes';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
@@ -23,8 +24,8 @@ const featuredSeries = {
   labour: ['unemployment', 'participation', 'employment-to-population', 'unemployment-youth'],
   living: ['gini', 'poverty-international', 'food-insecurity-moderate-severe', 'intentional-homicides'],
   'financial-access': ['findex-account-all', 'findex-digital-payment-all', 'findex-emergency-funds-all', 'findex-account-women'],
-  health: ['life-expectancy', 'infant-mortality', 'health-spending', 'doctors'],
-  education: ['primary-enrolment', 'secondary-enrolment', 'tertiary-enrolment', 'education-spending'],
+  health: ['life-expectancy', 'healthy-life-expectancy', 'infant-mortality', 'health-spending'],
+  education: ['primary-enrolment', 'secondary-enrolment', 'lower-secondary-reading-proficiency', 'lower-secondary-math-proficiency'],
   industry: ['agriculture', 'industry', 'manufacturing', 'services'],
   fiscal: ['fiscal-revenue', 'fiscal-expense', 'fiscal-debt', 'tax-revenue'],
   environment: ['emissions', 'emissions-per-capita', 'forest', 'pm25'],
@@ -97,7 +98,8 @@ export function mountEconomyChapters(root, economy) {
     }
     function addCard(entry, target) {
       try {
-        target.append(createSeriesCard(entry.item, economy.code, entry.provider));
+        const localLabel = entry.item.labelsByEconomy?.[economy.code];
+        target.append(createSeriesCard(localLabel ? {...entry.item, label: localLabel} : entry.item, economy.code, entry.provider));
       } catch (error) {
         reportFailure(entry.item.label + '暫時未能載入。', error);
       }
@@ -191,7 +193,8 @@ export function mountEconomyChapters(root, economy) {
     return details;
   }
 
-  const chaptersWithMigration = standardChapters.flatMap(chapter => chapter.id === 'population' ? [chapter, migrationChapter] : [chapter]);
+  const chaptersWithMigration = standardChapters.flatMap(chapter => chapter.id === 'population'
+    ? [chapter, ethnicityChapter(economy.code), migrationChapter].filter(Boolean) : [chapter]);
   const chapterTopics = [...developmentChapters, ...developmentDepthChapters(economy.code), ...chaptersWithMigration, paymentChapter];
   for (const chapter of chapterTopics) {
     const details = createChapter(chapter);

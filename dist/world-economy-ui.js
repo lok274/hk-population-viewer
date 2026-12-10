@@ -113,7 +113,11 @@ const sourceHosts = {
   USGS: ['www.usgs.gov', 'pubs.usgs.gov', 'www.sciencebase.gov'],
   UNSD: ['data.un.org', 'unstats.un.org'],
   OECD: ['www.oecd.org', 'sdmx.oecd.org', 'data-explorer.oecd.org', 'webfs.oecd.org', 'data.worldbank.org'],
-  UNCTAD: ['unctad.org', 'unctadstat.unctad.org', 'unctadstat-api.unctad.org', 'unctadstat2.unctad.org']
+  UNCTAD: ['unctad.org', 'unctadstat.unctad.org', 'unctadstat-api.unctad.org', 'unctadstat2.unctad.org'],
+  FAO: ['data.fao.org', 'bulks-faostat.fao.org'],
+  ITU: ['www.itu.int'],
+  WHO: ['www.who.int', 'data.who.int', 'ghoapi.azureedge.net', 'xmart-api-public.who.int'],
+  'World Bank Enterprise Surveys': ['www.enterprisesurveys.org', 'api.worldbank.org']
 };
 
 export function sourceLinkText(provider) {
@@ -131,6 +135,10 @@ export function sourceLinkText(provider) {
     'World Bank GDIM': '世界銀行 GDIM 代際流動數據',
     OECD: 'OECD 指標資料',
     UNCTAD: '聯合國貿發會 UNCTAD 指標資料',
+    FAO: '聯合國糧農組織 FAO 健康飲食資料',
+    ITU: '國際電信聯盟 ITU 寬頻價格資料',
+    WHO: '世界衛生組織 WHO 健康結果資料',
+    'World Bank Enterprise Surveys': '世界銀行企業調查資料',
     WDI: '世界銀行 WDI 指標資料'
   };
   return (labels[provider] ?? provider + ' 指標資料') + ' ↗';
@@ -173,6 +181,9 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   detail.textContent = latest
     ? (series.periodLabel || '所列期間最新') + '：' + latest[0] + ' · ' + statusLabel(latest, provider)
     : '所列期間沒有數據。';
+  if (latest && provider === 'World Bank Enterprise Surveys' && Number(latest[0]) < new Date().getFullYear() - 5) {
+    detail.append(' · 較早調查，請勿當作現況');
+  }
   if (highFreshwaterShare(series, latest)) detail.append(' ' + freshwaterShareWarning);
   if (latest && isIncomeDistribution(series)) detail.append(' 折線只連接有註明相同口徑的相鄰年份。');
   article.append(heading, value, detail);

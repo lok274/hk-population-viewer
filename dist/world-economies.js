@@ -1,6 +1,7 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261210-world-five';
 import {mountWorldDirectory} from './world/directory.js?v=20261210-world-five';
 import {mountWorldIndicators} from './world/indicators.js?v=20261210-world-five';
+import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261210-outcomes';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');
@@ -17,7 +18,7 @@ const panels = {
 
 function resolveTabFromUrl() {
   const hash = location.hash;
-  if (hash === '#countries' || hash === '#continents') return 'countries';
+  if (hash === '#countries' || hash === '#continents' || hash === '#ethnicity-coverage') return 'countries';
   if (hash === '#aggregates') return 'aggregates';
   if (hash === '#comparison') return 'comparison';
   const params = new URLSearchParams(location.search);
@@ -37,7 +38,7 @@ function activateTab(tabId) {
 window.addEventListener('hashchange', () => {
   const active = resolveTabFromUrl();
   activateTab(active);
-  const target = location.hash === '#continents' ? panels.countries : panels[active];
+  const target = location.hash === '#ethnicity-coverage' ? main.querySelector('#ethnicity-coverage') : panels[active];
   requestAnimationFrame(() => {
     target.scrollIntoView({block: 'start'});
     target.focus({preventScroll: true});
@@ -47,3 +48,4 @@ activateTab(resolveTabFromUrl());
 
 const selectComparisonContinent = mountWorldIndicators(main);
 mountWorldDirectory(main, selectComparisonContinent);
+mountEthnicityCoverage(main);

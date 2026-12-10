@@ -14,6 +14,7 @@ const regions = [
     topics: [
       ['全球同年比較', './world-economies.html#comparison', '國家 比較 指標 年份 排行 地圖 GDP 人口'],
       ['七大洲經濟體目錄', './world-economies.html#countries', '全球 世界 七大洲 大洲 continents economies 目錄 國家'],
+      ['各地族裔資料', './world-economies.html#ethnicity-coverage', '族裔 種族 民族 人口普查 race ethnicity census'],
       ['世界銀行官方匯總', './world-economies.html#aggregates', '世界 區域 收入組別 匯總 趨勢'],
       ['國際貿易與 FTA', './world-trade.html', '全球 國際貿易 出口 進口 貿易夥伴 FTA 自由貿易協定 WTO WITS'],
       ['全球產業專題', './world-industry-studies.html', '全球 產業 供應鏈 五年走勢 企業 半導體 汽車 民航 能源 生物醫藥 交易所']
@@ -458,7 +459,7 @@ const chapterCategories = [
 const worldChapterCategories = {
   highlights: 'context', 'geography-development': 'context', 'major-events': 'context',
   'growth-living': 'context', opportunity: 'context', 'long-term-wealth': 'context',
-  population: 'people', 'migration-partners': 'people', living: 'people', education: 'people', health: 'people',
+  population: 'people', ethnicity: 'people', 'migration-partners': 'people', living: 'people', education: 'people', health: 'people',
   'culture-development': 'people', economy: 'economy', prices: 'economy', labour: 'economy',
   fiscal: 'economy', 'financial-access': 'economy', 'sector-debt': 'economy', 'fast-payments': 'economy',
   'industry-profile': 'industry', industry: 'industry', technology: 'industry', logistics: 'industry',
