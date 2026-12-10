@@ -284,7 +284,7 @@ jobs:
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
-            --jq '.[] | select(.head.ref | startswith("automation/world-economies/")) | [.number, .head.ref, .head.sha] | @tsv'); then
+            --jq ".[] | select(.head.repo.full_name == \"$GITHUB_REPOSITORY\" and (.head.ref | startswith(\"automation/world-economies/\"))) | [.number, .head.ref, .head.sha] | @tsv"); then
             echo '::error::Unable to check existing PRs; candidate retained as artifact.'
             exit 1
           fi

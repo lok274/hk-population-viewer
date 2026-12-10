@@ -15,7 +15,7 @@ fi
 
 if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
   -f state=open -f base="$base" -F per_page=100 \
-  --jq ".[] | select(.head.ref | startswith(\"$prefix\")) | [.number, .head.ref, .head.sha] | @tsv"); then
+  --jq ".[] | select(.head.repo.full_name == \"$GITHUB_REPOSITORY\" and (.head.ref | startswith(\"$prefix\"))) | [.number, .head.ref, .head.sha] | @tsv"); then
   echo 'Unable to check existing data PRs; validated candidate remains in the artifact.' >&2
   exit 1
 fi
