@@ -3,7 +3,7 @@ const sdgTopics = new Set(['labour', 'living', 'education', 'health', 'environme
 
 export async function loadWorldTopic(topic) {
   if (!snapshotCache.has(topic)) {
-    const pending = import('../world-economy-data/' + topic + '.js?v=20261210-world-five')
+    const pending = import('../world-economy-data/' + topic + '.js?v=20261210-outcomes')
       .then(module => {
         const snapshot = module.worldEconomyTopics;
         if (!snapshot || !snapshot.series || !snapshot.databaseUpdatedAt) throw new Error('Invalid topic snapshot: ' + topic);
@@ -23,6 +23,10 @@ function defaultBundles(topic) {
   if (topic === 'financial-access') return [['development-findex-financial-access', '世界銀行 Global Findex']];
   const bundles = topic === 'governance' ? [['development-wgi-governance', 'WGI']] : [[topic, 'WDI']];
   if (sdgTopics.has(topic)) bundles.push(['development-sdg-' + topic, '聯合國 SDG']);
+  if (topic === 'living') bundles.push(['development-fao-living', 'FAO']);
+  if (topic === 'health') bundles.push(['development-who-health', 'WHO']);
+  if (topic === 'industry') bundles.push(['development-enterprise-obstacles-industry', 'World Bank Enterprise Surveys']);
+  if (topic === 'technology') bundles.push(['development-itu-technology', 'ITU']);
   return bundles;
 }
 
