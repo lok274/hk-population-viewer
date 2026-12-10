@@ -141,7 +141,9 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
 }
 
 try {
-  const response = await fetch(new URL(`./analysis/${region}.json`, import.meta.url));
+  const contentUrl = new URL(`./analysis/${region}.json`, import.meta.url);
+  contentUrl.search = new URL(import.meta.url).search;
+  const response = await fetch(contentUrl);
   if (!response.ok) throw new Error('Analysis content unavailable');
   const content = await response.json();
   for (const [theme, entry] of Object.entries(content.themes)) {
