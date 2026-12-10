@@ -12,12 +12,11 @@ function dataDetails(caption, rows) {
 
 function renderStudents(series) {
   const maximum = Math.ceil(Math.max(...series.flatMap(item => item.observations.map(row => row.value))) / 100) * 100;
-  const firstPeriod = series[0].observations[0].period.label;
   return `<p class="education-chart-note">四個學段共用 0 至 ${maximum} 千人刻度，柱高可直接比較。每個學年獨立顯示。</p><div class="education-student-grid">${series.map(item => {
-    const first = item.observations[0];
+    const previous = item.observations.at(-2);
     const latest = item.observations.at(-1);
-    const change = latest.value - first.value;
-    return `<article class="education-student-card"><h3>${escapeHtml(item.label)}</h3><p class="education-comparison">${escapeHtml(latest.period.label)} 較 ${escapeHtml(firstPeriod)} <strong>${change < 0 ? '少' : '多'} ${fixed(Math.abs(change))} 千人</strong></p><div class="education-columns"><div class="education-column-grid" aria-hidden="true">${[maximum, maximum * .75, maximum * .5, maximum * .25, 0].map(value => `<span><i>${integer(value)}</i></span>`).join('')}</div>${item.observations.map((row, index) => `<div class="education-column education-year-${index}"><div class="education-column-plot"><div class="education-column-fill" style="height:${row.value / maximum * 100}%"><strong>${fixed(row.value)}</strong></div></div><p class="education-column-period">${escapeHtml(row.period.label)}<small>學年</small></p><div class="education-column-status">${status(row.status)}</div></div>`).join('')}</div></article>`;
+    const change = latest.value - previous.value;
+    return `<article class="education-student-card"><h3>${escapeHtml(item.label)}</h3><p class="education-comparison">${escapeHtml(latest.period.label)} 較 ${escapeHtml(previous.period.label)} <strong>${change === 0 ? '持平' : `${change < 0 ? '少' : '多'} ${fixed(Math.abs(change))} 千人`}</strong></p><div class="education-columns"><div class="education-column-grid" aria-hidden="true">${[maximum, maximum * .75, maximum * .5, maximum * .25, 0].map(value => `<span><i>${integer(value)}</i></span>`).join('')}</div>${item.observations.map((row, index) => `<div class="education-column education-year-${index}"><div class="education-column-plot"><div class="education-column-fill" style="height:${row.value / maximum * 100}%"><strong>${fixed(row.value)}</strong></div></div><p class="education-column-period">${escapeHtml(row.period.label)}<small>學年</small></p><div class="education-column-status">${status(row.status)}</div></div>`).join('')}</div></article>`;
   }).join('')}</div><p class="education-chart-note">學生統計包括普通學校以外的部分課程及特殊教育。專上教育一般以該年 12 月底計，其他學段一般以學年開始時計，並非同一天的總人數。</p><div class="source-foot">${sourceLink(series[0].observations[0].source)}</div>${dataDetails('各學段學生人數，單位為千人', observationRows(series))}`;
 }
 

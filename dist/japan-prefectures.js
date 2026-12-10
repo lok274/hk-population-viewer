@@ -1,5 +1,6 @@
 import snapshot from './japan-prefectures-snapshot.js';
 import {unemploymentModel} from './japan-prefecture-unemployment.js';
+import {comparableChange} from './metric-overview.js';
 
 const names = ['北海道','青森縣','岩手縣','宮城縣','秋田縣','山形縣','福島縣','茨城縣','栃木縣','群馬縣','埼玉縣','千葉縣','東京都','神奈川縣','新潟縣','富山縣','石川縣','福井縣','山梨縣','長野縣','岐阜縣','靜岡縣','愛知縣','三重縣','滋賀縣','京都府','大阪府','兵庫縣','奈良縣','和歌山縣','鳥取縣','島根縣','岡山縣','廣島縣','山口縣','德島縣','香川縣','愛媛縣','高知縣','福岡縣','佐賀縣','長崎縣','熊本縣','大分縣','宮崎縣','鹿兒島縣','沖繩縣'];
 const dash = code => `https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=${code}&RegionalRank=3`;
@@ -31,6 +32,9 @@ function chart(key, rows) {
   const [title, unit, description, source, interval] = metrics[key];
   const valid = rows.filter(row => row[1] !== null);
   const latest = valid.at(-1), values = valid.map(row => row[1]);
+  const change = latest && !(key === 'population' && Number(latest[0]) % 5 === 0)
+    ? comparableChange(rows.map(([period, value, flag]) => ({period, value, flag})), unit,
+      key === 'unemploymentModel' ? 'not-seasonally-adjusted' : 'unknown', latest[0]) : null;
   const min = Math.min(...values), range = Math.max(...values) - min || 1;
   let previous = null;
   const points = [];
@@ -44,7 +48,7 @@ function chart(key, rows) {
     return `${breakLine ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
   }).join(' ');
   const lines = [...rows].reverse().map(row => `<tr><th scope="row">${esc(labelPeriod(key,row[0]))}</th><td>${format(row[1])}</td><td>${esc(status(key,row))}</td></tr>`).join('');
-  return `<article class="state-card"><h3>${esc(title)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${esc(unit)}</small></p><p>${latest ? esc(labelPeriod(key,latest[0])) + ' · ' + esc(status(key,latest)) : '沒有數據'}。${esc(description)}${key === 'unemploymentModel' ? ` 快照核對日期：${esc(unemploymentModel.checkedAt)}。` : ''}</p><svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(title)}走勢；詳細數據可在下方表格查看"><path d="${path}"></path>${points.join('')}</svg><div class="state-range"><span>${esc(labelPeriod(key,rows[0][0]))}</span><span>${esc(labelPeriod(key,rows.at(-1)[0]))}</span></div><details><summary>查看數據表和來源</summary><div class="state-table" role="region" aria-label="${esc(title)}數據表" tabindex="0"><table><caption>${esc(title)}（${esc(unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${lines}</tbody></table></div><p><a href="${esc(source)}">官方數據及定義 ↗</a></p></details></article>`;
+  return `<article class="state-card"><h3>${esc(title)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${esc(unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? esc(labelPeriod(key,latest[0])) + ' · ' + esc(status(key,latest)) : '沒有數據'}。${esc(description)}${key === 'unemploymentModel' ? ` 快照核對日期：${esc(unemploymentModel.checkedAt)}。` : ''}</p><svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(title)}走勢；詳細數據可在下方表格查看"><path d="${path}"></path>${points.join('')}</svg><div class="state-range"><span>${esc(labelPeriod(key,rows[0][0]))}</span><span>${esc(labelPeriod(key,rows.at(-1)[0]))}</span></div><details><summary>查看數據表和來源</summary><div class="state-table" role="region" aria-label="${esc(title)}數據表" tabindex="0"><table><caption>${esc(title)}（${esc(unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${lines}</tbody></table></div><p><a href="${esc(source)}">官方數據及定義 ↗</a></p></details></article>`;
 }
 
 function renderPrefecture() {
