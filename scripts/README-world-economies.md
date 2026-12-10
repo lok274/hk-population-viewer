@@ -141,6 +141,19 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - `scripts/world_lpi_2.py` 從 [World Bank Data360 官方 LPI 2.0 CSV](https://data360files.worldbank.org/data360-data/data/WB_LPI_20/WB_LPI_20_WIDEF.csv) 取得六項[核心指標及方法](https://lpi.worldbank.org/en/about/methodology)：航空、海運、企業間郵遞各自的直連夥伴數與進口／派遞中位時間。2023 和 2024 年分開呈列，缺值留空；來源檔雜湊與既有觀測同時監測修訂。這套實測指標不能接上 2007–2023 年的舊版主觀調查分數。
 - 每日 `refresh-world-economies.yml` 重新下載五項來源。有效變動只開待審 PR；官方欄位或來源異常時保留舊快照並在工作流標記失敗。新增系列按個別經濟體實際覆蓋展示，不能假設 217 個經濟體均有數值。
 
+## 學習、健康、連線與企業障礙
+
+- `world_development_sdg.py` 從聯合國 SDG 4.1.1 的 [UIS 學習能力系列](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SE_TOT_PRFL&page=1&pageSize=1000)分別取初中結束時閱讀和數學最低能力，固定男女合計、全球報告類別，按實際評估年度顯示。不同評估方法及參與經濟體須留意原始註腳。
+- `world_healthy_diet.py` 由 [FAOSTAT 健康飲食成本資料集](https://data.fao.org/catalog/dataset/b8f254c0-40a0-4911-90e5-0208c60917dd)的官方 bulk catalog 尋找最新 ZIP。成本採每人每日國際元（購買力平價），無力負擔率採人口百分比；保留估算、未收集、抑制及其他缺數旗標。不是本地貨幣的超市食品價格。
+- `world_health_outcomes.py` 由 WHO [健康預期壽命 OData](https://ghoapi.azureedge.net/api/WHOSIS_000002)與 [Global Health Estimates 主要死因](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-leading-causes-of-death/)更新。健康預期壽命保留估計區間；前五死因按 WHO 標示可排名的原因，以全年齡男女合計粗死亡率排序，單位為每十萬人口，不是年齡標準化率。各版本方法可能修訂，不把不同版本拼接。
+- `world_ict_prices.py` 讀取 [ITU ICT 價格籃子工作簿](https://www.itu.int/en/ITU-D/Statistics/Pages/ICTprices/default.aspx)。固定寬頻 5GB、流動數據 2GB（截至 2024 年）與流動數據 5GB（自 2025 年起）各自成系列，單位為月人均國民總收入百分比；2GB 與 5GB 不作連續變動比較。
+- `world_enterprise_obstacles.py` 使用 [World Bank Enterprise Surveys](https://www.enterprisesurveys.org/en/data)在 World Bank Indicators API source 13 的融資、停電及員工技能三項企業調查比例。該 API 目前資料最後更新於 2022 年，系列只顯示實際較早調查年；不能當作現時企業障礙率。將來若改用較新的發布渠道，先核對抽樣對象及指標定義。
+- 四個新來源各有自己的驗證與本地快照；資料異常保留舊檔，全球每日工作流對有效變動建立待審 PR。併入前核對原始單位、首末年度、覆蓋範圍、修訂及抽樣／模型口徑。
+
+### 各地族裔分類
+
+`dist/world-ethnicity-data.js` 保存香港 2021、中國內地 2020、美國 2020、巴西 2022、南非 2022 和新加坡 2026 年的官方分類。美國採拉丁裔與非拉丁裔種族的互斥組合，巴西採自我申報的膚色或種族，南非採人口組別，新加坡只涵蓋公民及永久居民。這些分類不能加總成全球族裔分佈。全球目錄的覆蓋率只用 WDI 同年人口評估有**全人口**分類的地區相當於全球人口多少，並非族裔份額；各地分類年份仍另列。族裔數值須人工對照官方普查或統計報告後修改，暫不以網站抓取數字覆寫。
+
 官方參考：
 
 - [World Bank Indicators API 基本查詢及批次指標限制](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581)

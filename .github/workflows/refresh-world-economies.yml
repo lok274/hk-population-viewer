@@ -17,6 +17,10 @@ on:
       - 'scripts/world-industry-studies-template.html'
       - 'scripts/world_development_context.py'
       - 'scripts/world_development_sdg.py'
+      - 'scripts/world_healthy_diet.py'
+      - 'scripts/world_health_outcomes.py'
+      - 'scripts/world_ict_prices.py'
+      - 'scripts/world_enterprise_obstacles.py'
       - 'scripts/world_findex.py'
       - 'scripts/update_southeast_asia_findex.py'
       - 'scripts/world_migrant_partners.py'
@@ -88,11 +92,29 @@ jobs:
         id: development
         shell: bash
         run: |
+          set -o pipefail
           if ! python scripts/world_development_sdg.py --write | tee "$RUNNER_TEMP/world-sdg.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
           if ! python -m pip install openpyxl==3.1.5 ||
              ! python scripts/world_development_wgi.py --write | tee "$RUNNER_TEMP/world-wgi.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh healthy diet, health outcomes, connectivity and firm obstacles
+        id: outcomes
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! python scripts/world_healthy_diet.py --write | tee "$RUNNER_TEMP/world-healthy-diet.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_health_outcomes.py --write | tee "$RUNNER_TEMP/world-health-outcomes.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_ict_prices.py --write | tee "$RUNNER_TEMP/world-ict-prices.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/world_enterprise_obstacles.py --write | tee "$RUNNER_TEMP/world-firm-obstacles.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Refresh growth, household and trade data
@@ -218,7 +240,7 @@ jobs:
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,household-income,housing-burden,trade-exposure,value-chain,findex,migration,lpi-2,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,healthy-diet,health-outcomes,ict-prices,firm-obstacles,household-income,housing-burden,trade-exposure,value-chain,findex,migration,lpi-2,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi
@@ -258,7 +280,7 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
           GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
-          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
@@ -301,7 +323,7 @@ jobs:
             exit 1
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
+        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1
