@@ -1,14 +1,15 @@
-function reading(id, label, unit, observations, adjustment, source) {
+function reading(id, label, unit, observations, adjustment, source, sourceIdentity = '') {
   const rows = observations.map(row => ({
     period: String(row.period), value: row.value, flag: row.flag || '', status: row.status || '',
     note: row.note || '', missingReason: row.missingReason || '', releaseDate: row.releaseDate || ''
   }));
-  return {id, label, unit, observations: rows, adjustment, source};
+  return {id, label, unit, observations: rows, adjustment, source, sourceIdentity};
 }
 
 export function readingFingerprint(series) {
   const value = JSON.stringify([series.unit, series.adjustment, series.source,
-    series.observations.map(row => [row.period, row.value, row.flag, row.status, row.note, row.missingReason, row.releaseDate])]);
+    series.observations.map(row => [row.period, row.value, row.flag, row.status, row.note, row.missingReason, row.releaseDate]),
+    ...(series.sourceIdentity ? [series.sourceIdentity] : [])]);
   let hash = 2166136261;
   for (let index = 0; index < value.length; index++) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
   return (hash >>> 0).toString(16).padStart(8, '0');
@@ -65,7 +66,8 @@ export async function getAnalysisReadings(region, theme) {
   if (region === 'us' && theme === 'employment') {
     const {getTopic} = await import('../us-economy-data.js');
     const series = getTopic('labour').series.unemployment;
-    return [reading('unemployment', series.labelZh, series.unit, series.observations, series.seasonalAdjustment, series.source.url)];
+    return [reading('unemployment', series.labelZh, series.unit, series.observations,
+      series.seasonalAdjustment, series.source.url, `${series.source.code}|${series.source.dataUrl}`)];
   }
   if (region === 'us' && theme === 'affordability') {
     globalThis.window ||= globalThis;
@@ -125,14 +127,16 @@ export async function getAnalysisReadings(region, theme) {
   if (region === 'jp' && theme === 'employment') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
     const item = japanSnapshot.topics.find(topic => topic.id === 'economy').items.find(item => item.id === 'unemployment');
-    return [reading('unemployment', '完全失業率（季節調整値）', item.unit, item.observations, 'unknown', item.sourceUrl)];
+    return [reading('unemployment', '完全失業率（季節調整値）', item.unit, item.observations,
+      'unknown', item.sourceUrl, `${item.statCode}|${item.dataUrl}`)];
   }
   if (region === 'jp' && theme === 'affordability') {
     const {japanLiving} = await import('../japan-living-snapshot.js');
     const items = japanLiving.topics.find(topic => topic.id === 'spending').items;
     return ['food', 'housingcost'].map(id => {
       const item = items.find(item => item.id === id);
-      return reading(id, `${item.label}（兩人或以上住戶，名義）`, item.unit, item.observations, 'unknown', item.sourceUrl);
+      return reading(id, `${item.label}（兩人或以上住戶，名義）`, item.unit, item.observations,
+        'unknown', item.sourceUrl, `${item.statCode}|${item.dataUrl}`);
     });
   }
   if (region === 'world' && ['population', 'economy', 'employment', 'affordability'].includes(theme)) {

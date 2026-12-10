@@ -78,7 +78,7 @@
         }
       ],
       "basis": {
-        "unemployment": "be799b3d"
+        "unemployment": "c8fc77d2"
       }
     },
     "affordability": {
@@ -97,8 +97,8 @@
         }
       ],
       "basis": {
-        "food": "81fb17f8",
-        "housingcost": "741720bf"
+        "food": "9b7293d0",
+        "housingcost": "ed650b66"
       }
     }
   }
