@@ -985,5 +985,4 @@ new MutationObserver(() => {
   scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
 }).observe(document.body, {childList: true, subtree: true});
 
-const metricOverviewPages = new Set(['eu.html', 'euro-area.html', 'southeast-asia.html']);
-if (['hk', 'us', 'cn', 'jp'].includes(document.body.dataset.region) || metricOverviewPages.has(location.pathname.split('/').at(-1))) import('./metric-overview.js');
+if (['hk', 'us', 'cn', 'jp', 'eu', 'sea'].includes(document.body.dataset.region)) import('./metric-overview.js');
