@@ -34,6 +34,9 @@ function periodLabel(period) {
   if (quarter) return `${quarter[1]} 年第 ${quarter[2]} 季`;
   const month = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
   if (month) return `${month[1]} 年 ${Number(month[2])} 月`;
+  const years = /^(\d{4})–(\d{4})$/.exec(period);
+  if (years) return `${years[1]} 至 ${years[2]} 年`;
+  if (/^\d{4}\/\d{2}$/.test(period)) return `${period} 年度`;
   const partial = /^(\d{4})-Q1–Q([23])$/.exec(period);
   if (partial) return `${partial[1]} 年首${partial[2] === '2' ? '兩' : '三'}季`;
   const rolling = /^(\d{4})-(\d{2})–(\d{4})-(\d{2})$/.exec(period);
@@ -63,7 +66,7 @@ function miniTrend(series) {
   svg.classList.add('analysis-mini-trend');
   svg.setAttribute('viewBox', '0 0 260 82');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${series.label}：${rows[0].period} 至 ${rows.at(-1).period} 走勢；單位 ${series.unit}。`);
+  svg.setAttribute('aria-label', `${series.label}：${valid[0].period} 至 ${valid.at(-1).period} 走勢；單位 ${series.unit}。`);
   const path = document.createElementNS(svg.namespaceURI, 'path');
   const points = [];
   let previous = null;
