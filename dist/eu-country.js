@@ -1,3 +1,5 @@
+import {comparableChange} from './metric-overview.js';
+
 const countries = {
   AT:'奧地利', BE:'比利時', BG:'保加利亞', HR:'克羅地亞', CY:'塞浦路斯', CZ:'捷克', DK:'丹麥',
   EE:'愛沙尼亞', FI:'芬蘭', FR:'法國', DE:'德國', EL:'希臘', HU:'匈牙利', IE:'愛爾蘭', IT:'意大利',
@@ -33,6 +35,10 @@ function card(item) {
   const rows = item.data?.[country] || [];
   const valid = rows.filter(row => Number.isFinite(row[1]));
   const latest = valid.at(-1);
+  const adjustment = item.filters?.s_adj === 'SA' ? 'seasonally-adjusted'
+    : item.dataset === 'prc_hicp_minr' ? 'not-seasonally-adjusted' : 'unknown';
+  const change = latest ? comparableChange(rows.map(([period, value, flag]) => ({period, value, flag})),
+    item.unit, adjustment, latest[0]) : null;
   const values = valid.map(row => row[1]);
   const min = Math.min(...values,0), max = Math.max(...values,0), range = max-min || 1;
   let previous = null;
@@ -55,7 +61,7 @@ function card(item) {
     if (source.protocol === 'https:' && source.hostname === 'ec.europa.eu') sourceLink = `<a href="${esc(source.href)}">Eurostat 官方資料 ↗</a>`;
   } catch { /* Retain the data table when a source URL is malformed. */ }
   const graph = rows.length ? `<svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(item.label)}走勢；完整數值及旗標見下方數據表"><path d="${path}"></path>${points.join('')}</svg><div class="state-range"><span>${esc(rows[0][0])}</span><span>${esc(rows.at(-1)[0])}</span></div>` : '';
-  return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? format(latest[1],latest[2] || '') : '缺數'} <small>${esc(item.unit)}</small></p><p>${latest ? `最新可用：${esc(latest[0])} · ${esc(describe(latest))}` : '此國暫無可用數據'}</p>${graph}<details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">官方狀態</th></tr></thead><tbody>${table || '<tr><td colspan="3">沒有可用期間</td></tr>'}</tbody></table></div><p>${sourceLink} · 資料集更新：${esc(item.datasetUpdated || '未提供')}；結構版本：${esc(item.structureVersion || '未提供')}</p></details></article>`;
+  return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? format(latest[1],latest[2] || '') : '缺數'} <small>${esc(item.unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? `最新可用：${esc(latest[0])} · ${esc(describe(latest))}` : '此國暫無可用數據'}</p>${graph}<details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">官方狀態</th></tr></thead><tbody>${table || '<tr><td colspan="3">沒有可用期間</td></tr>'}</tbody></table></div><p>${sourceLink} · 資料集更新：${esc(item.datasetUpdated || '未提供')}；結構版本：${esc(item.structureVersion || '未提供')}</p></details></article>`;
 }
 
 function render(detail, companies, members) {

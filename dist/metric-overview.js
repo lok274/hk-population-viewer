@@ -58,6 +58,7 @@ export function appendMetricChange(card, observations, unit, adjustment = 'unkno
 }
 
 function cardAvailable(card) {
+  if (card.dataset.metricAvailable) return card.dataset.metricAvailable === 'true';
   const value = card.querySelector(':scope > .society-stat, :scope > .state-value, :scope > .metric-card-value');
   return !value || !/^(?:缺數|未有數字|—|暫無)/.test(value.textContent.trim());
 }
