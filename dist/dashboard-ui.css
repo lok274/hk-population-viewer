@@ -250,3 +250,29 @@
   .home-dashboard .age-legend-item strong { grid-column:2; }
   .home-dashboard .age-legend p { grid-column:1/-1; }
 }
+
+/* Keep the population summary readable at phone widths. */
+.home-dashboard .visual-kpi > span,
+.home-dashboard .visual-kpi small,
+.home-dashboard .total-year-row,
+.home-dashboard .chart-explainer,
+.home-dashboard .age-legend-item,
+.home-dashboard .age-legend p,
+.home-dashboard .people-note,
+.home-dashboard .ratio-years,
+.home-dashboard .ratio-visual p { font-size: .875rem; }
+.home-dashboard .visual-kpi strong { font-size: clamp(1.4rem, 2.4vw, 1.75rem); white-space: normal; }
+@media (max-width: 600px) {
+  .home-dashboard .visual-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-dashboard .visual-kpi:first-child { grid-column: 1/-1; border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .home-dashboard .visual-kpi { padding: 10px; }
+  .home-dashboard .total-area-chart .total-key-label { display: none; }
+  .home-dashboard .age-legend { grid-template-columns: minmax(0,1fr); }
+  .home-dashboard .age-legend-item { grid-template-columns: 14px minmax(0,1fr) auto; }
+  .home-dashboard .age-legend-item strong { grid-column: auto; }
+}
+@media (max-width: 360px) {
+  .home-dashboard .visual-kpis { grid-template-columns: minmax(0,1fr); }
+  .home-dashboard .visual-kpi { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .home-dashboard .visual-kpi:last-child { border-bottom: 0; }
+}
