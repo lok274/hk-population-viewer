@@ -1,5 +1,5 @@
 import snapshot from './us-states-snapshot.js';
-import {comparableChange} from './metric-overview.js';
+import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
 
 const metrics = {
   realGdp: ['實質 GDP', '百萬鏈式美元（2017 年）', '年度實質產出', 'https://www.bea.gov/data/gdp/gdp-state'],

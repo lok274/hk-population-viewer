@@ -1,4 +1,4 @@
-import {comparableChange} from './metric-overview.js';
+import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
 
 const statusLabels = {
   published: '官方表列',

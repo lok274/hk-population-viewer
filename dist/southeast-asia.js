@@ -1,4 +1,4 @@
-import {comparableChange} from './metric-overview.js';
+import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
 
 const countries = {BN:'汶萊',KH:'柬埔寨',ID:'印尼',LA:'老撾',MY:'馬來西亞',MM:'緬甸',PH:'菲律賓',SG:'新加坡',TH:'泰國',TL:'東帝汶',VN:'越南'};
 const iso3 = {BN:'BRN',KH:'KHM',ID:'IDN',LA:'LAO',MY:'MYS',MM:'MMR',PH:'PHL',SG:'SGP',TH:'THA',TL:'TLS',VN:'VNM'};

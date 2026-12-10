@@ -1,4 +1,4 @@
-import {appendMetricChange} from './metric-overview.js';
+import {appendMetricChange} from './metric-overview.js?v=20261210-all-regions';
 import { japanPopulationDetail as japanSnapshot } from './japan-population-detail-snapshot.js';
 
 const el = (tag, text, className) => {
