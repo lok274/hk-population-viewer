@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="./site-navigation.css?v=20261209-single-nav">
   <link rel="stylesheet" href="./dark-mode.css?v=20261209-redesign">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261209-single-nav">
+  <link rel="stylesheet" href="./world-economies.css?v=20261210-focused-reading">
   <link rel="stylesheet" href="./visual-pages.css?v=20261209-redesign">
   <script defer src="./site-navigation.js?v=20261209-single-nav"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-economies.js?v=20261209-single-nav"></script>
+  <script type="module" src="./world-economies.js?v=20261210-focused-reading"></script>
 </head>
 <body class="us-economy-page world-data-page world-hub-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -47,6 +47,7 @@
         </div>
         <div class="comparison-view-switch" role="group" aria-label="比較顯示方式">
           <button type="button" data-comparison-view="visual" aria-pressed="true">地圖與排行</button>
+          <button type="button" data-comparison-view="selected" aria-pressed="false">自選對照</button>
           <button type="button" data-comparison-view="table" aria-pressed="false">完整表格</button>
         </div>
       </div>
@@ -83,6 +84,18 @@
       <div id="comparison-visual" class="comparison-visual" role="region" aria-label="全球經濟體同年地圖和排行" tabindex="0">
         <div class="comparison-map-card" data-comparison-map></div>
         <div class="comparison-ranking-card" data-comparison-ranking></div>
+      </div>
+
+      <div id="comparison-selected" class="comparison-selected" hidden>
+        <form id="selected-economy-form" class="selected-economy-form">
+          <label for="selected-economy-input">加入經濟體（最多 4 個）</label>
+          <div><input id="selected-economy-input" type="search" list="selected-economy-options" autocomplete="off" placeholder="輸入名稱或三字代碼"><button type="submit">加入對照</button></div>
+          <datalist id="selected-economy-options"></datalist>
+        </form>
+        <p class="selected-economy-hint">同一指標、同一年、同一單位；自選對照不受洲別篩選限制。</p>
+        <ul id="selected-economy-list" class="selected-economy-list" aria-label="已選經濟體"></ul>
+        <p id="selected-economy-status" role="status"></p>
+        <div id="selected-economy-values"></div>
       </div>
 
       <div id="comparison-table-wrap" hidden>

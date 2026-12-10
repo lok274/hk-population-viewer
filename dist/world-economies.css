@@ -237,8 +237,61 @@ body.world-data-page .world-panel {
   min-width: 0;
 }
 .comparison-visual[hidden],
+.comparison-selected[hidden],
 #comparison-table-wrap[hidden],
 .world-table[hidden] { display: none; }
+
+.comparison-selected {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+.selected-economy-form label { display: block; margin-bottom: .45rem; font-weight: 700; }
+.selected-economy-form > div { display: flex; flex-wrap: wrap; gap: .55rem; }
+.selected-economy-form input {
+  flex: 1 1 15rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .65rem .8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+.selected-economy-form button,
+.selected-economy-list button {
+  min-height: 44px;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  color: var(--accent-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.selected-economy-form button { background: var(--accent-primary); color: var(--bg-surface); }
+.comparison-selected :focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.selected-economy-hint { margin: .65rem 0; color: var(--text-muted); font-size: .88rem; }
+.selected-economy-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; padding: 0; list-style: none; }
+.selected-economy-list button { min-height: 38px; padding: .35rem .65rem; }
+.selected-economy-list button:hover { border-color: var(--accent-primary); }
+#selected-economy-status { margin: .3rem 0; color: var(--text-secondary); }
+.selected-economy-values { display: grid; gap: .7rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.selected-economy-values li { min-width: 0; padding: .8rem; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-subtle); }
+.selected-economy-values li > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; }
+.selected-economy-values strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.selected-economy-values small { display: block; margin-top: .25rem; color: var(--text-muted); }
+.selected-economy-values details { margin-top: .3rem; color: var(--text-muted); font-size: .84rem; }
+.selected-economy-values details > summary { width: fit-content; min-height: 30px; cursor: pointer; }
+.selected-economy-values details > p { margin: .25rem 0; overflow-wrap: anywhere; }
+.selected-economy-track { position: relative; display: block; height: .55rem; margin-top: .6rem; border-radius: 999px; background: var(--border-subtle); overflow: hidden; }
+.selected-economy-track.is-signed::after { content: ''; position: absolute; z-index: 1; left: 50%; top: 0; height: 100%; border-left: 1px solid var(--text-secondary); }
+.selected-economy-track i { position: absolute; left: 0; display: block; height: 100%; border-radius: inherit; background: var(--data-primary); }
+.selected-economy-track i.negative { background: var(--data-negative); }
 
 .comparison-map-card,
 .comparison-ranking-card {
@@ -596,6 +649,11 @@ body.world-data-page .world-panel {
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; background: var(--bg-subtle); }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 12px 12px; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
+.world-featured-count { margin: 0 0 .7rem; font-weight: 700; }
+.world-more-indicators { margin-block: 1rem; }
+.world-more-indicators > summary { min-height: 44px; padding: .7rem .9rem; border: 1px solid var(--world-border); border-radius: 10px; background: var(--bg-subtle); color: var(--accent-primary); cursor: pointer; font-weight: 700; }
+.world-more-indicators > .state-grid { padding-block: .9rem; }
+.world-more-indicators :focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
 .world-payment-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; margin: 1rem 0; padding: 0; list-style: none; }
 .world-payment-list li { min-width: 0; padding: .85rem; border: 1px solid var(--world-border); border-radius: .7rem; background: var(--world-panel); overflow-wrap: anywhere; }
 .world-payment-list li > a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }

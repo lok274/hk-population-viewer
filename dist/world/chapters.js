@@ -2,7 +2,7 @@ import {indicatorTopics} from './catalog.js?v=20261209-redesign';
 import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-more-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261209-redesign';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261210-preview';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261203-more-survival';
 import {paymentChapter} from './fast-payments.js?v=20261208';
@@ -12,6 +12,22 @@ const standardChapters = [
     .map(([id, label]) => id === resourceChapter.id ? resourceChapter : {id, label}),
   {id: 'governance', label: '治理'}
 ];
+
+const featuredSeries = {
+  population: ['population', 'pop-growth', 'age-young', 'age-older'],
+  economy: ['gdp', 'gdp-growth', 'gdp-per-capita', 'trade'],
+  prices: ['inflation', 'cpi-index'],
+  labour: ['unemployment', 'participation', 'employment-to-population', 'unemployment-youth'],
+  living: ['gini', 'poverty-international', 'household-consumption-per-capita-ppp-real', 'water'],
+  health: ['life-expectancy', 'infant-mortality', 'health-spending', 'doctors'],
+  education: ['primary-enrolment', 'secondary-enrolment', 'tertiary-enrolment', 'education-spending'],
+  industry: ['agriculture', 'industry', 'manufacturing', 'services'],
+  fiscal: ['fiscal-revenue', 'fiscal-expense', 'fiscal-debt', 'tax-revenue'],
+  environment: ['emissions', 'emissions-per-capita', 'forest', 'pm25'],
+  energy: ['renewable', 'electricity', 'fossil-electricity', 'clean-cooking'],
+  resources: ['total-natural-resource-rents', 'oil-rents', 'mineral-rents', 'renewable-freshwater'],
+  technology: ['internet', 'rd', 'broadband', 'resident-patents']
+};
 
 function governanceIntro(hasEvents) {
   const intro = document.createElement('p');
@@ -32,15 +48,18 @@ export function mountEconomyChapters(root, economy) {
   const geography = root.querySelector('#geography-indicators');
 
   async function renderChapter(chapter, details, panel) {
-    const {id: topic, label, groupMissing, description, showYearReadings} = chapter;
+    const {id: topic, label, description, showYearReadings} = chapter;
     if (details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
     details.dataset.loading = 'true';
     panel.textContent = '正在載入 ' + label + ' 指標…';
 
-    const grid = document.createElement('div');
-    grid.className = 'state-grid';
     const messages = [];
     const readingSeries = [];
+    const entries = [];
+    const grid = document.createElement('div');
+    grid.className = 'state-grid';
+    const moreGrid = document.createElement('div');
+    moreGrid.className = 'state-grid';
     const withoutValue = document.createElement('div');
     withoutValue.className = 'state-grid';
 
@@ -61,21 +80,45 @@ export function mountEconomyChapters(root, economy) {
       }
       const {series} = result.value;
       for (const item of series) {
-        try {
-          const hasValue = !groupMissing || item.data?.[economy.code]?.some(row => row[1] !== null);
-          const target = hasValue ? grid : withoutValue;
-          target.append(createSeriesCard(item, economy.code, provider));
-          if (showYearReadings) readingSeries.push(item);
-        } catch (error) {
-          reportFailure(item.label + '暫時未能載入。', error);
-        }
+        entries.push({item, provider, hasValue: item.data?.[economy.code]?.some(row => row[1] !== null)});
+        if (showYearReadings) readingSeries.push(item);
       }
     }
+    const available = entries.filter(entry => entry.hasValue);
+    const preferred = featuredSeries[topic] || [];
+    const featured = preferred.map(id => available.find(entry => entry.item.id === id)).filter(Boolean);
+    for (const entry of available) {
+      if (featured.length === 4) break;
+      if (!featured.includes(entry)) featured.push(entry);
+    }
+    function addCard(entry, target) {
+      try {
+        target.append(createSeriesCard(entry.item, economy.code, entry.provider));
+      } catch (error) {
+        reportFailure(entry.item.label + '暫時未能載入。', error);
+      }
+    }
+    for (const entry of featured) addCard(entry, grid);
+    for (const entry of available) if (!featured.includes(entry)) addCard(entry, moreGrid);
+    for (const entry of entries) if (!entry.hasValue) addCard(entry, withoutValue);
     const readings = showYearReadings
       ? createYearReadings(readingSeries, economy.code, label, chapter.readingsLabel) : null;
     panel.replaceChildren(...messages);
     if (readings) panel.append(readings);
-    panel.append(grid);
+    if (grid.childElementCount) {
+      const count = document.createElement('p');
+      count.className = 'world-featured-count';
+      count.textContent = `先看 ${grid.childElementCount} 項 · 本主題 ${available.length} / ${entries.length} 項有數值`;
+      panel.append(count, grid);
+    }
+    if (moreGrid.childElementCount) {
+      const more = document.createElement('details');
+      more.className = 'world-more-indicators';
+      const summary = document.createElement('summary');
+      summary.textContent = '查看更多指標（' + moreGrid.childElementCount + '）';
+      more.append(summary, moreGrid);
+      panel.append(more);
+    }
     if (withoutValue.childElementCount) {
       if (!grid.childElementCount) {
         const noValues = document.createElement('p');
