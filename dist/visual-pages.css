@@ -90,3 +90,18 @@ body.us-economy-page .visual-highlight-links a { display: inline-flex; align-ite
   body.world-data-page main.has-side-toc .world-highlights .state-grid { grid-template-columns: minmax(0, 1fr); }
   body.us-economy-page .japan-row { grid-template-columns: minmax(0, 4.5rem) minmax(1rem, 1fr) minmax(0, 5rem); font-size: .75rem; }
 }
+
+/* Regional data pages: readable labels without changing source precision. */
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) { font-size: 1rem; line-height: 1.6; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.us-kicker,.us-version,.us-lead,.us-headline small,.us-chart figcaption p,.us-legend li span,.us-latest,.us-bars li,.state-range,.visual-chart-note,.metric-change,.state-card .state-value small) { font-size: .875rem; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.state-card,.society-card) > h3 { font-size: 1rem; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.state-card,.society-card) > p:not(.state-value,.society-stat) { font-size: .875rem; line-height: 1.55; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.state-table table,.us-table-scroll table,.us-table-section > p,.japan-table,.industry-bars li) { font-size: .875rem; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.state-card,.society-card) > details > summary { min-height: 44px; font-size: .875rem; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) .us-axis text { font: 18px system-ui, sans-serif; }
+body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.state-chart,.us-plot) { max-width: 100%; }
+@media (max-width: 700px) {
+  body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(select,input[type="search"]) { min-height: 44px; font-size: 1rem; }
+  body.us-economy-page:not(.world-data-page):not(.world-trade-page) .us-axis .mobile-secondary-label { display: none; }
+  body.us-economy-page:not(.world-data-page):not(.world-trade-page) .japan-row { font-size: .875rem; }
+}
