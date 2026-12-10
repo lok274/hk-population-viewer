@@ -30,7 +30,7 @@ async function societyCard(region, title, bars = false) {
   const scope = [...card.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)]
     .map(match => match[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim())
     .filter(Boolean).slice(0, 2).join('；');
-  const status = /最終/.test(scope) ? '官方最終數字' : /估算|估計/.test(scope) ? '官方估算' : '官方頁面列載';
+  const status = /最終/.test(scope) ? '官方最終數字' : /估算|估計/.test(scope) ? '官方估算' : '來源未列發布狀態';
   if (bars) {
     const observations = [...card.matchAll(/<span>(\d{4})<\/span>\s*<strong>([\d,.]+)/g)]
       .map(match => ({period: match[1], value: Number(match[2].replaceAll(',', '')), status, note: scope}));

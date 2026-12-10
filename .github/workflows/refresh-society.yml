@@ -118,13 +118,20 @@ jobs:
           if [[ -n "$existing" ]]; then
             if [[ "$REGION" == 'hk' || "$SOURCE" == 'ghg' || "$SOURCE" == 'health' ]]; then
               analysis=$(node scripts/analysis_review.mjs check "$REGION" environment)
-              if [[ -n "$analysis" ]]; then
+              if [[ -n "$analysis" || "$SOURCE_FAILED" == 'true' ]]; then
                 candidate=$(git hash-object "dist/$REGION-society.html")
-                marker="候選快照 ${candidate:0:12}"
+                marker="候選快照 ${candidate:0:12}／來源${SOURCE_FAILED:-false}"
                 comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$existing/comments" --jq '.[] | .body')
                 if [[ "$comments" != *"$marker"* ]]; then
                   body="$RUNNER_TEMP/society-candidate-note.md"
-                  printf '## 分析待覆核\n\n%s\n\n%s：本次新資料只保存在此工作流的 artifact，未加入現有 PR；整合及覆核後才可合併。\n' "$analysis" "$marker" > "$body"
+                  printf '## 後續候選待覆核\n\n%s：新資料只保存在 [本次工作流](https://github.com/%s/actions/runs/%s) 的 `society-%s-%s-candidate` artifact，未加入現有 PR；整合及覆核後才可合併。\n' \
+                    "$marker" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$REGION" "$SOURCE" > "$body"
+                  if [[ -n "$analysis" ]]; then
+                    printf '\n## 分析待覆核\n\n%s\n' "$analysis" >> "$body"
+                  fi
+                  if [[ "$SOURCE_FAILED" == 'true' ]]; then
+                    printf '\n來源擷取有部分失敗，未能取得的系列保留原值；請核對本次工作流。\n' >> "$body"
+                  fi
                   gh pr comment "$existing" --body-file "$body"
                 fi
               fi
