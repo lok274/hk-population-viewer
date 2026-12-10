@@ -214,20 +214,18 @@
 /* Redesigned Navigation, Sidebar TOC & Global Hub dark-mode refinements */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters.category-directory,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topics.category-directory { background: transparent; border: 0; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .page-chapters.category-directory .category-grid a,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .us-economy-page .us-topics.category-directory .category-grid a { background: transparent; border-color: transparent; color: var(--text-secondary); }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .category-directory .category-grid a:hover { background: var(--bg-subtle); color: var(--text-primary); }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .category-directory .category-grid a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); border-left-color: var(--accent-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .category-directory :is(.category-grid, .toc-short-list) a { background: transparent; border-color: transparent; color: var(--text-secondary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .category-directory :is(.category-grid, .toc-short-list) a:hover { background: var(--bg-subtle); color: var(--text-primary); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .category-directory :is(.category-grid, .toc-short-list) a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); border-left-color: var(--accent-primary); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .category-directory .category-grid > details { background: transparent; border: 0; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav { background: var(--bg-surface); border-color: var(--border-subtle); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hk-module-nav a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); }
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters.category-directory,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topics.category-directory { background: transparent; border: 0; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-chapters.category-directory .category-grid a,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .us-economy-page .us-topics.category-directory .category-grid a { background: transparent; border-color: transparent; color: var(--text-secondary); }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .category-directory .category-grid a:hover { background: var(--bg-subtle); color: var(--text-primary); }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .category-directory .category-grid a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); border-left-color: var(--accent-primary); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .category-directory :is(.category-grid, .toc-short-list) a { background: transparent; border-color: transparent; color: var(--text-secondary); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .category-directory :is(.category-grid, .toc-short-list) a:hover { background: var(--bg-subtle); color: var(--text-primary); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .category-directory :is(.category-grid, .toc-short-list) a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); border-left-color: var(--accent-primary); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .category-directory .category-grid > details { background: transparent; border: 0; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav { background: var(--bg-surface); border-color: var(--border-subtle); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hk-module-nav a[aria-current] { background: var(--accent-soft); color: var(--accent-primary); }
