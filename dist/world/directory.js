@@ -1,4 +1,4 @@
-import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName, localDetail} from './catalog.js?v=20261209-redesign';
+import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName, localDetail} from './catalog.js?v=20261210-world-five';
 
 function normalizedText(value) {
   return String(value || '').trim().toLocaleLowerCase();

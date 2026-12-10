@@ -1,9 +1,9 @@
-import {continentCodes, continentName} from './world/catalog.js?v=20261209-redesign';
+import {continentCodes, continentName} from './world/catalog.js?v=20261210-world-five';
 import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261210-read-world';
 
-export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261209-redesign';
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261210-world-five';
 export {createLineChart};
-export {loadWorldTopic} from './world/snapshots.js?v=20261203-development-depth';
+export {loadWorldTopic} from './world/snapshots.js?v=20261210-world-five';
 
 export function fillContinentSelect(select) {
   select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));

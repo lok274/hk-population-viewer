@@ -1,16 +1,19 @@
-import {indicatorTopics} from './catalog.js?v=20261209-redesign';
-import {loadChapterSources} from './snapshots.js?v=20261203-development-depth';
+import {indicatorTopics} from './catalog.js?v=20261210-world-five';
+import {loadChapterSources} from './snapshots.js?v=20261210-world-five';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261203-more-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261210-read-world';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261210-world-five';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261203-more-survival';
 import {paymentChapter} from './fast-payments.js?v=20261208';
+import {migrationChapter} from './migration-chapter.js?v=20261210-world-five';
 
 const standardChapters = [
   ...indicatorTopics.filter(([id]) => id !== 'geography')
     .map(([id, label]) => id === resourceChapter.id ? resourceChapter : {id, label}),
-  {id: 'governance', label: '治理'}
+  {id: 'financial-access', label: '金融服務與付款'},
+  {id: 'governance', label: '治理'},
+  {id: 'logistics', label: '物流與供應鏈'}
 ];
 
 const featuredSeries = {
@@ -18,7 +21,8 @@ const featuredSeries = {
   economy: ['gdp', 'gdp-growth', 'gdp-per-capita', 'trade'],
   prices: ['inflation', 'cpi-index'],
   labour: ['unemployment', 'participation', 'employment-to-population', 'unemployment-youth'],
-  living: ['gini', 'poverty-international', 'household-consumption-per-capita-ppp-real', 'water'],
+  living: ['gini', 'poverty-international', 'food-insecurity-moderate-severe', 'intentional-homicides'],
+  'financial-access': ['findex-account-all', 'findex-digital-payment-all', 'findex-emergency-funds-all', 'findex-account-women'],
   health: ['life-expectancy', 'infant-mortality', 'health-spending', 'doctors'],
   education: ['primary-enrolment', 'secondary-enrolment', 'tertiary-enrolment', 'education-spending'],
   industry: ['agriculture', 'industry', 'manufacturing', 'services'],
@@ -187,7 +191,8 @@ export function mountEconomyChapters(root, economy) {
     return details;
   }
 
-  const chapterTopics = [...developmentChapters, ...developmentDepthChapters(economy.code), ...standardChapters, paymentChapter];
+  const chaptersWithMigration = standardChapters.flatMap(chapter => chapter.id === 'population' ? [chapter, migrationChapter] : [chapter]);
+  const chapterTopics = [...developmentChapters, ...developmentDepthChapters(economy.code), ...chaptersWithMigration, paymentChapter];
   for (const chapter of chapterTopics) {
     const details = createChapter(chapter);
     content.append(details);
