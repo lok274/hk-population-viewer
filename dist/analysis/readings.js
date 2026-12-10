@@ -30,16 +30,17 @@ async function societyCard(region, title, bars = false) {
   const scope = [...card.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)]
     .map(match => match[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim())
     .filter(Boolean).slice(0, 2).join('；');
+  const status = /最終/.test(scope) ? '官方最終數字' : /估算|估計/.test(scope) ? '官方估算' : '官方頁面列載';
   if (bars) {
     const observations = [...card.matchAll(/<span>(\d{4})<\/span>\s*<strong>([\d,.]+)/g)]
-      .map(match => ({period: match[1], value: Number(match[2].replaceAll(',', '')), note: scope}));
+      .map(match => ({period: match[1], value: Number(match[2].replaceAll(',', '')), status, note: scope}));
     if (!observations.length) throw new Error(`Society observations missing: ${region}/${title}`);
     return {source, observations};
   }
   const period = /data-observed-period="(\d{4})"/.exec(card)?.[1];
   const value = /class="society-stat"[^>]*>\s*([\d,.]+)/.exec(card)?.[1];
   if (!period || !value) throw new Error(`Society observation missing: ${region}/${title}`);
-  return {source, observations: [{period, value: Number(value.replaceAll(',', '')), note: scope}]};
+  return {source, observations: [{period, value: Number(value.replaceAll(',', '')), status, note: scope}]};
 }
 
 export async function getAnalysisReadings(region, theme) {

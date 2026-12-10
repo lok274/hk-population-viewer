@@ -113,18 +113,23 @@ jobs:
           SOURCE: ${{ matrix.source }}
           SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed }}
         run: |
-          if [[ "$REGION" == 'hk' || "$SOURCE" == 'ghg' || "$SOURCE" == 'health' ]]; then
-            bash scripts/propose_snapshot_pr.sh \
-              "automation/society-$REGION-$SOURCE/" "Refresh $REGION society $SOURCE observations" \
-              "Review $REGION society $SOURCE observations" "$REGION" environment \
-              'Review official period, scope, units, source and analysis warning before merging. This candidate stays under review if a source fails.' \
-              "dist/$REGION-society.html"
-            exit 0
-          fi
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq ".[] | select(.headRefName | startswith(\"automation/society/$REGION/\")) | .url")
+          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,number \
+            --jq ".[] | select(.headRefName | startswith(\"automation/society/$REGION/\")) | .number")
           if [[ -n "$existing" ]]; then
-            printf 'A data PR is already open: %s\nThis source candidate is retained as an artifact. It will be checked again on the next run.\n' "$existing"
+            if [[ "$REGION" == 'hk' || "$SOURCE" == 'ghg' || "$SOURCE" == 'health' ]]; then
+              analysis=$(node scripts/analysis_review.mjs check "$REGION" environment)
+              if [[ -n "$analysis" ]]; then
+                candidate=$(git hash-object "dist/$REGION-society.html")
+                marker="候選快照 ${candidate:0:12}"
+                comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$existing/comments" --jq '.[] | .body')
+                if [[ "$comments" != *"$marker"* ]]; then
+                  body="$RUNNER_TEMP/society-candidate-note.md"
+                  printf '## 分析待覆核\n\n%s\n\n%s：本次新資料只保存在此工作流的 artifact，未加入現有 PR；整合及覆核後才可合併。\n' "$analysis" "$marker" > "$body"
+                  gh pr comment "$existing" --body-file "$body"
+                fi
+              fi
+            fi
+            printf 'A data PR is already open: #%s\nThis source candidate is retained as an artifact. It will be checked again on the next run.\n' "$existing"
             exit 0
           fi
           branch="automation/society/$REGION/$SOURCE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -134,9 +139,20 @@ jobs:
           git commit -m "Refresh $REGION society $SOURCE observations"
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
+          body="$RUNNER_TEMP/society-pr-body.md"
+          printf '%s\n' 'Updates selected official data. Review the period, values and source before merging.' > "$body"
+          if [[ "$REGION" == 'hk' || "$SOURCE" == 'ghg' || "$SOURCE" == 'health' ]]; then
+            analysis=$(node scripts/analysis_review.mjs check "$REGION" environment)
+            if [[ -n "$analysis" ]]; then
+              printf '\n## 分析待覆核\n\n%s\n' "$analysis" >> "$body"
+            fi
+          fi
+          if [[ "$SOURCE_FAILED" == 'true' ]]; then
+            printf '\n來源擷取有部分失敗，未能取得的系列保留原值；請核對工作流記錄。\n' >> "$body"
+          fi
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title "Refresh $REGION society $SOURCE observations" \
-            --body 'Updates selected official data. Review the period, values and source before merging.'
+            --body-file "$body"
       - name: Report unavailable health source
         if: steps.refresh.outputs.source_failed == 'true'
         run: |
