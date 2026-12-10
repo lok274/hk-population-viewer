@@ -99,6 +99,54 @@
       "basis": {
         "renter-burden": "91e41e76"
       }
+    },
+    "industry": {
+      "page": "us-economy.html",
+      "section": "trade",
+      "title": "貿易與工業生產",
+      "takeaway": "商品及服務出口是美元金額；工業生產是以 2017 年為基準的指數，兩者不能相加。",
+      "observation": "出口來自 Census／BEA 月度商品及服務貿易統計，工業生產來自聯儲局 G.17；各有自己的最新月份。",
+      "background": "外部需求可能與工廠訂單有關，但出口亦包含服務，工業生產亦會供應內需；兩條線同向不證明前者造成後者。",
+      "impact": "理解行業發展時，宜再看製造、採礦、公用事業及各類出口，而不是以一個總額代表所有產業。",
+      "limitations": "出口快照的最新值標為估計數字；工業生產指數不代表美元產值，兩系列均可能修訂。",
+      "sources": [
+        {
+          "label": "BEA／Census 商品及服務貿易",
+          "url": "https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services"
+        },
+        {
+          "label": "聯邦儲備局 G.17 工業生產",
+          "url": "https://www.federalreserve.gov/releases/g17/current/default.htm"
+        }
+      ],
+      "basis": {
+        "exports": "e8bfaf1f",
+        "industry": "5ed736ef"
+      }
+    },
+    "environment": {
+      "page": "us-society.html",
+      "section": "environment",
+      "title": "排放與嬰兒健康",
+      "takeaway": "排放總量及嬰兒死亡率來自不同統計，不能用兩個年份的數字判定健康影響。",
+      "observation": "EPA 清單列國內溫室氣體總排放，不含土地利用的排放與吸收；CDC 嬰兒死亡率以活產數作分母。",
+      "background": "排放與健康結果各受多種因素影響，這兩項全國數字無法隔離單一原因。",
+      "impact": "判斷環境措施或婦幼健康進展時，應分別查看排放來源、暴露程度及醫療和人口資料。",
+      "limitations": "EPA 歷史清單可修訂；嬰兒死亡率不是每名嬰兒的預測，兩系列的期間也不相同。",
+      "sources": [
+        {
+          "label": "EPA 美國溫室氣體清單",
+          "url": "https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks"
+        },
+        {
+          "label": "CDC 2024 年死亡統計",
+          "url": "https://www.cdc.gov/nchs/products/databriefs/db548.htm"
+        }
+      ],
+      "basis": {
+        "emissions": "c373c1d2",
+        "infant-mortality": "9fcc5f3c"
+      }
     }
   }
 }

@@ -100,6 +100,50 @@
         "food": "9b7293d0",
         "housingcost": "ed650b66"
       }
+    },
+    "industry": {
+      "page": "japan.html",
+      "section": "economy",
+      "title": "商品貿易與產業需求",
+      "takeaway": "商品進出口是跨境貨值，不能直接當作製造業增加值或國民經濟的淨收益。",
+      "observation": "本卡使用日本海關全年確定值，進出口均按當年日圓計，與實質產出增長採不同口徑。",
+      "background": "外部需求、進口成本、商品組合及價格都可能影響貨值；總額不揭示各行業的實際產量。",
+      "impact": "要看哪些產業發展，宜再查看行業增加值及實質增長，不只比較兩個名義貿易金額。",
+      "limitations": "海關統計是商品貿易，不包括服務；確定值之後仍可能修訂，日圓金額未扣除物價變化。",
+      "sources": [
+        {
+          "label": "日本海關年度貿易統計",
+          "url": "https://www.customs.go.jp/toukei/suii/html/nenbet.htm"
+        }
+      ],
+      "basis": {
+        "exports": "c7f3fee3",
+        "imports": "30e9b7d8"
+      }
+    },
+    "environment": {
+      "page": "japan.html",
+      "section": "environment",
+      "title": "機構排放與醫療資源",
+      "takeaway": "報告制度涵蓋機構的排放不是日本全國總排放；醫生人數亦不等於可即時取得的醫療服務。",
+      "observation": "排放系列按財政年度及申報制度範圍列示；醫生人數是另一調查的年度人數，兩者期間不同。",
+      "background": "行業能源使用及機構申報範圍可影響排放；人口與醫療制度可影響醫生人數，不能將兩者變動直接連成因果。",
+      "impact": "評估環境及健康措施時，應另看全國排放清單、人口規模、地區醫療分布及實際服務量。",
+      "limitations": "申報制度範圍不代表所有排放源；醫生人數不是每千人比率，亦不量度醫療質素。",
+      "sources": [
+        {
+          "label": "日本環境省溫室氣體申報結果",
+          "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/result.html"
+        },
+        {
+          "label": "日本厚生勞動省醫師統計",
+          "url": "https://www.mhlw.go.jp/toukei/list/33-20.html"
+        }
+      ],
+      "basis": {
+        "emissions": "43d5660d",
+        "physicians": "2ddda93b"
+      }
     }
   }
 }

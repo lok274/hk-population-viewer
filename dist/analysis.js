@@ -1,5 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261210-analysis-precision';
-import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-food-wording';
+import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-batch3';
 
 const region = document.body.dataset.region;
 const page = location.pathname.split('/').at(-1) || 'index.html';
@@ -32,6 +32,8 @@ function periodLabel(period) {
   if (/^\d{4}$/.test(period)) return `${period} 年`;
   const quarter = /^(\d{4})-Q([1-4])$/.exec(period);
   if (quarter) return `${quarter[1]} 年第 ${quarter[2]} 季`;
+  const fiscal = /^(\d{4})-FY$/.exec(period);
+  if (fiscal) return `${fiscal[1]} 財政年度`;
   const month = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
   if (month) return `${month[1]} 年 ${Number(month[2])} 月`;
   const years = /^(\d{4})–(\d{4})$/.exec(period);
@@ -51,8 +53,10 @@ function metricSentence(series) {
   const formatter = rounded ? approximateNumber : exactNumber;
   const displayed = `${rounded ? '約 ' : ''}${formatter.format(latest.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`;
   const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period, formatter);
-  const status = latest.status === 'published' ? '已公布' : latest.status || '來源未列狀態旗標';
-  const comparable = rounded ? change?.replace(/(上升|下降) /, '$1約 ') : change;
+  const status = {published: '已公布', estimate: '估計數字', preliminary: '初步數字', revised: '修訂數字'}[latest.status]
+    || latest.status || '來源未列狀態旗標';
+  const comparable = (rounded ? change?.replace(/(上升|下降) /, '$1約 ') : change)
+    ?.replace(/較 (\d{4})-FY/, '較 $1 財政年度');
   return `${series.label}：${periodLabel(latest.period)}為${rounded ? '' : ' '}${displayed}（${status}）${comparable ? '；' + comparable : ''}。`;
 }
 

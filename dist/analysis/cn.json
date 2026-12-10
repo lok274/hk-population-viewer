@@ -95,6 +95,54 @@
       "basis": {
         "housing-outlay": "3636c676"
       }
+    },
+    "industry": {
+      "page": "china.html",
+      "section": "economy",
+      "title": "貨物出口與第二產業",
+      "takeaway": "貨物出口是當月跨境金額，第二產業增加值是季度國內產出；不能相加或互相替代。",
+      "observation": "本卡保留出口及第二產業增加值各自的期間與人民幣單位；後者不等於全部工業企業的營業額。",
+      "background": "內需、外需及價格均可能影響兩項數字；單靠兩個總量不能辨認特定行業的動力。",
+      "impact": "看產業發展時，可再查看製造業、服務業及出口商品類別；單一出口月數不足以代表全年產業表現。",
+      "limitations": "第二產業季度數為初步核算，出口為單月貨值；兩者涵蓋的生產及貿易活動並不相同。",
+      "sources": [
+        {
+          "label": "國家統計局月度國民經濟發布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html"
+        },
+        {
+          "label": "國家統計局季度 GDP 核算",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261020_1965658.html"
+        }
+      ],
+      "basis": {
+        "exports": "92a1178b",
+        "secondary-gdp": "47568d48"
+      }
+    },
+    "environment": {
+      "page": "china.html",
+      "section": "environment",
+      "title": "城市空氣與全國健康",
+      "takeaway": "監測城市 PM2.5 濃度與全國預期壽命的地理範圍不同，不能把兩項數字連成因果結論。",
+      "observation": "PM2.5 是監測城市年均濃度；預期壽命按全國死亡率推算，不代表個人會活到的歲數。",
+      "background": "空氣、醫療、收入、年齡結構及其他因素都可能與健康相關；這兩個匯總值不能隔離各因素。",
+      "impact": "判斷環境及健康進展時，應分別看城市覆蓋範圍、污染暴露和分地區死亡與醫療資料。",
+      "limitations": "城市監測值不是全國人口加權暴露；預期壽命來源與環境公報不同，兩者均可能修訂。",
+      "sources": [
+        {
+          "label": "國家統計局 2025 年統計公報",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+        },
+        {
+          "label": "國家衛健委 2025 年衛生健康統計公報",
+          "url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202608/1b45959033524f48867d90e822be5394/files/2025%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20260828105402342.pdf"
+        }
+      ],
+      "basis": {
+        "pm25": "c9b4b0f5",
+        "life-expectancy": "e42cc5cf"
+      }
     }
   }
 }

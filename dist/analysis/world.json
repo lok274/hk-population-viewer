@@ -93,6 +93,54 @@
       "basis": {
         "food-insecurity-moderate-severe": "c5d73ca4"
       }
+    },
+    "industry": {
+      "page": "world-economies.html",
+      "section": "aggregates",
+      "title": "世界貿易與製造業",
+      "takeaway": "進出口佔 GDP 比例和製造業增加值佔 GDP 比例用途不同，不能相加作為一個產業比重。",
+      "observation": "兩項均直接採世界銀行 WDI 發布的 WLD 官方匯總；貿易比例包括商品及服務的進口和出口。",
+      "background": "各地生產、需求與價格都可能影響世界匯總；世界平均不能推斷某國製造業或出口的變化。",
+      "impact": "看供應鏈與產業機會時，應再看各地的商品組合、貿易夥伴及製造業就業。",
+      "limitations": "進出口包含跨境流動，製造業增加值反映境內生產，兩者分母雖同為 GDP，統計範圍仍不同。",
+      "sources": [
+        {
+          "label": "世界銀行 WDI 進出口佔 GDP",
+          "url": "https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS"
+        },
+        {
+          "label": "世界銀行 WDI 製造業增加值",
+          "url": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS"
+        }
+      ],
+      "basis": {
+        "trade": "34fd94f7",
+        "manufacturing": "2f6a0059"
+      }
+    },
+    "environment": {
+      "page": "world-economies.html",
+      "section": "aggregates",
+      "title": "世界排放與健康",
+      "takeaway": "全球溫室氣體排放及出生時預期壽命是不同統計；同年變化不能證明單一原因造成健康結果。",
+      "observation": "本卡使用 WDI 發布的 WLD 官方匯總，分別列出排放量和按死亡率推算的預期壽命。",
+      "background": "排放、醫療、生活條件及人口結構均可能變化；兩條世界總覽線不足以量度它們之間的因果效應。",
+      "impact": "比較環境或健康政策時，應細看各地排放來源、污染暴露及醫療結果，不以全球平均代替本地證據。",
+      "limitations": "排放總量不是人均排放或個人污染暴露；預期壽命不是個人壽命預測，兩項資料可分別修訂。",
+      "sources": [
+        {
+          "label": "世界銀行 WDI 溫室氣體排放",
+          "url": "https://data.worldbank.org/indicator/EN.GHG.ALL.MT.CE.AR5"
+        },
+        {
+          "label": "世界銀行 WDI 出生時預期壽命",
+          "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+        }
+      ],
+      "basis": {
+        "emissions": "3b72a03d",
+        "life-expectancy": "9356d2bf"
+      }
     }
   }
 }

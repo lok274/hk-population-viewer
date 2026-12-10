@@ -95,6 +95,50 @@
       "basis": {
         "housing-outlay": "49599fda"
       }
+    },
+    "industry": {
+      "page": "hk-economy.html",
+      "section": "trade",
+      "title": "商品貿易與本地產業",
+      "takeaway": "進出口貨值反映跨境商品流動，不等於本地製造業產出或企業利潤。",
+      "observation": "本頁進口採到岸價、整體出口採離岸價，均為當月名義貨值；兩個系列不能用來直接衡量服務業。",
+      "background": "海外需求、轉口活動及商品價格都可能改變貨值；只看總額不能分辨貨量與價格各佔多少。",
+      "impact": "判斷哪些行業受惠時，應再看商品類別、貿易夥伴及本地行業增加值，而不是把出口總額當成香港新增產出。",
+      "limitations": "月度貨值未在快照列明季調口徑，故不自動顯示前月差額；商品貿易不包括服務貿易。",
+      "sources": [
+        {
+          "label": "政府統計處商品貿易表 410-50001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=410-50001"
+        }
+      ],
+      "basis": {
+        "exports": "390142ed",
+        "imports": "bf593051"
+      }
+    },
+    "environment": {
+      "page": "hk-society.html",
+      "section": "environment",
+      "title": "環境與健康分開看",
+      "takeaway": "溫室氣體排放與嬰兒死亡率是不同年份、不同單位的指標，不能由兩個數字推斷因果。",
+      "observation": "排放量是香港全境估算；嬰兒死亡率以同年登記活產數為分母。兩者反映不同範疇。",
+      "background": "能源使用、經濟活動及人口結構等都可能影響排放或健康結果；這兩張圖沒有足夠資料分辨各因素作用。",
+      "impact": "制定環境或婦幼健康措施時，應分別追查排放來源、空氣污染和醫療服務資料。",
+      "limitations": "排放數字可能隨清單修訂；嬰兒死亡率受登記與統計口徑影響，不能直接與其他地區比較。",
+      "sources": [
+        {
+          "label": "政府統計處溫室氣體表 950-92054",
+          "url": "https://www.censtatd.gov.hk/en/web_table.html?id=950-92054"
+        },
+        {
+          "label": "衞生防護中心主要健康指標",
+          "url": "https://www.chp.gov.hk/en/statistics/data/10/27/110.html"
+        }
+      ],
+      "basis": {
+        "emissions": "691af201",
+        "infant-mortality": "edde52fd"
+      }
     }
   }
 }
