@@ -10,12 +10,17 @@ export function fillContinentSelect(select) {
 }
 
 const numberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 8});
+const cardNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 const tinyNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 6});
 const scoreFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 
 export function formatNumber(value) {
   if (value === null || value === undefined) return '缺數';
   return value !== 0 && Math.abs(value) < 1e-8 ? tinyNumberFormat.format(value) : numberFormat.format(value);
+}
+
+function formatCardNumber(value) {
+  return value !== 0 && Math.abs(value) < 0.005 ? formatNumber(value) : cardNumberFormat.format(value);
 }
 
 export function statusLabel(row, provider = 'WDI') {
@@ -162,7 +167,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   heading.textContent = series.label;
   const value = document.createElement('p');
   value.className = 'state-value';
-  const formatValue = ['WGI', 'CWON'].includes(provider) ? scoreFormat.format : formatNumber;
+  const formatValue = ['WGI', 'CWON'].includes(provider) ? scoreFormat.format : formatCardNumber;
   value.textContent = latest ? formatValue(latest[1]) + ' ' + series.unit : '—';
   const detail = document.createElement('p');
   detail.textContent = latest

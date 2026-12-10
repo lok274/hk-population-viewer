@@ -6,6 +6,8 @@
 
 `dist/world-economies.js` 是全球總覽入口，`dist/world-economy.js` 是逐經濟體頁入口。兩個入口把畫面交給 `dist/world/` 的模組。地圖及目錄、同年比較及官方匯總、逐頁章節各自管理自己的畫面和操作。`catalog.js` 提供經濟體名稱、導覽網址和指標分類。`resource-sections.js` 集中定義自然資源章節的名稱、說明、資料來源及缺數顯示。`snapshots.js` 按需讀取本地快照。表格和官方來源卡片由 `dist/world-economy-ui.js` 繪製。`line-chart.js` 獨立繪製折線圖，全球數據頁和產業專題頁共用。
 
+逐經濟體主題先顯示最多四項有值指標，其餘有值及缺數項目分別放在可展開區塊；所有原始表格、期間與來源仍在指標卡內。全球同年比較可在地圖排行、完整表格和自選對照之間切換。自選對照最多四個經濟體，不受洲別篩選限制，沿用所選指標及同一年份；`?view=selected&indicator=<id>&year=<YYYY>&compare=<ISO3,ISO3>` 可直接開啟同一組對照。
+
 逐經濟體頁頂部的四張數據速覽卡由 `generate_world_economy_pages.py` 從現有 WDI 人口、實質 GDP 增長、物價及 ILO 模型失業率快照抽取，輸出 `dist/world-economy-highlights.js`。首頁地圖點選經濟體時的摘要亦讀取同一檔案；地圖未能畫出的小型地區可用首頁搜尋欄選取。它們沿用各系列自己的最新年份和核對日期；缺數保持缺數，折線在缺值處斷開。全球更新工作流重建頁面時會同步重建此檔，不能手改速覽數字。每張迷你圖使用自身縱軸，只可看該系列走勢，不能以線條高度比較不同指標。
 
 各來源的 Python 更新程式負責各自的下載和驗證。`scripts/world_snapshot.py` 共用快照路徑、讀寫格式和十年期間計算。`scripts/generate_world_economy_pages.py` 讀取共用目錄，並組合地理、產業、事件和文化的各自輸出。世界銀行自然資源系列定義集中在 `scripts/world_resource_wdi.py`，由 WDI 更新器統一驗證及擷取。新增自然資源來源時，在對應更新程式加入定義，再在 `resource-sections.js` 登記快照。GitHub Pages 直接發布 `dist/`。
