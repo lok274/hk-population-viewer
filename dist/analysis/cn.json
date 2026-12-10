@@ -1,0 +1,48 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "china.html",
+      "section": "population",
+      "title": "人口總量與年齡負擔",
+      "takeaway": "人口總數顯示規模；年齡分項才能幫助理解勞動年齡人口與長者服務的變化。",
+      "observation": "這裏使用國家統計局年末人口。普查時點人口和年末估計並非同一觀測。",
+      "background": "出生、死亡與人口流動均可能改變分項；僅憑總量不能判定變化成因或政策效果。",
+      "impact": "評估養老、教育和住房需求時，應再看年齡及城鄉分布，而非按人口總數等比例推算。",
+      "limitations": "官方全國人口定義不包括港澳台居民及在內地居住的外籍人士；2025 年為初步數字。",
+      "sources": [
+        {
+          "label": "國家統計局 2025 年國民經濟和社會發展統計公報",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+        }
+      ],
+      "basis": {
+        "population": "a1598fe8"
+      }
+    },
+    "economy": {
+      "page": "china.html",
+      "section": "economy",
+      "title": "產出增長與居民收入",
+      "takeaway": "GDP 增長與居民可支配收入回答不同問題；收入還要分清平均值、中位數和城鄉差異。",
+      "observation": "全年 GDP 增長率與首三季累計人均收入並非同一期間；不能以兩個百分比作直接差額。",
+      "background": "產出變化可能經工資、經營收入、財產收入及轉移收入傳至居民；各渠道作用大小要看收入來源表，不能從 GDP 一項推出。",
+      "impact": "理解居民實際購買力時，應同時查看收入的實質增長和物價。",
+      "limitations": "GDP 為初步核算，之後可修訂；人均收入是平均值，不代表每個人的收入。",
+      "sources": [
+        {
+          "label": "國家統計局 2025 年統計公報",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+        },
+        {
+          "label": "國家統計局居民收支資料",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202601/t20260119_1962321.html"
+        }
+      ],
+      "basis": {
+        "gdp-growth": "b7607692",
+        "disposable-income": "4897d2b6"
+      }
+    }
+  }
+}

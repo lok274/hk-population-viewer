@@ -142,6 +142,10 @@
 - 網站讀取按主題分檔的本地快照，不在瀏覽器即時呼叫 API。自動更新須先驗證名單、洲別對照、來源版本及觀測結構，再建立待審 PR；來源異常時沿用現有快照。
 - 維護其他經濟體的企業存活率行業或地區細分前，先讀 [全球企業存活資料說明](scripts/README-world-economies.md#企業存活細分)。按 BLS 營業場所、Eurostat／ONS 企業、ABS 進入統計範圍業務和 OECD 僱主企業各自口徑呈現；原表未公布或只得單年時按實際覆蓋顯示。
 
+## 數據解讀
+
+- 維護香港、美國、中國內地、日本或全球的深入解讀及其更新提示前，先讀 [數據解讀說明](scripts/README-analysis.md)。人工原因與影響須附官方來源及核對日期；數據修訂時在待審 PR 標記覆核，保留人工結論待審。
+
 ## GitHub Pages 發佈
 
 - 公開來源庫係 `lok274/hk-population-viewer`，網站係 `https://lok274.github.io/hk-population-viewer/`。來源改動合併到 `main` 後，由 GitHub 上現有的 Pages 工作流程發佈。

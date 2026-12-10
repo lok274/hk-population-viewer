@@ -1,0 +1,52 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "japan.html",
+      "section": "population",
+      "title": "人口估計與高齡化",
+      "takeaway": "總人口變化只是一個起點；同頁的 65 歲或以上人口分項更直接反映長者服務的潛在需求。",
+      "observation": "月初人口估計包括在日本居住的外國人，與只計日本國籍人口不同。",
+      "background": "出生、死亡及跨境遷移都可能影響人口；總量趨勢不能單獨證明哪一項造成變化。",
+      "impact": "規劃工作人口、醫療與安老服務時，宜配合年齡及地區分布。",
+      "limitations": "2025 年 10 月起人口估計改用 2025 年普查作基期；舊基期月份尚待校正，不將兩段月度數字直接比較。",
+      "sources": [
+        {
+          "label": "日本統計局人口估計",
+          "url": "https://www.stat.go.jp/english/data/jinsui/1.html"
+        },
+        {
+          "label": "日本統計局 2025 年普查速報",
+          "url": "https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/summary.pdf"
+        }
+      ],
+      "basis": {
+        "population": "2799bd0c"
+      }
+    },
+    "economy": {
+      "page": "japan.html",
+      "section": "economy",
+      "title": "名義產出與工資",
+      "takeaway": "名義 GDP 和現金工資都用日圓計，但前者是全國產出，後者是受薪僱員的平均收入。",
+      "observation": "兩者單位、調查對象與頻率不同；GDP 的年度變化不能直接代表受薪僱員的購買力。",
+      "background": "名義金額可隨價格或數量上升。要判斷實質改善，須配合實質 GDP、物價與實質工資資料；單靠這兩項不能證明某一成因。",
+      "impact": "比較生活水平時，應留意工資分布、住戶組成和消費物價。",
+      "limitations": "最新月度工資可能修訂；現有工資系列的季調口徑未標明，因此不顯示自動比較句。",
+      "sources": [
+        {
+          "label": "日本內閣府國民經濟計算",
+          "url": "https://www.esri.cao.go.jp/en/sna/menu.html"
+        },
+        {
+          "label": "日本厚生勞動省每月勤勞統計",
+          "url": "https://www.mhlw.go.jp/toukei/list/30-1.html"
+        }
+      ],
+      "basis": {
+        "gdp": "00db3892",
+        "earnings": "fd95a77c"
+      }
+    }
+  }
+}

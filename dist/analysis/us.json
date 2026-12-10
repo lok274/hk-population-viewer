@@ -1,0 +1,48 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "us-population.html",
+      "section": "population",
+      "title": "人口增減與年齡結構",
+      "takeaway": "總人口的變化會影響勞動力與公共服務規劃；同頁年齡圖有助看清需求落在哪些群組。",
+      "observation": "這裏使用人口普查局每年 7 月 1 日的居住人口估計。圖中的男女與年齡分項屬同一版本。",
+      "background": "人口增減可由出生、死亡及國際遷移構成。單靠總數走勢無法量度三者貢獻，應另查官方人口變動分項。",
+      "impact": "閱讀住房、學校及長者服務數據時，宜把總量與年齡分布一同使用。",
+      "limitations": "估計數不是普查逐人點算；人口普查局發布新版本時可能修訂先前年份。",
+      "sources": [
+        {
+          "label": "美國人口普查局人口估計及變動分項",
+          "url": "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-national-total.html"
+        }
+      ],
+      "basis": {
+        "population": "14264334"
+      }
+    },
+    "economy": {
+      "page": "us-economy.html",
+      "section": "output",
+      "title": "GDP 與可支配收入",
+      "takeaway": "實質 GDP 增長反映產出；實質可支配個人收入更接近居民可用於消費或儲蓄的資源。",
+      "observation": "GDP 顯示年度增長率；收入是每月公布、經季調並以年率表示的實質金額。兩者單位與頻率不同，不可直接比較高低。",
+      "background": "BEA 國民帳可分辨消費、投資、政府和淨出口對 GDP 的貢獻。即使 GDP 增長，同期個人收入也可能因稅收、轉移支付或價格而有不同走勢。",
+      "impact": "要理解家庭購買力，應同時看收入、物價及儲蓄率，而非只看 GDP。",
+      "limitations": "個人收入總量不是典型家庭收入；國民帳會修訂。季度年率化增長與年度按年增長不能接成同一條線。",
+      "sources": [
+        {
+          "label": "BEA 國內生產總值",
+          "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+        },
+        {
+          "label": "BEA 個人收入與支出",
+          "url": "https://www.bea.gov/data/income-saving/personal-income"
+        }
+      ],
+      "basis": {
+        "gdp-growth": "27f3d559",
+        "disposable-income": "276b861a"
+      }
+    }
+  }
+}

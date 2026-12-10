@@ -1,0 +1,48 @@
+{
+  "reviewedAt": "2026-12-10",
+  "themes": {
+    "population": {
+      "page": "hk-population.html",
+      "section": "total",
+      "title": "人口變化怎樣理解",
+      "takeaway": "總人口是服務需求的起點；年齡結構才更能幫助判斷學額、醫療和安老需要。",
+      "observation": "這裏使用年中人口，同頁年齡圖可再看幼年與長者比例。總量相近的兩年，服務需求仍可能不同。",
+      "background": "出生、死亡及人口流動都可能改變總量。這張總人口圖本身不能分辨各因素的貢獻，不能把變化歸因於單一政策。",
+      "impact": "規劃學校、住房及醫療服務時，可把人口總量與年齡分布一同查看。",
+      "limitations": "2026 年數字含暫定資料，之後可能修訂；年中數字不等於年末人口。",
+      "sources": [
+        {
+          "label": "政府統計處人口表 110-01001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=110-01001"
+        }
+      ],
+      "basis": {
+        "population": "c01dd7b8"
+      }
+    },
+    "economy": {
+      "page": "hk-economy.html",
+      "section": "economy",
+      "title": "經濟增長與家庭收入",
+      "takeaway": "GDP 量度本地生產；住戶入息中位數量度典型家庭的現金收入，兩者不能互相代替。",
+      "observation": "年度實質增長已扣除價格影響；住戶入息是名義港元。兩項數字的期間及統計對象不同，不宜直接相減。",
+      "background": "經濟產出可能經由就業、工資和企業收益影響住戶，但分配、物價和住戶組成也重要；這兩條數據不足以證明某項增長令家庭收入上升。",
+      "impact": "判斷生活是否改善時，應再看物價、就業與不同住戶的收入分布。",
+      "limitations": "住戶入息中位數不等於人均收入，也未扣除物價；季度 GDP 與全年入息不可視作同一期。",
+      "sources": [
+        {
+          "label": "政府統計處 GDP 表 310-30001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+        },
+        {
+          "label": "政府統計處住戶入息表 130-06610",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=130-06610"
+        }
+      ],
+      "basis": {
+        "gdp-growth": "f3998744",
+        "household-income": "93b20b75"
+      }
+    }
+  }
+}

@@ -79,25 +79,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/china-indicators/")) | .url')
-          if [[ -n "$existing" ]]; then
-            printf 'A China indicator PR is already open: %s\n' "$existing"
-            exit 0
-          fi
-          branch="automation/china-indicators/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/china-snapshot.js scripts/china-health-watch.json scripts/china-health-notices.json
-          git commit -m 'Refresh mainland China indicators'
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          if ! gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '核對中國內地數據及衛生公報變動' \
-            --body '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。衛生公報監測檔的網址、附件或雜湊改變只代表文件變動；簡稱及更正公告可能無關，不代表統計數據一定修訂。請核對原文及國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。'; then
-            echo '::error::Could not open the PR; the candidate snapshot is available as an artifact.'
-            exit 1
-          fi
+          bash scripts/propose_snapshot_pr.sh \
+            automation/china-indicators/ 'Refresh mainland China indicators' \
+            '核對中國內地數據及衛生公報變動' cn economy \
+            '候選資料來自官方公報；請逐項核對來源、統計範圍、期間、單位、狀態、數值和文字說明，再審核合併。衛生公報監測檔的網址、附件或雜湊改變只代表文件變動；簡稱及更正公告可能無關，不代表統計數據一定修訂。請核對原文及國家衛健委原版；新年度原件網址核實後請更新 china-snapshot.js 的 health 來源錨點。來源失敗時保留該項舊值，詳見工作流記錄。年末總人口由另一工作流維護。' \
+            dist/china-snapshot.js scripts/china-health-watch.json scripts/china-health-notices.json
       - name: Report unavailable sources
         if: steps.refresh.outputs.source_failed == 'true'
         run: |

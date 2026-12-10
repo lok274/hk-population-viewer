@@ -59,22 +59,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          existing=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName,url \
-            --jq '.[] | select(.headRefName | startswith("automation/us-population/")) | .url')
-          if [[ -n "$existing" ]]; then
-            printf 'A population PR is already open: %s\n' "$existing"
-            exit 0
-          fi
-          branch="automation/us-population/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/us-population-snapshot.js
-          git commit -m 'Refresh US population and households'
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          gh pr create --base "$BASE_BRANCH" --head "$branch" \
-            --title '核對美國人口及住戶數據更新' \
-            --body '候選資料來自美國人口普查局。請核對人口估計版本、年度、ACS 五年期、範圍、性別與住戶定義、數值及來源；各來源不同更新時間，來源失敗時保留舊值，詳見工作流記錄。'
+          bash scripts/propose_snapshot_pr.sh \
+            automation/us-population/ 'Refresh US population and households' \
+            '核對美國人口及住戶數據更新' us population \
+            '候選資料來自美國人口普查局。請核對人口估計版本、年度、ACS 五年期、範圍、性別與住戶定義、數值及來源；各來源不同更新時間，來源失敗時保留舊值，詳見工作流記錄。' \
+            dist/us-population-snapshot.js
       - name: Report unavailable sources
         if: steps.refresh.outputs.source_failed == 'true'
         run: |
