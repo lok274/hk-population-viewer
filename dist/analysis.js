@@ -1,5 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261210-analysis-precision';
-import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-batch3';
+import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-batch3-review';
 
 const region = document.body.dataset.region;
 const page = location.pathname.split('/').at(-1) || 'index.html';
@@ -52,9 +52,10 @@ function metricSentence(series) {
   const rounded = region === 'world';
   const formatter = rounded ? approximateNumber : exactNumber;
   const displayed = `${rounded ? '約 ' : ''}${formatter.format(latest.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`;
-  const change = comparableChange(series.observations, series.unit, series.adjustment, latest.period, formatter);
+  const change = series.comparisonAllowed === false ? null
+    : comparableChange(series.observations, series.unit, series.adjustment, latest.period, formatter);
   const status = {published: '已公布', estimate: '估計數字', preliminary: '初步數字', revised: '修訂數字'}[latest.status]
-    || latest.status || '來源未列狀態旗標';
+    || latest.status || '來源未列發布狀態';
   const comparable = (rounded ? change?.replace(/(上升|下降) /, '$1約 ') : change)
     ?.replace(/較 (\d{4})-FY/, '較 $1 財政年度');
   return `${series.label}：${periodLabel(latest.period)}為${rounded ? '' : ' '}${displayed}（${status}）${comparable ? '；' + comparable : ''}。`;
