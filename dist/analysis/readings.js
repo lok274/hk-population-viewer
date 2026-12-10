@@ -149,7 +149,8 @@ export async function getAnalysisReadings(region, theme) {
       const item = series[id];
       const divisor = id === 'population' ? 1e8 : id === 'gdp' ? 1e12 : 1;
       const unit = id === 'population' ? '億人' : id === 'gdp' ? '萬億美元' : item.unit;
-      return reading(id, item.label, unit, (item.data.WLD || []).map(([period, value, status, note]) => ({period, value: value === null ? null : value / divisor, status, note})), 'unknown', item.source);
+      const label = id === 'food-insecurity-moderate-severe' ? '中度或嚴重糧食不安全人口比例' : item.label;
+      return reading(id, label, unit, (item.data.WLD || []).map(([period, value, status, note]) => ({period, value: value === null ? null : value / divisor, status, note})), 'unknown', item.source);
     });
   }
   return [];

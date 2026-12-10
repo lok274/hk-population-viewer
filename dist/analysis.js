@@ -1,5 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261210-analysis-precision';
-import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js';
+import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-food-wording';
 
 const region = document.body.dataset.region;
 const page = location.pathname.split('/').at(-1) || 'index.html';
