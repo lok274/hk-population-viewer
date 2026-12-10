@@ -59,6 +59,6 @@ jobs:
         run: |
           bash scripts/propose_snapshot_pr.sh \
             automation/us-economy/ 'Refresh U.S. economic observations' \
-            'Refresh U.S. economic observations' us economy \
+            'Refresh U.S. economic observations' us '' \
             'Updates the static snapshot from official sources. The workflow validated the snapshot. Review the observations and publication statuses before merging.' \
             dist/us-economy-snapshot.js
