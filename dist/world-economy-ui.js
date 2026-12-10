@@ -1,5 +1,5 @@
 import {continentCodes, continentName} from './world/catalog.js?v=20261209-redesign';
-import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261209-redesign';
+import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261210-read-world';
 
 export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261209-redesign';
 export {createLineChart};

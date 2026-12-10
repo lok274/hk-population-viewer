@@ -109,7 +109,7 @@ export function createLineChart(series, rows, label = series.label, {wide = fals
   if (lastPoint && wide) {
     const endVal = document.createElementNS(svgNs, 'text');
     endVal.setAttribute('x', Math.min(W - padR, lastPoint.x).toFixed(1));
-    endVal.setAttribute('y', Math.max(12, lastPoint.y - 9).toFixed(1));
+    endVal.setAttribute('y', Math.max(17, lastPoint.y - 9).toFixed(1));
     endVal.setAttribute('text-anchor', 'end');
     endVal.setAttribute('class', 'chart-latest-label');
     endVal.textContent = `${lastPoint.period}：${formatTick(lastPoint.value)}`;
