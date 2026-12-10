@@ -105,3 +105,23 @@ body.us-economy-page:not(.world-data-page):not(.world-trade-page) :is(.state-cha
   body.us-economy-page:not(.world-data-page):not(.world-trade-page) .us-axis .mobile-secondary-label { display: none; }
   body.us-economy-page:not(.world-data-page):not(.world-trade-page) .japan-row { font-size: .875rem; }
 }
+
+/* Shared WDI, comparison and trade pages. */
+body[data-region="world"] { font-size: 1rem; line-height: 1.6; }
+body.world-data-page :is(.us-version,.visual-highlight-period,.visual-chart-note,.world-economy-link small,.world-deep-badge,.agg-source-link,.agg-kpi-sub,.world-sources-strip p,.map-click-hint,.ranking-lookup-result p,.table-filter-count,.world-wdi-source,.category-pills button) { font-size: .875rem; }
+body.world-data-page :is(.state-card,.society-card) > h3 { font-size: 1rem; }
+body.world-data-page :is(.state-card,.society-card) > p:not(.state-value,.society-stat) { font-size: .875rem; line-height: 1.55; }
+body.world-data-page :is(.state-table table,.world-study-table table,#comparison-table,.world-table table) { font-size: .875rem; }
+body.world-data-page :is(.comparison-ranking strong,.rank-num,.world-directory-controls label,.world-control-strip label,.panel-subtitle,.world-economy-name) { font-size: .875rem; }
+body.world-data-page .aggregate-chart text { font: 16px system-ui, sans-serif; }
+body.world-data-page .aggregate-chart .chart-latest-label { font: 700 16px system-ui, sans-serif; }
+body.world-data-page .visual-mini-trend text { font: 14px system-ui, sans-serif; }
+body.world-data-page .visual-highlight-links a { font-size: .875rem; }
+body.world-trade-page :is(.trade-controls label,.trade-wdi-card small,.trade-wdi-card a,.trade-wdi-card details,.trade-flow .trade-period,.trade-flow-total small,.trade-flow-total span,.trade-flow-list li,.trade-flow .trade-source,.trade-flow table,.agreement-list p,.trade-detail > p,.trade-trend-note,.trade-trend-list li) { font-size: .875rem; }
+body.world-trade-page :is(.trade-wdi-card strong,.trade-flow-total strong) { white-space: normal; }
+@media (max-width: 700px) {
+  body.world-data-page .world-economy-name,
+  body.world-data-page .comparison-ranking a { overflow: visible; text-overflow: clip; white-space: normal; }
+  body.world-data-page :is(select,input[type="search"]),
+  body.world-trade-page :is(select,input[type="search"]) { min-height: 44px; font-size: 1rem; }
+}
