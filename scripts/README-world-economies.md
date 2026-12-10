@@ -133,6 +133,14 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - [文化遺產人均開支 GB_XPD_CUL_PBPV](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=GB_XPD_CUL_PBPV&page=1&pageSize=500) 涵蓋文化遺產保育的公共和私人開支。
 - [統計方法及來源註腳](https://download.uis.unesco.org/bdds/202602/UIS-CLT-Database-Background-Information%20SDG%2011.4.1-EN-Feb-2026.pdf) 說明各地調查範圍、預算分類差異及部分覆蓋的限制。
 
+## 五項全球生活與物流補充
+
+- `scripts/update_world_economies.py` 以 World Bank WDI 官方 API 更新糧食不足 `SN.ITK.MSFI.ZS` 和故意殺人受害率 `VC.IHR.PSRC.P5`，分別保留 FAO 與 UNODC 上游機構、原始定義及各地可用年份。故意殺人率單位是每十萬人，數據品質受登記制度影響；糧食不足是體驗量表估計，兩者都不是單一年度現場點算。[糧食不足](https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS) · [故意殺人率](https://data.worldbank.org/indicator/VC.IHR.PSRC.P5)
+- `scripts/world_findex.py` 從 [Global Findex 官方下載頁](https://www.worldbank.org/en/publication/globalfindex/download-data) 取得國別 CSV，保留帳戶、數碼付款與緊急資金三個問題的整體及男女分項。只顯示 2011、2014、2017、2021、2022、2024 等實際訪問年份；2011 年帳戶定義未涵蓋流動貨幣，越南 2022 年屬 2021 調查輪次。無調查或無該項估計時留空。更新器覆核版次及舊值消失，寫入 `development-findex-financial-access.js`。
+- `scripts/world_migrant_partners.py` 從 [UN DESA International Migrant Stock](https://www.un.org/development/desa/pd/content/international-migrant-stock/) 下載「Destination and origin」工作簿。按 M49 代碼對應本站經濟體，列各地首五個移民來源及現居目的地，單位為人。這是年中存量估計，不是當年流量；來源在缺少出生地資料時可能使用國籍。只在經濟體頁 `#migration-partners` 顯示，不自行加總為全球遷移人次。
+- `scripts/world_lpi_2.py` 從 [World Bank Data360 官方 LPI 2.0 CSV](https://data360files.worldbank.org/data360-data/data/WB_LPI_20/WB_LPI_20_WIDEF.csv) 取得六項[核心指標及方法](https://lpi.worldbank.org/en/about/methodology)：航空、海運、企業間郵遞各自的直連夥伴數與進口／派遞中位時間。2023 和 2024 年分開呈列，缺值留空；來源檔雜湊與既有觀測同時監測修訂。這套實測指標不能接上 2007–2023 年的舊版主觀調查分數。
+- 每日 `refresh-world-economies.yml` 重新下載五項來源。有效變動只開待審 PR；官方欄位或來源異常時保留舊快照並在工作流標記失敗。新增系列按個別經濟體實際覆蓋展示，不能假設 217 個經濟體均有數值。
+
 官方參考：
 
 - [World Bank Indicators API 基本查詢及批次指標限制](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581)

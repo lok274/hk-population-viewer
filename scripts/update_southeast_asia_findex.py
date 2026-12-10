@@ -98,9 +98,9 @@ def to_percent(raw):
     return float(amount * 100)
 
 
-def read_survey(csv_data):
+def read_survey(csv_data, country_codes=None):
     rows = csv.DictReader(StringIO(csv_data), strict=True)
-    codes = set(COUNTRIES.values())
+    codes = set(country_codes if country_codes is not None else COUNTRIES.values())
     required = {'codewb', 'year', 'group', 'group2', *METRICS}
     if not rows.fieldnames or not required.issubset(rows.fieldnames) or len(set(rows.fieldnames)) != len(rows.fieldnames):
         raise ValueError('Unexpected Global Findex CSV columns')

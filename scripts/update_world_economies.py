@@ -27,6 +27,8 @@ GEOGRAPHY_SPECS = [
     ('agricultural-land', 'geography', '農業用地比例', 'AG.LND.AGRI.ZS', '佔土地面積 %', '包括耕地、永久作物用地及永久牧地。'),
 ]
 DEVELOPMENT_WDI_SPECS = [
+    ('food-insecurity-moderate-severe', 'living', '中度或嚴重糧食不足人口比例', 'SN.ITK.MSFI.ZS', '%', 'FAO 糧食不安全體驗量表估計；衡量人口中生活於中度或嚴重糧食不足住戶的比例。'),
+    ('intentional-homicides', 'living', '故意殺人受害率', 'VC.IHR.PSRC.P5', '人／十萬人口', '聯合國毒品和犯罪問題辦公室彙編的故意殺人受害者，按每十萬人口表示。各地登記制度和完整度可能不同。'),
     ('government-interest-revenue-share', 'fiscal', '中央政府利息開支佔收入', 'GC.XPN.INTP.RV.ZS', '佔政府收入 %', '當期中央政府利息開支佔收入的比例，未計本金。部分經濟體只涵蓋中央政府預算帳目。世界銀行公布的匯總值採用中位數。'),
     ('reserves-months-of-imports', 'economy', '總儲備相當於進口月數', 'FI.RES.TOTL.MO', '月', '按全年貨品及服務進口平均月額，換算官方總儲備相當於多少個月的進口。總儲備包括貨幣黃金。'),
     ('gdp-per-capita-ppp-real', 'economy', '實質人均 GDP（購買力平價）', 'NY.GDP.PCAP.PP.KD', '2021 年不變購買力平價國際元／人', '按固定價格及購買力平價計算每人平均經濟產出。居民所得由收入指標另行衡量。'),
