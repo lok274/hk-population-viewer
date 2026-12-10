@@ -277,6 +277,8 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
 .category-directory > details[open] > summary::after,
 .category-directory .category-grid > details[open] > summary::after { content: '−'; }
 .category-directory > details > summary:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; border-radius: 12px; }
+.toc-summary-text { display: grid; gap: 2px; min-width: 0; }
+.toc-current { color: var(--text-secondary); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
 
 .toc-body {
   padding: 0 10px 12px;
@@ -285,6 +287,7 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
 .toc-filter-input {
   box-sizing: border-box;
   width: 100%;
+  min-height: 44px;
   margin: 10px 0 8px;
   padding: 7px 10px;
   border: 1px solid var(--border-strong);
@@ -299,6 +302,21 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   outline-offset: 1px;
   background: var(--bg-surface);
 }
+.toc-empty[hidden] { display: none; }
+.toc-empty { padding: 10px 4px 0; color: var(--text-secondary); font-size: 13px; }
+.toc-empty p { margin: 0 0 8px; }
+.toc-empty button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--accent-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toc-empty button:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
 .category-directory .category-grid {
   display: flex;
   flex-direction: column;
@@ -402,6 +420,8 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
     background: var(--bg-subtle);
     padding: 6px 8px;
   }
+  .category-directory .category-grid > details > summary { min-height: 44px; }
+  .toc-filter-input { font-size: 1rem; }
 }
 
 /* World Map Markers (Homepage) */

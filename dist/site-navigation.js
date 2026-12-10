@@ -475,7 +475,7 @@ function categoryForChapter(link) {
   return 'context';
 }
 
-function attachScrollSpy(chapterNav) {
+function attachScrollSpy(chapterNav, onCurrentChange) {
   let spyObserver = null;
   let observedIds = new Set();
   const refreshSpy = () => {
@@ -496,8 +496,10 @@ function attachScrollSpy(chapterNav) {
       if (!visible.length) return;
       const activeLink = targetMap.get(visible[0].target);
       if (!activeLink) return;
+      if (activeLink.getAttribute('aria-current') === 'location') return;
       links.forEach(l => l.removeAttribute('aria-current'));
       activeLink.setAttribute('aria-current', 'location');
+      onCurrentChange();
     }, {rootMargin: '-18% 0px -68% 0px', threshold: 0});
     for (const target of targetMap.keys()) spyObserver.observe(target);
   };
@@ -539,17 +541,36 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
     label.textContent = '本頁章節';
     chapterNav.prepend(label);
   }
-  const updateCurrent = () => chapterNav.querySelectorAll('a[href^="#"]').forEach(link => {
-    if (location.hash && link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  let directory, summary, summaryTitle, summaryCurrent, tocBody, groups, filterInput, emptyState, flatList;
+  const observer = new MutationObserver(adoptLinks);
+  const desktopQuery = matchMedia('(min-width: 1080px)');
+
+  function updateSummary() {
+    if (!directory) return;
+    summaryTitle.textContent = `本頁目錄（${directory.querySelectorAll('a').length} 項）`;
+    const current = chapterNav.querySelector('a[aria-current="location"]');
+    summaryCurrent.textContent = current ? `目前：${current.textContent.trim()}` : '';
+    summaryCurrent.hidden = !current;
+  }
+
+  function syncGroups() {
+    if (!groups || filterInput.value.trim()) return;
+    const currentGroup = chapterNav.querySelector('a[aria-current="location"]')?.closest('.category-grid > details');
+    const firstGroup = [...groups.values()].find(({section}) => !section.hidden)?.section;
+    for (const {section} of groups.values()) section.open = desktopQuery.matches || section === (currentGroup || firstGroup);
+  }
+
+  const updateCurrent = () => {
+    chapterNav.querySelectorAll('a[href^="#"]').forEach(link => {
+      if (location.hash && link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    updateSummary();
+  };
   updateCurrent();
   window.addEventListener('hashchange', updateCurrent);
 
-  const refreshSpy = attachScrollSpy(chapterNav);
-  let directory, summary, tocBody, groups, filterInput, flatList;
-  const observer = new MutationObserver(adoptLinks);
-  const desktopQuery = matchMedia('(min-width: 1080px)');
+  const refreshSpy = attachScrollSpy(chapterNav, updateSummary);
   chapterNav.addEventListener('click', event => {
     if (!desktopQuery.matches && directory && event.target.closest('a[href^="#"]')) directory.open = false;
   });
@@ -557,6 +578,7 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
   function applyTocFilter() {
     if (!filterInput || !groups) return;
     const q = filterInput.value.trim().toLocaleLowerCase();
+    let matches = 0;
     for (const {section, list} of groups.values()) {
       let visibleCount = 0;
       for (const li of list.children) {
@@ -565,8 +587,11 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
         if (match) visibleCount++;
       }
       section.hidden = visibleCount === 0;
+      matches += visibleCount;
       if (q && visibleCount > 0) section.open = true;
     }
+    emptyState.hidden = !q || matches > 0;
+    if (!q) syncGroups();
   }
 
   function adoptLinks() {
@@ -579,11 +604,20 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
       directory = document.createElement('details');
       directory.open = desktopQuery.matches;
       summary = document.createElement('summary');
+      const summaryText = document.createElement('span');
+      summaryText.className = 'toc-summary-text';
+      summaryTitle = document.createElement('span');
+      summaryCurrent = document.createElement('span');
+      summaryCurrent.className = 'toc-current';
+      summaryCurrent.hidden = true;
+      summaryText.append(summaryTitle, summaryCurrent);
+      summary.append(summaryText);
       tocBody = document.createElement('div');
       tocBody.className = 'toc-body';
       directory.append(summary, tocBody);
       chapterNav.append(directory);
-      desktopQuery.addEventListener?.('change', e => { directory.open = e.matches; });
+      directory.addEventListener('toggle', () => { if (directory.open) syncGroups(); });
+      desktopQuery.addEventListener?.('change', e => { directory.open = e.matches; syncGroups(); });
     }
     const allLinks = [...(flatList?.querySelectorAll('a[href^="#"]') || []), ...links];
     const needsGroups = allLinks.length >= 6 && new Set(allLinks.map(categoryForChapter)).size >= 2;
@@ -597,10 +631,25 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
 
       const grid = document.createElement('div');
       grid.className = 'category-grid';
+      emptyState = document.createElement('div');
+      emptyState.className = 'toc-empty';
+      emptyState.hidden = true;
+      const emptyMessage = document.createElement('p');
+      emptyMessage.setAttribute('role', 'status');
+      emptyMessage.textContent = '找不到章節。';
+      const clearFilter = document.createElement('button');
+      clearFilter.type = 'button';
+      clearFilter.textContent = '清除篩選';
+      clearFilter.addEventListener('click', () => {
+        filterInput.value = '';
+        applyTocFilter();
+        filterInput.focus();
+      });
+      emptyState.append(emptyMessage, clearFilter);
       groups = new Map();
       for (const [id, label] of chapterCategories) {
         const section = document.createElement('details');
-        section.open = true;
+        section.open = desktopQuery.matches;
         section.hidden = true;
         const heading = document.createElement('summary');
         heading.textContent = label;
@@ -609,7 +658,7 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
         grid.append(section);
         groups.set(id, {section, list});
       }
-      tocBody.append(filterInput, grid);
+      tocBody.append(filterInput, grid, emptyState);
       mountSideTocLayout(chapterNav);
     } else if (!groups && !flatList) {
       flatList = document.createElement('ul');
@@ -625,9 +674,9 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
       if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
     }
     if (groups && flatList) { flatList.remove(); flatList = null; }
-    const count = directory.querySelectorAll('a').length;
-    summary.textContent = `本頁目錄（${count} 項）`;
     applyTocFilter();
+    updateSummary();
+    syncGroups();
     refreshSpy();
     observer.observe(chapterNav, {childList: true});
   }
