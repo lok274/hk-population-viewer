@@ -274,3 +274,15 @@ body:is(.education-page,.industry-page,.technology-page) :is(.education-school-h
   body[data-region="hk"] .chart-svg .mobile-secondary-label { display: none; }
 }
 
+
+/* 第三期：數值單位不分行、大數字字距、電話版內捲不截整頁 */
+.hero-number{font-family:inherit;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.economy-card-value,.card-value,.state-value,.us-headline strong{white-space:nowrap}
+@media(max-width:767px){
+  .chart-scroll,.table-scroll,.society-table-wrap{overscroll-behavior:contain}
+}
+
+@media(max-width:767px){.age-stack{display:none}}
+
+.analysis-mini-trend-year{font-size:9px;fill:currentColor;opacity:.75}
+.society-stat,.japan-row>span:last-child{white-space:nowrap}

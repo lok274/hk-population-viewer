@@ -1,6 +1,6 @@
-import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261210-world-five';
+import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261211-phase3-format';
 import {loadIndicator} from './snapshots.js?v=20261210-world-five';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261210-world-five';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261211-phase3-format';
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);
 const comparisonWhole = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
@@ -59,15 +59,26 @@ function formatComparisonNumber(value, unit) {
   return (whole ? comparisonWhole : comparisonDecimal).format(value);
 }
 
-function formatCompactLegend(value, unit) {
-  if (!Number.isFinite(value)) return '—';
+/* 數字格式規則（見 AGENTS.md）：排行／速覽等標題數字用億／萬
+   （一位小數），數據表保留精確數字加千分位；圖例區間兩端用同一單位。 */
+const comparisonOneDecimal = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+function formatHeadlineNumber(value, unit) {
+  if (!Number.isFinite(value)) return '缺數';
   const abs = Math.abs(value);
-  if (unit === '人' && abs >= 1e8) return comparisonDecimal.format(value / 1e8) + '億';
-  if (unit === '人' && abs >= 1e4) return comparisonWhole.format(value / 1e4) + '萬';
-  if (abs >= 1e12) return comparisonDecimal.format(value / 1e12) + '兆';
-  if (abs >= 1e9) return comparisonDecimal.format(value / 1e8) + '億';
-  if (abs >= 1e6) return comparisonDecimal.format(value / 1e4) + '萬';
-  return formatComparisonNumber(value, unit);
+  if ((unit === '人' || unit === '美元') && abs >= 1e12) return comparisonOneDecimal.format(value / 1e12) + '兆' + unit;
+  if ((unit === '人' || unit === '美元') && abs >= 1e8) return comparisonOneDecimal.format(value / 1e8) + '億' + unit;
+  if ((unit === '人' || unit === '美元') && abs >= 1e4) return comparisonOneDecimal.format(value / 1e4) + '萬' + unit;
+  return formatComparisonNumber(value, unit) + ' ' + unit;
+}
+function formatLegendRange(low, high, unit) {
+  if (!Number.isFinite(low) || !Number.isFinite(high)) return '缺數';
+  const abs = Math.max(Math.abs(low), Math.abs(high));
+  let scale = 1, suffix = '';
+  if (abs >= 1e12) { scale = 1e12; suffix = '兆'; }
+  else if (abs >= 1e8) { scale = 1e8; suffix = '億'; }
+  else if (abs >= 1e4) { scale = 1e4; suffix = '萬'; }
+  if (!suffix) return formatComparisonNumber(low, unit) + '–' + formatComparisonNumber(high, unit);
+  return comparisonOneDecimal.format(low / scale) + '–' + comparisonOneDecimal.format(high / scale) + suffix;
 }
 
 function fillIndicatorSelect(select, available, {category = 'all', query = ''} = {}) {
@@ -358,7 +369,7 @@ export function mountWorldIndicators(root) {
       link.href = economyHref(code);
       link.textContent = economyName(code);
       const value = document.createElement('strong');
-      value.textContent = formatComparisonNumber(row?.[1], item.unit) + (Number.isFinite(row?.[1]) ? ' ' + item.unit : '');
+      value.textContent = formatHeadlineNumber(row?.[1], item.unit);
       top.append(link, value);
       const note = document.createElement('small');
       const footnote = observationNote(item, row);
@@ -435,14 +446,14 @@ export function mountWorldIndicators(root) {
       if (row[1] < 0) fill.className = 'negative';
       track.append(fill);
       const value = document.createElement('strong');
-      value.textContent = `${formatComparisonNumber(row[1], item.unit)} ${item.unit}`;
+      value.textContent = formatHeadlineNumber(row[1], item.unit);
       li.append(rankBadge, link, track, value);
       list.append(li);
     }
     if (!ranks.length) {
       const empty = document.createElement('p');
       empty.className = 'ranking-empty';
-      empty.textContent = '所選年份及洲別暫無可用數據。';
+      empty.textContent = '缺數（所選年份及洲別沒有可用數據）。';
       comparisonRanking.replaceChildren(header, empty);
       return;
     }
@@ -483,7 +494,7 @@ export function mountWorldIndicators(root) {
       shape.dataset.level = String(level);
       shape.classList.add('is-clickable');
       const zhName = economyName(code);
-      const formatted = `${formatComparisonNumber(value, item.unit)} ${item.unit}`;
+      const formatted = formatHeadlineNumber(value, item.unit);
       const svgTitle = document.createElementNS('http://www.w3.org/2000/svg', 'title');
       svgTitle.textContent = `${zhName}（第 ${entry.rank} 名）：${formatted}`;
       shape.append(svgTitle);
@@ -509,10 +520,10 @@ export function mountWorldIndicators(root) {
       const q4 = ordered[Math.floor(ordered.length * 0.75)];
       const qMax = ordered.at(-1);
       legend.innerHTML =
-        `<span class="legend-item"><i class="lvl-1"></i>${formatCompactLegend(q1, item.unit)}–${formatCompactLegend(q2, item.unit)}</span>` +
-        `<span class="legend-item"><i class="lvl-2"></i>${formatCompactLegend(q2, item.unit)}–${formatCompactLegend(q3, item.unit)}</span>` +
-        `<span class="legend-item"><i class="lvl-3"></i>${formatCompactLegend(q3, item.unit)}–${formatCompactLegend(q4, item.unit)}</span>` +
-        `<span class="legend-item"><i class="lvl-4"></i>${formatCompactLegend(q4, item.unit)}–${formatCompactLegend(qMax, item.unit)}</span>` +
+        `<span class="legend-item"><i class="lvl-1"></i>${formatLegendRange(q1, q2, item.unit)}</span>` +
+        `<span class="legend-item"><i class="lvl-2"></i>${formatLegendRange(q2, q3, item.unit)}</span>` +
+        `<span class="legend-item"><i class="lvl-3"></i>${formatLegendRange(q3, q4, item.unit)}</span>` +
+        `<span class="legend-item"><i class="lvl-4"></i>${formatLegendRange(q4, qMax, item.unit)}</span>` +
         `<span class="legend-item"><i class="lvl-0"></i>缺數</span>`;
     } else {
       legend.textContent = `有值地區相對色階 · 缺數以灰色表示 · ${year} 年 · ${item.unit}`;
@@ -549,7 +560,7 @@ export function mountWorldIndicators(root) {
       const count = displayedCountries.filter(country => (item.data[country.code] || []).some(row => row[0] === year && row[1] !== null)).length;
       const coverage = activeComparisonView === 'selected' && !displayedCountries.length
         ? '請先加入經濟體' : `${count} / ${displayedCountries.length} 個${activeComparisonView === 'selected' ? '已選' : ''}經濟體有值`;
-      comparisonSummary.textContent = `${meta.label} · ${year ? year + ' 年' : '未有年份'} · ${coverage} · `;
+      comparisonSummary.textContent = `${meta.label} · ${year ? year + ' 年' : '缺數（未有年份）'} · ${coverage} · `;
       comparisonDefinition.textContent = item.description;
       const provider = meta.provider ?? 'WDI';
       const url = safeSourceUrl(item.source, provider);
@@ -622,14 +633,14 @@ export function mountWorldIndicators(root) {
           const lbl = document.createElement('span');
           lbl.textContent = `${name} · ${latest[0]} 年最新`;
           const val = document.createElement('strong');
-          val.textContent = `${formatComparisonNumber(latest[1], item.unit)} ${item.unit}`;
+          val.textContent = formatHeadlineNumber(latest[1], item.unit);
           box.append(lbl, val);
           aggregateKpi.append(box);
           if (earliest && earliest[0] !== latest[0]) {
             const diff = latest[1] - earliest[1];
             const sub = document.createElement('div');
             sub.className = 'agg-kpi-sub';
-            sub.textContent = `${earliest[0]} 年：${formatComparisonNumber(earliest[1], item.unit)} ${item.unit}（期間變動 ${diff >= 0 ? '+' : ''}${formatComparisonNumber(diff, item.unit)}）`;
+            sub.textContent = `${earliest[0]} 年：${formatHeadlineNumber(earliest[1], item.unit)}（期間變動 ${diff >= 0 ? '+' : ''}${formatHeadlineNumber(diff, item.unit)}）`;
             aggregateKpi.append(sub);
           }
         }
@@ -740,17 +751,17 @@ export function mountWorldIndicators(root) {
       console.error(error);
     });
   }
-  addIndicators(import('../world-economy-data/resource-energy-use-catalog.js?v=20261203-development-depth'),
+  addIndicators(import('../world-economy-data/resource-energy-use-catalog.js?v=20261211-phase3-format'),
     'resourceEnergyIndicators', '聯合國能源');
-  addIndicators(import('../world-economy-data/development-trade-exposure-catalog.js?v=20261203-development-depth'),
+  addIndicators(import('../world-economy-data/development-trade-exposure-catalog.js?v=20261211-phase3-format'),
     'tradeExposureIndicators', '出口集中度');
-  addIndicators(import('../world-economy-data/development-value-chain-catalog.js?v=20261203-development-depth'),
+  addIndicators(import('../world-economy-data/development-value-chain-catalog.js?v=20261211-phase3-format'),
     'valueChainIndicators', '貿易增加值');
-  addIndicators(import('../world-economy-data/development-enterprise-catalog.js?v=20261203-development-depth'),
+  addIndicators(import('../world-economy-data/development-enterprise-catalog.js?v=20261211-phase3-format'),
     'enterpriseIndicators', '企業存活與職位');
-  addIndicators(import('../world-economy-data/development-sector-debt-catalog.js?v=20261203-development-depth'),
+  addIndicators(import('../world-economy-data/development-sector-debt-catalog.js?v=20261211-phase3-format'),
     'sectorDebtIndicators', '各部門債務壓力');
-  addIndicators(import('../world-economy-data/development-wealth-catalog.js?v=20261203-development-depth'),
+  addIndicators(import('../world-economy-data/development-wealth-catalog.js?v=20261211-phase3-format'),
     'wealthIndicators', '長期財富');
 
   return function selectComparisonContinent(code) {

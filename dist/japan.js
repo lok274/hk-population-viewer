@@ -1,5 +1,5 @@
 import { japanSnapshot } from './japan-snapshot.js';
-import { appendMetricChange } from './metric-overview.js?v=20261210-all-regions';
+import { appendMetricChange } from './metric-overview.js?v=20261211-phase3-format';
 
 const el = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -7,7 +7,7 @@ const el = (tag, text, className) => {
   if (className) node.className = className;
   return node;
 };
-const display = (value, unit) => value === null ? '缺數' : `${new Intl.NumberFormat('zh-HK', {maximumFractionDigits: 4}).format(value)} ${unit}`;
+const display = (value, unit) => value === null ? '缺數' : `${new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4}).format(value)} ${unit}`;
 const period = value => value.endsWith('-FY') ? `${value.slice(0, 4)} 財政年度` : value;
 const link = (url, text) => {
   const target = new URL(url);
@@ -41,7 +41,7 @@ function details(item) {
   const d = el('details'); d.append(el('summary', '查看口徑及完整數據表'));
   d.append(el('p', '橫條以零為基準；只展示最近 12 個已公布期間，缺數不當作零。完整數據及官方註記見下表。'));
   d.append(el('p', item.description));
-  const wrap = el('div', undefined, 'japan-table-wrap'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', `${item.label}數據表`);
+  const wrap = el('div', undefined, 'japan-table-wrap'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', `${item.label}數據表，可捲動`);
   const table = el('table', undefined, 'japan-table'); table.append(el('caption', `${item.label}（${item.unit}）`));
   const head = el('thead'), hr = el('tr');
   for (const name of ['期間', '數值', '狀態', '官方註記']) { const th = el('th', name); th.scope = 'col'; hr.append(th); }

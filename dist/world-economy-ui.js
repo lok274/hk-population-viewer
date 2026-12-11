@@ -1,7 +1,7 @@
-import {continentCodes, continentName} from './world/catalog.js?v=20261210-world-five';
+import {continentCodes, continentName} from './world/catalog.js?v=20261211-phase3-format';
 import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261210-read-world';
 
-export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261210-world-five';
+export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261211-phase3-format';
 export {createLineChart};
 export {loadWorldTopic} from './world/snapshots.js?v=20261210-world-five';
 
@@ -9,14 +9,14 @@ export function fillContinentSelect(select) {
   select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));
 }
 
-const numberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 8});
+const numberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4});
 const cardNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 const tinyNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 6});
 const scoreFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
 
 export function formatNumber(value) {
   if (value === null || value === undefined) return '缺數';
-  return value !== 0 && Math.abs(value) < 1e-8 ? tinyNumberFormat.format(value) : numberFormat.format(value);
+  return value !== 0 && Math.abs(value) < 0.005 ? tinyNumberFormat.format(value) : numberFormat.format(value);
 }
 
 function formatCardNumber(value) {

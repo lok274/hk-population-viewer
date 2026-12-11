@@ -1,4 +1,4 @@
-import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName, localDetail} from './catalog.js?v=20261210-world-five';
+import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName, localDetail} from './catalog.js?v=20261211-phase3-format';
 
 export function mountWorldDirectory(root, onContinentChange) {
   /* 目錄唔再有自己嘅經濟體搜尋框：全頁共用頁頂搜尋，
@@ -33,14 +33,14 @@ export function mountWorldDirectory(root, onContinentChange) {
       if (titleEl) titleEl.textContent = continentName(activeContinent) + '經濟體';
       document.title = continentName(activeContinent) + '經濟體｜各地人口與經濟';
       if (countriesTitleEl) countriesTitleEl.textContent = continentName(activeContinent) + '經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依`, m49Link(subtitleEl), '。');
+      if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按經濟體名稱排序 · 按收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依`, m49Link(subtitleEl), '。');
     } else {
       if (titleEl) {
         titleEl.textContent = '全球經濟體';
         document.title = '全球經濟體｜各地人口與經濟';
       }
       if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren('按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。「深度專頁」共 42 個經濟體，包括歐盟 27 個成員國及東南亞 11 國，6 大地區專頁另計。洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
+      if (subtitleEl) subtitleEl.replaceChildren('按經濟體名稱排序 · 按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。「深度專頁」共 42 個經濟體，包括歐盟 27 個成員國及東南亞 11 國，6 大地區專頁另計。洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
     }
   }
 
@@ -77,7 +77,7 @@ export function mountWorldDirectory(root, onContinentChange) {
         badge.className = 'world-deep-badge';
         badge.href = official[0];
         badge.title = '前往' + official[1];
-        badge.textContent = '深度專頁 ↗';
+        badge.textContent = (official[1].includes('歐盟成員國') ? '歐盟成員國專頁' : official[1].includes('東南亞') ? '東南亞專頁' : '完整資料專頁') + ' ↗';
         card.append(badge);
       }
 

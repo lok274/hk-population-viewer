@@ -1,6 +1,6 @@
 const gridSelector = '.society-grid, .state-grid, .metric-cards, .industry-stat-cards, .us-chart-grid';
 const enhanced = new WeakMap();
-const number = new Intl.NumberFormat('zh-HK', {maximumSignificantDigits: 4});
+const number = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 4});
 
 function previousPeriod(period, adjustment) {
   if (/^\d{4}$/.test(period)) return String(Number(period) - 1);

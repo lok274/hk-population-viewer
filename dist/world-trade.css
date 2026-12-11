@@ -87,3 +87,10 @@
 @media (max-width:800px) { .trade-flow-grid,.trade-products-grid,.agreement-list { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:600px) { .world-trade-page main { padding-inline:16px; } .trade-controls { grid-template-columns:minmax(0,1fr); } .trade-wdi { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:420px) { .trade-trend-list li { grid-template-columns:42px minmax(0,1fr); } .trade-trend-list strong { grid-column:2; text-align:left; } }
+
+/* 第三期：FOB/CIF 與來源狀態分行 */
+.trade-flow-total small{display:block}
+
+/* 第三期修正：HS6 完整名稱標題必須換行顯示全名，下拉只可省略號截斷 */
+.trade-trend h4 { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+#trade-detail-trend-product { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
