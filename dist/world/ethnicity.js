@@ -73,7 +73,7 @@ export async function mountEthnicityCoverage(root) {
   heading.textContent = '各地族裔資料覆蓋';
   const lead = document.createElement('p');
   const full = Object.entries(worldEthnicity).filter(([, value]) => value.total !== null);
-  lead.textContent = `${Object.keys(worldEthnicity).length} 個經濟體有官方分類，${full.length} 個涵蓋全人口；新加坡只涵蓋居民。分類與年份各異，無法合成全球族裔比例。`;
+  lead.textContent = `${Object.keys(worldEthnicity).length} 地有官方分類，${full.length} 地涵蓋全人口；新加坡只涵蓋居民。`;
   const links = document.createElement('ul');
   links.className = 'world-ethnicity-links';
   for (const [code, record] of Object.entries(worldEthnicity)) {
@@ -98,7 +98,7 @@ export async function mountEthnicityCoverage(root) {
     if (!(world > 0) || !(covered > 0)) return;
     const coverage = document.createElement('p');
     coverage.className = 'world-ethnicity-coverage';
-    coverage.textContent = `5 個全人口地區約佔 2025 年全球人口 ${percent.format(covered / world * 100)}%。這是地區覆蓋率，並非全球族裔比例。`;
+    coverage.textContent = `全人口地區約佔全球人口 ${percent.format(covered / world * 100)}%（2025 年覆蓋率）。`;
     const method = document.createElement('details');
     const summary = document.createElement('summary');
     summary.textContent = '查看覆蓋率算法與官方來源';

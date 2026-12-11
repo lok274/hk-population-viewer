@@ -1,6 +1,6 @@
 import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261211-phase3-format';
 import {loadIndicator} from './snapshots.js?v=20261210-world-five';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261211-phase3-format';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261211-concise';
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);
 const comparisonWhole = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
@@ -526,12 +526,12 @@ export function mountWorldIndicators(root) {
         `<span class="legend-item"><i class="lvl-4"></i>${formatLegendRange(q4, qMax, item.unit)}</span>` +
         `<span class="legend-item"><i class="lvl-0"></i>缺數</span>`;
     } else {
-      legend.textContent = `有值地區相對色階 · 缺數以灰色表示 · ${year} 年 · ${item.unit}`;
+      legend.textContent = '相對色階 · 缺數灰色';
     }
 
     const hint = document.createElement('p');
     hint.className = 'map-click-hint';
-    hint.textContent = `點擊地圖上任意著色經濟體即可進入其完整數據頁 · 單位：${item.unit}`;
+    hint.textContent = '點擊著色經濟體進入完整頁';
 
     mapWrap.append(map, tooltip);
     comparisonMap.replaceChildren(mapWrap, legend, hint);
@@ -620,7 +620,9 @@ export function mountWorldIndicators(root) {
       if (version !== aggregateRequest) return;
       const rows = item.data[code] || [];
       const name = aggregateName(aggregates.find(group => group.code === code) || {code});
-      aggregateSummary.textContent = `${name} · ${item.label}。${item.description}（來源與版本日期見頁底「資料來源與口徑」。）`;
+      aggregateSummary.textContent = `${name} · ${item.label}`;
+      const aggregateDefinition = document.querySelector('[data-aggregate-definition]');
+      if (aggregateDefinition) aggregateDefinition.textContent = item.description;
 
       if (aggregateKpi) {
         const valid = rows.filter(r => r[1] !== null);

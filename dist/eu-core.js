@@ -52,7 +52,6 @@ function chart(item) {
 
 function details(item) {
   const d = el('details'); d.append(el('summary', '查看口徑及完整數據表'));
-  d.append(el('p', '橫條以零為基準；只展示最近 12 個期間，缺數不當作零。完整數據及註記見下表。'));
   d.append(el('p', item.description));
   const wrap = el('div', undefined, 'japan-table-wrap'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', `${item.label}數據表，可捲動`);
   const table = el('table', undefined, 'japan-table'); table.append(el('caption', `${item.label}（${item.unit}）`));
