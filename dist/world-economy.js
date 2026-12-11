@@ -1,6 +1,6 @@
-import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261210-world-five';
+import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261211-phase3-format';
 import {mountEconomyChapters} from './world/chapters.js?v=20261210-outcomes';
-import {renderWorldHighlights} from './world/highlights.js?v=20261209';
+import {renderWorldHighlights} from './world/highlights.js?v=20261211-phase3-format';
 
 const code = document.body.dataset.economyCode;
 const economy = economies.find(item => item.code === code);

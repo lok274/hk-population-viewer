@@ -1,4 +1,4 @@
-import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261210-world-five';
+import {worldEconomyCatalog} from '../world-economies-catalog.js?v=20261211-phase3-format';
 
 export const {economies, aggregates, indicators, dataCheckedAt} = worldEconomyCatalog;
 
@@ -93,6 +93,8 @@ export function economyName(code) {
   const economy = economyByCode.get(code);
   if (!economy) return code;
   if (code === 'HKG') return '香港';
+  if (code === 'CHN') return '中國內地';
+  if (code === 'LAO') return '寮國';
   if (code === 'CHI') return '海峽群島';
   try {
     if (!displayNames) return economy.name;
@@ -119,7 +121,7 @@ export function localDetail(code) {
     BRN: ['./southeast-asia-bn.html', '汶萊東南亞專頁'],
     KHM: ['./southeast-asia-kh.html', '柬埔寨東南亞專頁'],
     IDN: ['./southeast-asia-id.html', '印尼東南亞專頁'],
-    LAO: ['./southeast-asia-la.html', '老撾東南亞專頁'],
+    LAO: ['./southeast-asia-la.html', '寮國東南亞專頁'],
     MYS: ['./southeast-asia-my.html', '馬來西亞東南亞專頁'],
     MMR: ['./southeast-asia-mm.html', '緬甸東南亞專頁'],
     PHL: ['./southeast-asia-ph.html', '菲律賓東南亞專頁'],

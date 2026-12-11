@@ -1,7 +1,7 @@
 import { records, getResidentRecords } from './population-data.js';
 
-const countFormat = new Intl.NumberFormat('zh-HK', { maximumFractionDigits: 0 });
-const numberFormat = new Intl.NumberFormat('zh-HK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const countFormat = new Intl.NumberFormat('zh-Hant-HK', { maximumFractionDigits: 0 });
+const numberFormat = new Intl.NumberFormat('zh-Hant-HK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const persons = thousands => countFormat.format(Math.round(thousands * 1000));
 const tenThousands = thousands => numberFormat.format(thousands / 10);
 const share = (value, total) => numberFormat.format(value / total * 100);

@@ -1,4 +1,4 @@
-import {worldEconomyHighlights} from '../world-economy-highlights.js?v=20261209';
+import {worldEconomyHighlights} from '../world-economy-highlights.js?v=20261211-phase3-format';
 
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const smallPercent = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
@@ -69,7 +69,7 @@ export function renderWorldHighlights(root, code) {
     value.textContent = valueText(latest?.[1] ?? null, card.unit);
     const period = document.createElement('p');
     period.className = 'visual-highlight-period';
-    period.textContent = `${latest ? latest[0] + ' 年' : '所列期間缺數'} · WDI · 核對 ${card.checkedAt}`;
+    period.textContent = `${latest ? latest[0] + ' 年' : '缺數（所列期間沒有數據）'} · WDI · 快照核對 ${card.checkedAt}`;
     article.append(title, value, period);
     const chart = trend(card);
     if (chart) article.append(chart);

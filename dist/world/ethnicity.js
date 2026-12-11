@@ -1,5 +1,5 @@
 import {worldEthnicity} from '../world-ethnicity-data.js?v=20261210-outcomes';
-import {economyName} from './catalog.js?v=20261210-world-five';
+import {economyName} from './catalog.js?v=20261211-phase3-format';
 import {loadWorldTopic} from './snapshots.js?v=20261210-outcomes';
 
 const number = new Intl.NumberFormat('zh-Hant-HK');

@@ -7,15 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="按經濟體查看進出口商品、主要貿易夥伴、關稅、服務貿易及 WTO 已通報的協定。">
   <title>國際貿易｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261209-single-nav">
-  <link rel="stylesheet" href="./us-economy.css?v=20261208-trade">
+  <link rel="stylesheet" href="./styles.css?v=20261211-phase3-format">
+  <link rel="stylesheet" href="./us-economy.css?v=20261211-phase3-format">
   <link rel="stylesheet" href="./site-navigation.css?v=20261211-phase2-fix1">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
-  <link rel="stylesheet" href="./world-trade.css?v=20261209-tariffs">
+  <link rel="stylesheet" href="./world-trade.css?v=20261211-phase3-format">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-world">
-  <script defer src="./site-navigation.js?v=20261211-phase2-fix1"></script>
+  <script defer src="./site-navigation.js?v=20261211-phase3-format"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-trade.js?v=20261209-fresh"></script>
+  <script type="module" src="./world-trade.js?v=20261211-phase3-format"></script>
 </head>
 <body class="us-economy-page world-trade-page" data-region="world">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -46,7 +46,7 @@
       <div class="trade-products-grid" id="trade-products"><p>正在載入商品分類…</p></div>
       <div class="trade-detail" aria-labelledby="trade-hs6-title">
         <h3 id="trade-hs6-title">具體貨品與雙邊流向</h3>
-        <p>UN Comtrade 的 HS6 細項與上方 WITS 大類分開；各地按實際申報年份顯示。</p>
+        <p>UN Comtrade 的 HS6 細項與上方 WITS 大類分開；各地按實際申報年份顯示。HS6 貨品名稱沿用 UN Comtrade 英文原文，可按代碼查閱。雙邊流向只提供最新年度，選「全世界」才可換年。</p>
         <div class="trade-controls">
           <label for="trade-detail-partner">貿易夥伴<select id="trade-detail-partner"><option value="0">全世界</option></select></label>
           <label for="trade-detail-year">年度<select id="trade-detail-year" disabled><option>待載入</option></select></label>
@@ -56,7 +56,7 @@
         <div class="trade-trend" id="trade-detail-trend" hidden>
           <div class="trade-controls">
             <label for="trade-detail-trend-flow">方向<select id="trade-detail-trend-flow"><option value="exports">出口</option><option value="imports">進口</option></select></label>
-            <label for="trade-detail-trend-product">商品<select id="trade-detail-trend-product"></select></label>
+            <label for="trade-detail-trend-product">商品（完整名稱見下方標題）<select id="trade-detail-trend-product"></select></label>
           </div>
           <h4>貨品走勢</h4><ol class="trade-trend-list"></ol><p class="trade-trend-note"></p>
         </div>
@@ -79,7 +79,7 @@
     <p class="trade-related"><a id="trade-value-chain-link" href="./world-economy-hkg.html#trade-value-chain">查看此地的出口集中度與價值鏈 →</a></p>
     <section class="us-topic" id="agreements">
       <h2>FTA 與區域貿易協定</h2>
-      <p>WTO 已通報、在生效清單中的協定；協定存在不等於所有貨品零關稅。</p>
+      <p>WTO 已通報、在生效清單中的協定；協定存在不等於所有貨品零關稅。此為全球清單，不隨上方所選經濟體改變；可用搜尋查參與方（英文名）。</p>
       <div class="trade-controls">
         <label for="agreement-search">搜尋協定或參與方<input id="agreement-search" type="search" autocomplete="off" placeholder="例如 CPTPP、Hong Kong、Japan"></label>
         <label for="agreement-type">協定類型<select id="agreement-type"><option value="all">全部類型</option><option value="FTA">自由貿易協定 FTA</option><option value="CU">關稅同盟 CU</option><option value="PSA">優惠貿易協定 PSA</option><option value="EIA">服務經濟整合 EIA</option></select></label>
@@ -90,7 +90,7 @@
     </section>
     <section class="us-topic trade-sources" id="trade-sources">
       <h2>口徑與來源</h2>
-      <p><a href="https://wits.worldbank.org/witsapiintro.aspx">WITS／UN Comtrade</a> 的夥伴數字只計商品，單位為當年千美元；出口一般按 FOB、進口一般按 CIF，個別申報者可能採不同估值。未申報不等於零。各經濟體的申報年份可能不同。</p>
+      <p><a href="https://wits.worldbank.org/witsapiintro.aspx">WITS／UN Comtrade</a> 的夥伴數字只計商品，單位為當年千美元；出口一般按 FOB（離岸價）、進口一般按 CIF（到岸價），個別申報者可能採不同估值。未申報不等於零。各經濟體的申報年份可能不同。</p>
       <p>商品分類沿用 WITS 的 16 個 HS 1988/92 大類；只反映類別金額，不能從「機械及電子產品」直接推斷半導體等具體貨品。各類佔比使用同一查詢的官方全商品總額。</p>
       <p><a href="https://comtrade.un.org/en/api-docs">UN Comtrade</a> 的 HS6 細項保留來源年份、分類版本及估算旗標；不同分類版本的走勢留空。各方向只顯示前列貨品與夥伴。</p>
       <p><a href="https://data.wto.org/dataset/batis">OECD／WTO BaTiS</a> 的雙邊服務數字經估算與平衡，不等同每個經濟體直接申報的服務出口或進口。EBOPS 父類與子類不能重複相加。</p>

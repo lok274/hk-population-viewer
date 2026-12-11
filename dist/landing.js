@@ -3,7 +3,7 @@ import {economy} from './economic-data.js';
 import {getIndicator} from './indicator-data.js';
 import {getTopic} from './us-economy-data.js?v=20261127-fiscal';
 import {loadMapMode} from './home-map-data.js?v=20261207-visual';
-import {compareEconomies, continentName, economies, economyHref, economyName, incomeName, localDetail} from './world/catalog.js?v=20261209-redesign';
+import {compareEconomies, continentName, economies, economyHref, economyName, incomeName, localDetail} from './world/catalog.js?v=20261211-phase3-format';
 
 const preview = document.querySelector('[data-region-preview]');
 const metrics = document.querySelector('#preview-metrics');
@@ -27,16 +27,16 @@ const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const rate = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const exactNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 6});
 function quantity(value, unit) {
-  if (value === null || !Number.isFinite(value)) return {number: '—', unit: '', exact: ''};
+  if (value === null || !Number.isFinite(value)) return {number: '缺數', unit: '', exact: ''};
   let shown = value, shownUnit = unit, digits = unit === '%' ? 2 : 1;
   if (unit === '人' && Math.abs(value) >= 100_000_000) {
-    shown = value / 100_000_000; shownUnit = '億人'; digits = 2;
+    shown = value / 100_000_000; shownUnit = '億人'; digits = 1;
   } else if (unit === '人' && Math.abs(value) >= 10_000) {
     shown = value / 10_000; shownUnit = '萬人';
   } else if (unit === '萬人' && Math.abs(value) >= 10_000) {
-    shown = value / 10_000; shownUnit = '億人'; digits = 2;
+    shown = value / 10_000; shownUnit = '億人'; digits = 1;
   } else if (unit === '百萬歐元' && Math.abs(value) >= 1_000_000) {
-    shown = value / 1_000_000; shownUnit = '萬億歐元'; digits = 2;
+    shown = value / 1_000_000; shownUnit = '萬億歐元'; digits = 1;
   }
   return {
     number: new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: digits}).format(shown),
@@ -165,7 +165,7 @@ async function usMetrics() {
     metric('失業率 U-3', quantity(j.value, '%'), `${month(j.period)} · ${j.value === null ? '缺數' : (statuses[j.status] || j.status)}`, j.sourceUrl, '', {kind:'line', values:jobs.observations.slice(-8).map(row => row.value)}),
   ];
   try {
-    const {worldEconomyHighlights} = await import('./world-economy-highlights.js?v=20261209');
+    const {worldEconomyHighlights} = await import('./world-economy-highlights.js?v=20261211-phase3-format');
     const popCard = worldEconomyHighlights.USA?.find(card => card.topic === 'population');
     if (popCard) {
       const latest = [...popCard.rows].reverse().find(row => Number.isFinite(row[1]));
@@ -291,7 +291,7 @@ async function selectEconomy(code) {
   document.querySelectorAll('[data-map-economy]').forEach(link => link.classList.toggle('is-selected', link.dataset.mapEconomy === code));
   metrics.replaceChildren(document.createTextNode('正在載入世界銀行數據…'));
   try {
-    const {worldEconomyHighlights} = await import('./world-economy-highlights.js?v=20261209');
+    const {worldEconomyHighlights} = await import('./world-economy-highlights.js?v=20261211-phase3-format');
     if (selectedVersion !== selectionVersion) return;
     const highlights = worldEconomyHighlights[code];
     if (!Array.isArray(highlights)) throw new Error('Economy highlights unavailable');
@@ -382,13 +382,13 @@ async function showMapMode(mode) {
           link.setAttribute('title', `${window.siteRegions.find(region => region.id === id).label}：${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}（${year}）`);
         } else {
           delete link.dataset.mapLevel;
-          link.dataset.mapDescription = '此指標無可比數據';
+          link.dataset.mapDescription = '此指標缺可比數據';
           link.setAttribute('title', `${window.siteRegions.find(region => region.id === id).label}：此指標沒有可比較的區域匯總`);
         }
         const valueEl = link.querySelector('[data-map-highlight-value]');
         if (valueEl) valueEl.textContent = Number.isFinite(value)
           ? `${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}（${year}）`
-          : '此指標無可比數據';
+          : '此指標缺可比數據';
         const region = window.siteRegions.find(region => region.id === id);
         link.setAttribute('aria-label', `選取${region.label}，查看摘要；再按摘要下方按鈕進入資料頁；${link.dataset.mapDescription}`);
       });

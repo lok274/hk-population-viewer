@@ -1,8 +1,8 @@
-import {economies, economyHref, economyName, continentName} from './world/catalog.js?v=20261203-development-depth';
+import {economies, economyHref, economyName, continentName} from './world/catalog.js?v=20261211-phase3-format';
 import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
-import {mountTradeDetail} from './world-trade-detail.js?v=20261209-fresh';
-import {mountTradeServices} from './world-trade-services.js?v=20261209-fresh';
+import {mountTradeDetail} from './world-trade-detail.js?v=20261211-phase3-format';
+import {mountTradeServices} from './world-trade-services.js?v=20261211-phase3-format';
 import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-fresh';
 
 // The snapshot files change independently of this page when reviewed data PRs merge.
@@ -277,7 +277,7 @@ async function renderEconomy() {
   const name = economyName(code);
   const url = new URL(location.href); url.searchParams.set('economy', code);
   history.replaceState(null, '', url);
-  selectionStatus.textContent = `${name} · 夥伴資料按申報者實際年份顯示。`;
+  selectionStatus.textContent = `${name} · 夥伴資料按申報者實際年份顯示。${usedDefaultEconomy && code === 'HKG' ? '未指定經濟體，預設顯示香港，可在上方搜尋更改。' : ''}`;
   wdiPanel.textContent = '正在載入商品及服務總額…';
   flowGrid.textContent = '正在載入商品夥伴…';
   productGrid.textContent = '正在載入商品分類…';
@@ -324,7 +324,7 @@ function renderAgreements() {
   const type = agreementType.value;
   const filtered = agreements.filter(item => (type === 'all' || item.type.includes(type)) &&
     (!terms.length || terms.some(term => `${item.name} ${item.parties.join(' ')}`.toLowerCase().includes(term))));
-  agreementStatus.textContent = `WTO 清單共 ${agreements.length} 份在生效清單的協定；符合搜尋 ${filtered.length} 份，顯示 ${Math.min(visibleAgreements, filtered.length)} 份。資料核對：${worldTradeAgreements.checkedAt}。`;
+  agreementStatus.textContent = `WTO 清單共 ${agreements.length} 份在生效清單的協定；符合搜尋 ${filtered.length} 份，顯示 ${Math.min(visibleAgreements, filtered.length)} 份。快照核對：${worldTradeAgreements.checkedAt}。`;
   agreementList.replaceChildren();
   for (const item of filtered.slice(0, visibleAgreements)) {
     const li = create('li');
@@ -345,7 +345,8 @@ function renderAgreements() {
 
 fillEconomies();
 const requested = new URL(location.href).searchParams.get('economy')?.toUpperCase();
-selectedCode = economyByCode.has(requested) ? requested : 'HKG';
+const usedDefaultEconomy = !economyByCode.has(requested);
+selectedCode = usedDefaultEconomy ? 'HKG' : requested;
 select.value = selectedCode;
 economySearch.addEventListener('input', () => fillEconomies(economySearch.value));
 select.addEventListener('change', renderEconomy);

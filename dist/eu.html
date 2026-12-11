@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="歐盟人口、經濟、物價及生活官方資料。">
   <title>歐盟人口及經濟｜各地人口與經濟</title>
-  <link rel="stylesheet" href="./styles.css?v=20261209-single-nav">
-  <link rel="stylesheet" href="./us-economy.css?v=20261207-design">
+  <link rel="stylesheet" href="./styles.css?v=20261211-phase3-format">
+  <link rel="stylesheet" href="./us-economy.css?v=20261211-phase3-format">
   <link rel="stylesheet" href="./society.css">
   <link rel="stylesheet" href="./china.css?v=20261130-china">
   <link rel="stylesheet" href="./japan.css?v=20261201-detail-dark-v2">
@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="./site-navigation.css?v=20261211-phase2-fix1">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-regions">
-  <script defer src="./site-navigation.js?v=20261211-phase2-fix1"></script>
+  <script defer src="./site-navigation.js?v=20261211-phase3-format"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./eu-core.js?v=20261210-all-regions"></script>
+  <script type="module" src="./eu-core.js?v=20261211-phase3-format"></script>
 </head>
 <body class="us-economy-page society-page china-page" data-region="eu">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -28,10 +28,10 @@
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
     <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">地區或主題</span></button>
   </div></header>
-  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h1 id="site-search-title">搜尋地區或主題</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：日本、物價" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
+  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title"><div class="search-top"><h2 id="site-search-title">搜尋地區或主題</h2><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div><label for="site-search-input">輸入地區或主題</label><input type="search" id="site-search-input" placeholder="例如：日本、物價" autocomplete="off"><p data-search-status role="status"></p><ul data-search-results></ul></dialog>
   <nav class="hk-module-nav" aria-label="歐盟主題"><span>主題</span><a href="./eu.html" aria-current="page">歐盟概覽</a><a href="./euro-area.html">歐元區</a><a href="./eu-society.html">社會與環境</a><a href="./eu-industry.html">行業及企業</a><a href="./eu-members.html">成員國比較</a></nav>
   <main id="main" tabindex="-1">
-    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟 · Eurostat 官方統計</p><h1 id="page-title">歐盟人口及經濟</h1><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div></section>
+    <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><p class="us-kicker">歐盟 · Eurostat 官方統計</p><h1 id="page-title">歐盟人口及經濟</h1><p class="us-version" id="snapshot-meta">正在載入數據快照…</p></div><div class="us-headlines" id="eu-headlines" aria-label="重點數字"></div></section>
     <p class="china-scope">歐盟不是單一國家，歐盟整體與歐元區範圍不同。以下以目前 27 國固定組成的 EU27_2020 統計為準，各系列有不同期間、統計對象和資料狀態。</p>
     <noscript><p class="us-notice">圖表需要 JavaScript；可直接查看<a href="https://ec.europa.eu/eurostat/data/database">Eurostat 官方資料庫</a>。</p></noscript>
     <nav class="us-topics" aria-label="本頁主題"><a href="#population">人口</a><a href="#output">GDP 及消費</a><a href="#prices">物價</a><a href="#labour">就業及工資</a><a href="#living">收入及住屋</a><a href="#trade">對外貿易</a><a href="#fiscal">政府財政</a><a href="#rates">歐元區利率</a></nav>

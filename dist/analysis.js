@@ -1,4 +1,4 @@
-import {comparableChange} from './metric-overview.js?v=20261210-analysis-precision';
+import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
 import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-batch3-review';
 
 const region = document.body.dataset.region;
@@ -86,6 +86,12 @@ function miniTrend(series) {
   });
   path.setAttribute('d', points.join(' '));
   svg.append(path);
+  for (const [x, text, anchor] of [[8, valid[0].period, 'start'], [252, valid.at(-1).period, 'end']]) {
+    const label = document.createElementNS(svg.namespaceURI, 'text');
+    label.setAttribute('x', x); label.setAttribute('y', '80');
+    label.setAttribute('text-anchor', anchor); label.setAttribute('class', 'analysis-mini-trend-year');
+    label.textContent = text; svg.append(label);
+  }
   return svg;
 }
 

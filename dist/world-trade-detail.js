@@ -1,4 +1,4 @@
-import {economies, economyName} from './world/catalog.js?v=20261203-development-depth';
+import {economies, economyName} from './world/catalog.js?v=20261211-phase3-format';
 
 const economyByCode = new Map(economies.map(item => [item.code, item]));
 const dollars = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 0});
@@ -131,7 +131,7 @@ function flowCard(flow, profile, period, partner) {
   const total = partner === '0' ? world.worldTotal : partnerRow?.value;
   const classification = partner === '0' ? world.classification
     : profile.world?.[flow]?.[profile.latestPeriod]?.classification;
-  card.append(node('p', `${period} 年 · HS6 ${classification} · 美元 · ${profile.checkedAt} 核對`, 'trade-period'));
+  card.append(node('p', `${period} 年 · HS6 ${classification} · 美元 · 快照核對 ${profile.checkedAt}`, 'trade-period'));
   const list = node('ol', undefined, 'trade-flow-list');
   list.setAttribute('aria-label', `${period} 年${title} HS6 排名`);
   for (const item of items) {
@@ -179,7 +179,7 @@ function renderTrend() {
     list.append(row);
   }
   trendPanel.querySelector('.trade-trend-note').textContent =
-    `最新商品分類：${latest?.classification || '—'}；不同 HS 版本的年份留空，不把缺數當作零。`;
+    `最新商品分類：${latest?.classification || '缺數'}；不同 HS 版本的年份留空，不把缺數當作零。`;
 }
 
 function renderSelection() {
@@ -195,7 +195,7 @@ function renderSelection() {
   if (period === activeProfile.latestPeriod) url.searchParams.delete('year');
   else url.searchParams.set('year', period);
   history.replaceState(null, '', url);
-  status.textContent = `${economyName(activeCode)} · ${period} 年 · 進出口分開顯示；夥伴和全世界金額均來自 UN Comtrade，與上方 WITS 年份可能不同。`;
+  status.textContent = `${economyName(activeCode)} · ${period} 年 · 進出口分開顯示；夥伴和全世界金額均來自 UN Comtrade，與上方 WITS 年份可能不同。${partner !== '0' ? '雙邊流向只提供最新年度，選「全世界」才可換年。' : ''}`;
   renderTrend();
 }
 
@@ -213,6 +213,7 @@ export function mountTradeDetail() {
     activeCode = code;
     activeProfile = null;
     status.textContent = '正在載入已核對的商品細項…';
+    yearSelect.replaceChildren(new Option('待載入', '')); yearSelect.disabled = true;
     panels.replaceChildren();
     trendPanel.hidden = true;
     try {
@@ -220,13 +221,14 @@ export function mountTradeDetail() {
       if (version !== request) return;
       if (!profile || profile.status !== 'available') {
         status.textContent = `${economyName(code)}的 Comtrade 細項尚待分批核對；上方 WITS 商品大類與夥伴仍可查閱。`;
+        yearSelect.replaceChildren(new Option('未有資料', '')); yearSelect.disabled = true;
         return;
       }
       activeProfile = profile;
       setOptions(profile);
       renderSelection();
     } catch (error) {
-      if (version === request) status.textContent = '商品細項快照暫時未能載入；上方資料仍可使用。';
+      if (version === request) { status.textContent = '商品細項快照暫時未能載入；上方資料仍可使用。'; yearSelect.replaceChildren(new Option('未有資料', '')); yearSelect.disabled = true; }
       console.error(error);
     }
   };

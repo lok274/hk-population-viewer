@@ -1,4 +1,4 @@
-import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
+import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
 
 const statusLabels = {
   published: '官方表列',
@@ -22,7 +22,7 @@ function escapeHtml(value) {
 }
 
 function formatted(value, unit, derived = false) {
-  if (value === null) return '—';
+  if (value === null) return '缺數';
   if (unit === '%') return (derived ? percent : standard).format(value) + '%';
   if (unit === '美元' || unit === '美元／小時') return dollar.format(value) + ' ' + unit;
   return standard.format(value) + ' ' + unit;
@@ -180,7 +180,7 @@ function signedBars(title, plot) {
       + (row.value < 0 ? 'us-negative' : '') + '" style="--offset:' + offset + '%;--extent:' + width + '%"></i></span><strong>' + value + '</strong></li>';
   }).join('');
   return '<figure class="us-chart"><figcaption><h3>' + escapeHtml(title) + '</h3><p>單位 · ' + escapeHtml(plot.unit)
-    + ' · 由最近一期開始，可向下捲動</p></figcaption><div class="us-bars" tabindex="0" role="region" aria-label="' + escapeHtml(title)
+    + ' · 由最近一期開始</p></figcaption><div class="us-bars" tabindex="0" role="region" aria-label="' + escapeHtml(title)
     + '" style="--baseline:' + baseline.toFixed(3) + '%"><ol>' + rows + '</ol></div></figure>';
 }
 
@@ -233,7 +233,7 @@ function sourceTable(series, comparison) {
     + '<p class="us-sources"><a href="' + escapeHtml(source.url) + '">' + escapeHtml(source.agency) + ' 官方資料 ↗</a>'
     + '<a href="' + escapeHtml(source.dataUrl) + '">' + escapeHtml(source.code) + ' 原表 ↗</a>'
     + extraSources.map(url => '<a href="' + escapeHtml(url) + '">' + (series.source.advanceUrl === url ? 'MARTS 初值原表' : '缺數說明') + ' ↗</a>').join('')
-    + '</p><p>來源核對於 ' + source.retrievedAt + '。未核實個別發布日期的欄位以「—」顯示。</p>'
+    + '</p><p>快照核對：' + source.retrievedAt + '。未核實個別發布日期的欄位標示「缺數」。</p>'
     + '<div class="us-table-scroll" tabindex="0" role="region" aria-labelledby="us-table-' + series.id + '"><table aria-labelledby="us-table-' + series.id + '">'
     + '<thead><tr><th scope="col">統計期間</th><th scope="col">原始數值</th>'
     + (comparison ? '<th scope="col">' + (series.frequency === 'annual' ? '上年平均' : comparison.unit === '%' ? '上年同月' : '上月') + '原值</th><th scope="col">' + (comparison.unit === '%' ? '按年變動' : '按月變化') + '</th>' : '')

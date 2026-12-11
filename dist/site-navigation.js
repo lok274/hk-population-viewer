@@ -5,7 +5,7 @@ const euCountryNames = {
   RO: '羅馬尼亞', SK: '斯洛伐克', SI: '斯洛文尼亞', ES: '西班牙', SE: '瑞典'
 };
 const southeastAsiaCountries = {
-  BN: '汶萊', KH: '柬埔寨', ID: '印尼', LA: '老撾', MY: '馬來西亞', MM: '緬甸',
+  BN: '汶萊', KH: '柬埔寨', ID: '印尼', LA: '寮國', MY: '馬來西亞', MM: '緬甸',
   PH: '菲律賓', SG: '新加坡', TH: '泰國', TL: '東帝汶', VN: '越南'
 };
 const regions = [
@@ -410,7 +410,7 @@ if (regionNav) {
     link.href = `./index.html?continent=${code}#countries`;
     link.textContent = label;
     link.dataset.continent = code;
-    if (code === activeContinent) link.setAttribute('aria-current', 'page');
+    if (code === activeContinent && (currentRegion === 'world' || currentRegion === 'hub' || requestedContinent)) link.setAttribute('aria-current', 'page');
     regionNav.append(link);
   }
   if (regionBar) {
@@ -421,6 +421,11 @@ if (regionNav) {
     const select = document.createElement('select');
     select.setAttribute('aria-label', '切換全球或大洲');
 
+    if (currentRegion !== 'world' && currentRegion !== 'hub' && !requestedContinent) {
+      const placeholder = document.createElement('option');
+      placeholder.value = ''; placeholder.textContent = '揀大洲瀏覽目錄'; placeholder.selected = true;
+      select.append(placeholder);
+    }
     const coreGroup = document.createElement('optgroup');
     coreGroup.label = '全球';
     const coreOption = document.createElement('option');
@@ -436,7 +441,7 @@ if (regionNav) {
       const option = document.createElement('option');
       option.value = `./index.html?continent=${code}#countries`;
       option.textContent = `${label}經濟體`;
-      if (activeContinent === code) option.selected = true;
+      if (activeContinent === code && (currentRegion === 'world' || currentRegion === 'hub' || requestedContinent)) option.selected = true;
       contGroup.append(option);
     }
     select.append(contGroup);
@@ -451,7 +456,7 @@ if (regionNav) {
     regionBar.after(switchLabel);
     regionBar.classList.add('has-region-switch');
     if (currentRegion === 'world' && document.body.dataset.economyCode) {
-      import('./world/catalog.js?v=20261209-redesign').then(({economies}) => {
+      import('./world/catalog.js?v=20261211-phase3-format').then(({economies}) => {
         const code = document.body.dataset.economyCode;
         const continent = economies.find(item => item.code === code)?.continent;
         if (!continent) return;
@@ -744,7 +749,7 @@ if (worldMap) {
       if (!response.ok) throw new Error('Map unavailable');
       return response.text();
     }),
-    import('./world/catalog.js?v=20261209-redesign')
+    import('./world/catalog.js?v=20261211-phase3-format')
   ])
     .then(([text, {economies, economyName}]) => {
       const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
@@ -910,7 +915,7 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
     if (catalogLoaded || catalogLoading) return;
     catalogLoading = true;
     try {
-      const {worldEconomyCatalog} = await import('./world-economies-catalog.js?v=20261210-world-five');
+      const {worldEconomyCatalog} = await import('./world-economies-catalog.js?v=20261211-phase3-format');
       const displayNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['zh-Hant'], {type: 'region'}) : null;
       economyEntries = worldEconomyCatalog.economies.map(country => {
         let zhName = country.name;
@@ -1145,4 +1150,4 @@ new MutationObserver(() => {
   scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
 }).observe(document.body, {childList: true, subtree: true});
 
-if (['hk', 'us', 'cn', 'jp', 'eu', 'sea'].includes(document.body.dataset.region)) import('./metric-overview.js?v=20261210-all-regions');
+if (['hk', 'us', 'cn', 'jp', 'eu', 'sea'].includes(document.body.dataset.region)) import('./metric-overview.js?v=20261211-phase3-format');

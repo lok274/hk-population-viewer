@@ -1,11 +1,11 @@
-import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
+import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
 
-const countries = {BN:'汶萊',KH:'柬埔寨',ID:'印尼',LA:'老撾',MY:'馬來西亞',MM:'緬甸',PH:'菲律賓',SG:'新加坡',TH:'泰國',TL:'東帝汶',VN:'越南'};
+const countries = {BN:'汶萊',KH:'柬埔寨',ID:'印尼',LA:'寮國',MY:'馬來西亞',MM:'緬甸',PH:'菲律賓',SG:'新加坡',TH:'泰國',TL:'東帝汶',VN:'越南'};
 const iso3 = {BN:'BRN',KH:'KHM',ID:'IDN',LA:'LAO',MY:'MYS',MM:'MMR',PH:'PHL',SG:'SGP',TH:'THA',TL:'TLS',VN:'VNM'};
 const topics = [['population','人口'],['economy','經濟'],['prices','物價'],['labour','就業'],['living','民生'],['education','教育'],['health','健康'],['fiscal','公共財政'],['industry','行業'],['finance','金融可及性'],['technology','科技'],['society','社會'],['environment','環境'],['energy','能源']];
 const country = document.body.dataset.country;
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const format = value => value == null ? '缺數' : new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:10}).format(value);
+const format = value => value == null ? '缺數' : new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:4}).format(value);
 const compactNumber = new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:2});
 const formatEstimate = value => value == null ? '缺數' : compactNumber.format(value);
 const providerName = item => item.provider === 'UNSD' ? '聯合國 SDG' : 'WDI';
@@ -442,7 +442,7 @@ function showLabour(labour, code, container, nav) {
   if (!Array.isArray(labour.indicators) || !/^\d{4}-\d{2}-\d{2}$/.test(labour.checkedAt)) throw new Error('Invalid ILO snapshot');
   const section = document.createElement('section'); section.className = 'us-topic'; section.id = 'labour-detail';
   const heading = document.createElement('h2'); heading.textContent = '工資、工時及非正式就業'; section.append(heading);
-  const note = document.createElement('p'); note.textContent = `ILOSTAT 核對日期：${labour.checkedAt}。各來源的調查及統計對象可能不同，分開顯示；工資以當地貨幣計，不可直接比較。B 代表序列中斷，圖表不跨接。`; section.append(note);
+  const note = document.createElement('p'); note.textContent = `ILOSTAT 快照核對：${labour.checkedAt}。各來源的調查及統計對象可能不同，分開顯示；工資以當地貨幣計，不可直接比較。B 代表序列中斷，圖表不跨接。`; section.append(note);
   const grid = document.createElement('div'); grid.className = 'state-grid'; section.append(grid);
   for (const item of labour.indicators) {
     const sources = item.data?.[code];
@@ -481,7 +481,7 @@ function showTrade(trade, code, container, nav) {
   const data = trade.data?.[code];
   if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(trade.checkedAt)) throw new Error('Invalid WITS snapshot');
   const section = document.createElement('section'); section.className = 'us-topic'; section.id = 'trade-detail';
-  section.innerHTML = `<h2>商品及貿易夥伴</h2><p>世界銀行 WITS 整理聯合國商品貿易數據；核對日期 ${escapeHtml(trade.checkedAt)}。只包括商品，出口一般以離岸價（FOB）、進口一般以到岸價（CIF）計算，與國民帳戶商品及服務總額口徑不同。未發布的資料保留缺數，不以零代替。</p><div class="sea-controls"><label>貿易方向<select data-trade-flow><option value="exports">出口</option><option value="imports">進口</option></select></label><label>資料類別<select data-trade-category><option value="products">商品類別</option><option value="partners">貿易夥伴</option></select></label><label>年份<select data-trade-year></select></label></div><div data-trade-content></div>`;
+  section.innerHTML = `<h2>商品及貿易夥伴</h2><p>世界銀行 WITS 整理聯合國商品貿易數據；快照核對 ${escapeHtml(trade.checkedAt)}。只包括商品，出口一般以離岸價（FOB）、進口一般以到岸價（CIF）計算，與國民帳戶商品及服務總額口徑不同。未發布的資料保留缺數，不以零代替。</p><div class="sea-controls"><label>貿易方向<select data-trade-flow><option value="exports">出口</option><option value="imports">進口</option></select></label><label>資料類別<select data-trade-category><option value="products">商品類別</option><option value="partners">貿易夥伴</option></select></label><label>年份<select data-trade-year></select></label></div><div data-trade-content></div>`;
   const flow = section.querySelector('[data-trade-flow]'), category = section.querySelector('[data-trade-category]'), year = section.querySelector('[data-trade-year]'), content = section.querySelector('[data-trade-content]');
   function refreshYears() {
     const group = data[flow.value]?.[category.value];

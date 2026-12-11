@@ -1,4 +1,4 @@
-import {economies, economyName} from './world/catalog.js?v=20261203-development-depth';
+import {economies, economyName} from './world/catalog.js?v=20261211-phase3-format';
 
 const byCode = new Map(economies.map(item => [item.code, item]));
 const cache = new Map();
@@ -143,6 +143,7 @@ export function mountTradeServices() {
     activeCode = code;
     output.replaceChildren();
     status.textContent = '正在載入服務貿易資料…';
+    periodSelect.replaceChildren(new Option('待載入', '')); periodSelect.disabled = true;
     try {
       const profile = await load(code);
       if (version !== request) return;
@@ -158,7 +159,7 @@ export function mountTradeServices() {
       periodSelect.disabled = false;
       render();
     } catch (error) {
-      if (version === request) status.textContent = '服務快照暫時未能載入；其他貿易數據仍可使用。';
+      if (version === request) { status.textContent = '服務快照暫時未能載入；其他貿易數據仍可使用。'; periodSelect.replaceChildren(new Option('未有資料', '')); periodSelect.disabled = true; }
       console.error(error);
     }
   };
