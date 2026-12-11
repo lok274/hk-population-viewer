@@ -8,17 +8,31 @@ const comparisonDecimal = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDi
 
 const CATEGORY_GROUPS = [
   ['all', '全部', null],
-  ['population', '人口', ['population']],
-  ['economy', '經濟', ['economy']],
-  ['prices-labour', '物價與就業', ['prices', 'labour']],
-  ['living-health', '民生與健康', ['living', 'health']],
-  ['edu-tech', '教育與科技', ['education', 'technology']],
-  ['fiscal-debt', '財政與債務', ['fiscal', '各部門債務壓力', '長期財富']],
-  ['industry-ent', '行業與企業', ['industry', '企業存活與職位']],
-  ['trade', '貿易與價值鏈', ['development']],
-  ['env-energy', '環境與能源', ['environment', 'energy']],
-  ['resources-geo', '自然資源與地理', ['resources', 'geography']]
+  ['population-society', '人口與社會', ['population', 'education', 'health']],
+  ['economy-output', '經濟產出', ['economy']],
+  ['labour-prices-living', '就業、物價與生活成本', ['labour', 'prices', 'living']],
+  ['fiscal-monetary', '財政、貨幣與金融', ['fiscal', '各部門債務壓力', '長期財富']],
+  ['trade-external', '貿易與對外', ['development']],
+  ['industry-tech-environment', '產業、科技與環境', ['industry', '企業存活與職位', 'technology', 'environment', 'energy', 'resources', 'geography']]
 ];
+
+// 貿易貨物／服務及外資在目錄中屬主題 economy，但應歸入貿易與對外；
+// 總儲備是貨幣金融存量，應歸入財政、貨幣與金融。目錄中沒有其他
+// 獨立利率指標，唯一的利息相關指標（中央政府利息開支佔收入）本身
+// 已屬 fiscal，因此無需另設利率對應。
+const TRADE_INDICATOR_IDS = new Set([
+  'trade', 'exports', 'imports', 'fdi',
+  'trade-food', 'trade-fuel', 'trade-manufactures', 'trade-agri-raw',
+  'trade-ores-metals', 'trade-high-tech-share', 'trade-high-tech-value',
+  'trade-services-value', 'trade-services-transport', 'trade-services-travel',
+  'trade-services-ict'
+]);
+
+function effectiveGroup(indicator) {
+  if (TRADE_INDICATOR_IDS.has(indicator.id)) return 'development';
+  if (indicator.id === 'reserves-months-of-imports') return 'fiscal';
+  return indicator.comparisonGroup ?? indicator.topic;
+}
 
 function formatComparisonNumber(value, unit) {
   if (value === null || value === undefined) return '缺數';
@@ -44,7 +58,7 @@ function fillIndicatorSelect(select, available, {category = 'all', query = ''} =
   const q = query.trim().toLocaleLowerCase();
 
   const filtered = available.filter(indicator => {
-    const grp = indicator.comparisonGroup ?? indicator.topic;
+    const grp = effectiveGroup(indicator);
     if (allowedTopics && !allowedTopics.includes(grp)) return false;
     if (q) {
       const hay = `${indicator.label} ${indicator.unit || ''} ${indicator.id} ${grp}`.toLocaleLowerCase();
@@ -57,7 +71,7 @@ function fillIndicatorSelect(select, available, {category = 'all', query = ''} =
   const topics = new Map([...indicatorTopics, ['development', '對外依賴與價值鏈']]);
   for (const label of ['企業存活與職位', '各部門債務壓力', '長期財富']) topics.set(label, label);
   for (const [topic] of topics) {
-    for (const item of filtered.filter(indicator => (indicator.comparisonGroup ?? indicator.topic) === topic)) {
+    for (const item of filtered.filter(indicator => effectiveGroup(indicator) === topic)) {
       select.append(new Option(item.label + '（' + item.unit + '）', item.id));
     }
   }
@@ -144,32 +158,11 @@ export function mountWorldIndicators(root) {
       btn.addEventListener('click', () => {
         activeCategory = id;
         categoryBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.categoryId === activeCategory)));
-        const moreSummary = categoryBar.querySelector('.category-more summary');
-        if (moreSummary) {
-          const inMore = CATEGORY_GROUPS.slice(6).some(([moreId]) => moreId === activeCategory);
-          moreSummary.textContent = inMore ? label : '更多';
-        }
         refreshIndicatorSelect({keepSelection: true});
       });
       return btn;
     };
-    for (const group of CATEGORY_GROUPS.slice(0, 6)) categoryBar.append(makePill(group));
-    const rest = CATEGORY_GROUPS.slice(6);
-    if (rest.length) {
-      const more = document.createElement('details');
-      more.className = 'category-more';
-      const summary = document.createElement('summary');
-      summary.className = 'pill-btn pill-subtle';
-      summary.textContent = rest.some(([id]) => id === activeCategory)
-        ? CATEGORY_GROUPS.find(([id]) => id === activeCategory)[1]
-        : '更多';
-      more.append(summary);
-      const wrap = document.createElement('div');
-      wrap.className = 'category-more-pills';
-      for (const group of rest) wrap.append(makePill(group));
-      more.append(wrap);
-      categoryBar.append(more);
-    }
+    for (const group of CATEGORY_GROUPS) categoryBar.append(makePill(group));
   }
 
   function optionForYear(item, countrySubset, chooseBest = false) {
