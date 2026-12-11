@@ -500,6 +500,8 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   white-space: nowrap;
 }
 .world-marker:hover .world-marker-label, .world-marker:focus-visible .world-marker-label { display: inline-flex; background: var(--accent-soft); border-color: var(--accent-primary); }
+/* 已選取的標記不顯示標籤，只在懸停／聚焦時顯示，避免載入時香港標籤一直貼在地圖上。 */
+.world-marker.is-selected:not(:hover):not(:focus-visible) .world-marker-label { display: none; }
 .world-marker.is-selected .world-marker-dot { box-shadow: 0 0 0 4px var(--data-secondary); }
 .world-marker:focus-visible { outline: none; }
 .world-marker:focus-visible .world-marker-label, .world-marker:focus-visible .world-marker-dot, .world-region:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 3px; }
