@@ -8,6 +8,19 @@ const el = (tag, text, className) => {
   return node;
 };
 const display = (value, unit) => value === null ? '缺數' : `${new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4}).format(value)} ${unit}`;
+const oneDecimal = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+// 重點數字格用萬／億／兆一位小數；精確值保留喺下方數據表
+const headlineDisplay = (value, unit) => {
+  if (value === null) return '缺數';
+  const abs = Math.abs(value);
+  if (unit === '人' && abs >= 100_000_000) return `${oneDecimal.format(value / 100_000_000)} 億人`;
+  if (unit === '人' && abs >= 10_000) return `${oneDecimal.format(value / 10_000)} 萬人`;
+  if (unit === '百萬歐元' && abs >= 1_000_000) return `${oneDecimal.format(value / 1_000_000)} 兆歐元`;
+  if (unit === '百萬歐元' && abs >= 100) return `${oneDecimal.format(value / 100)} 億歐元`;
+  if (unit === '歐元' && abs >= 1_000_000_000_000) return `${oneDecimal.format(value / 1_000_000_000_000)} 兆歐元`;
+  if (unit === '歐元' && abs >= 100_000_000) return `${oneDecimal.format(value / 100_000_000)} 億歐元`;
+  return display(value, unit);
+};
 const period = value => value.endsWith('-FY') ? `${value.slice(0, 4)} 財政年度` : value;
 const link = (url, text) => {
   const target = new URL(url);
@@ -62,7 +75,7 @@ try {
     const item = japanSnapshot.topics.find(topic => topic.id === topicId)?.items[0];
     if (!item) continue;
     const card = el('a', undefined, 'us-headline'); card.href = `#${topicId}`;
-    card.append(el('span', item.label), el('strong', display(item.value, item.unit)), el('small', period(item.period)));
+    card.append(el('span', item.label), el('strong', headlineDisplay(item.value, item.unit)), el('small', period(item.period)));
     headlineBox.append(card);
   }
   for (const topic of japanSnapshot.topics) {

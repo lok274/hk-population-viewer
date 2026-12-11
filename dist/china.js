@@ -22,6 +22,7 @@ const oneDecimal = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 1
 const valueText = (item, exact = false) => {
   if (item.value === null) return '缺數';
   if (!exact && item.unit === '萬人' && Math.abs(item.value) >= 10000) return `${oneDecimal.format(item.value / 10000)} 億人`;
+  if (!exact && item.unit.startsWith('億元') && Math.abs(item.value) >= 10000) return `${oneDecimal.format(item.value / 10000)} 兆${item.unit.slice(2)}`;
   return `${format.format(item.value)} ${item.unit}`;
 };
 function sourceLink(url) {

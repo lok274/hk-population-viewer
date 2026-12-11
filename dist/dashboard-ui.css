@@ -276,3 +276,8 @@
   .home-dashboard .visual-kpi { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
   .home-dashboard .visual-kpi:last-child { border-bottom: 0; }
 }
+
+/* 第三期修正：電話版年齡結構只顯示 waffle＋圖例，隱藏重複堆疊橫條（本檔後載入且權重較高，規則須放呢度） */
+@media (max-width: 767px) {
+  .home-dashboard .age-stack { display: none; }
+}

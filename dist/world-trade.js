@@ -1,7 +1,7 @@
 import {economies, economyHref, economyName, continentName} from './world/catalog.js?v=20261211-phase3-format';
 import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
-import {mountTradeDetail} from './world-trade-detail.js?v=20261211-phase3-format';
+import {mountTradeDetail} from './world-trade-detail.js?v=20261211-phase3-fix1';
 import {mountTradeServices} from './world-trade-services.js?v=20261211-phase3-format';
 import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-fresh';
 

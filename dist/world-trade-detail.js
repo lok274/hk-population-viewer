@@ -159,7 +159,7 @@ function renderTrend() {
   const latest = activeProfile.world?.[flow]?.[activeProfile.latestPeriod];
   const top = latest?.items?.slice(0, 10) || [];
   const selected = trendProduct.value;
-  trendProduct.replaceChildren(...top.map(item => new Option(itemLabel(item), item.code)));
+  trendProduct.replaceChildren(...top.map(item => { const option = new Option(itemLabel(item), item.code); option.title = itemLabel(item); return option; }));
   trendProduct.value = top.some(item => item.code === selected) ? selected : top[0]?.code || '';
   const code = trendProduct.value;
   const values = latest?.trends?.[code] || [];
@@ -167,6 +167,8 @@ function renderTrend() {
   const max = Math.max(1, ...values.map(([, value]) => value || 0));
   const title = trendPanel.querySelector('h4');
   title.textContent = current ? itemLabel(current) : '貨品走勢';
+  title.title = title.textContent;
+  trendProduct.title = current ? itemLabel(current) : '';
   const list = trendPanel.querySelector('.trade-trend-list');
   list.replaceChildren();
   for (const [year, value] of values) {

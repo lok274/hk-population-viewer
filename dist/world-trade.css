@@ -90,3 +90,7 @@
 
 /* 第三期：FOB/CIF 與來源狀態分行 */
 .trade-flow-total small{display:block}
+
+/* 第三期修正：HS6 完整名稱標題必須換行顯示全名，下拉只可省略號截斷 */
+.trade-trend h4 { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+#trade-detail-trend-product { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
