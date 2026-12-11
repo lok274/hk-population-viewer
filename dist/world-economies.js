@@ -1,5 +1,5 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261210-world-five';
-import {mountWorldDirectory} from './world/directory.js?v=20261210-world-five';
+import {mountWorldDirectory} from './world/directory.js?v=20261211-merge-directory-fix';
 import {mountWorldIndicators} from './world/indicators.js?v=20261211-regroup-six';
 import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261210-outcomes';
 
