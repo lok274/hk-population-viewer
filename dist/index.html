@@ -13,15 +13,15 @@
   <link rel="stylesheet" href="./us-economy.css?v=20261209-redesign">
   <link rel="stylesheet" href="./us-states.css">
   <link rel="stylesheet" href="./site-navigation.css?v=20261211-world-nav-wrap">
-  <link rel="stylesheet" href="./landing.css?v=20261211-preview-fix">
+  <link rel="stylesheet" href="./landing.css?v=20261211-three-improvements">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
   <link rel="stylesheet" href="./southeast-asia.css">
-  <link rel="stylesheet" href="./world-economies.css?v=20261210-outcomes">
+  <link rel="stylesheet" href="./world-economies.css?v=20261211-three-improvements">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-world">
   <link rel="stylesheet" href="./analysis.css?v=20261210-batch1">
-  <script defer src="./site-navigation.js?v=20261211-merge-one-page"></script>
-  <script type="module" src="./landing.js?v=20261209-single-nav"></script>
-  <script type="module" src="./world-economies.js?v=20261211-merge-directory-fix"></script>
+  <script defer src="./site-navigation.js?v=20261211-three-improvements"></script>
+  <script type="module" src="./landing.js?v=20261211-three-improvements"></script>
+  <script type="module" src="./world-economies.js?v=20261211-three-improvements"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./analysis.js?v=20261210-batch3-json-cache"></script>
 </head>
@@ -52,7 +52,13 @@
       <div class="landing-layout">
         <section class="map-stage" aria-labelledby="map-title">
           <div class="map-toolbar"><h2 id="map-title">世界經濟體地圖</h2><span class="map-preview-hint-wide">點選地圖，右側即時預覽</span><span class="map-preview-hint-narrow">點選地圖，下方即時預覽</span></div>
-          <div class="economy-picker"><label for="economy-preview-search">搜尋經濟體</label><input id="economy-preview-search" type="search" list="economy-preview-options" autocomplete="off" placeholder="搜尋經濟體名稱或代碼"><datalist id="economy-preview-options"></datalist><span data-economy-search-status role="status"></span></div>
+          <div class="economy-picker"><label for="economy-preview-search">搜尋經濟體（全頁共用）</label><input id="economy-preview-search" type="search" list="economy-preview-options" autocomplete="off" placeholder="搜尋經濟體名稱或代碼"><datalist id="economy-preview-options"></datalist><span data-economy-search-status role="status"></span></div>
+          <div class="economy-actions" data-economy-actions hidden>
+            <span data-economy-actions-label></span>
+            <button type="button" data-economy-action="preview">睇預覽</button>
+            <button type="button" data-economy-action="compare">加入對照</button>
+            <button type="button" data-economy-action="directory">去目錄</button>
+          </div>
           <p class="map-status" data-map-status>正在載入地圖；也可搜尋經濟體查看摘要。</p>
           <div class="map-canvas">
             <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選經濟體查看摘要，並用摘要下方按鈕進入完整資料頁"></div>
@@ -84,7 +90,7 @@
           <p class="map-credit">地圖資料：<a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth ↗</a></p>
         </section>
 
-        <aside class="region-preview" aria-labelledby="preview-title" data-region-preview>
+        <aside class="region-preview" aria-labelledby="preview-title" data-region-preview tabindex="-1">
           <div class="preview-top"><h2 id="preview-title" aria-live="polite">香港 Hong Kong</h2><p id="preview-description">人口、經濟、教育、行業、科技與生活負擔</p></div>
           <div class="preview-metrics" id="preview-metrics"><p>正在載入數據…</p></div>
           <a class="preview-enter" id="preview-enter" href="./hk-population.html#total">進入香港完整數據 →</a>
@@ -146,11 +152,10 @@
       </div>
 
       <div id="comparison-selected" class="comparison-selected" hidden>
-        <form id="selected-economy-form" class="selected-economy-form">
-          <label for="selected-economy-input">加入經濟體（最多 4 個）</label>
-          <div><input id="selected-economy-input" type="search" list="selected-economy-options" autocomplete="off" placeholder="搜尋經濟體名稱或代碼"><button type="submit">加入對照</button></div>
-          <datalist id="selected-economy-options"></datalist>
-        </form>
+        <div class="selected-economy-add">
+          <p>加入經濟體（最多 4 個）：用頁頂「搜尋經濟體」揀一個，再按「加入對照」。</p>
+          <button type="button" data-goto-economy-search>去頁頂搜尋經濟體</button>
+        </div>
         <p class="selected-economy-hint">同一指標、同一年、同一單位；自選對照不受洲別篩選限制。</p>
         <ul id="selected-economy-list" class="selected-economy-list" aria-label="已選經濟體"></ul>
         <p id="selected-economy-status" role="status"></p>
@@ -160,8 +165,8 @@
       <div id="comparison-table-wrap" hidden>
         <div class="table-toolbar">
           <label for="comparison-table-search">
-            <span>表格搜尋</span>
-            <input id="comparison-table-search" type="search" autocomplete="off" placeholder="搜尋國家或地區">
+            <span>表格內篩選</span>
+            <input id="comparison-table-search" type="search" autocomplete="off" placeholder="篩選表格行：名稱或代碼">
           </label>
           <span class="table-filter-count" data-table-filter-count></span>
         </div>
@@ -175,14 +180,18 @@
       <div class="directory-header">
         <div>
           <h2 id="countries-title">全球 217 個經濟體目錄</h2>
-          <p class="panel-subtitle">按大洲、收入組別或關鍵字即時篩選；洲別依<a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49</a>（中美洲及加勒比歸入北美洲）。</p>
+          <p class="panel-subtitle">按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依<a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49</a>（中美洲及加勒比歸入北美洲）。</p>
         </div>
         <a class="back-map-link" href="#world-economies">← 返回互動世界地圖</a>
       </div>
       <section id="ethnicity-coverage" class="world-ethnicity-coverage-card" aria-label="各地族裔資料覆蓋" tabindex="-1"><p>正在載入族裔資料覆蓋…</p></section>
 
-      <search class="world-directory-controls" aria-label="搜尋和篩選全球經濟體">
-        <label for="economy-search">搜尋國家或地區<input id="economy-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜尋經濟體名稱或代碼"></label>
+      <search class="world-directory-controls" aria-label="篩選全球經濟體">
+        <div class="directory-search-hint">
+          <span>搵特定經濟體？用頁頂「搜尋經濟體」，再按「去目錄」。</span>
+          <button type="button" data-goto-economy-search>去頁頂搜尋</button>
+          <button type="button" data-directory-clear hidden>清除篩選，顯示全部 217 個</button>
+        </div>
         <label for="income-filter">世界銀行收入組別<select id="income-filter"></select></label>
         <label class="toggle-deep-only" for="deep-only-filter"><input id="deep-only-filter" type="checkbox"><span>只顯示含深度專頁（42 國／地區）</span></label>
       </search>

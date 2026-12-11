@@ -1,11 +1,9 @@
 import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName, localDetail} from './catalog.js?v=20261210-world-five';
 
-function normalizedText(value) {
-  return String(value || '').trim().toLocaleLowerCase();
-}
-
 export function mountWorldDirectory(root, onContinentChange) {
-  const search = root.querySelector('#economy-search');
+  /* 目錄唔再有自己嘅經濟體搜尋框：全頁共用頁頂搜尋，
+     撳「去目錄」會經 economy-show-directory 事件將目錄篩到嗰個經濟體。 */
+  const clearButton = root.querySelector('[data-directory-clear]');
   const incomeFilter = root.querySelector('#income-filter');
   const deepOnlyFilter = root.querySelector('#deep-only-filter');
   const directory = root.querySelector('[data-economy-list]');
@@ -13,6 +11,7 @@ export function mountWorldDirectory(root, onContinentChange) {
 
   const requestedContinent = new URLSearchParams(location.search).get('continent');
   let activeContinent = continentCodes.includes(requestedContinent) ? requestedContinent : 'all';
+  let directoryCode = null;
 
   function m49Link(subtitleEl) {
     const existing = subtitleEl.querySelector('a');
@@ -34,28 +33,25 @@ export function mountWorldDirectory(root, onContinentChange) {
       if (titleEl) titleEl.textContent = continentName(activeContinent) + '經濟體';
       document.title = continentName(activeContinent) + '經濟體｜各地人口與經濟';
       if (countriesTitleEl) countriesTitleEl.textContent = continentName(activeContinent) + '經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按收入組別或關鍵字即時篩選；洲別依`, m49Link(subtitleEl), '。');
+      if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依`, m49Link(subtitleEl), '。');
     } else {
       if (titleEl) {
         titleEl.textContent = '全球經濟體';
         document.title = '全球經濟體｜各地人口與經濟';
       }
       if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren('按大洲、收入組別或關鍵字即時篩選；洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
+      if (subtitleEl) subtitleEl.replaceChildren('按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
     }
   }
 
   function renderCountryList() {
-    const query = normalizedText(search.value);
     const income = incomeFilter.value;
     const deepOnly = Boolean(deepOnlyFilter?.checked);
     const filtered = economies.filter(country => {
       if (activeContinent !== 'all' && country.continent !== activeContinent) return false;
       if (income !== 'all' && country.income !== income) return false;
       if (deepOnly && !localDetail(country.code)) return false;
-      const name = economyName(country.code);
-      const terms = normalizedText([name, country.name, country.code, country.iso2, country.regionName, country.incomeName, continentName(country.continent)].join(' '));
-      return !query || terms.includes(query);
+      return !directoryCode || country.code === directoryCode;
     }).sort(compareEconomies);
 
     directory.replaceChildren();
@@ -94,7 +90,10 @@ export function mountWorldDirectory(root, onContinentChange) {
       empty.textContent = activeContinent === 'antarctica' ? '南極洲目前沒有世界銀行經濟體資料。' : '找不到符合條件的經濟體，請嘗試放寬篩選條件。';
       directory.append(empty);
     }
-    directorySummary.textContent = activeContinent !== 'all'
+    if (clearButton) clearButton.hidden = !directoryCode;
+    directorySummary.textContent = directoryCode
+      ? `顯示 ${filtered.length} / ${economies.length} 個經濟體（由頁頂搜尋篩選）`
+      : activeContinent !== 'all'
       ? `顯示 ${filtered.length} 個${continentName(activeContinent)}經濟體（共 ${economies.length} 個）${deepOnly ? ' · 含深度專頁' : ''}`
       : `顯示 ${filtered.length} / ${economies.length} 個經濟體${deepOnly ? ' · 含深度專頁' : ''}`;
   }
@@ -109,7 +108,21 @@ export function mountWorldDirectory(root, onContinentChange) {
   fillDirectoryFilters();
   updateTitleForContinent();
   if (activeContinent !== 'all' && onContinentChange) onContinentChange(activeContinent);
-  search.addEventListener('input', renderCountryList);
+  clearButton?.addEventListener('click', () => {
+    directoryCode = null;
+    renderCountryList();
+  });
+  window.addEventListener('economy-show-directory', event => {
+    const code = event.detail?.code;
+    if (!economies.some(country => country.code === code)) return;
+    directoryCode = code;
+    activeContinent = 'all';
+    incomeFilter.value = 'all';
+    if (deepOnlyFilter) deepOnlyFilter.checked = false;
+    updateTitleForContinent();
+    if (onContinentChange) onContinentChange('all');
+    renderCountryList();
+  });
   incomeFilter.addEventListener('change', renderCountryList);
   deepOnlyFilter?.addEventListener('change', renderCountryList);
   renderCountryList();

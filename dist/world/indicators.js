@@ -28,6 +28,24 @@ const TRADE_INDICATOR_IDS = new Set([
   'trade-services-ict'
 ]);
 
+/* 大類入面嘅子分組標題（唔加新掣）：只用於第 1 類同第 6 類，
+   因為兩類分別有 31 同 73 項。子組數目加埋要等於大類總數：
+   人口 16＋教育 6＋健康 9＝31；
+   產業、企業與科技 21＋環境與能源 18＋自然資源與地理 34＝73。
+   科技跟用戶決定放產業嗰組。其他大類維持平列。 */
+const CATEGORY_SUB_GROUPS = {
+  'population-society': [
+    ['人口', ['population']],
+    ['教育', ['education']],
+    ['健康', ['health']]
+  ],
+  'industry-tech-environment': [
+    ['產業、企業與科技', ['industry', '企業存活與職位', 'technology']],
+    ['環境與能源', ['environment', 'energy']],
+    ['自然資源與地理', ['resources', 'geography']]
+  ]
+};
+
 function effectiveGroup(indicator) {
   if (TRADE_INDICATOR_IDS.has(indicator.id)) return 'development';
   if (indicator.id === 'reserves-months-of-imports') return 'fiscal';
@@ -70,10 +88,23 @@ function fillIndicatorSelect(select, available, {category = 'all', query = ''} =
   select.replaceChildren();
   const topics = new Map([...indicatorTopics, ['development', '對外依賴與價值鏈']]);
   for (const label of ['企業存活與職位', '各部門債務壓力', '長期財富']) topics.set(label, label);
-  for (const [topic] of topics) {
+  const appendTopicItems = (parent, topic) => {
     for (const item of filtered.filter(indicator => effectiveGroup(indicator) === topic)) {
-      select.append(new Option(item.label + '（' + item.unit + '）', item.id));
+      parent.append(new Option(item.label + '（' + item.unit + '）', item.id));
     }
+  };
+  const subGroups = CATEGORY_SUB_GROUPS[category];
+  if (subGroups) {
+    for (const [subLabel, subTopics] of subGroups) {
+      const items = filtered.filter(indicator => subTopics.includes(effectiveGroup(indicator)));
+      if (!items.length) continue;
+      const group = document.createElement('optgroup');
+      group.label = `${subLabel}（${items.length} 項）`;
+      for (const topic of subTopics) appendTopicItems(group, topic);
+      select.append(group);
+    }
+  } else {
+    for (const [topic] of topics) appendTopicItems(select, topic);
   }
   if (!select.options.length) {
     select.add(new Option('（找不到相符指標）', ''));
@@ -99,9 +130,6 @@ export function mountWorldIndicators(root) {
   const comparisonSummary = root.querySelector('[data-comparison-summary]');
   const comparisonDefinition = root.querySelector('[data-comparison-definition]');
   const selectedPanel = root.querySelector('#comparison-selected');
-  const selectedForm = root.querySelector('#selected-economy-form');
-  const selectedInput = root.querySelector('#selected-economy-input');
-  const selectedOptions = root.querySelector('#selected-economy-options');
   const selectedList = root.querySelector('#selected-economy-list');
   const selectedStatus = root.querySelector('#selected-economy-status');
   const selectedValues = root.querySelector('#selected-economy-values');
@@ -274,17 +302,6 @@ export function mountWorldIndicators(root) {
     return data;
   }
 
-  const choices = new Map();
-  for (const economy of [...economies].sort(compareEconomies)) {
-    const label = `${economyName(economy.code)} (${economy.code})`;
-    const option = document.createElement('option');
-    option.value = label;
-    option.label = economy.name;
-    selectedOptions.append(option);
-    choices.set(label.toLocaleLowerCase(), economy.code);
-    choices.set(economy.name.toLocaleLowerCase(), economy.code);
-  }
-
   function updateCompareUrl() {
     const url = new URL(location.href);
     if (selectedEconomies.length) url.searchParams.set('compare', selectedEconomies.join(','));
@@ -322,7 +339,7 @@ export function mountWorldIndicators(root) {
   function renderSelectedValues(item, year, provider) {
     if (!selectedEconomies.length) {
       const hint = document.createElement('p');
-      hint.textContent = '搜尋並加入 2 至 4 個經濟體，即可並排比較。';
+      hint.textContent = '用頁頂「搜尋經濟體」加入 2 至 4 個經濟體，即可並排比較。';
       selectedValues.replaceChildren(hint);
       return;
     }
@@ -675,20 +692,12 @@ export function mountWorldIndicators(root) {
     setComparisonView(view);
     renderComparison();
   });
-  selectedInput.addEventListener('input', () => {
-    selectedInput.removeAttribute('aria-invalid');
-    selectedStatus.textContent = '';
-  });
-  selectedForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const text = selectedInput.value.trim();
-    const code = choices.get(text.toLocaleLowerCase()) ||
-      (economyByCode.has(text.toUpperCase()) ? text.toUpperCase() : null);
-    if (!code) {
-      selectedInput.setAttribute('aria-invalid', 'true');
-      selectedStatus.textContent = '請從建議清單選擇經濟體，或輸入三字代碼。';
-      return;
-    }
+  /* 加入對照唔再有自己嘅搜尋框：全頁共用頁頂搜尋，
+     撳「加入對照」會經 economy-add-compare 事件嚟到呢度。 */
+  window.addEventListener('economy-add-compare', event => {
+    const code = event.detail?.code;
+    if (!economyByCode.has(code)) return;
+    setComparisonView('selected');
     if (selectedEconomies.includes(code)) {
       selectedStatus.textContent = economyName(code) + '已在對照中。';
       return;
@@ -698,7 +707,6 @@ export function mountWorldIndicators(root) {
       return;
     }
     selectedEconomies.push(code);
-    selectedInput.value = '';
     selectedStatus.textContent = '已加入' + economyName(code);
     renderSelectedList();
     renderComparison();

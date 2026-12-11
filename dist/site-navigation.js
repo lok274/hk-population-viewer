@@ -430,6 +430,11 @@ if (regionNav) {
     select.append(contGroup);
 
     select.addEventListener('change', () => { location.href = select.value; });
+    window.addEventListener('economy-show-directory', () => {
+      select.value = './index.html#world-economies';
+      regionNav.querySelectorAll('[data-continent]').forEach(link => link.removeAttribute('aria-current'));
+      overviewLink?.removeAttribute('aria-current');
+    });
     switchLabel.append(select);
     regionBar.after(switchLabel);
     regionBar.classList.add('has-region-switch');
@@ -447,31 +452,41 @@ if (regionNav) {
 }
 
 /* Chapter directories & Sticky Left Sidebar TOC with ScrollSpy + instant filter */
+/* 深頁章節分類與全球頁六大類用同一套名，讀者學一次就通用：
+   人口與社會／經濟產出／就業、物價與生活成本／財政、貨幣與金融／
+   貿易與對外／產業、科技與環境。
+   利率章節入財政、貨幣與金融；科技章節入產業、科技與環境。
+   概覽性章節（highlights、major-events、growth-living、opportunity
+   同認唔到嘅 id）暫歸經濟產出，屬最接近嘅一類，唔係完全貼合。 */
 const chapterCategories = [
-  ['context', '地區與發展'],
   ['people', '人口與社會'],
-  ['economy', '經濟與金融'],
-  ['industry', '產業與貿易'],
-  ['resources', '環境與治理']
+  ['output', '經濟產出'],
+  ['labour-prices', '就業、物價與生活成本'],
+  ['fiscal-finance', '財政、貨幣與金融'],
+  ['trade', '貿易與對外'],
+  ['industry-env', '產業、科技與環境']
 ];
 const worldChapterCategories = {
-  highlights: 'context', 'geography-development': 'context', 'major-events': 'context',
-  'growth-living': 'context', opportunity: 'context', 'long-term-wealth': 'context',
-  population: 'people', ethnicity: 'people', 'migration-partners': 'people', living: 'people', education: 'people', health: 'people',
-  'culture-development': 'people', economy: 'economy', prices: 'economy', labour: 'economy',
-  fiscal: 'economy', 'financial-access': 'economy', 'sector-debt': 'economy', 'fast-payments': 'economy',
-  'industry-profile': 'industry', industry: 'industry', technology: 'industry', logistics: 'industry',
-  'trade-value-chain': 'industry', 'enterprise-dynamics': 'industry',
-  environment: 'resources', energy: 'resources', resources: 'resources', governance: 'resources'
+  highlights: 'output', 'geography-development': 'industry-env', 'major-events': 'output',
+  'growth-living': 'output', opportunity: 'output', 'long-term-wealth': 'fiscal-finance',
+  population: 'people', ethnicity: 'people', 'migration-partners': 'people', living: 'labour-prices',
+  education: 'people', health: 'people', 'culture-development': 'people',
+  economy: 'output', prices: 'labour-prices', labour: 'labour-prices',
+  fiscal: 'fiscal-finance', 'financial-access': 'fiscal-finance', 'sector-debt': 'fiscal-finance',
+  'fast-payments': 'fiscal-finance',
+  'industry-profile': 'industry-env', industry: 'industry-env', technology: 'industry-env',
+  logistics: 'industry-env', 'trade-value-chain': 'trade', 'enterprise-dynamics': 'industry-env',
+  environment: 'industry-env', energy: 'industry-env', resources: 'industry-env', governance: 'people'
 };
 function categoryForChapter(link) {
   const id = link.hash.slice(1).toLowerCase();
   if (pageRegion === 'world' && document.body.dataset.economyCode && worldChapterCategories[id]) return worldChapterCategories[id];
-  if (/population|age|sex|resident|household|living|livelihood|income|health|education|culture|safety|poverty|welfare|family|work/.test(id)) return 'people';
-  if (/environment|energy|resource|governance|climate/.test(id)) return 'resources';
-  if (/industry|technology|trade|production|business|compan|enterprise|research|transport/.test(id)) return 'industry';
-  if (/economy|output|price|inflation|labour|unemployment|earnings|retail|rate|fiscal|finance|debt|housing|consumption/.test(id)) return 'economy';
-  return 'context';
+  if (/trade|export|import/.test(id)) return 'trade';
+  if (/rate|fiscal|finance|financial|debt|budget|government|expenditure|wealth|payment/.test(id)) return 'fiscal-finance';
+  if (/industry|industries|technology|research|production|business|compan|enterprise|transport|environment|energy|resource|climate|logistics|retail/.test(id)) return 'industry-env';
+  if (/price|inflation|labour|unemployment|earnings|wage|income|poverty|housing|rent|consumption|spending|living|livelihood|distribution|benefit|security|welfare|work/.test(id)) return 'labour-prices';
+  if (/population|total|age|sex|resident|household|family|vital|health|education|student|school|attainment|teacher|culture|safety|ethnicity|migration/.test(id)) return 'people';
+  return 'output';
 }
 
 function attachScrollSpy(chapterNav, onCurrentChange) {
@@ -1041,7 +1056,7 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
 
 if (openButton && !dialog) {
   const focusPageSearch = () => {
-    const pageSearch = document.querySelector('#economy-preview-search') || document.querySelector('#economy-search');
+    const pageSearch = document.querySelector('#economy-preview-search');
     if (!pageSearch) return;
     const panel = pageSearch.closest('section[hidden]');
     if (panel) {
