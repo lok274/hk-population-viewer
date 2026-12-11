@@ -1,5 +1,5 @@
 window.US_EDUCATION_TECH = {
-  "checkedAt": "2026-11-30",
+  "checkedAt": "2026-12-11",
   "schools": [
     {
       "startYear": 2022,
@@ -32,6 +32,17 @@ window.US_EDUCATION_TECH = {
       "teachers": null,
       "ratio": null,
       "sourceUrl": "https://nces.ed.gov/ccd/tables/202425_summary_2.asp",
+      "status": "官方表列"
+    },
+    {
+      "startYear": 2025,
+      "period": "2025–2026",
+      "schools": 98995,
+      "districts": 19233,
+      "students": 48569853,
+      "teachers": null,
+      "ratio": null,
+      "sourceUrl": "https://nces.ed.gov/ccd/tables/202526_summary_2.asp",
       "status": "官方表列"
     }
   ],
