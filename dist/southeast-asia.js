@@ -162,7 +162,8 @@ function showComparison(snapshot) {
     const rows = Object.entries(countries).map(([code,name]) => ({code,name,row:rowsFor(item,code).find(row => row[0] === year)}));
     const count = rows.filter(entry => entry.row?.[1] != null).length;
     document.querySelector('#comparison-title').textContent = `${item.label} · ${year || '未有年份'}`;
-    document.querySelector('#comparison-description').textContent = `${item.description} 單位：${item.unit}。${year ? `${year} 年` : '所選年份'}有 ${count} 個國家提供數值；各國使用同一年。`;
+    document.querySelector('#comparison-description').textContent = `${count} 國 · 同年 · ${item.unit}`;
+    document.querySelector('#comparison-definition').textContent = item.description;
     const showValue = item.provider === 'FINDEX' ? formatEstimate : format;
     document.querySelector('#comparison-table').innerHTML = `<table><caption>${escapeHtml(item.label)}（${escapeHtml(year)}，${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">國家</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記</th></tr></thead><tbody>${rows.map(({code,name,row}) => `<tr><th scope="row"><a href="./southeast-asia-${code.toLowerCase()}.html">${escapeHtml(name)}</a></th><td>${showValue(row?.[1])}</td><td>${row ? escapeHtml(statusText(row,item)) : '缺數'}</td><td class="sea-footnote">${row?.[3] ? escapeHtml(row[3]) : '—'}</td></tr>`).join('')}</tbody></table>`;
     document.querySelector('#comparison-source').innerHTML = sourceDetails(item);
@@ -380,9 +381,9 @@ function showLivingDetail(snapshot, code, container, nav) {
       <h3>${escapeHtml(item.label)}</h3>
       <p class="state-value">${format(latest?.[1])} <small>${escapeHtml(item.unit)}</small></p>
       ${change ? `<p class="metric-change">${escapeHtml(change)}</p>` : ''}
-      <p>${latest ? `${escapeHtml(latest[0])} 年 · ${escapeHtml(latest[2])}。` : '所列期間沒有數據。'}${escapeHtml(item.description)}</p>
+      <p>${latest ? `${escapeHtml(latest[0])} 年 · ${escapeHtml(latest[2])}` : '所列期間沒有數據'}</p>
       ${rows.filter(row => row[1] != null).length > 1 ? chart(item,rows) : ''}
-      <details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0">
+      <details><summary>查看數據表及來源</summary><p>${escapeHtml(item.description)}</p><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0">
       <table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${table}</tbody></table></div>
       <p><a href="${escapeHtml(item.source)}">官方收入統計 ↗</a></p></details></article>`);
   }
@@ -442,7 +443,7 @@ function showLabour(labour, code, container, nav) {
   if (!Array.isArray(labour.indicators) || !/^\d{4}-\d{2}-\d{2}$/.test(labour.checkedAt)) throw new Error('Invalid ILO snapshot');
   const section = document.createElement('section'); section.className = 'us-topic'; section.id = 'labour-detail';
   const heading = document.createElement('h2'); heading.textContent = '工資、工時及非正式就業'; section.append(heading);
-  const note = document.createElement('p'); note.textContent = `ILOSTAT 快照核對：${labour.checkedAt}。各來源的調查及統計對象可能不同，分開顯示；工資以當地貨幣計，不可直接比較。B 代表序列中斷，圖表不跨接。`; section.append(note);
+  const note = document.createElement('p'); note.textContent = '各調查對象不同 · 工資不可直接比較 · B＝序列中斷'; section.append(note);
   const grid = document.createElement('div'); grid.className = 'state-grid'; section.append(grid);
   for (const item of labour.indicators) {
     const sources = item.data?.[code];
@@ -451,7 +452,7 @@ function showLabour(labour, code, container, nav) {
     article.dataset.metricAvailable = sources.some(source => !source.warning && Array.isArray(source.observations)
       && source.observations.some(row => Number.isFinite(row.value))) ? 'true' : 'false';
     const title = document.createElement('h3'); title.textContent = item.label; article.append(title);
-    const description = document.createElement('p'); description.textContent = item.description; article.append(description);
+    const description = document.createElement('details'); description.className='method-details'; const dSummary=document.createElement('summary'); dSummary.textContent='口徑與來源'; const dText=document.createElement('p'); dText.textContent=item.description; description.append(dSummary,dText); article.append(description);
     if (!sources.length) { const empty = document.createElement('p'); empty.textContent = '所列期間沒有可用調查數據。'; article.append(empty); }
     for (const source of sources) {
       if (!Array.isArray(source.observations) || !source.sourceCode || !source.sourceLabel || typeof source.sourceKey !== 'string') throw new Error(`Invalid ILO survey: ${item.id}`);

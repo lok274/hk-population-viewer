@@ -1,7 +1,7 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261211-phase3-format';
-import {mountWorldDirectory} from './world/directory.js?v=20261211-phase3-format';
-import {mountWorldIndicators} from './world/indicators.js?v=20261211-phase3-format';
-import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261211-phase2-maps-sources';
+import {mountWorldDirectory} from './world/directory.js?v=20261211-concise';
+import {mountWorldIndicators} from './world/indicators.js?v=20261211-concise';
+import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261211-concise';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');

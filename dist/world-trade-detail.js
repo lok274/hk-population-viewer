@@ -131,7 +131,7 @@ function flowCard(flow, profile, period, partner) {
   const total = partner === '0' ? world.worldTotal : partnerRow?.value;
   const classification = partner === '0' ? world.classification
     : profile.world?.[flow]?.[profile.latestPeriod]?.classification;
-  card.append(node('p', `${period} 年 · HS6 ${classification} · 美元 · 快照核對 ${profile.checkedAt}`, 'trade-period'));
+  card.append(node('p', `${period} 年 · HS6 ${classification} · 美元`, 'trade-period'));
   const list = node('ol', undefined, 'trade-flow-list');
   list.setAttribute('aria-label', `${period} 年${title} HS6 排名`);
   for (const item of items) {
@@ -181,7 +181,7 @@ function renderTrend() {
     list.append(row);
   }
   trendPanel.querySelector('.trade-trend-note').textContent =
-    `最新商品分類：${latest?.classification || '缺數'}；不同 HS 版本的年份留空，不把缺數當作零。`;
+    `分類 ${latest?.classification || '缺數'}；版本不同年份留空`;
 }
 
 function renderSelection() {
@@ -197,7 +197,7 @@ function renderSelection() {
   if (period === activeProfile.latestPeriod) url.searchParams.delete('year');
   else url.searchParams.set('year', period);
   history.replaceState(null, '', url);
-  status.textContent = `${economyName(activeCode)} · ${period} 年 · 進出口分開顯示；夥伴和全世界金額均來自 UN Comtrade，與上方 WITS 年份可能不同。${partner !== '0' ? '雙邊流向只提供最新年度，選「全世界」才可換年。' : ''}`;
+  status.textContent = `${economyName(activeCode)} · ${period} 年 · UN Comtrade${partner !== '0' ? '；雙邊只最新年' : ''}`;
   renderTrend();
 }
 
@@ -222,7 +222,7 @@ export function mountTradeDetail() {
       const profile = await load(code);
       if (version !== request) return;
       if (!profile || profile.status !== 'available') {
-        status.textContent = `${economyName(code)}的 Comtrade 細項尚待分批核對；上方 WITS 商品大類與夥伴仍可查閱。`;
+        status.textContent = '此地未有已核對細項';
         yearSelect.replaceChildren(new Option('未有資料', '')); yearSelect.disabled = true;
         return;
       }

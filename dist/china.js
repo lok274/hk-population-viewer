@@ -100,7 +100,7 @@ function dataCard(item) {
 function groupCard(name, items) {
   const card = node('article', undefined, 'society-card');
   const status = items.every(item => item.status === items[0].status) ? items[0].status : '狀態見數據表';
-  card.append(node('h3', name), node('p', `${periodText(items[0].period)} · ${status} · ${items[0].unit}；各項快照核對見數據表。橫條由零開始，最長一條代表圖中最大數值。`));
+  card.append(node('h3', name), node('p', `${periodText(items[0].period)} · ${status} · ${items[0].unit}`));
   card.append(bars(items, name));
   const details = node('details'); details.append(node('summary', '查看數據、口徑及來源'));
   for (const item of items) if (item.description) details.append(node('p', `${item.label}：${item.description}`, 'china-metadata'));

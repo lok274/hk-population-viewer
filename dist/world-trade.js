@@ -1,8 +1,8 @@
 import {economies, economyHref, economyName, continentName} from './world/catalog.js?v=20261211-phase3-format';
 import {loadIndicator} from './world/snapshots.js?v=20261203-development-depth';
 import {worldTradeAgreements} from './world-trade-agreements.js?v=20261208-trade';
-import {mountTradeDetail} from './world-trade-detail.js?v=20261211-phase3-fix1';
-import {mountTradeServices} from './world-trade-services.js?v=20261211-phase3-format';
+import {mountTradeDetail} from './world-trade-detail.js?v=20261211-concise';
+import {mountTradeServices} from './world-trade-services.js?v=20261211-concise';
 import {mountTradeTariffs} from './world-trade-tariffs.js?v=20261209-fresh';
 
 // The snapshot files change independently of this page when reviewed data PRs merge.
@@ -117,12 +117,11 @@ function renderFlow(flow, snapshot) {
     card.append(create('p', reason));
     return card;
   }
-  card.append(create('p', `${snapshot.period} 年 · WITS／UN Comtrade · 當年千美元 · ${snapshot.checkedAt} 核對`, 'trade-period'));
+  card.append(create('p', `${snapshot.period} 年 · WITS · 千美元`, 'trade-period'));
   const total = create('div', undefined, 'trade-flow-total');
   total.append(create('span', '官方世界夥伴商品總額'),
     create('strong', moneyFromThousands(snapshot.worldTotal)),
-    create('small', flow === 'exports' ? '出口申報額；一般按 FOB' : '進口申報額；一般按 CIF，個別地區有例外'),
-    create('small', `來源狀態：${snapshot.worldStatus || 'WITS 未列旗標'}`));
+    create('small', flow === 'exports' ? '一般按 FOB' : '一般按 CIF'));
   card.append(total);
   const list = create('ol', undefined, 'trade-flow-list');
   list.setAttribute('aria-label', `${snapshot.period} 年${flow === 'exports' ? '出口' : '進口'}主要十個已公布夥伴`);
@@ -180,10 +179,10 @@ function renderProductCard(flow, snapshot) {
     card.append(create('p', reason));
     return card;
   }
-  card.append(create('p', `${snapshot.period} 年 · WITS／UN Comtrade · 當年千美元 · ${snapshot.checkedAt} 核對`, 'trade-period'));
+  card.append(create('p', `${snapshot.period} 年 · WITS · 千美元`, 'trade-period'));
   const total = create('div', undefined, 'trade-flow-total');
   total.append(create('span', '官方全商品總額'), create('strong', moneyFromThousands(snapshot.worldTotal)),
-    create('small', `已公布 ${snapshot.reportedCategoryCount}／16 類；${flow === 'exports' ? '出口一般按 FOB' : '進口一般按 CIF，個別地區有例外'}`));
+    create('small', `已公布 ${snapshot.reportedCategoryCount}／16 類 · ${flow === 'exports' ? 'FOB' : 'CIF'}`));
   card.append(total);
   const ranked = snapshot.items.filter(item => Number.isFinite(item.value))
     .sort((a, b) => b.value - a.value).slice(0, 10);
@@ -277,7 +276,7 @@ async function renderEconomy() {
   const name = economyName(code);
   const url = new URL(location.href); url.searchParams.set('economy', code);
   history.replaceState(null, '', url);
-  selectionStatus.textContent = `${name} · 夥伴資料按申報者實際年份顯示。${usedDefaultEconomy && code === 'HKG' ? '未指定經濟體，預設顯示香港，可在上方搜尋更改。' : ''}`;
+  selectionStatus.textContent = usedDefaultEconomy && code === 'HKG' ? '預設顯示香港；夥伴按申報年份' : '夥伴按申報年份';
   wdiPanel.textContent = '正在載入商品及服務總額…';
   flowGrid.textContent = '正在載入商品夥伴…';
   productGrid.textContent = '正在載入商品分類…';
@@ -324,7 +323,7 @@ function renderAgreements() {
   const type = agreementType.value;
   const filtered = agreements.filter(item => (type === 'all' || item.type.includes(type)) &&
     (!terms.length || terms.some(term => `${item.name} ${item.parties.join(' ')}`.toLowerCase().includes(term))));
-  agreementStatus.textContent = `WTO 清單共 ${agreements.length} 份在生效清單的協定；符合搜尋 ${filtered.length} 份，顯示 ${Math.min(visibleAgreements, filtered.length)} 份。快照核對：${worldTradeAgreements.checkedAt}。`;
+  agreementStatus.textContent = `符合 ${filtered.length}／${agreements.length} 份，顯示 ${Math.min(visibleAgreements, filtered.length)} 份`;
   agreementList.replaceChildren();
   for (const item of filtered.slice(0, visibleAgreements)) {
     const li = create('li');

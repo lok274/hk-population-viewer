@@ -169,7 +169,7 @@ async function usMetrics() {
     const popCard = worldEconomyHighlights.USA?.find(card => card.topic === 'population');
     if (popCard) {
       const latest = [...popCard.rows].reverse().find(row => Number.isFinite(row[1]));
-      const period = latest ? `${latest[0]} 年 · WDI · 核對 ${popCard.checkedAt}` : `所列期間缺數 · 核對 ${popCard.checkedAt}`;
+      const period = latest ? `${latest[0]} 年 · WDI` : '所列期間缺數';
       cards.unshift(metric(popCard.label, quantity(latest?.[1] ?? null, popCard.unit), period, popCard.source, '', {kind: 'line', values: popCard.rows.slice(-8).map(row => row[1])}));
     } else {
       cards.unshift(metric('年中人口', quantity(null, '人'), 'WDI 暫無已公布數字', 'https://data.worldbank.org/indicator/SP.POP.TOTL'));
@@ -222,7 +222,7 @@ async function selectRegion(id) {
   try {
     if (id === 'sea') {
       const message = document.createElement('p');
-      message.textContent = '東南亞各國資料按各自的期間及統計口徑顯示。';
+      message.textContent = '各國期間及口徑不同。';
       setMetrics([message]);
       return;
     }
@@ -278,7 +278,7 @@ async function selectEconomy(code) {
   economySearch.value = `${name}（${code}）`;
   economySearchStatus.textContent = '';
   document.querySelector('#preview-title').textContent = name === country.name ? name : `${name} ${country.name}`;
-  document.querySelector('#preview-description').textContent = `${continentName(country.continent)} · ${incomeName(country.income)} · 世界銀行 WDI 可比數據`;
+  document.querySelector('#preview-description').textContent = `${continentName(country.continent)} · ${incomeName(country.income)}`;
   enter.href = economyHref(code);
   enter.textContent = `查看${name}完整數據 →`;
   const detail = localDetail(code);
@@ -298,7 +298,7 @@ async function selectEconomy(code) {
     const coreHighlights = ['population', 'economy', 'labour'].flatMap(topic => highlights.filter(card => card.topic === topic));
     setMetrics(coreHighlights.map(card => {
       const latest = [...card.rows].reverse().find(row => Number.isFinite(row[1]));
-      const period = latest ? `${latest[0]} 年 · WDI · 核對 ${card.checkedAt}` : `所列期間缺數 · 核對 ${card.checkedAt}`;
+      const period = latest ? `${latest[0]} 年 · WDI` : '所列期間缺數';
       return metric(card.label, quantity(latest?.[1] ?? null, card.unit), period, card.source, '', {kind: 'line', values: card.rows.slice(-8).map(row => row[1])});
     }));
   } catch {
@@ -397,7 +397,7 @@ async function showMapMode(mode) {
     document.querySelector('[data-world-map]').addEventListener('map-ready', show, {once:true});
     /* 來源與 WDI 版本日期統一在頁底 #sources 說明，地圖下不再重複顯示，
        避免與頁頂「快照核對」日期並列造成混淆。 */
-    mapCaption.textContent = `${item.label} · ${year} 年 · ${item.unit}（五個重點地區色階）`;
+    mapCaption.textContent = `${item.label} · ${year} 年`;
     mapLegend.hidden = false;
   } catch (error) {
     if (version !== mapModeVersion) return;

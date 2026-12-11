@@ -100,7 +100,7 @@ function flowCard(flow, year) {
     return card;
   }
   const total = datum.worldTotalMillionUsd;
-  card.append(node('p', `${year} 年 · BaTiS 平衡後估算 · 百萬美元 · ${active.checkedAt} 核對`, 'trade-period'));
+  card.append(node('p', `${year} 年 · BaTiS · 百萬美元`, 'trade-period'));
   const headline = node('div', undefined, 'trade-flow-total');
   headline.append(node('span', '服務總額'), node('strong', money(total)),
     node('small', datum.worldStatus === 'I' ? 'OECD 旗標 I：估算值' : `OECD 旗標：${datum.worldStatus || '未列'}`));
@@ -132,7 +132,7 @@ function render() {
   if (!active) return;
   const year = periodSelect.value;
   output.replaceChildren(flowCard('exports', year), flowCard('imports', year));
-  status.textContent = `${economyName(activeCode)} · ${year} 年 · 服務類別及雙邊夥伴均為 OECD／WTO 平衡後數字，可能含估算；與上方 WDI 或 Comtrade 商品金額口徑不同。`;
+  status.textContent = `${economyName(activeCode)} · ${year} 年 · 平衡後估算`;
 }
 
 export function mountTradeServices() {
@@ -148,7 +148,7 @@ export function mountTradeServices() {
       const profile = await load(code);
       if (version !== request) return;
       if (!profile || profile.status !== 'available') {
-        status.textContent = `${economyName(code)}暫未有已核對的 BaTiS 細項；上方 WDI 總額仍可查閱。`;
+        status.textContent = '此地未有已核對細項';
         periodSelect.replaceChildren(new Option('未有資料', ''));
         periodSelect.disabled = true;
         return;

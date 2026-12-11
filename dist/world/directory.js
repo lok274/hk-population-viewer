@@ -33,14 +33,14 @@ export function mountWorldDirectory(root, onContinentChange) {
       if (titleEl) titleEl.textContent = continentName(activeContinent) + '經濟體';
       document.title = continentName(activeContinent) + '經濟體｜各地人口與經濟';
       if (countriesTitleEl) countriesTitleEl.textContent = continentName(activeContinent) + '經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按經濟體名稱排序 · 按收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依`, m49Link(subtitleEl), '。');
+      if (subtitleEl) subtitleEl.textContent = `${continentName(activeContinent)}經濟體 · 按名稱排序`;
     } else {
       if (titleEl) {
         titleEl.textContent = '全球經濟體';
         document.title = '全球經濟體｜各地人口與經濟';
       }
       if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren('按經濟體名稱排序 · 按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。「深度專頁」共 42 個經濟體，包括歐盟 27 個成員國及東南亞 11 國，6 大地區專頁另計。洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
+      if (subtitleEl) subtitleEl.textContent = '按洲／收入篩選；深度專頁 42 個';
     }
   }
 
@@ -92,7 +92,7 @@ export function mountWorldDirectory(root, onContinentChange) {
     }
     if (clearButton) clearButton.hidden = !directoryCode;
     directorySummary.textContent = directoryCode
-      ? `顯示 ${filtered.length} / ${economies.length} 個經濟體（由頁頂搜尋篩選）`
+      ? `顯示 ${filtered.length} / ${economies.length} 個經濟體`
       : activeContinent !== 'all'
       ? `顯示 ${filtered.length} 個${continentName(activeContinent)}經濟體（共 ${economies.length} 個）${deepOnly ? ' · 含深度專頁' : ''}`
       : `顯示 ${filtered.length} / ${economies.length} 個經濟體${deepOnly ? ' · 含深度專頁' : ''}`;

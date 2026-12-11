@@ -235,14 +235,10 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   const upstream = document.createElement('p');
   upstream.textContent = '資料機構：' + (series.sourceOrganization || '未提供') + '。' + (series.sourceVersionLabel || '來源版本') + '：' +
     (series.databaseUpdatedAt || '未提供') + '。';
-  const description = document.createElement('details');
-  const noteSummary = document.createElement('summary');
-  noteSummary.textContent = '查看定義及口徑';
   const note = document.createElement('p');
   note.lang = series.sourceNoteLanguage || 'en';
   note.textContent = series.sourceNote || '未提供';
-  description.append(noteSummary, note);
-  source.append(upstream, description);
+  source.append(upstream, note);
   disclosure.append(source);
   article.append(disclosure);
   return article;
