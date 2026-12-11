@@ -10,12 +10,12 @@ const southeastAsiaCountries = {
 };
 const regions = [
   {
-    id: 'world', label: '全球', english: 'World', summary: '全球 217 個經濟體比較、官方匯總、貿易與產業專題', href: './world-economies.html',
+    id: 'world', label: '全球', english: 'World', summary: '世界地圖預覽、全球 217 個經濟體比較、官方匯總、貿易與產業專題', href: './index.html#world-economies',
     topics: [
-      ['全球同年比較', './world-economies.html#comparison', '國家 比較 指標 年份 排行 地圖 GDP 人口'],
-      ['七大洲經濟體目錄', './world-economies.html#countries', '全球 世界 七大洲 大洲 continents economies 目錄 國家'],
-      ['各地族裔資料', './world-economies.html#ethnicity-coverage', '族裔 種族 民族 人口普查 race ethnicity census'],
-      ['世界銀行官方匯總', './world-economies.html#aggregates', '世界 區域 收入組別 匯總 趨勢'],
+      ['全球同年比較', './index.html#comparison', '國家 比較 指標 年份 排行 地圖 GDP 人口'],
+      ['七大洲經濟體目錄', './index.html#countries', '全球 世界 七大洲 大洲 continents economies 目錄 國家'],
+      ['各地族裔資料', './index.html#ethnicity-coverage', '族裔 種族 民族 人口普查 race ethnicity census'],
+      ['世界銀行官方匯總', './index.html#aggregates', '世界 區域 收入組別 匯總 趨勢'],
       ['國際貿易與 FTA', './world-trade.html', '全球 國際貿易 出口 進口 貿易夥伴 FTA 自由貿易協定 WTO WITS'],
       ['全球產業專題', './world-industry-studies.html', '全球 產業 供應鏈 五年走勢 企業 半導體 汽車 民航 能源 生物醫藥 交易所']
     ]
@@ -216,9 +216,9 @@ const continentLabels = {
 };
 const modules = {
   world: [
-    ['指標比較', './world-economies.html#comparison'],
-    ['217 經濟體', './world-economies.html#countries'],
-    ['官方匯總', './world-economies.html#aggregates'],
+    ['指標比較', './index.html#comparison'],
+    ['217 經濟體', './index.html#countries'],
+    ['官方匯總', './index.html#aggregates'],
     ['國際貿易', './world-trade.html'],
     ['產業專題', './world-industry-studies.html']
   ],
@@ -314,24 +314,28 @@ if (pageModules) {
   const page = location.pathname.split('/').pop() || 'index.html';
   const countryCode = (pageRegion === 'eu' ? /^eu-country-([a-z]{2})\.html$/ : pageRegion === 'sea' ? /^southeast-asia-([a-z]{2})\.html$/ : pageRegion === 'world' ? /^world-economy-([a-z0-9]{3})\.html$/ : /$^/).exec(page)?.[1]?.toUpperCase();
   const countryName = pageRegion === 'eu' ? euCountryNames[countryCode] : pageRegion === 'sea' ? southeastAsiaCountries[countryCode] : pageRegion === 'world' ? document.body.dataset.economyName : null;
-  const countryModuleHref = pageRegion === 'eu' ? './eu-members.html' : pageRegion === 'sea' ? './southeast-asia.html' : pageRegion === 'world' ? './world-economies.html#countries' : null;
+  const countryModuleHref = pageRegion === 'eu' ? './eu-members.html' : pageRegion === 'sea' ? './southeast-asia.html' : pageRegion === 'world' ? './index.html#countries' : null;
   const currentRegionObj = regions.find(region => region.id === pageRegion);
 
+  const isMergedWorldPage = pageRegion === 'world' && (page === 'index.html' || page === '');
   function resolveActiveWorldHref() {
-    if (page !== 'world-economies.html') return null;
+    if (!isMergedWorldPage) return null;
     const hash = location.hash;
-    const hasContinent = new URLSearchParams(location.search).has('continent');
-    if (hash === '#countries' || hash === '#continents' || (!hash && hasContinent)) return './world-economies.html#countries';
-    if (hash === '#aggregates') return './world-economies.html#aggregates';
-    return './world-economies.html#comparison';
+    const params = new URLSearchParams(location.search);
+    if (hash === '#countries' || hash === '#continents' || hash === '#ethnicity-coverage' || (!hash && params.has('continent'))) return './index.html#countries';
+    if (hash === '#aggregates') return './index.html#aggregates';
+    if (hash === '#comparison' || (!hash && params.has('indicator'))) return './index.html#comparison';
+    return null;
   }
 
   const resolvedWorldHref = resolveActiveWorldHref();
-  const activeModule = resolvedWorldHref
-    ? pageModules.find(([, href]) => href === resolvedWorldHref)
+  const activeModule = isMergedWorldPage
+    ? (resolvedWorldHref ? pageModules.find(([, href]) => href === resolvedWorldHref) : null)
     : (pageModules.find(([, href]) => new URL(href, location.href).pathname.split('/').pop() === page) || (countryName ? pageModules.find(([, href]) => href === countryModuleHref) : null));
 
-  const crumbs = [['總覽', './index.html#world-economies'], [currentRegionObj.label, currentRegionObj.href]];
+  const crumbs = pageRegion === 'world'
+    ? [['全球', './index.html#world-economies']]
+    : [['全球', './index.html#world-economies'], [currentRegionObj.label, currentRegionObj.href]];
   if (activeModule && activeModule[0] !== currentRegionObj.label) crumbs.push([activeModule[0], activeModule[1]]);
   if (countryName) crumbs.push([countryName, null]);
 
@@ -361,7 +365,7 @@ if (pageModules) {
   if (oldNav) oldNav.replaceWith(subnavWrap);
   else document.querySelector('.global-header')?.after(subnavWrap);
 
-  if (page === 'world-economies.html') {
+  if (isMergedWorldPage) {
     const syncWorldModuleCurrent = () => {
       const targetHref = resolveActiveWorldHref();
       nav.querySelectorAll('a[data-module-href]').forEach(a => {
@@ -383,19 +387,15 @@ if (regionNav) {
   const activeContinent = requestedContinent || regionContinent;
   const overviewLink = regionBar?.querySelector(':scope > a');
   if (overviewLink) {
-    overviewLink.textContent = '總覽';
-    if (currentRegion === 'hub') overviewLink.setAttribute('aria-current', 'page');
+    overviewLink.textContent = '全球';
+    overviewLink.href = './index.html#world-economies';
+    if ((currentRegion === 'world' || currentRegion === 'hub') && !activeContinent) overviewLink.setAttribute('aria-current', 'page');
     else overviewLink.removeAttribute('aria-current');
   }
   regionNav.replaceChildren();
-  const globalLink = document.createElement('a');
-  globalLink.href = './world-economies.html';
-  globalLink.textContent = '全球';
-  if (currentRegion === 'world' && !activeContinent) globalLink.setAttribute('aria-current', 'page');
-  regionNav.append(globalLink);
   for (const [code, label] of continents) {
     const link = document.createElement('a');
-    link.href = `./world-economies.html?continent=${code}#countries`;
+    link.href = `./index.html?continent=${code}#countries`;
     link.textContent = label;
     link.dataset.continent = code;
     if (code === activeContinent) link.setAttribute('aria-current', 'page');
@@ -410,21 +410,19 @@ if (regionNav) {
     select.setAttribute('aria-label', '切換全球或大洲');
 
     const coreGroup = document.createElement('optgroup');
-    coreGroup.label = '總覽與全球';
-    for (const [id, label, href] of [['hub', '總覽地圖', './index.html#world-economies'], ['world', '全球經濟體', './world-economies.html']]) {
-      const option = document.createElement('option');
-      option.value = href;
-      option.textContent = label;
-      option.selected = id === currentRegion && !activeContinent;
-      coreGroup.append(option);
-    }
+    coreGroup.label = '全球';
+    const coreOption = document.createElement('option');
+    coreOption.value = './index.html#world-economies';
+    coreOption.textContent = '全球經濟體';
+    coreOption.selected = (currentRegion === 'world' || currentRegion === 'hub') && !activeContinent;
+    coreGroup.append(coreOption);
     select.append(coreGroup);
 
     const contGroup = document.createElement('optgroup');
     contGroup.label = '按大洲瀏覽 217 經濟體';
     for (const [code, label] of continents) {
       const option = document.createElement('option');
-      option.value = `./world-economies.html?continent=${code}#countries`;
+      option.value = `./index.html?continent=${code}#countries`;
       option.textContent = `${label}經濟體`;
       if (activeContinent === code) option.selected = true;
       contGroup.append(option);
@@ -440,9 +438,9 @@ if (regionNav) {
         const code = document.body.dataset.economyCode;
         const continent = economies.find(item => item.code === code)?.continent;
         if (!continent) return;
-        globalLink.removeAttribute('aria-current');
+        overviewLink?.removeAttribute('aria-current');
         regionNav.querySelector(`[data-continent="${continent}"]`)?.setAttribute('aria-current', 'page');
-        select.value = `./world-economies.html?continent=${continent}#countries`;
+        select.value = `./index.html?continent=${continent}#countries`;
       }).catch(() => {});
     }
   }
@@ -888,7 +886,7 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
         .filter(item => item.comparable !== false)
         .map(item => ({
           label: item.label,
-          href: `./world-economies.html?indicator=${encodeURIComponent(item.id)}#comparison`,
+          href: `./index.html?indicator=${encodeURIComponent(item.id)}#comparison`,
           terms: `${item.id} ${item.unit || ''} ${item.topic || ''} 全球 指標 比較 排行`,
           context: `全球指標 · ${item.unit || ''}`,
           badge: '排行地圖',
@@ -1047,7 +1045,7 @@ if (openButton && !dialog) {
     if (!pageSearch) return;
     const panel = pageSearch.closest('section[hidden]');
     if (panel) {
-      const tab = document.querySelector(`a[data-module-href="./world-economies.html#${panel.id}"]`);
+      const tab = document.querySelector(`a[data-module-href="./index.html#${panel.id}"]`);
       if (tab) tab.click();
       setTimeout(() => {
         panel.hidden = false;

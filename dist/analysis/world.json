@@ -2,7 +2,7 @@
   "reviewedAt": "2026-12-10",
   "themes": {
     "population": {
-      "page": "world-economies.html",
+      "page": "index.html",
       "section": "aggregates",
       "title": "世界人口匯總",
       "takeaway": "世界人口是世界銀行公布的官方匯總值；不同地區增減可能互相抵消，不能由世界總數推斷每個地方的走勢。",
@@ -25,7 +25,7 @@
       }
     },
     "economy": {
-      "page": "world-economies.html",
+      "page": "index.html",
       "section": "aggregates",
       "title": "世界產出與人均值",
       "takeaway": "世界 GDP 量度總產出；人均 GDP 是產出除以人口，不等於居民收入或典型家庭生活水平。",
@@ -53,7 +53,7 @@
       }
     },
     "employment": {
-      "page": "world-economies.html",
+      "page": "index.html",
       "section": "aggregates",
       "title": "世界失業率怎樣看",
       "takeaway": "世界值是 ILO 模型估計的官方匯總，並非把各地公布的失業率直接平均。",
@@ -72,7 +72,7 @@
       }
     },
     "affordability": {
-      "page": "world-economies.html",
+      "page": "index.html",
       "section": "aggregates",
       "title": "全球食物取得壓力",
       "takeaway": "中度或嚴重糧食不安全比例反映取得足夠食物的困難；它不是物價指數，也不是全球租金負擔率。",
@@ -95,7 +95,7 @@
       }
     },
     "industry": {
-      "page": "world-economies.html",
+      "page": "index.html",
       "section": "aggregates",
       "title": "世界貿易與製造業",
       "takeaway": "進出口佔 GDP 比例和製造業增加值佔 GDP 比例用途不同，不能相加作為一個產業比重。",
@@ -119,7 +119,7 @@
       }
     },
     "environment": {
-      "page": "world-economies.html",
+      "page": "index.html",
       "section": "aggregates",
       "title": "世界排放與健康",
       "takeaway": "全球溫室氣體排放及出生時預期壽命是不同統計；同年變化不能證明單一原因造成健康結果。",
