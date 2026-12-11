@@ -40,7 +40,7 @@ export function mountWorldDirectory(root, onContinentChange) {
         document.title = '全球經濟體｜各地人口與經濟';
       }
       if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
-      if (subtitleEl) subtitleEl.replaceChildren('按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
+      if (subtitleEl) subtitleEl.replaceChildren('按大洲或收入組別即時篩選；搵特定經濟體用頁頂搜尋。「深度專頁」共 42 個經濟體，包括歐盟 27 個成員國及東南亞 11 國，6 大地區專頁另計。洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
     }
   }
 

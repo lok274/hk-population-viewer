@@ -362,7 +362,7 @@ async function showMapMode(mode) {
   document.querySelectorAll('[data-map-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mapMode === mode)));
   mapCaption.textContent = '正在載入世界銀行數據…';
   try {
-    const {item, year, values, levels, databaseUpdatedAt} = await loadMapMode(mode);
+    const {item, year, values, levels} = await loadMapMode(mode);
     if (version !== mapModeVersion) return;
     const show = () => {
       document.querySelectorAll('[data-map-region]').forEach(link => {
@@ -387,22 +387,14 @@ async function showMapMode(mode) {
     };
     show();
     document.querySelector('[data-world-map]').addEventListener('map-ready', show, {once:true});
-    const sourceLine = document.querySelector('[data-map-data-source]');
-    const link = document.createElement('a');
-    link.href = item.source;
-    link.textContent = '世界銀行 WDI ↗';
-    mapCaption.textContent = `${item.label} · ${year} 年 · ${item.unit}`;
-    if (sourceLine) {
-      sourceLine.replaceChildren(`版本 ${databaseUpdatedAt} · `, link);
-      sourceLine.hidden = false;
-    }
+    /* 來源與 WDI 版本日期統一在頁底 #sources 說明，地圖下不再重複顯示，
+       避免與頁頂「快照核對」日期並列造成混淆。 */
+    mapCaption.textContent = `${item.label} · ${year} 年 · ${item.unit}（五個重點地區色階）`;
     mapLegend.hidden = false;
   } catch (error) {
     if (version !== mapModeVersion) return;
     mapCaption.textContent = '地圖數據暫時未能載入；仍可點選地區進入數據頁。';
     mapLegend.hidden = true;
-    const sourceLine = document.querySelector('[data-map-data-source]');
-    if (sourceLine) sourceLine.hidden = true;
     console.error(error);
   }
 }
