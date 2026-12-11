@@ -639,13 +639,18 @@ main[id], main [id] { scroll-margin-top: calc(var(--site-header-height) + 18px) 
    instead of scrolling sideways, so every item （全球主題、香港主題、
    美國主題等） is fully visible on load — no item cut in half at the
    right edge and no edge fade. Wide screens keep a single row. */
-@media (max-width: 767px) {
-  .hk-module-nav {
+@media (max-width: 900px) {
+  /* 900px 以下（包括捲動後貼近 sticky 頁首嗰陣）一律換行：
+     第二期標籤加長（國際貿易專頁／產業專題頁）後，768–900px
+     單行會截斷最右項；767px 以下亦用較高 specificity，
+     避免被後載入樣式或 has-scroll-right 淡出遮住。 */
+  body[data-region] .site-subnav-wrap .hk-module-nav,
+  body[data-region] .hk-module-nav {
     flex-wrap: wrap;
     overflow-x: visible;
     mask-image: none;
   }
-  .hk-module-nav.has-scroll-right {
+  body[data-region] .hk-module-nav.has-scroll-right {
     mask-image: none;
   }
 }

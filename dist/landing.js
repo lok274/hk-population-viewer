@@ -349,6 +349,14 @@ document.querySelectorAll('[data-goto-economy-search]').forEach(button => {
     economySearch.select();
   });
 });
+/* 重點經濟體掣由 site-navigation.js 動態建立，容器本身喺 HTML 固定存在，
+   用委派直接選取地區。唔好再代理 click 地圖元素：中國／美國／日本
+   嘅地圖目標係 SVG <g>，SVGElement 無 HTMLElement.click()，
+   target.click() 會拋錯，令掣㩒完無反應（既有問題，非第二期回歸）。 */
+document.querySelector('[data-map-highlights]')?.addEventListener('click', event => {
+  const item = event.target.closest('.map-highlight[data-map-region]');
+  if (item) selectRegion(item.dataset.mapRegion);
+});
 selectRegion('hk');
 document.querySelector('[data-world-map]').addEventListener('map-ready', () => {
   if (preview.dataset.selectedEconomy) selectEconomy(preview.dataset.selectedEconomy);

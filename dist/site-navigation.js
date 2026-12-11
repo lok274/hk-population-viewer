@@ -834,10 +834,8 @@ if (worldMap) {
           value.dataset.mapHighlightValue = '';
           value.textContent = '載入中…';
           item.append(name, value);
-          item.addEventListener('click', () => {
-            const target = [...document.querySelectorAll('[data-map-region]')].find(el => el.dataset.mapRegion === region.id && el !== item);
-            if (target) target.click();
-          });
+          /* 點擊由 landing.js 喺 [data-map-highlights] 容器委派處理，
+             直接 selectRegion；唔好代理 click 地圖 SVG <g>（無 click()）。 */
           highlights.append(item);
         }
       }
