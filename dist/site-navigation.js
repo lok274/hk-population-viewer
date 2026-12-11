@@ -214,6 +214,11 @@ const continentLabels = {
   africa: '非洲', asia: '亞洲', europe: '歐洲', 'north-america': '北美洲',
   'south-america': '南美洲', oceania: '大洋洲', antarctica: '南極洲'
 };
+/* 主題導覽第三項係六大類 id（見 chapterCategories），只作分類標籤
+   （data-category／title／aria-label），唔改目的地名稱：各項去嘅係
+   獨立子頁，改做大類名會誤導（例如「教育」唔等於成個「人口與社會」，
+   「行業」同「科技」改名後亦會撞名）。概覽／跨類比較／混合主題
+   （社會與環境、教育與科技）無單一大類，唔加標籤。 */
 const modules = {
   world: [
     ['指標比較', './index.html#comparison'],
@@ -223,23 +228,27 @@ const modules = {
     ['產業專題', './world-industry-studies.html']
   ],
   hk: [
-    ['人口結構', './hk-population.html#total'], ['經濟', './hk-economy.html'],
-    ['教育', './education.html'], ['行業', './industry.html'], ['科技', './technology.html'],
-    ['社會與環境', './hk-society.html'], ['生活負擔', './hk-living.html']
+    ['人口結構', './hk-population.html#total', 'people'], ['經濟', './hk-economy.html', 'output'],
+    ['教育', './education.html', 'people'], ['行業', './industry.html', 'industry-env'], ['科技', './technology.html', 'industry-env'],
+    ['社會與環境', './hk-society.html'], ['生活負擔', './hk-living.html', 'labour-prices']
   ],
   us: [
-    ['全國經濟', './us-economy.html'], ['人口與家庭', './us-population.html'], ['各州經濟', './us-states.html'],
-    ['行業發展', './us-industry.html'], ['教育與科技', './us-education-technology.html'],
-    ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html']
+    ['全國經濟', './us-economy.html', 'output'], ['人口與家庭', './us-population.html', 'people'], ['各州經濟', './us-states.html', 'output'],
+    ['行業發展', './us-industry.html', 'industry-env'], ['教育與科技', './us-education-technology.html'],
+    ['社會與環境', './us-society.html'], ['生活負擔', './us-living.html', 'labour-prices']
   ],
-  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html'], ['生活負擔', './china-living.html']],
-  eu: [['歐盟概覽', './eu.html'], ['歐元區', './euro-area.html'], ['成員國比較', './eu-members.html'], ['社會與環境', './eu-society.html'], ['行業及企業', './eu-industry.html']],
+  cn: [['中國概覽', './china.html'], ['行業總覽', './china-industry.html', 'industry-env'], ['生活負擔', './china-living.html', 'labour-prices']],
+  eu: [['歐盟概覽', './eu.html'], ['歐元區', './euro-area.html', 'fiscal-finance'], ['成員國比較', './eu-members.html'], ['社會與環境', './eu-society.html'], ['行業及企業', './eu-industry.html', 'industry-env']],
   sea: [['東南亞 11 國比較', './southeast-asia.html']],
   jp: [
-    ['日本概覽', './japan.html'], ['人口與家庭', './japan-population-detail.html'], ['經濟細分', './japan-economy-detail.html'],
-    ['財政與利率', './japan-fiscal.html'], ['生活負擔', './japan-living.html'], ['教育與社會', './japan-social-detail.html'],
-    ['行業及企業', './japan-industry.html'], ['都道府縣', './japan-prefectures.html']
+    ['日本概覽', './japan.html'], ['人口與家庭', './japan-population-detail.html', 'people'], ['經濟細分', './japan-economy-detail.html', 'output'],
+    ['財政與利率', './japan-fiscal.html', 'fiscal-finance'], ['生活負擔', './japan-living.html', 'labour-prices'], ['教育與社會', './japan-social-detail.html', 'people'],
+    ['行業及企業', './japan-industry.html', 'industry-env'], ['都道府縣', './japan-prefectures.html', 'people']
   ]
+};
+const moduleCategoryLabels = {
+  people: '人口與社會', output: '經濟產出', 'labour-prices': '就業、物價與生活成本',
+  'fiscal-finance': '財政、貨幣與金融', trade: '貿易與對外', 'industry-env': '產業、科技與環境'
 };
 const pageRegion = document.body.dataset.region;
 const pageModules = modules[pageRegion];
@@ -346,11 +355,16 @@ if (pageModules) {
   const label = document.createElement('span');
   label.textContent = currentRegionObj.label;
   nav.append(label);
-  for (const [name, href] of pageModules) {
+  for (const [name, href, category] of pageModules) {
     const link = document.createElement('a');
     link.href = pageRegion === 'world' && countryCode && href === './world-trade.html'
       ? `./world-trade.html?economy=${countryCode}` : href;
     link.dataset.moduleHref = href;
+    if (category && moduleCategoryLabels[category]) {
+      link.dataset.category = category;
+      link.title = moduleCategoryLabels[category];
+      link.setAttribute('aria-label', `${name}（${moduleCategoryLabels[category]}）`);
+    }
     link.textContent = name;
     const icon = moduleIcon(name);
     if (icon) link.prepend(icon);
@@ -679,13 +693,39 @@ for (const chapterNav of document.querySelectorAll('.page-chapters, .us-topics')
       flatList.className = 'toc-short-list';
       tocBody.append(flatList);
     }
-    for (const link of needsGroups && flatList ? allLinks : links) {
-      const list = groups ? groups.get(categoryForChapter(link)).list : flatList;
-      const item = document.createElement('li');
-      item.append(link);
-      list.append(item);
-      if (groups) groups.get(categoryForChapter(link)).section.hidden = false;
-      if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
+    if (groups) {
+      for (const link of needsGroups && flatList ? allLinks : links) {
+        const list = groups.get(categoryForChapter(link)).list;
+        const item = document.createElement('li');
+        item.append(link);
+        list.append(item);
+        groups.get(categoryForChapter(link)).section.hidden = false;
+        if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
+      }
+    } else {
+      /* 短章節清單（少於 6 項或只有一大類，例如香港人口頁 4 項全屬
+         人口與社會）唔開分組摺疊同側欄，但仍按六大類加標題分段，
+         讀者喺每頁都見到同一套分類名。目錄內按大類次序排，
+         同類保持原有次序；連結同目的地不變。 */
+      flatList.replaceChildren();
+      const categoryOrder = new Map(chapterCategories.map(([id], index) => [id, index]));
+      const ordered = [...allLinks].sort((a, b) =>
+        categoryOrder.get(categoryForChapter(a)) - categoryOrder.get(categoryForChapter(b)));
+      let currentCategory = null;
+      for (const link of ordered) {
+        const category = categoryForChapter(link);
+        if (category !== currentCategory) {
+          currentCategory = category;
+          const heading = document.createElement('li');
+          heading.className = 'toc-category-heading';
+          heading.textContent = chapterCategories.find(([id]) => id === category)[1];
+          flatList.append(heading);
+        }
+        const item = document.createElement('li');
+        item.append(link);
+        flatList.append(item);
+        if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
+      }
     }
     if (groups && flatList) { flatList.remove(); flatList = null; }
     applyTocFilter();
