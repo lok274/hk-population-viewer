@@ -110,9 +110,14 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   box.append(element('h3', entry.title));
   /* 世界 WLD 速覽定位已在匯總區標題下統一說明，每張卡不再重複同一句。 */
   const quick = element('div', undefined, 'analysis-quick');
+  /* 香港／全球解讀卡：可見只留一行短警告，數值句入「深入理解」，
+     不在卡面重述同頁圖表已有的 exact value。 */
+  const conciseCard = region === 'hk' || region === 'world';
+  const metricSentences = [];
   for (const series of readings) {
     const sentence = metricSentence(series);
-    if (sentence) quick.append(element('p', sentence));
+    if (sentence && conciseCard) metricSentences.push(sentence);
+    else if (sentence) quick.append(element('p', sentence));
     if (region === 'world') {
       const trend = miniTrend(series);
       if (trend) quick.append(trend);
@@ -126,6 +131,7 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   const details = element('details');
   details.append(element('summary', '深入理解'));
   const body = element('div', undefined, 'analysis-detail');
+  if (metricSentences.length) body.append(paragraph('最新數字', metricSentences.join('')));
   body.append(
     paragraph('觀察', entry.observation),
     paragraph('背景與可能機制', entry.background),
