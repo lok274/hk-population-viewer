@@ -11,6 +11,18 @@ const enter = document.querySelector('#preview-enter');
 const officialLink = document.querySelector('#preview-official');
 const economySearch = document.querySelector('#economy-preview-search');
 const economySearchStatus = document.querySelector('[data-economy-search-status]');
+const economyActions = document.querySelector('[data-economy-actions]');
+const economyActionsLabel = document.querySelector('[data-economy-actions-label]');
+/* 全頁只保留一個經濟體搜尋入口；揀咗經濟體之後，用下面三個動作
+   分別去預覽、自選對照同目錄，唔再喺各面板重複搜尋框。 */
+const regionEconomyCodes = {hk: 'HKG', cn: 'CHN', us: 'USA', jp: 'JPN'};
+function updateEconomyActions(code, name) {
+  if (!economyActions) return;
+  economyActions.hidden = !code;
+  if (!code) return;
+  economyActions.dataset.code = code;
+  economyActionsLabel.textContent = `已選：${name}（${code}）`;
+}
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const rate = new Intl.NumberFormat('zh-Hant-HK', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const exactNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 6});
@@ -192,6 +204,7 @@ async function selectRegion(id) {
   const selectedVersion = ++selectionVersion;
   preview.dataset.selectedRegion = id;
   delete preview.dataset.selectedEconomy;
+  updateEconomyActions(regionEconomyCodes[id], region.label);
   economySearch.value = '';
   economySearchStatus.textContent = '';
   document.querySelector('#preview-title').textContent = `${region.label} ${region.english}`;
@@ -261,6 +274,7 @@ async function selectEconomy(code) {
   const name = economyName(code);
   delete preview.dataset.selectedRegion;
   preview.dataset.selectedEconomy = code;
+  updateEconomyActions(code, name);
   economySearch.value = `${name}（${code}）`;
   economySearchStatus.textContent = '';
   document.querySelector('#preview-title').textContent = name === country.name ? name : `${name} ${country.name}`;
@@ -311,6 +325,30 @@ function selectSearchedEconomy() {
 economySearch.addEventListener('change', selectSearchedEconomy);
 economySearch.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); selectSearchedEconomy(); } });
 economySearch.addEventListener('input', () => { economySearchStatus.textContent = ''; });
+economyActions?.addEventListener('click', event => {
+  const action = event.target.closest('[data-economy-action]')?.dataset.economyAction;
+  const code = economyActions.dataset.code;
+  if (!action || !code) return;
+  if (action === 'preview') {
+    preview.scrollIntoView({block: 'start'});
+    preview.focus({preventScroll: true});
+  } else if (action === 'compare') {
+    window.dispatchEvent(new CustomEvent('economy-add-compare', {detail: {code}}));
+    if (location.hash !== '#comparison') location.hash = '#comparison';
+    else document.querySelector('#comparison')?.scrollIntoView({block: 'start'});
+  } else if (action === 'directory') {
+    window.dispatchEvent(new CustomEvent('economy-show-directory', {detail: {code}}));
+    if (location.hash !== '#countries') location.hash = '#countries';
+    else document.querySelector('#countries')?.scrollIntoView({block: 'start'});
+  }
+});
+document.querySelectorAll('[data-goto-economy-search]').forEach(button => {
+  button.addEventListener('click', () => {
+    economySearch.scrollIntoView({block: 'center'});
+    economySearch.focus();
+    economySearch.select();
+  });
+});
 selectRegion('hk');
 document.querySelector('[data-world-map]').addEventListener('map-ready', () => {
   if (preview.dataset.selectedEconomy) selectEconomy(preview.dataset.selectedEconomy);
