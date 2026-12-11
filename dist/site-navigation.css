@@ -626,6 +626,21 @@ main[id], main [id] { scroll-margin-top: calc(var(--site-header-height) + 18px) 
   .site-subnav-wrap { width: calc(100% - 32px); margin-top: 8px; }
   .home-dashboard main { padding-top: 12px; }
 }
+
+/* Narrow screens: let the world module nav wrap onto two lines instead of
+   scrolling sideways, so every item (指標比較 / 217 經濟體 / 官方匯總 /
+   國際貿易 / 產業專題) is fully visible on load — no item cut in half at
+   the right edge and no edge fade. Wide screens keep a single row. */
+@media (max-width: 767px) {
+  body[data-region="world"] .hk-module-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    mask-image: none;
+  }
+  body[data-region="world"] .hk-module-nav.has-scroll-right {
+    mask-image: none;
+  }
+}
 @media (max-width: 340px) {
   .global-brand > span:not(.global-brand-mark) {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
