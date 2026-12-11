@@ -224,8 +224,8 @@ const modules = {
     ['指標比較', './index.html#comparison'],
     ['217 經濟體', './index.html#countries'],
     ['官方匯總', './index.html#aggregates'],
-    ['國際貿易', './world-trade.html'],
-    ['產業專題', './world-industry-studies.html']
+    ['國際貿易專頁', './world-trade.html', 'trade'],
+    ['產業專題頁', './world-industry-studies.html', 'industry-env']
   ],
   hk: [
     ['人口結構', './hk-population.html#total', 'people'], ['經濟', './hk-economy.html', 'output'],
@@ -333,7 +333,7 @@ if (pageModules) {
     const params = new URLSearchParams(location.search);
     if (hash === '#countries' || hash === '#continents' || hash === '#ethnicity-coverage' || (!hash && params.has('continent'))) return './index.html#countries';
     if (hash === '#aggregates') return './index.html#aggregates';
-    if (hash === '#comparison' || (!hash && params.has('indicator'))) return './index.html#comparison';
+    if (hash === '#comparison' || (!hash && (params.has('indicator') || params.has('category')))) return './index.html#comparison';
     return null;
   }
 
@@ -352,9 +352,7 @@ if (pageModules) {
   const nav = document.createElement('nav');
   nav.className = 'hk-module-nav';
   nav.setAttribute('aria-label', `${currentRegionObj.label}主題`);
-  const label = document.createElement('span');
-  label.textContent = currentRegionObj.label;
-  nav.append(label);
+  /* 地區名已在上方麵包屑出現，導覽盒內不再重複標籤（例如「全球」）。 */
   for (const [name, href, category] of pageModules) {
     const link = document.createElement('a');
     link.href = pageRegion === 'world' && countryCode && href === './world-trade.html'
@@ -836,10 +834,8 @@ if (worldMap) {
           value.dataset.mapHighlightValue = '';
           value.textContent = '載入中…';
           item.append(name, value);
-          item.addEventListener('click', () => {
-            const target = [...document.querySelectorAll('[data-map-region]')].find(el => el.dataset.mapRegion === region.id && el !== item);
-            if (target) target.click();
-          });
+          /* 點擊由 landing.js 喺 [data-map-highlights] 容器委派處理，
+             直接 selectRegion；唔好代理 click 地圖 SVG <g>（無 click()）。 */
           highlights.append(item);
         }
       }

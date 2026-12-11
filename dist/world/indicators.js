@@ -144,7 +144,8 @@ export function mountWorldIndicators(root) {
 
   let comparisonRequest = 0;
   let aggregateRequest = 0;
-  let activeCategory = 'all';
+  const requestedCategory = new URLSearchParams(location.search).get('category');
+  let activeCategory = CATEGORY_GROUPS.some(([id]) => id === requestedCategory) ? requestedCategory : 'all';
   const initialParams = new URLSearchParams(location.search);
   const economyByCode = new Map(economies.map(economy => [economy.code, economy]));
   const selectedEconomies = [...new Set((initialParams.get('compare') || '').split(',').map(code => code.trim().toUpperCase()))]
@@ -604,11 +605,11 @@ export function mountWorldIndicators(root) {
     if (!meta || !code) return;
     aggregateSummary.textContent = '正在載入官方匯總…';
     try {
-      const {item, databaseUpdatedAt} = await loadIndicator(meta);
+      const {item} = await loadIndicator(meta);
       if (version !== aggregateRequest) return;
       const rows = item.data[code] || [];
       const name = aggregateName(aggregates.find(group => group.code === code) || {code});
-      aggregateSummary.textContent = `${name} · ${item.label} · WDI 版本 ${databaseUpdatedAt}。${item.description}`;
+      aggregateSummary.textContent = `${name} · ${item.label}。${item.description}（來源與版本日期見頁底「資料來源與口徑」。）`;
 
       if (aggregateKpi) {
         const valid = rows.filter(r => r[1] !== null);
@@ -638,13 +639,8 @@ export function mountWorldIndicators(root) {
       aggregateChart.replaceChildren();
       if (chart) aggregateChart.append(chart);
       const table = createObservationTableElement(item, rows, name + ' · ' + item.label, {formatValue: formatComparisonNumber, unitInHeader: true});
-      const source = document.createElement('p');
-      source.className = 'agg-source-link';
-      const link = document.createElement('a');
-      link.href = item.source;
-      link.textContent = '世界銀行 WDI 指標資料 ↗';
-      source.append(link);
-      aggregateTable.replaceChildren(table, source);
+      /* 來源統一在頁底 #sources 及上方摘要交代，表格下不再重複 WDI 連結。 */
+      aggregateTable.replaceChildren(table);
     } catch (error) {
       if (version !== aggregateRequest) return;
       dataError.hidden = false;
@@ -654,7 +650,7 @@ export function mountWorldIndicators(root) {
   }
 
   fillContinentSelect(comparisonContinent);
-  fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()]);
+  fillIndicatorSelect(comparisonIndicator, [...comparableIndicators.values()], {category: activeCategory});
   fillIndicatorSelect(aggregateIndicator, wdiIndicators);
   populateAggregateControls();
 

@@ -87,7 +87,7 @@ export async function mountEthnicityCoverage(root) {
   const details = document.createElement('details');
   details.className = 'world-ethnicity-details';
   const detailsSummary = document.createElement('summary');
-  detailsSummary.textContent = '關於本洲數據（族裔資料覆蓋）';
+  detailsSummary.textContent = '關於全球族裔資料覆蓋';
   details.append(detailsSummary, heading, links);
   target.replaceChildren(lead, details);
   try {

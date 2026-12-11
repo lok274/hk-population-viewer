@@ -55,10 +55,10 @@ function metricSentence(series) {
   const change = series.comparisonAllowed === false ? null
     : comparableChange(series.observations, series.unit, series.adjustment, latest.period, formatter);
   const status = {published: '已公布', estimate: '估計數字', preliminary: '初步數字', revised: '修訂數字'}[latest.status]
-    || latest.status || '來源未列發布狀態';
+    || latest.status || '';
   const comparable = (rounded ? change?.replace(/(上升|下降) /, '$1約 ') : change)
     ?.replace(/較 (\d{4})-FY/, '較 $1 財政年度');
-  return `${series.label}：${periodLabel(latest.period)}為${rounded ? '' : ' '}${displayed}（${status}）${comparable ? '；' + comparable : ''}。`;
+  return `${series.label}：${periodLabel(latest.period)}為${rounded ? '' : ' '}${displayed}${status ? `（${status}）` : ''}${comparable ? '；' + comparable : ''}。`;
 }
 
 function miniTrend(series) {
@@ -102,7 +102,7 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   box.dataset.analysisTheme = theme;
   box.setAttribute('aria-label', entry.title);
   box.append(element('h3', entry.title));
-  if (region === 'world') box.append(element('p', '世界 WLD 固定速覽；下方可切換的匯總圖可能顯示其他指標或組別。', 'analysis-context'));
+  /* 世界 WLD 速覽定位已在匯總區標題下統一說明，每張卡不再重複同一句。 */
   const quick = element('div', undefined, 'analysis-quick');
   for (const series of readings) {
     const sentence = metricSentence(series);

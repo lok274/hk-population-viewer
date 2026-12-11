@@ -1,7 +1,7 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261210-world-five';
-import {mountWorldDirectory} from './world/directory.js?v=20261211-three-improvements';
-import {mountWorldIndicators} from './world/indicators.js?v=20261211-three-improvements';
-import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261210-outcomes';
+import {mountWorldDirectory} from './world/directory.js?v=20261211-phase2-maps-sources';
+import {mountWorldIndicators} from './world/indicators.js?v=20261211-phase2-maps-sources';
+import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261211-phase2-maps-sources';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');
@@ -22,7 +22,7 @@ function resolveTabFromUrl() {
   if (hash === '#aggregates') return 'aggregates';
   if (hash === '#comparison') return 'comparison';
   const params = new URLSearchParams(location.search);
-  if (params.has('indicator')) return 'comparison';
+  if (params.has('indicator') || params.has('category')) return 'comparison';
   if (params.has('continent')) return 'countries';
   return 'comparison';
 }
@@ -50,7 +50,7 @@ activateTab(resolveTabFromUrl());
 /* 合併頁頂部是地圖；只帶 ?continent=／?indicator= 而無 hash 時，捲到對應面板。 */
 if (!location.hash) {
   const params = new URLSearchParams(location.search);
-  const initialPanel = params.has('continent') ? panels.countries : params.has('indicator') ? panels.comparison : null;
+  const initialPanel = params.has('continent') ? panels.countries : (params.has('indicator') || params.has('category')) ? panels.comparison : null;
   if (initialPanel) requestAnimationFrame(() => initialPanel.scrollIntoView({block: 'start'}));
 }
 

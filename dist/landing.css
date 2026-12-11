@@ -233,3 +233,12 @@
 @media (min-width: 768px) and (max-width: 1199px) { .landing-page .preview-metric { grid-template-areas: "label label" "period period" "value visual" "change change"; grid-template-columns: minmax(0,1fr) minmax(56px,84px); padding-inline: 12px; } .landing-page .preview-metric:last-child { padding-right: 12px; } .landing-page .preview-metric > small { text-align: left; } }
 @media (max-width: 767px) { .landing-page .preview-metric { grid-template-columns: minmax(0,1fr) minmax(48px,84px); } }
 @media (max-width: 560px) { .landing-page .map-controls { position: static; margin: 0; } .landing-page .map-controls button, .landing-page .map-pan-controls summary { min-width: 36px; min-height: 36px; } .landing-page .map-controls [data-map-scale] { display: none; } .map-mode button { padding-inline: 5px; font-size: 11px; } }
+
+/* Phase 2: top map is a picker; secondary controls collapsed by default. */
+.map-picker-note { margin: 6px 0 0; color: var(--landing-muted); font-size: 12px; line-height: 1.6; }
+.map-advanced { margin-top: 10px; }
+.map-advanced > summary { cursor: pointer; color: var(--landing-muted); font-size: 12px; font-weight: 700; padding: 6px 2px; }
+.map-advanced > summary:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.panel-positioning { margin: 6px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.sources-list { margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
+.sources-list li { margin: 4px 0; }
