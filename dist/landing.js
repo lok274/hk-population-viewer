@@ -143,30 +143,47 @@ function hkMetrics() {
     metric('經季調失業率', quantity(jobs.value, '%'), `${jobs.period.startYear && jobs.period.startYear !== jobs.period.year ? `${jobs.period.startYear} 年 ${jobs.period.startMonth} 月至 ${jobs.period.year} 年 ${jobs.period.endMonth} 月` : `${jobs.period.year} 年 ${jobs.period.startMonth}–${jobs.period.endMonth} 月`} · ${jobs.status}`, jobs.source.url, '', {kind:'range', values:getIndicator('unemployment').rolling.map(row => row.value)}),
   ];
 }
-function usMetrics() {
-  const gdp = getTopic('output').series.gdpQuarter, jobs = getTopic('labour').series.unemployment, rates = getTopic('rates').series;
-  const g = gdp.observations.at(-1), j = jobs.observations.at(-1), lo = rates.targetLow.observations.at(-1), hi = rates.targetHigh.observations.at(-1);
+async function usMetrics() {
+  const gdp = getTopic('output').series.gdpQuarter, jobs = getTopic('labour').series.unemployment;
+  const g = gdp.observations.at(-1), j = jobs.observations.at(-1);
   const statuses = {published:'官方表列', revised:'修訂數字', estimate:'估算', preliminary:'初步數字', advance:'初值', effective:'政策生效'};
   const month = period => `${period.slice(0,4)} 年 ${Number(period.slice(5))} 月`;
-  return [
+  const cards = [
     metric('實質 GDP 按季增長', quantity(g.value, '%'), `${g.period.slice(0,4)} 年第 ${g.period.at(-1)} 季 · 年率化 · ${statuses[g.status] || g.status}`, g.sourceUrl, '', {kind:'bar', values:gdp.observations.slice(-6).map(row => row.value)}),
     metric('失業率 U-3', quantity(j.value, '%'), `${month(j.period)} · ${j.value === null ? '缺數' : (statuses[j.status] || j.status)}`, j.sourceUrl, '', {kind:'line', values:jobs.observations.slice(-8).map(row => row.value)}),
-    metric('聯邦基金目標區間', {number: rate.format(lo.value) + '–' + rate.format(hi.value), unit: '%', exact: ''}, `${lo.period} 生效`, lo.sourceUrl, '', {kind:'range', values:rates.targetLow.observations.slice(-8).map(row => row.value)}),
   ];
+  try {
+    const {worldEconomyHighlights} = await import('./world-economy-highlights.js?v=20261209');
+    const popCard = worldEconomyHighlights.USA?.find(card => card.topic === 'population');
+    if (popCard) {
+      const latest = [...popCard.rows].reverse().find(row => Number.isFinite(row[1]));
+      const period = latest ? `${latest[0]} 年 · WDI · 核對 ${popCard.checkedAt}` : `所列期間缺數 · 核對 ${popCard.checkedAt}`;
+      cards.unshift(metric(popCard.label, quantity(latest?.[1] ?? null, popCard.unit), period, popCard.source, '', {kind: 'line', values: popCard.rows.slice(-8).map(row => row[1])}));
+    } else {
+      cards.unshift(metric('年中人口', quantity(null, '人'), 'WDI 暫無已公布數字', 'https://data.worldbank.org/indicator/SP.POP.TOTL'));
+    }
+  } catch (error) {
+    console.error('US population highlight unavailable', error);
+    cards.unshift(metric('年中人口', quantity(null, '人'), 'WDI 暫無已公布數字', 'https://data.worldbank.org/indicator/SP.POP.TOTL'));
+  }
+  return cards;
 }
 function chinaMetrics(chinaSnapshot, chinaPopulation) {
-  const labels = {population: '年末人口', gdpGrowth: '實質 GDP 增長', cpi: '居民消費價格變動'};
-  return Object.entries(labels).map(([key, label]) => {
-    const item = key === 'population' ? {...chinaPopulation.population.at(-1), unit: '萬人'} : chinaSnapshot.highlights[key];
-    return metric(label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl);
-  });
+  const pop = {...chinaPopulation.population.at(-1), unit: '萬人'};
+  const gdp = chinaSnapshot.highlights.gdpGrowth;
+  const jobs = chinaSnapshot.topics.flatMap(topic => topic.series).find(entry => entry.id === 'urban-unemployment');
+  return [
+    metric('年末人口', quantity(pop.value, pop.unit), `${pop.period} · ${pop.status}`, pop.sourceUrl),
+    metric('實質 GDP 增長', quantity(gdp.value, gdp.unit), `${gdp.period} · ${gdp.status}`, gdp.sourceUrl),
+    jobs
+      ? metric(jobs.label, quantity(jobs.value, jobs.unit), `${jobs.period} · ${jobs.status}`, jobs.sourceUrl)
+      : metric('城鎮調查失業率', quantity(null, '%'), '暫無已公布數字', ''),
+  ];
 }
 function japanMetrics(snapshot) {
-  return ['population', 'economy', 'living'].flatMap(id => {
-    const item = snapshot.topics.find(topic => topic.id === id)?.items.find(entry => entry.value != null);
-    if (!item) return [];
-    return [metric(item.label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl)];
-  });
+  const find = id => snapshot.topics.flatMap(topic => topic.items).find(entry => entry.id === id && entry.value != null);
+  return ['population', 'gdp-growth', 'unemployment'].map(id => find(id)).filter(Boolean)
+    .map(item => metric(item.label, quantity(item.value, item.unit), `${item.period} · ${item.status}`, item.sourceUrl));
 }
 let selectionVersion = 0;
 async function selectRegion(id) {
@@ -185,7 +202,7 @@ async function selectRegion(id) {
   document.querySelectorAll('[data-map-region]').forEach(link => {
     const item = window.siteRegions.find(entry => entry.id === link.dataset.mapRegion);
     link.classList.toggle('is-selected', link.dataset.mapRegion === id);
-    link.setAttribute('aria-label', `選取${item.label}，查看摘要；再按右側主按鈕進入資料頁${link.dataset.mapDescription ? '；' + link.dataset.mapDescription : ''}`);
+    link.setAttribute('aria-label', `選取${item.label}，查看摘要；再按摘要下方按鈕進入資料頁${link.dataset.mapDescription ? '；' + link.dataset.mapDescription : ''}`);
     if (!link.dataset.mapLevel) link.setAttribute('title', item.label);
   });
   document.querySelectorAll('[data-map-economy]:not([data-map-region])').forEach(link => link.classList.remove('is-selected'));
@@ -231,7 +248,7 @@ async function selectRegion(id) {
       setMetrics(chinaMetrics(snapshot.chinaSnapshot, population.chinaPopulation));
       return;
     }
-    setMetrics(id === 'hk' ? hkMetrics() : id === 'us' ? usMetrics() : []);
+    setMetrics(id === 'hk' ? hkMetrics() : id === 'us' ? await usMetrics() : []);
   } catch {
     if (selectedVersion !== selectionVersion) return;
     const p = document.createElement('p'); p.textContent = '摘要暫未能載入，可進入資料頁查看。'; metrics.replaceChildren(p);
@@ -264,7 +281,8 @@ async function selectEconomy(code) {
     if (selectedVersion !== selectionVersion) return;
     const highlights = worldEconomyHighlights[code];
     if (!Array.isArray(highlights)) throw new Error('Economy highlights unavailable');
-    setMetrics(highlights.map(card => {
+    const coreHighlights = ['population', 'economy', 'labour'].flatMap(topic => highlights.filter(card => card.topic === topic));
+    setMetrics(coreHighlights.map(card => {
       const latest = [...card.rows].reverse().find(row => Number.isFinite(row[1]));
       const period = latest ? `${latest[0]} 年 · WDI · 核對 ${card.checkedAt}` : `所列期間缺數 · 核對 ${card.checkedAt}`;
       return metric(card.label, quantity(latest?.[1] ?? null, card.unit), period, card.source, '', {kind: 'line', values: card.rows.slice(-8).map(row => row[1])});
@@ -321,21 +339,32 @@ async function showMapMode(mode) {
           link.dataset.mapDescription = '此指標無可比數據';
           link.setAttribute('title', `${window.siteRegions.find(region => region.id === id).label}：此指標沒有可比較的區域匯總`);
         }
+        const valueEl = link.querySelector('[data-map-highlight-value]');
+        if (valueEl) valueEl.textContent = Number.isFinite(value)
+          ? `${quantity(value, item.unit).number} ${quantity(value, item.unit).unit}（${year}）`
+          : '此指標無可比數據';
         const region = window.siteRegions.find(region => region.id === id);
-        link.setAttribute('aria-label', `選取${region.label}，查看摘要；再按右側主按鈕進入資料頁；${link.dataset.mapDescription}`);
+        link.setAttribute('aria-label', `選取${region.label}，查看摘要；再按摘要下方按鈕進入資料頁；${link.dataset.mapDescription}`);
       });
     };
     show();
     document.querySelector('[data-world-map]').addEventListener('map-ready', show, {once:true});
+    const sourceLine = document.querySelector('[data-map-data-source]');
     const link = document.createElement('a');
     link.href = item.source;
     link.textContent = '世界銀行 WDI ↗';
-    mapCaption.replaceChildren(`${item.label} · ${year} 年 · ${item.unit} · 五個重點經濟體相對色階；其餘經濟體可點選預覽 · 版本 ${databaseUpdatedAt} · `, link);
+    mapCaption.textContent = `${item.label} · ${year} 年 · ${item.unit}`;
+    if (sourceLine) {
+      sourceLine.replaceChildren(`版本 ${databaseUpdatedAt} · `, link);
+      sourceLine.hidden = false;
+    }
     mapLegend.hidden = false;
   } catch (error) {
     if (version !== mapModeVersion) return;
     mapCaption.textContent = '地圖數據暫時未能載入；仍可點選地區進入數據頁。';
     mapLegend.hidden = true;
+    const sourceLine = document.querySelector('[data-map-data-source]');
+    if (sourceLine) sourceLine.hidden = true;
     console.error(error);
   }
 }

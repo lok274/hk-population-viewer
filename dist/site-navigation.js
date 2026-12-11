@@ -708,7 +708,7 @@ if (worldMap) {
         if (!byCode.has(code)) continue;
         const button = document.createElementNS(svgNs, 'g');
         button.setAttribute('role', 'button');
-        button.setAttribute('aria-label', `選取${economyName(code)}，查看右側世界銀行數據摘要`);
+        button.setAttribute('aria-label', `選取${economyName(code)}，查看世界銀行數據摘要`);
         button.setAttribute('tabindex', '-1');
         button.dataset.mapEconomy = code;
         button.classList.add('world-economy-region');
@@ -726,12 +726,14 @@ if (worldMap) {
       };
       for (const region of regions) {
         if (!region.map) continue;
+        let hasShape = false;
         if (region.map.shape) {
           const shape = [...svg.querySelectorAll('[data-map-code]')].find(path => path.dataset.mapCode === region.map.shape);
           if (shape) {
+            hasShape = true;
             const button = shape.closest('[data-map-economy]') || document.createElementNS(svgNs, 'g');
             button.setAttribute('role', 'button');
-            button.setAttribute('aria-label', `選取${region.label}，查看右側摘要`);
+            button.setAttribute('aria-label', `選取${region.label}，查看摘要`);
             button.setAttribute('tabindex', '-1');
             button.dataset.mapRegion = region.id;
             button.classList.add('world-region');
@@ -742,6 +744,7 @@ if (worldMap) {
             }
           }
         }
+        if (hasShape) continue;
         const marker = document.createElement('button');
         marker.type = 'button';
         marker.className = 'world-marker';
@@ -757,11 +760,36 @@ if (worldMap) {
         label.textContent = region.label;
         label.setAttribute('aria-hidden', 'true');
         marker.append(dot, label);
-        marker.setAttribute('aria-label', `選取${region.label}，查看右側摘要`);
+        marker.setAttribute('aria-label', `選取${region.label}，查看摘要`);
         marker.dataset.mapRegion = region.id;
         mapContent.append(marker);
       }
       mapContent.prepend(document.importNode(svg, true));
+      const highlights = document.querySelector('[data-map-highlights]');
+      if (highlights) {
+        highlights.replaceChildren();
+        for (const region of regions) {
+          if (!region.map) continue;
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'map-highlight';
+          item.dataset.mapRegion = region.id;
+          item.setAttribute('aria-label', `選取${region.label}，查看摘要`);
+          const name = document.createElement('span');
+          name.className = 'map-highlight-name';
+          name.textContent = region.label;
+          const value = document.createElement('span');
+          value.className = 'map-highlight-value';
+          value.dataset.mapHighlightValue = '';
+          value.textContent = '載入中…';
+          item.append(name, value);
+          item.addEventListener('click', () => {
+            const target = [...document.querySelectorAll('[data-map-region]')].find(el => el.dataset.mapRegion === region.id && el !== item);
+            if (target) target.click();
+          });
+          highlights.append(item);
+        }
+      }
       worldMap.append(mapContent);
       worldMap.hidden = false;
       const mapStatus = document.querySelector('[data-map-status]');
@@ -1009,6 +1037,39 @@ if (dialog && openButton && typeof dialog.showModal === 'function') {
     event.preventDefault();
     if (dialog.open) input.focus();
     else openSearch('', 'all');
+  });
+  openButton.hidden = false;
+}
+
+if (openButton && !dialog) {
+  const focusPageSearch = () => {
+    const pageSearch = document.querySelector('#economy-preview-search') || document.querySelector('#economy-search');
+    if (!pageSearch) return;
+    const panel = pageSearch.closest('section[hidden]');
+    if (panel) {
+      const tab = document.querySelector(`a[data-module-href="./world-economies.html#${panel.id}"]`);
+      if (tab) tab.click();
+      setTimeout(() => {
+        panel.hidden = false;
+        pageSearch.focus();
+        pageSearch.scrollIntoView({block: 'nearest'});
+      }, 50);
+      return;
+    }
+    pageSearch.focus();
+    pageSearch.scrollIntoView({block: 'nearest'});
+  };
+  openButton.addEventListener('click', focusPageSearch);
+  openButton.setAttribute('aria-keyshortcuts', 'Control+K Meta+K');
+  const shortcut = document.createElement('kbd');
+  shortcut.className = 'search-shortcut';
+  shortcut.setAttribute('aria-hidden', 'true');
+  shortcut.textContent = 'Ctrl K';
+  openButton.append(shortcut);
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
+    event.preventDefault();
+    focusPageSearch();
   });
   openButton.hidden = false;
 }

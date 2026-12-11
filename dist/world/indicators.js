@@ -56,13 +56,10 @@ function fillIndicatorSelect(select, available, {category = 'all', query = ''} =
   select.replaceChildren();
   const topics = new Map([...indicatorTopics, ['development', '對外依賴與價值鏈']]);
   for (const label of ['企業存活與職位', '各部門債務壓力', '長期財富']) topics.set(label, label);
-  for (const [topic, label] of topics) {
-    const group = document.createElement('optgroup');
-    group.label = label;
+  for (const [topic] of topics) {
     for (const item of filtered.filter(indicator => (indicator.comparisonGroup ?? indicator.topic) === topic)) {
-      group.append(new Option(item.label + '（' + item.unit + '）', item.id));
+      select.append(new Option(item.label + '（' + item.unit + '）', item.id));
     }
-    if (group.children.length) select.append(group);
   }
   if (!select.options.length) {
     select.add(new Option('（找不到相符指標）', ''));
@@ -137,7 +134,7 @@ export function mountWorldIndicators(root) {
   function renderCategoryPills() {
     if (!categoryBar) return;
     categoryBar.replaceChildren();
-    for (const [id, label] of CATEGORY_GROUPS) {
+    const makePill = ([id, label]) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pill-btn pill-subtle';
@@ -147,9 +144,31 @@ export function mountWorldIndicators(root) {
       btn.addEventListener('click', () => {
         activeCategory = id;
         categoryBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.categoryId === activeCategory)));
+        const moreSummary = categoryBar.querySelector('.category-more summary');
+        if (moreSummary) {
+          const inMore = CATEGORY_GROUPS.slice(6).some(([moreId]) => moreId === activeCategory);
+          moreSummary.textContent = inMore ? label : '更多';
+        }
         refreshIndicatorSelect({keepSelection: true});
       });
-      categoryBar.append(btn);
+      return btn;
+    };
+    for (const group of CATEGORY_GROUPS.slice(0, 6)) categoryBar.append(makePill(group));
+    const rest = CATEGORY_GROUPS.slice(6);
+    if (rest.length) {
+      const more = document.createElement('details');
+      more.className = 'category-more';
+      const summary = document.createElement('summary');
+      summary.className = 'pill-btn pill-subtle';
+      summary.textContent = rest.some(([id]) => id === activeCategory)
+        ? CATEGORY_GROUPS.find(([id]) => id === activeCategory)[1]
+        : '更多';
+      more.append(summary);
+      const wrap = document.createElement('div');
+      wrap.className = 'category-more-pills';
+      for (const group of rest) wrap.append(makePill(group));
+      more.append(wrap);
+      categoryBar.append(more);
     }
   }
 
@@ -385,49 +404,6 @@ export function mountWorldIndicators(root) {
     }
     header.append(title, toggle);
 
-    // Quick Country Rank Lookup inside Ranking Card
-    const lookupWrap = document.createElement('div');
-    lookupWrap.className = 'ranking-lookup';
-    const lookupInput = document.createElement('input');
-    lookupInput.type = 'search';
-    lookupInput.placeholder = '查特定經濟體排名（如：香港、日本、美國）…';
-    lookupInput.setAttribute('aria-label', '查詢特定經濟體排名');
-    const lookupResult = document.createElement('div');
-    lookupResult.className = 'ranking-lookup-result';
-    lookupResult.hidden = true;
-    lookupInput.addEventListener('input', () => {
-      const q = lookupInput.value.trim().toLocaleLowerCase();
-      if (!q) {
-        lookupResult.hidden = true;
-        lookupResult.replaceChildren();
-        return;
-      }
-      const hits = data.filter(({country}) => {
-        const hay = `${economyName(country.code)} ${country.name} ${country.code} ${country.iso2}`.toLocaleLowerCase();
-        return hay.includes(q);
-      }).slice(0, 4);
-      lookupResult.replaceChildren();
-      if (!hits.length) {
-        const p = document.createElement('p');
-        p.textContent = '目前篩選範圍內找不到該經濟體。';
-        lookupResult.append(p);
-      } else {
-        for (const {country, row, rank} of hits) {
-          const rowEl = document.createElement('a');
-          rowEl.className = 'lookup-hit';
-          rowEl.href = economyHref(country.code);
-          const left = document.createElement('span');
-          left.textContent = `${rank ? '#' + rank + ' ' : ''}${economyName(country.code)}`;
-          const right = document.createElement('strong');
-          right.textContent = Number.isFinite(row?.[1]) ? `${formatComparisonNumber(row[1], item.unit)} ${item.unit}` : '缺數';
-          rowEl.append(left, right);
-          lookupResult.append(rowEl);
-        }
-      }
-      lookupResult.hidden = false;
-    });
-    lookupWrap.append(lookupInput, lookupResult);
-
     const ranks = rankDirection === 'top' ? displayed.slice(0, 10) : displayed.slice(-10).reverse();
     const magnitude = Math.max(1e-9, ...ranks.map(({row}) => Math.abs(row[1])));
     const list = document.createElement('ol');
@@ -456,10 +432,10 @@ export function mountWorldIndicators(root) {
       const empty = document.createElement('p');
       empty.className = 'ranking-empty';
       empty.textContent = '所選年份及洲別暫無可用數據。';
-      comparisonRanking.replaceChildren(header, lookupWrap, empty);
+      comparisonRanking.replaceChildren(header, empty);
       return;
     }
-    comparisonRanking.replaceChildren(header, lookupWrap, list);
+    comparisonRanking.replaceChildren(header, list);
   }
 
   let mapTemplate;

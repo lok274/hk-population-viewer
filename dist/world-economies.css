@@ -86,6 +86,11 @@ body.world-data-page .world-panel {
   flex-wrap: wrap;
   gap: 6px;
 }
+.category-more { display: contents; }
+.category-more summary { list-style: none; cursor: pointer; }
+.category-more summary::-webkit-details-marker { display: none; }
+.category-more summary:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.category-more-pills { display: contents; }
 .pill-btn {
   min-height: 32px;
   padding: 5px 12px;

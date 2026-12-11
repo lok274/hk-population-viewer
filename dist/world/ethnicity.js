@@ -84,7 +84,12 @@ export async function mountEthnicityCoverage(root) {
     item.append(link);
     links.append(item);
   }
-  target.replaceChildren(heading, lead, links);
+  const details = document.createElement('details');
+  details.className = 'world-ethnicity-details';
+  const detailsSummary = document.createElement('summary');
+  detailsSummary.textContent = '關於本洲數據（族裔資料覆蓋）';
+  details.append(detailsSummary, heading, links);
+  target.replaceChildren(lead, details);
   try {
     const snapshot = await loadWorldTopic('population');
     const data = snapshot.series.population.data;
@@ -103,8 +108,8 @@ export async function mountEthnicityCoverage(root) {
     source.href = 'https://data.worldbank.org/indicator/SP.POP.TOTL';
     source.textContent = '世界銀行 WDI 人口來源 ↗';
     method.append(summary, explanation, source);
-    target.insertBefore(coverage, links);
-    target.insertBefore(method, links);
+    details.insertBefore(coverage, links);
+    details.insertBefore(method, links);
   } catch (error) {
     console.error('World ethnicity coverage population unavailable', error);
   }

@@ -27,16 +27,9 @@
         <span data-region-links><a href="./world-economies.html">全球</a><a href="./world-economies.html?continent=africa#countries">非洲</a><a href="./world-economies.html?continent=asia#countries">亞洲</a><a href="./world-economies.html?continent=europe#countries">歐洲</a><a href="./world-economies.html?continent=north-america#countries">北美洲</a><a href="./world-economies.html?continent=south-america#countries">南美洲</a><a href="./world-economies.html?continent=oceania#countries">大洋洲</a><a href="./world-economies.html?continent=antarctica#countries">南極洲</a></span>
       </nav>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>深色模式</button>
-      <button class="search-trigger" type="button" data-open-search hidden>搜尋<span class="search-label">國家、指標或主題</span></button>
+      <button class="search-trigger" type="button" data-open-search hidden aria-label="搜尋本頁經濟體">搜尋<span class="search-label">本頁經濟體</span></button>
     </div>
   </header>
-  <dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
-    <div class="search-top"><h1 id="site-search-title">搜尋國家、地區或指標</h1><form method="dialog"><button type="submit" aria-label="關閉搜尋">關閉 ✕</button></form></div>
-    <label for="site-search-input">輸入關鍵字</label>
-    <input type="search" id="site-search-input" placeholder="例如：香港通脹、印度、人均 GDP、日本工資" autocomplete="off">
-    <p data-search-status role="status"></p>
-    <ul data-search-results></ul>
-  </dialog>
 
   <main id="main" tabindex="-1">
     <section id="world-economies" aria-labelledby="landing-title">
@@ -49,11 +42,13 @@
 
       <div class="landing-layout">
         <section class="map-stage" aria-labelledby="map-title">
-          <div class="map-toolbar"><h2 id="map-title">世界經濟體地圖</h2><span>點選地圖，右側即時預覽</span></div>
-          <div class="economy-picker"><label for="economy-preview-search">搜尋經濟體</label><input id="economy-preview-search" type="search" list="economy-preview-options" autocomplete="off" placeholder="輸入名稱或代碼，例如巴西、BRA"><datalist id="economy-preview-options"></datalist><span data-economy-search-status role="status"></span></div>
+          <div class="map-toolbar"><h2 id="map-title">世界經濟體地圖</h2><span class="map-preview-hint-wide">點選地圖，右側即時預覽</span><span class="map-preview-hint-narrow">點選地圖，下方即時預覽</span></div>
+          <div class="economy-picker"><label for="economy-preview-search">搜尋經濟體</label><input id="economy-preview-search" type="search" list="economy-preview-options" autocomplete="off" placeholder="搜尋經濟體名稱或代碼"><datalist id="economy-preview-options"></datalist><span data-economy-search-status role="status"></span></div>
           <p class="map-status" data-map-status>正在載入地圖；也可搜尋經濟體查看摘要。</p>
           <div class="map-canvas">
-            <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選經濟體查看右側摘要，並用摘要下方按鈕進入完整資料頁"></div>
+            <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選經濟體查看摘要，並用摘要下方按鈕進入完整資料頁"></div>
+          </div>
+          <div class="map-toolbar-row">
             <div class="map-mode" role="group" aria-label="地圖數據指標">
               <button type="button" data-map-mode="population" aria-pressed="true">人口</button>
               <button type="button" data-map-mode="growth" aria-pressed="false">GDP 增長</button>
@@ -73,7 +68,9 @@
             </div>
           </div>
           <p class="map-data-caption" data-map-data-caption role="status">正在載入世界銀行數據…</p>
-          <div class="map-data-legend" data-map-data-legend hidden aria-label="地圖相對色階"><span>較低</span><i></i><i></i><i></i><i></i><span>較高</span></div>
+          <div class="map-data-legend" data-map-data-legend hidden aria-label="地圖相對色階"><span>較低</span><i></i><i></i><i></i><i></i><span>較高</span><span class="map-legend-note">只顯示五個重點經濟體的相對色階；其他經濟體沒有填色</span></div>
+          <p class="map-data-source" data-map-data-source hidden></p>
+          <div class="map-highlights" data-map-highlights aria-label="重點經濟體"></div>
           <p class="map-hint" data-map-hint hidden>放大後可拖動地圖，或用箭嘴移動；在地圖外滑動可捲動頁面。</p>
           <p class="map-credit">地圖資料：<a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth ↗</a></p>
         </section>
@@ -83,7 +80,7 @@
           <div class="preview-metrics" id="preview-metrics"><p>正在載入數據…</p></div>
           <a class="preview-enter" id="preview-enter" href="./hk-population.html#total">進入香港完整數據 →</a>
           <a class="preview-secondary" id="preview-official" hidden></a>
-          <div class="preview-sources" id="preview-sources"></div>
+          <details class="preview-sources-details"><summary>官方來源</summary><div class="preview-sources" id="preview-sources"></div></details>
         </aside>
       </div>
       <noscript><p>地圖摘要需要 JavaScript；可直接進入<a href="./hk-population.html#total">香港</a>、<a href="./china.html">中國內地</a>、<a href="./us-economy.html">美國</a>、<a href="./japan.html">日本</a>、<a href="./eu.html">歐盟</a>及<a href="./southeast-asia.html">東南亞</a>專頁。</p></noscript>
