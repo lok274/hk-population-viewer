@@ -17,3 +17,14 @@
 .state-table th, .state-table td { padding: .6rem; border-bottom: 1px solid var(--us-line); white-space: nowrap; }
 .state-table thead { position: sticky; top: 0; background: var(--us-paper); }
 .state-comparison { border: 1px solid var(--us-line); border-radius: 1rem; background: var(--us-paper); padding: 1rem; color: var(--us-ink); }
+
+/* Phase 1: shared state tables scroll horizontally on phone; say so visibly. */
+.state-table table { width: max-content; min-width: 100%; }
+.state-table :is(th, td) { min-width: 4.8rem; }
+@media (max-width: 767px) {
+  .state-table::before {
+    content: "\2190 左右捲動查看全部欄位 \2192";
+    display: block; position: sticky; left: 0;
+    padding: .35rem .6rem; font-size: .8rem; color: var(--us-muted);
+  }
+}

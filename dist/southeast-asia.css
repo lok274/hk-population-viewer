@@ -33,3 +33,17 @@
 .sea-regional-table tbody th { position: sticky; inset-inline-start: 0; background: var(--us-paper); }
 .sea-regional-table td { white-space: nowrap; }
 @media (max-width: 480px) { .sea-trade-bars li { grid-template-columns: minmax(4rem, 7rem) minmax(2rem, 1fr) auto; gap: .4rem; } }
+
+/* Phase 1: phone-width tables must not squeeze text columns or hide columns silently. */
+.sea-table table { width: max-content; min-width: 100%; }
+.sea-table :is(th, td) { min-width: 5.5rem; }
+.sea-table tbody th { min-width: 6rem; }
+.sea-table td { overflow-wrap: break-word; }
+.sea-table .sea-footnote { min-width: 14rem; }
+@media (max-width: 767px) {
+  .sea-table::before {
+    content: "\2190 左右捲動查看全部欄位 \2192";
+    display: block; position: sticky; left: 0;
+    padding: .35rem .6rem; font-size: .8rem; color: var(--us-muted);
+  }
+}
