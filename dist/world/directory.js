@@ -27,14 +27,19 @@ export function mountWorldDirectory(root, onContinentChange) {
     const titleEl = root.querySelector('#page-title');
     const countriesTitleEl = root.querySelector('#countries-title');
     const subtitleEl = root.querySelector('.directory-header .panel-subtitle');
+    /* 合併頁的大標題是 #landing-title，沒有舊全球頁的 #page-title；
+       這裡不可因找不到標題元素而拋錯，否則目錄清單、搜尋監聽和
+       其後掛載的族裔資料覆蓋都不會執行。 */
     if (activeContinent !== 'all') {
-      titleEl.textContent = continentName(activeContinent) + '經濟體';
+      if (titleEl) titleEl.textContent = continentName(activeContinent) + '經濟體';
       document.title = continentName(activeContinent) + '經濟體｜各地人口與經濟';
       if (countriesTitleEl) countriesTitleEl.textContent = continentName(activeContinent) + '經濟體目錄';
       if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按收入組別或關鍵字即時篩選；洲別依`, m49Link(subtitleEl), '。');
     } else {
-      titleEl.textContent = '全球經濟體';
-      document.title = '全球經濟體｜各地人口與經濟';
+      if (titleEl) {
+        titleEl.textContent = '全球經濟體';
+        document.title = '全球經濟體｜各地人口與經濟';
+      }
       if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
       if (subtitleEl) subtitleEl.replaceChildren('按大洲、收入組別或關鍵字即時篩選；洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
     }

@@ -1,5 +1,5 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261210-world-five';
-import {mountWorldDirectory} from './world/directory.js?v=20261210-world-five';
+import {mountWorldDirectory} from './world/directory.js?v=20261211-merge-directory-fix';
 import {mountWorldIndicators} from './world/indicators.js?v=20261211-regroup-six';
 import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261210-outcomes';
 
@@ -35,7 +35,9 @@ function activateTab(tabId) {
   window.dispatchEvent(new CustomEvent('world-tab-change', {detail: {tab: valid}}));
 }
 
+const panelHashes = ['#comparison', '#countries', '#continents', '#ethnicity-coverage', '#aggregates'];
 window.addEventListener('hashchange', () => {
+  if (!panelHashes.includes(location.hash)) return;
   const active = resolveTabFromUrl();
   activateTab(active);
   const target = location.hash === '#ethnicity-coverage' ? main.querySelector('#ethnicity-coverage') : panels[active];
@@ -45,6 +47,12 @@ window.addEventListener('hashchange', () => {
   });
 });
 activateTab(resolveTabFromUrl());
+/* 合併頁頂部是地圖；只帶 ?continent=／?indicator= 而無 hash 時，捲到對應面板。 */
+if (!location.hash) {
+  const params = new URLSearchParams(location.search);
+  const initialPanel = params.has('continent') ? panels.countries : params.has('indicator') ? panels.comparison : null;
+  if (initialPanel) requestAnimationFrame(() => initialPanel.scrollIntoView({block: 'start'}));
+}
 
 const selectComparisonContinent = mountWorldIndicators(main);
 mountWorldDirectory(main, selectComparisonContinent);

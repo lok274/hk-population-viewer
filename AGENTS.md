@@ -7,7 +7,7 @@
 ## 專案結構
 
 - `.openai/hosting.json`：舊有 Sites 專案設定；目前公開網站由 GitHub Pages 發佈。
-- `dist/index.html`：世界地圖入口；`dist/hk-population.html`：香港人口圖表。舊首頁人口章節網址轉向新頁。
+- `dist/index.html`：全球合併頁（世界地圖預覽＋全球同年比較＋217 經濟體目錄＋官方匯總）；`dist/world-economies.html` 只保留轉址，保留查詢字串及 hash 轉到合併頁。`dist/hk-population.html`：香港人口圖表。舊首頁人口章節網址轉向新頁。
 - `dist/site-navigation.js`：地區清單、地圖標記、網站搜尋及頁內章節分類；新增世界經濟體章節時，同步設定其分類。`dist/landing.js`：地區摘要，直接讀取各自數據來源及期間。
 - `dist/styles.css`：版面、顏色及手機版樣式。
 - `dist/app.js`：圖表繪製及互動。
