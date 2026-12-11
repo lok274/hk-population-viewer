@@ -472,6 +472,7 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   transform: rotate(var(--leader-angle));
   pointer-events: none;
 }
+.world-marker:not(:hover):not(:focus-visible)::before { display: none; }
 .world-marker-dot {
   position: absolute;
   top: 50%;
@@ -488,7 +489,7 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   position: absolute;
   top: calc(50% + var(--callout-y));
   left: calc(50% + var(--callout-x));
-  display: inline-flex;
+  display: none;
   align-items: center;
   min-height: 30px;
   padding: 4px 8px;
@@ -498,7 +499,9 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   box-shadow: 0 2px 8px #003c2b36;
   white-space: nowrap;
 }
-.world-marker:hover .world-marker-label, .world-marker.is-selected .world-marker-label { background: var(--accent-soft); border-color: var(--accent-primary); }
+.world-marker:hover .world-marker-label, .world-marker:focus-visible .world-marker-label { display: inline-flex; background: var(--accent-soft); border-color: var(--accent-primary); }
+/* 已選取的標記不顯示標籤，只在懸停／聚焦時顯示，避免載入時香港標籤一直貼在地圖上。 */
+.world-marker.is-selected:not(:hover):not(:focus-visible) .world-marker-label { display: none; }
 .world-marker.is-selected .world-marker-dot { box-shadow: 0 0 0 4px var(--data-secondary); }
 .world-marker:focus-visible { outline: none; }
 .world-marker:focus-visible .world-marker-label, .world-marker:focus-visible .world-marker-dot, .world-region:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 3px; }
@@ -598,8 +601,9 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   outline-offset: 2px;
 }
 :root { --site-header-height: 60px; }
-html { scroll-padding-top: 0; }
+html { scroll-padding-top: calc(var(--site-header-height) + 18px); }
 main[id], main [id] { scroll-margin-top: calc(var(--site-header-height) + 18px) !important; }
+.map-stage, .world-panel, .category-pills-row, .world-control-strip, .map-toolbar-row, .map-highlights { scroll-margin-top: calc(var(--site-header-height) + 18px); }
 .hk-module-nav.has-scroll-right, .page-chapters.has-scroll-right, .chart-scroll.has-scroll-right, .table-scroll.has-scroll-right, .society-table-wrap.has-scroll-right {
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
 }

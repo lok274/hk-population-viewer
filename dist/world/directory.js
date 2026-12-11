@@ -14,14 +14,29 @@ export function mountWorldDirectory(root, onContinentChange) {
   const requestedContinent = new URLSearchParams(location.search).get('continent');
   let activeContinent = continentCodes.includes(requestedContinent) ? requestedContinent : 'all';
 
+  function m49Link(subtitleEl) {
+    const existing = subtitleEl.querySelector('a');
+    if (existing) return existing;
+    const link = document.createElement('a');
+    link.href = 'https://unstats.un.org/unsd/methodology/m49/overview/';
+    link.textContent = '聯合國 M49';
+    return link;
+  }
+
   function updateTitleForContinent() {
     const titleEl = root.querySelector('#page-title');
+    const countriesTitleEl = root.querySelector('#countries-title');
+    const subtitleEl = root.querySelector('.directory-header .panel-subtitle');
     if (activeContinent !== 'all') {
       titleEl.textContent = continentName(activeContinent) + '經濟體';
       document.title = continentName(activeContinent) + '經濟體｜各地人口與經濟';
+      if (countriesTitleEl) countriesTitleEl.textContent = continentName(activeContinent) + '經濟體目錄';
+      if (subtitleEl) subtitleEl.replaceChildren(`${continentName(activeContinent)}經濟體 · 按收入組別或關鍵字即時篩選；洲別依`, m49Link(subtitleEl), '。');
     } else {
       titleEl.textContent = '全球經濟體';
       document.title = '全球經濟體｜各地人口與經濟';
+      if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
+      if (subtitleEl) subtitleEl.replaceChildren('按大洲、收入組別或關鍵字即時篩選；洲別依', m49Link(subtitleEl), '（中美洲及加勒比歸入北美洲）。');
     }
   }
 
@@ -74,7 +89,9 @@ export function mountWorldDirectory(root, onContinentChange) {
       empty.textContent = activeContinent === 'antarctica' ? '南極洲目前沒有世界銀行經濟體資料。' : '找不到符合條件的經濟體，請嘗試放寬篩選條件。';
       directory.append(empty);
     }
-    directorySummary.textContent = `顯示 ${filtered.length} / ${economies.length} 個經濟體${activeContinent !== 'all' ? ' · ' + continentName(activeContinent) : ''}${deepOnly ? ' · 含深度專頁' : ''}`;
+    directorySummary.textContent = activeContinent !== 'all'
+      ? `顯示 ${filtered.length} 個${continentName(activeContinent)}經濟體（共 ${economies.length} 個）${deepOnly ? ' · 含深度專頁' : ''}`
+      : `顯示 ${filtered.length} / ${economies.length} 個經濟體${deepOnly ? ' · 含深度專頁' : ''}`;
   }
 
   function fillDirectoryFilters() {
