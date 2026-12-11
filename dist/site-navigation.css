@@ -472,6 +472,7 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   transform: rotate(var(--leader-angle));
   pointer-events: none;
 }
+.world-marker:not(:hover):not(:focus-visible)::before { display: none; }
 .world-marker-dot {
   position: absolute;
   top: 50%;
@@ -498,7 +499,7 @@ body[data-region] > main { width: 100%; max-width: 1240px; margin-inline: auto; 
   box-shadow: 0 2px 8px #003c2b36;
   white-space: nowrap;
 }
-.world-marker:hover .world-marker-label, .world-marker:focus-visible .world-marker-label, .world-marker.is-selected .world-marker-label { display: inline-flex; background: var(--accent-soft); border-color: var(--accent-primary); }
+.world-marker:hover .world-marker-label, .world-marker:focus-visible .world-marker-label { display: inline-flex; background: var(--accent-soft); border-color: var(--accent-primary); }
 .world-marker.is-selected .world-marker-dot { box-shadow: 0 0 0 4px var(--data-secondary); }
 .world-marker:focus-visible { outline: none; }
 .world-marker:focus-visible .world-marker-label, .world-marker:focus-visible .world-marker-dot, .world-region:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 3px; }
