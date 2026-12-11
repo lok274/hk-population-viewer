@@ -19,8 +19,8 @@ if (!economy) {
   if (crumb && typeof window.buildSiteBreadcrumb === 'function') {
     const freshCrumb = window.buildSiteBreadcrumb([
       ['總覽', './index.html#world-economies'],
-      ['全球', './world-economies.html'],
-      [continentName(economy.continent), `./world-economies.html?continent=${economy.continent}#countries`],
+      ['全球', './index.html'],
+      [continentName(economy.continent), `./index.html?continent=${economy.continent}#countries`],
       [name, null]
     ]);
     crumb.replaceWith(freshCrumb);

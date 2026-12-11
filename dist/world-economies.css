@@ -784,3 +784,8 @@ body.world-data-page .world-panel {
   .world-economy-link:focus-visible,
   .world-directory-controls :focus-visible { outline: 3px solid Highlight; }
 }
+
+/* Phase 1: enterprise tables — narrower wrapping name column so year columns are discoverable. */
+.world-study-table table { width: max-content; min-width: 100%; }
+.world-study-table tbody th { min-width: 6rem; max-width: 8.5rem; white-space: normal; overflow-wrap: anywhere; }
+.world-study-table :is(th, td) { min-width: 4.8rem; }
