@@ -1,7 +1,7 @@
 import {coveredEconomies} from '../world-economy-data/europe-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdIndustrySurvivalEconomies} from '../world-economy-data/oecd-industry-survival-coverage.js?v=20261203-other-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261212-primary-source';
-import {createYearReadings} from './development-chapters.js?v=20261212-primary-source';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261212-reading-ui';
+import {createYearReadings} from './development-chapters.js?v=20261212-reading-ui';
 
 const sources = {
   GBR: {
@@ -102,6 +102,7 @@ export function createOtherSurvivalBreakdown(code) {
   let started = false;
   let requestId = 0;
   let groups = [];
+  let snapshotCheckedAt = null;
   const selected = new Map();
   const retries = new Map();
 
@@ -115,7 +116,7 @@ export function createOtherSurvivalBreakdown(code) {
     const series = [];
     for (const item of group.series) {
       try {
-        grid.append(createSeriesCard(item, dataCode, source.provider));
+        grid.append(createSeriesCard({...item, snapshotCheckedAt}, dataCode, source.provider));
         series.push(item);
       } catch (error) {
         console.error(error);
@@ -144,6 +145,7 @@ export function createOtherSurvivalBreakdown(code) {
       const {worldEconomyTopics: snapshot} = await import('../world-economy-data/' + source.scopes[scope] + '?v=20261203-more-survival' + revision);
       if (id !== requestId) return;
       if (!Array.isArray(snapshot?.groups)) throw new Error('Invalid enterprise survival snapshot');
+      snapshotCheckedAt = snapshot.checkedAt || null;
       groups = source.provider === 'Eurostat' && scope === 'region'
         ? (snapshot.groups.find(group => group.id === code)?.series ?? []).map(item => ({id: item.id, label: item.label, series: [item]}))
         : snapshot.groups.filter(group => !(code === 'GBR' && scope === 'region' && group.id === 'GBR') &&

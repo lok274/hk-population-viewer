@@ -1,10 +1,11 @@
 import {compareEconomies, continentName, economies, economyHref, economyName} from './world/catalog.js?v=20261211-phase3-format';
-import {formatComparisonNumber, formatHeadlineNumber, sourceLinkText} from './world/indicators.js?v=20261212-primary-source';
-import {observationNote} from './world-economy-ui.js?v=20261212-primary-source';
+import {formatComparisonNumber, formatHeadlineNumber, sourceLinkText} from './world/indicators.js?v=20261212-reading-ui';
+import {observationNote} from './world-economy-ui.js?v=20261212-reading-ui';
 
 const countries = new Map(economies.map(country => [country.code, country]));
 const map = document.querySelector('[data-world-map]');
 const mapReading = document.querySelector('[data-map-reading]');
+const mapScreenreaderStatus = document.querySelector('[data-map-screenreader-status]');
 const legend = document.querySelector('[data-map-data-legend]');
 const preview = document.querySelector('[data-region-preview]');
 const title = document.querySelector('#preview-title');
@@ -58,6 +59,10 @@ function showSummary() {
   mapReading.textContent = selected
     ? [name, year && year + ' 年', item?.label, readingFor(selected.code)].filter(Boolean).join(' · ')
     : '';
+  const announcement = selected && ready
+    ? `已選取${name}。${year} 年${item.label}：${readingFor(selected.code)}。可在摘要查看來源或進入完整數據。`
+    : selected ? `已選取${name}；比較資料正在載入。` : '';
+  if (mapScreenreaderStatus.textContent !== announcement) mapScreenreaderStatus.textContent = announcement;
   title.textContent = name || item?.label || '全球同年比較';
   description.textContent = [name && item?.label, year && year + ' 年', scope].filter(Boolean).join(' · ');
 
@@ -134,8 +139,13 @@ function updateLegend() {
   legend.hidden = !ready;
   legend.replaceChildren();
   if (!ready) return;
+  const heading = document.createElement('strong');
+  heading.className = 'legend-heading';
+  heading.textContent = '地圖色階';
+  legend.append(heading);
   if (comparison.item.unit) {
     const unit = document.createElement('span');
+    unit.className = 'legend-unit';
     unit.textContent = '單位 · ' + comparison.item.unit;
     legend.append(unit);
   }
@@ -252,7 +262,7 @@ map.addEventListener('keydown', event => {
 async function initializeGlobe() {
   const status = document.querySelector('.map-status[data-map-status]');
   try {
-    const {enableGlobe} = await import('./home-globe.js?v=20261212-unified-globe');
+    const {enableGlobe} = await import('./home-globe.js?v=20261212-reading-ui');
     globe = enableGlobe(map);
     if (selected) globe.centerEconomy(selected.code);
     updateColors();

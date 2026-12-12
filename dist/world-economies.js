@@ -1,12 +1,12 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261211-phase3-format';
 import {mountWorldDirectory} from './world/directory.js?v=20261212-unified-globe';
-import {mountWorldIndicators} from './world/indicators.js?v=20261212-primary-source';
+import {mountWorldIndicators} from './world/indicators.js?v=20261212-reading-ui';
 import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261211-concise';
 
 const main = document.querySelector('#main');
 const snapshotDate = main.querySelector('#snapshot-date');
 snapshotDate.textContent = dataCheckedAt
-  ? `快照核對：${dataCheckedAt} · ${economies.length} 個經濟體 · 各指標期間各自不同`
+  ? `全球 WDI 共用快照最近更新：${dataCheckedAt} · ${economies.length} 個經濟體 · 各指標統計期間各自不同`
   : '各指標按 WDI 實際發布期間顯示';
 
 /* The shared topic navigation selects one global data view by URL hash. */
