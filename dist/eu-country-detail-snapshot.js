@@ -1,5 +1,5 @@
 export const euCountryDetailSnapshot = {
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-10",
   "series": {
     "male": {
       "id": "male",
@@ -12805,8 +12805,8 @@ export const euCountryDetailSnapshot = {
       "topic": "economy",
       "label": "住戶及非牟利機構消費",
       "dataset": "nama_10_gdp",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "P31_S14_S15"
@@ -14227,8 +14227,8 @@ export const euCountryDetailSnapshot = {
       "topic": "economy",
       "label": "商品及服務出口",
       "dataset": "nama_10_gdp",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "P6"
@@ -15649,8 +15649,8 @@ export const euCountryDetailSnapshot = {
       "topic": "economy",
       "label": "商品及服務進口",
       "dataset": "nama_10_gdp",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "P7"
@@ -83194,8 +83194,8 @@ export const euCountryDetailSnapshot = {
       "topic": "society",
       "label": "社會保障福利支出",
       "dataset": "spr_exp_func",
-      "datasetUpdated": "2026-10-26T23:00:00+0100",
-      "structureVersion": "27.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "28.0",
       "filters": {
         "spdeps": "SPR",
         "spfunc": "TOTAL",
@@ -84165,27 +84165,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2020",
-            18.41,
+            18.46,
             ""
           ],
           [
             "2021",
-            16.59,
+            16.77,
             ""
           ],
           [
             "2022",
-            14.57,
+            14.71,
             ""
           ],
           [
             "2023",
-            13.11,
+            13.23,
             ""
           ],
           [
             "2024",
-            13.3,
+            13.33,
             ""
           ],
           [
@@ -84617,8 +84617,8 @@ export const euCountryDetailSnapshot = {
       "topic": "society",
       "label": "老年福利支出",
       "dataset": "spr_exp_func",
-      "datasetUpdated": "2026-10-26T23:00:00+0100",
-      "structureVersion": "27.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "28.0",
       "filters": {
         "spdeps": "SPR",
         "spfunc": "OLD",
@@ -85588,27 +85588,27 @@ export const euCountryDetailSnapshot = {
           ],
           [
             "2020",
-            6.76,
+            6.82,
             ""
           ],
           [
             "2021",
-            6.17,
+            6.33,
             ""
           ],
           [
             "2022",
-            6.04,
+            6.18,
             ""
           ],
           [
             "2023",
-            5.61,
+            5.74,
             ""
           ],
           [
             "2024",
-            5.78,
+            5.9,
             ""
           ],
           [
@@ -86040,8 +86040,8 @@ export const euCountryDetailSnapshot = {
       "topic": "society",
       "label": "家庭及子女福利支出",
       "dataset": "spr_exp_func",
-      "datasetUpdated": "2026-10-26T23:00:00+0100",
-      "structureVersion": "27.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "28.0",
       "filters": {
         "spdeps": "SPR",
         "spfunc": "FAM",
@@ -97420,8 +97420,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "製造業現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -98843,8 +98843,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "建造業現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -100266,8 +100266,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "資訊及通訊業現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -101689,8 +101689,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "金融及保險業現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -103112,8 +103112,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "農業、林業及漁業現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -104535,8 +104535,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "農業、林業及漁業實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -107381,8 +107381,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "農業、林業及漁業僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -108804,8 +108804,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "工業（不含建造）現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -110227,8 +110227,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "工業（不含建造）實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -113073,8 +113073,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "工業（不含建造）僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -114496,8 +114496,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "其中：製造業實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -117342,8 +117342,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "其中：製造業僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -118765,8 +118765,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "建造業實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -121611,8 +121611,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "建造業僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -123034,8 +123034,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "貿易、運輸、住宿及餐飲現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -124457,8 +124457,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "貿易、運輸、住宿及餐飲實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -127303,8 +127303,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "貿易、運輸、住宿及餐飲僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -128726,8 +128726,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "資訊及通訊業實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -131572,8 +131572,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "資訊及通訊業僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -132995,8 +132995,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "金融及保險業實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -135841,8 +135841,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "金融及保險業僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -137264,8 +137264,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "房地產業現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -138687,8 +138687,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "房地產業實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -141533,8 +141533,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "房地產業僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -142956,8 +142956,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "專業及行政支援服務現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -144379,8 +144379,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "專業及行政支援服務實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -147225,8 +147225,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "專業及行政支援服務僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -148648,8 +148648,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "公共行政、教育及醫療社會服務現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -150071,8 +150071,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "公共行政、教育及醫療社會服務實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -152917,8 +152917,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "公共行政、教育及醫療社會服務僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
@@ -154340,8 +154340,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "藝術、娛樂及其他服務現價增加值",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "B1G",
@@ -155763,8 +155763,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "藝術、娛樂及其他服務實質增加值增長",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CLV_PCH_PRE",
         "na_item": "B1G",
@@ -158609,8 +158609,8 @@ export const euCountryDetailSnapshot = {
       "topic": "industry",
       "label": "藝術、娛樂及其他服務僱員工資及薪金總額",
       "dataset": "nama_10_a10",
-      "datasetUpdated": "2026-12-07T11:00:00+0100",
-      "structureVersion": "143.0",
+      "datasetUpdated": "2026-12-09T23:00:00+0100",
+      "structureVersion": "144.0",
       "filters": {
         "unit": "CP_MEUR",
         "na_item": "D11",
