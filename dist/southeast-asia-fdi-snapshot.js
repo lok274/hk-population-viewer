@@ -1,5 +1,5 @@
 export const southeastAsiaFdi = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-09",
   "sourceUpdatedAt": "2026-12-01",
   "sourceNote": "來源標示資料屬暫定（截至 1 July 2026）。",
   "countryNotes": {
@@ -1068,7 +1068,7 @@ export const southeastAsiaFdi = {
         "observations": [
           {
             "year": "2017",
-            "value": 58.4246361707829,
+            "value": 58.424636170783,
             "status": "暫定"
           },
           {
@@ -1098,7 +1098,7 @@ export const southeastAsiaFdi = {
           },
           {
             "year": "2023",
-            "value": -6.52398094922894,
+            "value": -6.52398094922893,
             "status": "暫定"
           },
           {
@@ -4403,7 +4403,7 @@ export const southeastAsiaFdi = {
           },
           {
             "year": "2021",
-            "value": 790.254545544117,
+            "value": 790.254545544116,
             "status": "暫定"
           },
           {
