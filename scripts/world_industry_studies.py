@@ -320,9 +320,10 @@ def render_study(study):
         '<h3>背景指標</h3>',
         chart_card(background['label'], background['unit'], table(background['label'], ['年份', '數值', '來源'], rows),
                    background['scope'], observations=background['observations']),
-        '<h3>企業收入變動</h3>',
+        '<details class="world-study-disclosure study-revenue-details"><summary>企業收入變動</summary>',
         '<p>按各公司原幣收入計算。以 0% 為中線，向右是增長，向左是跌幅。</p>',
         comparison(study),
+        '</details>',
     ])
     standalone = [company for company in study['companies'] if company.get('standalone')]
     if standalone:
