@@ -437,7 +437,7 @@ mapViewport.addEventListener('keydown', event => {
 });
 async function initializeGlobe() {
   try {
-    const {enableGlobe} = await import('./home-globe.js?v=20261212-globe');
+    const {enableGlobe} = await import('./home-globe.js?v=20261212-touch');
     globe = enableGlobe(mapViewport, window.siteRegions);
     if (preview.dataset.selectedEconomy) globe.centerEconomy(preview.dataset.selectedEconomy);
     else if (preview.dataset.selectedRegion !== 'hk') globe.centerRegion(preview.dataset.selectedRegion);

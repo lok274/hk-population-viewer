@@ -187,6 +187,9 @@ export function enableGlobe(viewport, regions) {
   });
   const endDrag = event => {
     if (drag?.id !== event.pointerId) return;
+    // Touch initially captures the child under the finger. Its capture loss bubbles
+    // here when the viewport takes over, while the same drag is still in progress.
+    if (event.type === 'lostpointercapture' && event.target !== viewport) return;
     drag = null;
     viewport.classList.remove('is-rotating');
   };
