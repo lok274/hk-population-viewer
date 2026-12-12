@@ -3,5 +3,6 @@ export const oecdSurvivalEconomies = [
   "CAN",
   "COL",
   "ISR",
-  "KOR"
+  "KOR",
+  "MEX"
 ];

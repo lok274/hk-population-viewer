@@ -25,6 +25,7 @@ export const oecdIndustrySurvivalEconomies = [
   "LTU",
   "LUX",
   "LVA",
+  "MEX",
   "MKD",
   "MLT",
   "NLD",
