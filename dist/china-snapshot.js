@@ -20,7 +20,7 @@ export const chinaSnapshot = {
   },
   highlights: {
     gdpGrowth: { value: 4.5, unit: '%', period: '2026-Q3', status: '初步核算', sourceUrl: quarter, description: '當季按年實質增長，不是累計增長。' },
-    cpi: { value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '居民消費價格按年變動。' }
+    cpi: { value: 0.6, unit: '%', period: "2026-11", status: "已公布", sourceUrl: "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html", description: '居民消費價格按年變動。' }
   },
   topics: [
     {
@@ -84,8 +84,8 @@ export const chinaSnapshot = {
         { id: 'cpi-health-annual', label: '醫療保健價格全年變動', value: 0.8, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, checkedAt: '2026-12-01', description: '全國全年平均消費價格與上年平均比較；不是支出金額或個別住戶的實際價格。' },
         { id: 'cpi-other-annual', label: '其他用品及服務價格全年變動', value: 9.3, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, checkedAt: '2026-12-01', description: '全國全年平均消費價格與上年平均比較；不是支出金額或個別住戶的實際價格。' },
         { id: 'cpi-annual', label: '全年居民消費價格變動', value: 0, unit: '%', period: '2025', status: '初步數字', sourceUrl: annual, description: '全年平均價格與上年平均相比；與單月按年變動不同。' },
-        { id: 'cpi', label: '居民消費價格按年變動', value: 0.7, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '全國居民消費價格同比增幅。' },
-        { id: 'cpi-core', label: '核心消費價格按年變動', value: 0.8, unit: '%', period: '2026-10', status: '已公布', sourceUrl: month, description: '扣除食品和能源後的同比變動。' },
+        { id: 'cpi', label: '居民消費價格按年變動', value: 0.6, unit: '%', period: "2026-11", status: "已公布", sourceUrl: "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html", description: '全國居民消費價格同比增幅。', checkedAt: "2026-12-09" },
+        { id: 'cpi-core', label: '核心消費價格按年變動', value: 0.8, unit: '%', period: "2026-11", status: "已公布", sourceUrl: "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html", description: '扣除食品和能源後的同比變動。', checkedAt: "2026-12-09" },
         { id: 'income-national', label: '全國居民人均可支配收入', value: 34230, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, description: '前三季累計平均數，並非全年或月薪；不等於中位數。' },
         { id: 'income-urban', label: '城鎮居民人均可支配收入', value: 44945, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, group: 'income-region', description: '前三季累計，按常住地劃分。' },
         { id: 'income-rural', label: '農村居民人均可支配收入', value: 18809, unit: '元人民幣', period: '2026-Q1–Q3', status: '已公布', sourceUrl: income, group: 'income-region', description: '前三季累計，按常住地劃分。' },
