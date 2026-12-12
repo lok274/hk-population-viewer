@@ -16,15 +16,18 @@ export function readingFingerprint(series) {
 }
 
 async function societyCard(region, title, bars = false) {
-  let html = typeof document === 'undefined'
-    ? await (await import('node:fs/promises')).readFile(new URL(`../${region}-society.html`, import.meta.url), 'utf8')
-    : document.documentElement.outerHTML;
-  const marker = `<h3>${title}</h3>`;
-  if (typeof document !== 'undefined' && !html.includes(marker)) {
-    const response = await fetch(new URL(`../${region}-society.html`, import.meta.url), {cache: 'no-cache'});
+  const pageUrl = new URL(`../${region}-society.html`, import.meta.url);
+  let html;
+  if (typeof document === 'undefined') {
+    html = await (await import('node:fs/promises')).readFile(pageUrl, 'utf8');
+  } else if (location.pathname === pageUrl.pathname) {
+    html = document.documentElement.outerHTML;
+  } else {
+    const response = await fetch(pageUrl, {cache: 'no-cache'});
     if (!response.ok) throw new Error(`Society page unavailable: ${region} (${response.status})`);
     html = await response.text();
   }
+  const marker = `<h3>${title}</h3>`;
   const index = html.indexOf(marker);
   const start = html.lastIndexOf('<article', index);
   const end = html.indexOf('</article>', index);

@@ -4,7 +4,7 @@ import {resourceChapter} from './resource-sections.js?v=20261203-development-dep
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-primary-source';
 import {createSeriesCard} from '../world-economy-ui.js?v=20261212-primary-source';
 import {createWorldReadingGuide} from './reading-guide.js?v=20261212-primary-source';
-import {createNationalOfficialPanel} from './national-official.js?v=20261212-primary-source';
+import {createNationalOfficialPanel} from './national-official.js?v=20261212-primary-source-fix';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261212-primary-source';
 import {paymentChapter} from './fast-payments.js?v=20261208';

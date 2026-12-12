@@ -1,5 +1,5 @@
 import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261211-phase3-format';
-import {mountEconomyChapters} from './world/chapters.js?v=20261212-primary-source';
+import {mountEconomyChapters} from './world/chapters.js?v=20261212-primary-source-fix';
 import {renderWorldHighlights} from './world/highlights.js?v=20261212-primary-source';
 
 const code = document.body.dataset.economyCode;
