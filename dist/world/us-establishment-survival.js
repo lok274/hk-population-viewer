@@ -1,5 +1,5 @@
-import {createSeriesCard} from '../world-economy-ui.js?v=20261212-primary-source';
-import {createYearReadings} from './development-chapters.js?v=20261212-primary-source';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261212-reading-ui';
+import {createYearReadings} from './development-chapters.js?v=20261212-reading-ui';
 
 const scopes = {
   industry: {label: '行業', file: 'us-establishment-survival-industries.js'},
@@ -53,6 +53,7 @@ export function createUsSurvivalBreakdown() {
   let started = false;
   let requestId = 0;
   let groups = [];
+  let snapshotCheckedAt = null;
   const selectedGroups = new Map();
   const retries = new Map();
 
@@ -66,7 +67,7 @@ export function createUsSurvivalBreakdown() {
     const series = [];
     for (const item of items) {
       try {
-        grid.append(createSeriesCard(item, group.id, 'BLS'));
+        grid.append(createSeriesCard({...item, snapshotCheckedAt}, group.id, 'BLS'));
         series.push(item);
       } catch (error) {
         console.error(error);
@@ -101,6 +102,7 @@ export function createUsSurvivalBreakdown() {
       const {worldEconomyTopics: snapshot} = await import('../world-economy-data/' + file + '?v=20261203-us-bed-breakdown' + revision);
       if (id !== requestId) return;
       if (!Array.isArray(snapshot?.groups) || !snapshot.groups.length) throw new Error('No survival groups: ' + scope);
+      snapshotCheckedAt = snapshot.checkedAt || null;
       groups = snapshot.groups;
       groupSelect.replaceChildren(...groups.map(group => new Option(group.label, group.id)));
       const previous = selectedGroups.get(scope);

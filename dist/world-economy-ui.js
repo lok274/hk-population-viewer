@@ -3,7 +3,7 @@ import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=202
 
 export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261211-phase3-format';
 export {createLineChart};
-export {loadWorldTopic} from './world/snapshots.js?v=20261210-world-five';
+export {loadWorldTopic} from './world/snapshots.js?v=20261212-reading-ui';
 
 export function fillContinentSelect(select) {
   select.replaceChildren(new Option('全部洲別', 'all'), ...continentCodes.map(code => new Option(continentName(code), code)));
@@ -205,6 +205,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   if (highFreshwaterShare(series, latest)) detail.append(' ' + freshwaterShareWarning);
   if (latest && isIncomeDistribution(series)) detail.append(' 折線只連接有註明相同口徑的相鄰年份。');
   detail.append(' · 來源：' + sourceTierLabel(provider));
+  detail.append(' · 快照核對：' + (series.snapshotCheckedAt || '未提供'));
   article.append(heading, value, detail);
   if (latest && bounds?.[latest[0]]) {
     const interval = document.createElement('p');

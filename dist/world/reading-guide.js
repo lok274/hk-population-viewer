@@ -1,4 +1,4 @@
-import {formatNumber, safeSourceUrl} from '../world-economy-ui.js?v=20261212-primary-source';
+import {formatNumber, safeSourceUrl} from '../world-economy-ui.js?v=20261212-reading-ui';
 
 const guides = {
   population: {

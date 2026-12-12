@@ -33,14 +33,17 @@ function defaultBundles(topic) {
 export async function loadChapterSources({id: topic, bundles = defaultBundles(topic)}) {
   const results = await Promise.allSettled(bundles.map(async ([bundle, , filter]) => {
     const snapshot = await loadWorldTopic(bundle);
-    const series = Object.values(snapshot.series).filter(filter ?? (item => item.topic === topic));
+    const series = Object.values(snapshot.series).filter(filter ?? (item => item.topic === topic))
+      .map(item => ({...item, snapshotCheckedAt: snapshot.checkedAt || null}));
     if (!series.length) throw new Error('Topic has no series: ' + topic);
     if (topic === 'geography') {
-      const population = loadWorldTopic('population').then(data => data.series['pop-urban']);
-      const environment = loadWorldTopic('environment').then(data => data.series.forest);
+      const population = loadWorldTopic('population').then(data =>
+        ({...data.series['pop-urban'], snapshotCheckedAt: data.checkedAt || null}));
+      const environment = loadWorldTopic('environment').then(data =>
+        ({...data.series.forest, snapshotCheckedAt: data.checkedAt || null}));
       series.push(...await Promise.all([population, environment]));
     }
-    return {series, databaseUpdatedAt: snapshot.databaseUpdatedAt};
+    return {series, checkedAt: snapshot.checkedAt || null, databaseUpdatedAt: snapshot.databaseUpdatedAt};
   }));
   return results.map((result, index) => ({...result, provider: bundles[index][1]}));
 }

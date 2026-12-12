@@ -280,7 +280,7 @@ export function enableGlobe(viewport) {
   viewport.hidden = false;
   viewport.tabIndex = 0;
   viewport.setAttribute('aria-label', '互動地球，可用方向鍵旋轉');
-  svg.setAttribute('aria-label', '經濟體，可用左右方向鍵切換，按 Enter 選取');
+  svg.setAttribute('aria-label', '可見經濟體：左右方向鍵切換，按 Enter 選取，按 Escape 返回地球');
   document.querySelector('[data-map-hint]').hidden = false;
   controls.hidden = false;
   updateZoomControls();

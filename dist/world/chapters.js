@@ -1,12 +1,12 @@
 import {indicatorTopics} from './catalog.js?v=20261210-world-five';
-import {loadChapterSources} from './snapshots.js?v=20261210-outcomes';
+import {loadChapterSources} from './snapshots.js?v=20261212-reading-ui';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
-import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-primary-source';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261212-primary-source';
-import {createWorldReadingGuide} from './reading-guide.js?v=20261212-primary-source';
-import {createNationalOfficialPanel} from './national-official.js?v=20261212-primary-source-fix';
+import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-reading-ui';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261212-reading-ui';
+import {createWorldReadingGuide} from './reading-guide.js?v=20261212-reading-ui';
+import {createNationalOfficialPanel} from './national-official.js?v=20261212-national-core';
 
-import {developmentDepthChapters} from './development-depth.js?v=20261212-primary-source';
+import {developmentDepthChapters} from './development-depth.js?v=20261212-reading-ui';
 import {paymentChapter} from './fast-payments.js?v=20261208';
 import {migrationChapter} from './migration-chapter.js?v=20261210-world-five';
 import {ethnicityChapter} from './ethnicity.js?v=20261210-outcomes';
@@ -122,7 +122,13 @@ export function mountEconomyChapters(root, economy) {
         else officialAnchor.remove();
       })
       .catch(error => {
-        officialAnchor.remove();
+        if (officialAnchor.parentNode) {
+          const notice = document.createElement('p');
+          notice.className = 'us-notice';
+          notice.textContent = '本地官方資料暫時未能載入；下方仍可查看其他來源的指標。';
+          officialAnchor.replaceWith(notice);
+        }
+        errorNotice.hidden = false;
         console.error('當地官方數據暫時未能載入。', error);
       });
     const guide = createWorldReadingGuide(topic, entries, economy.code);
@@ -219,7 +225,9 @@ export function mountEconomyChapters(root, economy) {
     link.href = '#' + chapter.id;
     link.textContent = chapter.label;
     link.addEventListener('click', () => { details.open = true; });
-    nav.append(link);
+    const firstContextLink = nav.querySelector('a[href="#geography-development"], a[href="#major-events"], a[href="#industry-profile"], a[href="#culture-development"]');
+    const before = firstContextLink?.parentElement === nav ? firstContextLink : nav.querySelector(':scope > details');
+    nav.insertBefore(link, before);
   }
 
   function openTopicFromHash() {

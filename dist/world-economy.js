@@ -1,11 +1,12 @@
 import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261211-phase3-format';
-import {mountEconomyChapters} from './world/chapters.js?v=20261212-primary-source-fix';
+import {mountEconomyChapters} from './world/chapters.js?v=20261212-national-core';
 import {renderWorldHighlights} from './world/highlights.js?v=20261212-primary-source';
 
 const code = document.body.dataset.economyCode;
 const economy = economies.find(item => item.code === code);
 const main = document.querySelector('#main');
 const errorNotice = main.querySelector('#data-error');
+const localOfficialOverview = new Set(['HKG', 'USA', 'CHN', 'JPN', 'GBR', 'CAN', 'AUS', 'BRA']);
 
 if (!economy) {
   errorNotice.hidden = false;
@@ -13,7 +14,12 @@ if (!economy) {
   const name = economyName(code);
   document.title = name + '｜全球經濟體數據';
   main.querySelector('#page-title').textContent = name + '數據';
-  main.querySelector('#snapshot-date').textContent = '數值快照核對：' + dataCheckedAt + ' · ' + continentName(economy.continent);
+  main.querySelector('#snapshot-date').textContent =
+    (dataCheckedAt ? '全球 WDI 共用快照最近更新：' + dataCheckedAt : '全球 WDI 共用快照更新日未提供') +
+    ' · ' + continentName(economy.continent) + ' · 各指標核對日見數據卡';
+  main.querySelector('#local-data-coverage').textContent = localOfficialOverview.has(code)
+    ? '本地官方速覽：部分主題已接入，期間及核對日見各卡。'
+    : '本地官方速覽：尚未接入；個別專題仍可能有當地官方數據。';
 
   const crumb = document.querySelector('.level-breadcrumb');
   if (crumb && typeof window.buildSiteBreadcrumb === 'function') {

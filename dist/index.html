@@ -16,12 +16,12 @@
   <link rel="stylesheet" href="./landing.css?v=20261212-mobile-reading">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
   <link rel="stylesheet" href="./southeast-asia.css?v=20261211-phase1-tables">
-  <link rel="stylesheet" href="./world-economies.css?v=20261212-primary-source">
+  <link rel="stylesheet" href="./world-economies.css?v=20261212-national-core">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-world">
   <link rel="stylesheet" href="./analysis.css?v=20261212-deep1">
   <script defer src="./site-navigation.js?v=20261212-unified-data"></script>
-  <script type="module" src="./landing.js?v=20261212-primary-source"></script>
-  <script type="module" src="./world-economies.js?v=20261212-primary-source"></script>
+  <script type="module" src="./landing.js?v=20261212-reading-ui"></script>
+  <script type="module" src="./world-economies.js?v=20261212-reading-ui"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./analysis.js?v=20261212-primary-source-fix"></script>
 </head>
@@ -85,8 +85,8 @@
           <select id="comparison-continent"></select>
         </label>
       </div>
-      <details class="indicator-tools">
-        <summary>篩選指標</summary>
+      <details class="indicator-tools" open>
+        <summary>指標主題與搜尋</summary>
         <div class="category-pills-row" aria-label="按主題篩選指標">
           <span class="pills-label">指標主題</span>
           <div class="category-pills" data-indicator-categories></div>
@@ -99,10 +99,12 @@
       <div class="landing-layout">
         <section class="map-stage" aria-labelledby="map-title">
           <h3 id="map-title">互動地球</h3>
-          <p class="map-status" data-map-status>正在載入地圖；也可搜尋經濟體查看摘要。</p>
+          <p class="map-status" data-map-status role="status">正在載入地圖；也可搜尋經濟體查看摘要。</p>
           <div class="map-canvas">
-            <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選經濟體查看摘要，並用摘要下方按鈕進入完整資料頁"></div>
+            <div class="world-map" data-world-map hidden role="group" aria-label="互動地球：選取經濟體查看摘要" aria-describedby="map-keyboard-help"></div>
             <div class="map-reading" data-map-reading hidden></div>
+            <p class="visually-hidden" id="map-keyboard-help">用方向鍵旋轉地球；按 Tab 前往地圖上的經濟體，左右方向鍵切換，按 Enter 選取。也可使用頁頂搜尋經濟體。</p>
+            <p class="visually-hidden" data-map-screenreader-status role="status" aria-live="polite"></p>
           </div>
           <p class="map-hint" data-map-hint hidden><span class="map-hint-mouse">拖動或用方向鍵旋轉地球。</span><span class="map-hint-touch">單指旋轉，雙指縮放，輕點地區查看摘要。</span></p>
           <details class="map-advanced">
@@ -225,7 +227,7 @@
       <h2>資料來源與口徑</h2>
       <details class="method-details"><summary>口徑與來源</summary><ul class="sources-list">
         <li><strong>全球可比指標與官方匯總：</strong><a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行世界發展指標（WDI）↗</a>，並包括聯合國及 OECD 等機構經 WDI 或專題目錄提供的系列；每項指標的實際來源機構見比較區的指標來源連結。</li>
-        <li><strong>兩個日期的分別：</strong>頁頂「快照核對」是本網站擷取並核對本地快照的日期；WDI「版本」日期是世界銀行資料庫該次發布的日期。兩者本來就不同，不代表數據過期或互相矛盾。各指標的統計期間另標示在數字旁。</li>
+        <li><strong>日期的分別：</strong>頁頂是全球 WDI 共用快照最近更新日，不代表每個指標同日發布或核對。逐經濟體數據卡分別標示統計期間、快照核對日及來源版本；缺少核對日會明確標示。</li>
         <li><strong>地圖邊界：</strong><a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth ↗</a>（地圖下保留短 credit）。</li>
         <li><strong>洲別分類：</strong><a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49</a>，只用於地理瀏覽，不自行加總洲別數字。</li>
         <li><strong>口徑：</strong>不同經濟體的統計口徑和可用年份可能不同；同年比較只比較同一年，缺數不補值、不插值。</li>
