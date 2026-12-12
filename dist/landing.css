@@ -29,6 +29,7 @@
 .economy-actions [data-economy-actions-label] { color: var(--landing-muted); font-weight: 700; }
 .economy-actions button { min-height: 38px; padding: 6px 12px; border: 1px solid var(--landing-line); border-radius: 999px; background: var(--landing-surface); color: var(--landing-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .economy-actions button:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.world-headline-reading { display: none; }
 .map-canvas { position: relative; min-width: 0; margin-top: 14px; }
 .map-reading {
   position: absolute; inset: auto auto .5rem .5rem;
@@ -126,6 +127,23 @@ button.world-economy-link { width: 100%; border: 0; padding: 0; text-align: star
   .landing-page main { padding: 12px 10px 32px; }
   .landing-layout { grid-template-columns: minmax(0, 1fr); }
   .landing-heading { display: grid; }
+  .world-headline-reading:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 4px 10px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--landing-line);
+    border-left: 4px solid var(--landing-primary);
+    border-radius: 10px;
+    background: var(--landing-soft);
+  }
+  .world-headline-reading span { grid-column: 1 / -1; color: var(--landing-muted); font-size: 12px; }
+  .world-headline-reading strong { min-width: 0; color: var(--landing-text); font-size: clamp(1.45rem, 6vw, 1.8rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .world-headline-reading[data-reading-kind="coverage"] strong { font-size: clamp(1.05rem, 4.6vw, 1.3rem); }
+  .world-headline-reading a { color: var(--landing-link); font-size: 12px; white-space: nowrap; }
+  .world-headline-reading a:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
   .landing-page .globe-filter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .globe-filter-strip .control-indicator { grid-column: 1 / -1; }
   .map-pan-buttons { right: 0; left: auto; }

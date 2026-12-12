@@ -1,5 +1,5 @@
 import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261211-phase3-format';
-import {mountEconomyChapters} from './world/chapters.js?v=20261212-chart-values';
+import {mountEconomyChapters} from './world/chapters.js?v=20261212-context-labels';
 import {renderWorldHighlights} from './world/highlights.js?v=20261212-chart-values';
 
 const code = document.body.dataset.economyCode;
@@ -13,7 +13,7 @@ if (!economy) {
   const name = economyName(code);
   document.title = name + '｜全球經濟體數據';
   main.querySelector('#page-title').textContent = name + '數據';
-  main.querySelector('#snapshot-date').textContent = '資料核對：' + dataCheckedAt + ' · ' + continentName(economy.continent);
+  main.querySelector('#snapshot-date').textContent = '數值快照核對：' + dataCheckedAt + ' · ' + continentName(economy.continent);
 
   const crumb = document.querySelector('.level-breadcrumb');
   if (crumb && typeof window.buildSiteBreadcrumb === 'function') {
