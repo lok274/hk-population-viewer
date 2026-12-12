@@ -88,9 +88,11 @@ export function enableGlobe(viewport, regions) {
   const controls = document.querySelector('[data-map-controls]');
   const scaleLabel = controls.querySelector('[data-map-scale]');
   let [longitude, latitude] = initialView;
-  let zoomIndex = 0;
+  let scale = zoomLevels[0];
   let frame = 0;
   let drag = null;
+  const touches = new Map();
+  let pinch = null;
   let suppressClick = false;
 
   function paint() {
@@ -98,7 +100,7 @@ export function enableGlobe(viewport, regions) {
     const width = viewport.clientWidth;
     const height = viewport.clientHeight;
     if (!width || !height) return;
-    const radius = (Math.min(width, height) / 2 - 14) * zoomLevels[zoomIndex];
+    const radius = (Math.min(width, height) / 2 - 14) * scale;
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     projection.translate([width / 2, height / 2]).scale(radius).rotate([-longitude, -latitude]);
     ocean.setAttribute('cx', width / 2);
@@ -138,9 +140,17 @@ export function enableGlobe(viewport, regions) {
   }
 
   function updateZoomControls() {
-    scaleLabel.textContent = `${zoomLevels[zoomIndex] * 100}%`;
-    controls.querySelector('[data-map-zoom="out"]').disabled = zoomIndex === 0;
-    controls.querySelector('[data-map-zoom="in"]').disabled = zoomIndex === zoomLevels.length - 1;
+    scaleLabel.textContent = `${Math.round(scale * 100)}%`;
+    controls.querySelector('[data-map-zoom="out"]').disabled = scale === zoomLevels[0];
+    controls.querySelector('[data-map-zoom="in"]').disabled = scale === zoomLevels.at(-1);
+  }
+
+  function setScale(value) {
+    const next = Math.max(zoomLevels[0], Math.min(zoomLevels.at(-1), Math.round(value * 100) / 100));
+    if (next === scale) return;
+    scale = next;
+    updateZoomControls();
+    schedulePaint();
   }
 
   controls.addEventListener('click', event => {
@@ -149,13 +159,12 @@ export function enableGlobe(viewport, regions) {
     if (direction) turn(direction);
     if (!zoom) return;
     if (zoom === 'reset') {
-      zoomIndex = 0;
+      setScale(zoomLevels[0]);
       lookAt(...initialView);
     } else {
-      zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + (zoom === 'in' ? 1 : -1)));
-      schedulePaint();
+      const step = zoom === 'in' ? zoomLevels.find(level => level > scale) : zoomLevels.findLast(level => level < scale);
+      if (step !== undefined) setScale(step);
     }
-    updateZoomControls();
   });
 
   viewport.addEventListener('keydown', event => {
@@ -166,12 +175,48 @@ export function enableGlobe(viewport, regions) {
     turn(direction);
   });
 
+  function startDrag(id, x, y) {
+    drag = {id, x, y, longitude, latitude, moved: false};
+  }
+
+  function fingerDistance() {
+    const [first, second] = touches.values();
+    return Math.hypot(second.x - first.x, second.y - first.y);
+  }
+
   viewport.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (event.button !== 0) return;
+    if (event.pointerType === 'touch') {
+      touches.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      if (touches.size >= 2) {
+        if (touches.size === 2) {
+          pinch = {distance: fingerDistance(), scale};
+          drag = null;
+          viewport.classList.remove('is-rotating');
+          suppressClick = true;
+          for (const id of touches.keys()) viewport.setPointerCapture(id);
+        } else viewport.setPointerCapture(event.pointerId);
+        return;
+      }
+    } else if (!event.isPrimary || touches.size) return;
     suppressClick = false;
-    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, longitude, latitude, moved: false};
+    startDrag(event.pointerId, event.clientX, event.clientY);
   });
   viewport.addEventListener('pointermove', event => {
+    const finger = touches.get(event.pointerId);
+    if (finger) {
+      finger.x = event.clientX;
+      finger.y = event.clientY;
+      if (pinch) {
+        const distance = fingerDistance();
+        if (pinch.distance > 0) {
+          const requested = pinch.scale * distance / pinch.distance;
+          setScale(requested);
+          if (requested < zoomLevels[0] || requested > zoomLevels.at(-1)) pinch = {distance, scale};
+        } else pinch.distance = distance;
+        return;
+      }
+    }
     if (drag?.id !== event.pointerId || (event.pointerType === 'mouse' && !event.buttons)) return;
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
@@ -182,14 +227,23 @@ export function enableGlobe(viewport, regions) {
       drag.moved = true;
       suppressClick = true;
     }
-    const degreesPerPixel = 180 / Math.max(160, Math.min(viewport.clientWidth, viewport.clientHeight)) / zoomLevels[zoomIndex];
+    const degreesPerPixel = 180 / Math.max(160, Math.min(viewport.clientWidth, viewport.clientHeight)) / scale;
     lookAt(drag.longitude - dx * degreesPerPixel, drag.latitude + dy * degreesPerPixel);
   });
   const endDrag = event => {
-    if (drag?.id !== event.pointerId) return;
     // Touch initially captures the child under the finger. Its capture loss bubbles
     // here when the viewport takes over, while the same drag is still in progress.
     if (event.type === 'lostpointercapture' && event.target !== viewport) return;
+    if (touches.delete(event.pointerId) && pinch) {
+      if (touches.size >= 2) pinch = {distance: fingerDistance(), scale};
+      else {
+        pinch = null;
+        const remaining = touches.entries().next().value;
+        if (remaining) startDrag(remaining[0], remaining[1].x, remaining[1].y);
+      }
+      return;
+    }
+    if (drag?.id !== event.pointerId) return;
     drag = null;
     viewport.classList.remove('is-rotating');
   };
