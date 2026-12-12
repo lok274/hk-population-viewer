@@ -135,6 +135,25 @@
       ],
       "basis": {
         "urban-unemployment": "77ffe708"
+      },
+      "readTogether": "城鎮調查失業率與同頁 GDP 增長、居民收入的期間和調查範圍不同。先按各自月份或年度閱讀；本站只有一個失業月值，無法判斷趨勢或計算就業變化。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "affordability": {
@@ -153,7 +172,27 @@
         }
       ],
       "basis": {
-        "housing-outlay": "3636c676"
+        "housing-outlay": "3636c676",
+        "food-outlay": "00d1e45d"
+      },
+      "readTogether": "居住類支出應配合同年度食品等消費分項與居民收入看；金額高可能同時反映價格、數量或住戶組成。本站沒有同戶收入與住屋開支配對資料，不計算負擔率。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "industry": {

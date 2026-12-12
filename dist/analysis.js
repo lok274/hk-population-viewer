@@ -1,6 +1,6 @@
 import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
 import {chartReader} from './chart-reader.js?v=20261212-labels';
-import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-batch3-review';
+import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261212-deep2';
 
 const region = document.body.dataset.region;
 const page = location.pathname.split('/').at(-1) || 'index.html';

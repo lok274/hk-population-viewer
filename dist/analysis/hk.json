@@ -141,6 +141,25 @@
       ],
       "basis": {
         "unemployment": "cbfd35f1"
+      },
+      "readTogether": "經季節調整失業率要配合就業人數和勞動人口變動。連續三個月期間互相重疊，表面上連續升跌也不能當作獨立的逐月變化。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "affordability": {
@@ -159,7 +178,27 @@
         }
       ],
       "basis": {
-        "housing-outlay": "49599fda"
+        "housing-outlay": "49599fda",
+        "private-housing-outlay": "8a2cb141"
+      },
+      "readTogether": "先按公營、資助和私人房屋分別看平均住屋開支，再看相應住戶的收入分布。全部住戶平均數混合不同類型，不能用整體中位入息直接計算每戶負擔。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "industry": {

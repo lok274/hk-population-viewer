@@ -113,10 +113,35 @@
         {
           "label": "世界銀行 WDI 失業率（ILO 模型估計）",
           "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+        },
+        {
+          "label": "世界銀行勞動參與率",
+          "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS"
         }
       ],
       "basis": {
-        "unemployment": "18e3c50f"
+        "unemployment": "18e3c50f",
+        "participation": "015d3de2"
+      },
+      "readTogether": "把世界 ILO 模型估計與同年各區域數字並列，並留意勞動人口分母。世界值下降不能推論每個地區改善；本站不把各地失業率再做簡單平均。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "affordability": {
@@ -140,6 +165,26 @@
       ],
       "basis": {
         "food-insecurity-moderate-severe": "c5d73ca4"
+      },
+      "readTogether": "糧食不安全比例可與同年貧窮指標分開閱讀，但兩者定義和覆蓋不同，不能相減。FAO 使用重疊三年估計；本站沒有同口徑糧價及收入分解，不能量化各因素影響。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "industry": {

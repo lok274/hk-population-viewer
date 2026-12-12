@@ -79,8 +79,11 @@ export async function getAnalysisReadings(region, theme) {
     await import('../hk-living-snapshot.js');
     const housing = window.LIVING_SNAPSHOT.housing;
     const all = housing.rows.find(row => row.label === '全部住戶');
+    const privateHousing = housing.rows.find(row => row.label === '私人房屋');
     return [reading('housing-outlay', '全部住戶平均每月住屋開支', housing.unit,
-      [{period: housing.period, value: all?.value ?? null, status: all?.status}], 'unknown', housing.source)];
+      [{period: housing.period, value: all?.value ?? null, status: all?.status}], 'unknown', housing.source),
+      reading('private-housing-outlay', '私人房屋平均每月住屋開支', housing.unit,
+        [{period: housing.period, value: privateHousing?.value ?? null, status: privateHousing?.status}], 'unknown', housing.source)];
   }
   if (region === 'hk' && theme === 'industry') {
     const {getIndicator} = await import('../indicator-data.js');
@@ -122,18 +125,25 @@ export async function getAnalysisReadings(region, theme) {
   if (region === 'us' && theme === 'employment') {
     const {getTopic} = await import('../us-economy-data.js');
     const series = getTopic('labour').series.unemployment;
+    const participation = getTopic('labour').series.participation;
     return [reading('unemployment', series.labelZh, series.unit, series.observations,
-      series.seasonalAdjustment, series.source.url, `${series.source.code}|${series.source.dataUrl}`)];
+      series.seasonalAdjustment, series.source.url, `${series.source.code}|${series.source.dataUrl}`),
+      reading('participation', participation.labelZh, participation.unit, participation.observations,
+        participation.seasonalAdjustment, participation.source.url,
+        `${participation.source.code}|${participation.source.dataUrl}`)];
   }
   if (region === 'us' && theme === 'affordability') {
     globalThis.window ||= globalThis;
     await import('../us-living-snapshot.js');
     const rows = window.US_LIVING_SNAPSHOT.observations;
-    return [reading('renter-burden', '租金佔收入至少 30% 的租住單位', '%', rows.map(row => ({
+    const burden = reading('renter-burden', '租金佔收入至少 30% 的租住單位', '%', rows.map(row => ({
       period: row.period,
       value: Math.round(row.renterBurdened / (row.renterTotal - row.renterNotComputed) * 1000) / 10,
       note: `分子 ${row.renterBurdened}；可計算比例的分母 ${row.renterTotal - row.renterNotComputed}；來源 ${row.sources.B25070}`
-    })), 'overlapping-five-year', rows.at(-1).sources.B25070)];
+    })), 'overlapping-five-year', rows.at(-1).sources.B25070);
+    return [burden, reading('renter-computable', '可計算租金收入比例的租住單位', '個租住單位',
+      rows.map(row => ({period: row.period, value: row.renterTotal - row.renterNotComputed})),
+      'overlapping-five-year', rows.at(-1).sources.B25070)];
   }
   if (region === 'us' && theme === 'industry') {
     const {getTopic} = await import('../us-economy-data.js');
@@ -180,8 +190,12 @@ export async function getAnalysisReadings(region, theme) {
     await import('../china-living-snapshot.js');
     const housing = window.LIVING_SNAPSHOT.housing;
     const row = housing.rows.find(row => row.label === '人均居住消費支出');
+    const food = window.LIVING_SNAPSHOT.consumption.rows.find(row => row.label === '食品煙酒');
     return [reading('housing-outlay', row.label, housing.unit,
-      [{period: housing.period, value: row.value, status: row.status}], 'unknown', housing.source)];
+      [{period: housing.period, value: row.value, status: row.status}], 'unknown', housing.source),
+      reading('food-outlay', '人均食品煙酒消費支出', window.LIVING_SNAPSHOT.consumption.unit,
+        [{period: window.LIVING_SNAPSHOT.consumption.period, value: food?.value ?? null, status: food?.status}],
+        'unknown', window.LIVING_SNAPSHOT.consumption.source)];
   }
   if (region === 'cn' && theme === 'industry') {
     const {chinaSnapshot} = await import('../china-snapshot.js');
@@ -225,8 +239,11 @@ export async function getAnalysisReadings(region, theme) {
   if (region === 'jp' && theme === 'employment') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
     const item = japanSnapshot.topics.find(topic => topic.id === 'economy').items.find(item => item.id === 'unemployment');
+    const employed = japanSnapshot.topics.find(topic => topic.id === 'economy').items.find(row => row.id === 'employed');
     return [reading('unemployment', '完全失業率（季節調整値）', item.unit, item.observations,
-      'unknown', item.sourceUrl, `${item.statCode}|${item.dataUrl}`)];
+      'unknown', item.sourceUrl, `${item.statCode}|${item.dataUrl}`),
+      reading('employed', employed.label, employed.unit, employed.observations, 'unknown', employed.sourceUrl,
+        `${employed.statCode}|${employed.dataUrl}`)];
   }
   if (region === 'jp' && theme === 'affordability') {
     const {japanLiving} = await import('../japan-living-snapshot.js');
@@ -273,7 +290,7 @@ export async function getAnalysisReadings(region, theme) {
     const module = await import(`../world-economy-data/${moduleName}.js`);
     const series = module.worldEconomyTopics.series;
     const ids = {population: ['population', 'age-older'], economy: ['gdp', 'gdp-per-capita'],
-      employment: ['unemployment'], affordability: ['food-insecurity-moderate-severe']}[theme];
+      employment: ['unemployment', 'participation'], affordability: ['food-insecurity-moderate-severe']}[theme];
     return ids.map(id => {
       const item = series[id];
       const divisor = id === 'population' ? 1e8 : id === 'gdp' ? 1e12 : 1;

@@ -144,7 +144,27 @@
         }
       ],
       "basis": {
-        "unemployment": "c8fc77d2"
+        "unemployment": "c8fc77d2",
+        "employed": "f6f585b8"
+      },
+      "readTogether": "失業率要與同一勞動力調查的就業人數及勞動參與分開看；比率下降也可能伴隨勞動人口變化。本站未驗證季調欄位，不自動計算前月差額。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "affordability": {
@@ -165,6 +185,25 @@
       "basis": {
         "food": "9b7293d0",
         "housingcost": "ed650b66"
+      },
+      "readTogether": "食品和住屋是同一住戶調查的不同支出類別，可並列但不能當作完整生活費。它們是兩人或以上住戶平均數，與另一調查的僱員工資不可直接相減。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "industry": {
