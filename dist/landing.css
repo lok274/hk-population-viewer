@@ -143,8 +143,6 @@
 }
 .world-map-content { position: relative; width: 100%; transform-origin: 0 0; }
 .map-stage .world-map { aspect-ratio: 2 / 1; touch-action: pan-y pinch-zoom; }
-.world-map.is-zoomed { cursor: grab; }
-.world-map.is-zoomed:active { cursor: grabbing; }
 .map-controls { position:static; z-index:2; display:flex; align-items:center; gap:4px; max-width:100%; padding:4px; border:1px solid var(--landing-line); border-radius:10px; background:var(--landing-surface); box-shadow:0 3px 14px #0f172a25; }
 .map-controls[hidden], .map-pan-controls[hidden], .map-hint[hidden] { display: none; }
 .map-controls button, .map-pan-controls summary { display:grid; place-items:center; min-width:44px; min-height:44px; padding:5px 8px; border:1px solid var(--landing-line); border-radius:8px; background:var(--landing-soft); color:var(--landing-text); font:inherit; font-weight:700; cursor:pointer; }
@@ -214,6 +212,32 @@
 .landing-page .world-marker[data-map-level="2"] .world-marker-dot { background: var(--map-scale-2); }
 .landing-page .world-marker[data-map-level="3"] .world-marker-dot { background: var(--map-scale-3); }
 .landing-page .world-marker[data-map-level="4"] .world-marker-dot { background: var(--map-scale-4); }
+.map-stage .world-map.is-globe {
+  --map-land: light-dark(#b8ccc5, #455c53);
+  --map-border: light-dark(#f4f9f7, #253e35);
+  aspect-ratio: auto;
+  height: clamp(275px, 62vw, 435px);
+  cursor: grab;
+  user-select: none;
+  background: radial-gradient(ellipse at 50% 40%, var(--map-ocean), var(--bg-surface) 82%);
+}
+.world-map.is-globe .world-map-content, .world-map.is-globe svg { height: 100%; }
+.world-map.is-globe:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.world-map.is-globe.is-rotating, .world-map.is-globe.is-rotating * { cursor: grabbing; }
+.world-map.is-globe .world-marker[hidden], .world-map.is-globe [data-globe-hidden] { display: none; }
+.world-map.is-globe .world-marker { width: 32px; height: 32px; cursor: pointer; }
+.globe-split-fill { stroke-opacity: 0; }
+.globe-outline { fill-opacity: 0; pointer-events: none; }
+.globe-ocean {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  filter: drop-shadow(0 9px 12px color-mix(in srgb, var(--text-primary) 20%, transparent));
+}
+.globe-ocean-light { stop-color: color-mix(in srgb, var(--map-ocean) 78%, var(--text-primary) 22%); }
+.globe-ocean-middle { stop-color: var(--map-ocean); }
+.globe-ocean-edge { stop-color: color-mix(in srgb, var(--map-ocean) 70%, var(--accent-primary) 30%); }
+.globe-grid { fill: none; stroke: var(--border-strong); stroke-width: .65; opacity: .6; pointer-events: none; }
+.map-hint-touch { display: none; }
 .landing-page .map-controls { background: color-mix(in srgb, var(--bg-surface) 88%, transparent); backdrop-filter: blur(6px); }
 .landing-page .preview-metric { grid-template-areas: "label label" "period period" "value visual" "change visual"; grid-template-columns: minmax(0,1fr) minmax(70px, 120px); min-height: 98px; }
 .landing-page .preview-metric strong { grid-area: value; font-size: clamp(20px, 2vw, 28px); }
@@ -233,6 +257,12 @@
 @media (min-width: 768px) and (max-width: 1199px) { .landing-page .preview-metric { grid-template-areas: "label label" "period period" "value visual" "change change"; grid-template-columns: minmax(0,1fr) minmax(56px,84px); padding-inline: 12px; } .landing-page .preview-metric:last-child { padding-right: 12px; } .landing-page .preview-metric > small { text-align: left; } }
 @media (max-width: 767px) { .landing-page .preview-metric { grid-template-columns: minmax(0,1fr) minmax(48px,84px); } }
 @media (max-width: 560px) { .landing-page .map-controls { position: static; margin: 0; } .landing-page .map-controls button, .landing-page .map-pan-controls summary { min-width: 36px; min-height: 36px; } .landing-page .map-controls [data-map-scale] { display: none; } .map-mode button { padding-inline: 5px; font-size: 11px; } }
+@media (pointer: coarse) {
+  .world-map.is-globe .world-marker, .landing-page .map-controls button,
+  .landing-page .map-pan-controls summary { min-width: 44px; min-height: 44px; }
+  .map-hint-mouse { display: none; }
+  .map-hint-touch { display: inline; }
+}
 
 /* Phase 2: top map is a picker; secondary controls collapsed by default. */
 .map-picker-note { margin: 6px 0 0; color: var(--landing-muted); font-size: 12px; line-height: 1.6; }
