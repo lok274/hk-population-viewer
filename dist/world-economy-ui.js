@@ -1,5 +1,5 @@
 import {continentCodes, continentName} from './world/catalog.js?v=20261211-phase3-format';
-import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261210-read-world';
+import {createLineChart, isIncomeDistribution} from './world/line-chart.js?v=20261212-chart-values';
 
 export {aggregateName, continentName, economyName, incomeName} from './world/catalog.js?v=20261211-phase3-format';
 export {createLineChart};
@@ -192,7 +192,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
     interval.textContent = '90% 信賴區間：' + formatConfidenceInterval(bounds[latest[0]], formatValue) + ' ' + series.unit;
     article.append(interval);
   }
-  const chart = rows.filter(row => row[1] !== null).length > 1 ? createLineChart(series, rows) : null;
+  const chart = rows.filter(row => row[1] !== null).length > 1 ? createLineChart(series, rows, series.label, {formatValue: formatNumber}) : null;
   if (chart) article.append(chart);
   const disclosure = document.createElement('details');
   const summary = document.createElement('summary');

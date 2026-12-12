@@ -15,11 +15,11 @@ const status = (flag, value) => {
 };
 
 function chart(item) {
-  const chart = node('div', undefined, 'japan-chart');
-  chart.setAttribute('aria-hidden', 'true');
+  const chart = node('ul', undefined, 'japan-chart');
+  chart.setAttribute('aria-label', `${item.label}各期數值`);
   const max = Math.max(1, ...item.observations.map(row => Math.abs(row.value ?? 0)));
   for (const row of item.observations) {
-    const line = node('div', undefined, 'japan-row');
+    const line = node('li', undefined, 'japan-row');
     const track = node('div', undefined, 'japan-track');
     if (row.value !== null) {
       const bar = node('div', undefined, 'japan-fill');

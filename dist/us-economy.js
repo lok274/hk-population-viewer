@@ -1,4 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
+import {chartReader} from './chart-reader.js?v=20261212-labels';
 
 const statusLabels = {
   published: '官方表列',
@@ -159,8 +160,25 @@ function lineChart(title, plots) {
       : date.getUTCFullYear();
     return '<text class="' + (index === 1 ? 'mobile-secondary-label' : '') + '" x="' + [62, 261, 460][index] + '" y="178" text-anchor="' + ['start', 'middle', 'end'][index] + '">' + label + '</text>';
   }).join('');
+  const periods = [...new Set(points.map(point => point.period))].sort();
+  const pointsBySeries = plots.map(plot => new Map(plot.points.map(point => [point.period, point])));
+  const readings = periods.map(period => {
+    const points = [];
+    const value = plots.map((plot, i) => {
+      const point = pointsBySeries[i].get(period);
+      const reading = point ? formatted(point.value, plot.unit, plot.derived) : '該期未有數據';
+      if (plots.length > 1 && Number.isFinite(point?.value)) {
+        points.push({y: y(point.value), label: reading});
+      }
+      return plots.length === 1 ? reading : plot.label + ' · ' + reading;
+    });
+    const singleValue = plots.length === 1 ? pointsBySeries[0].get(period).value : null;
+    return {x: x(period), y: singleValue === null ? undefined : y(singleValue), label: singleValue === null ? undefined : value[0],
+      period: periodLabel(period, plots[0].frequency), value, points: plots.length > 1 ? points : undefined};
+  });
+  const svg = '<svg class="us-plot" viewBox="0 0 480 188" role="img" aria-label="' + escapeHtml(title) + '"><g class="us-axis">' + ticks + labels + '</g>' + seriesMarkup + '</svg>';
   return '<figure class="us-chart"><figcaption><h3>' + escapeHtml(title) + '</h3><p>單位 · ' + escapeHtml(plots[0].unit) + '</p></figcaption>'
-    + '<svg class="us-plot" viewBox="0 0 480 188" aria-hidden="true" focusable="false"><g class="us-axis">' + ticks + labels + '</g>' + seriesMarkup + '</svg>'
+    + chartReader(svg, readings)
     + '<ul class="us-legend">' + plots.map((plot, index) => '<li><span class="us-key us-series-' + index + '" aria-hidden="true"></span><div><strong>'
       + escapeHtml(plot.label) + '</strong><span>' + lastValue(plot) + '</span></div></li>').join('') + '</ul></figure>';
 }
@@ -208,11 +226,17 @@ function targetSteps(lowSeries, highSeries, cutoffAt) {
     return '<line x1="62" x2="460" y1="' + py + '" y2="' + py + '"/><text class="' + (index === 0 || index === 3 ? '' : 'mobile-secondary-label') + '" x="54" y="' + py + '" text-anchor="end" dominant-baseline="middle">' + axis.format(value) + '</text>';
   }).join('');
   const value = dollar.format(low.at(-1).value) + '–' + dollar.format(high.at(-1).value) + '%';
-  return '<figure class="us-chart"><figcaption><h3>聯邦基金目標區間</h3><p>單位 · % · 按生效日期</p></figcaption>'
-    + '<svg class="us-plot" viewBox="0 0 480 188" aria-hidden="true" focusable="false"><g class="us-axis">' + ticks
+  const readings = low.map((row, i) => {
+    const range = dollar.format(row.value) + '–' + dollar.format(high[i].value) + '%';
+    return {x: i === 0 ? 62 : x(row.period), endX: low[i + 1] ? x(low[i + 1].period) : 460,
+      y: y(high[i].value), label: range, period: row.period + ' 生效', value: range};
+  });
+  const svg = '<svg class="us-plot" viewBox="0 0 480 188" role="img" aria-label="聯邦基金目標區間"><g class="us-axis">' + ticks
     + '<text x="62" y="178">' + start + '</text><text x="460" y="178" text-anchor="end">' + cutoffAt + '</text></g>'
     + '<polygon class="us-band" points="' + path([...lows, ...highs.slice().reverse()]) + '"/>'
-    + '<polyline class="us-series-0" points="' + path(lows) + '"/><polyline class="us-series-0" points="' + path(highs) + '"/></svg>'
+    + '<polyline class="us-series-0" points="' + path(lows) + '"/><polyline class="us-series-0" points="' + path(highs) + '"/></svg>';
+  return '<figure class="us-chart"><figcaption><h3>聯邦基金目標區間</h3><p>單位 · % · 按生效日期</p></figcaption>'
+    + chartReader(svg, readings)
     + '<p class="us-latest">最新設定 <strong>' + value + '</strong> · ' + low.at(-1).period + ' 生效</p></figure>';
 }
 

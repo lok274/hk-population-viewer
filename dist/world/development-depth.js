@@ -1,5 +1,5 @@
-import {createUsSurvivalBreakdown} from './us-establishment-survival.js?v=20261203-us-bed-breakdown';
-import {createOtherSurvivalBreakdown} from './enterprise-survival-breakdown.js?v=20261203-more-survival';
+import {createUsSurvivalBreakdown} from './us-establishment-survival.js?v=20261212-chart-values';
+import {createOtherSurvivalBreakdown} from './enterprise-survival-breakdown.js?v=20261212-chart-values';
 import {coveredEconomies} from '../world-economy-data/europe-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdSurvivalEconomies} from '../world-economy-data/oecd-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdIndustrySurvivalEconomies} from '../world-economy-data/oecd-industry-survival-coverage.js?v=20261203-other-survival';

@@ -1,4 +1,5 @@
 import {euMembersSnapshot as snapshot} from './eu-members-snapshot.js';
+import {regionalTrend} from './regional-trend.js?v=20261212-labels';
 
 const countries = {
   AT:'奧地利', BE:'比利時', BG:'保加利亞', HR:'克羅地亞', CY:'塞浦路斯', CZ:'捷克', DK:'丹麥',
@@ -25,25 +26,16 @@ document.querySelector('#snapshot-date').textContent = `快照核對日期：${s
 
 function chart(item, country) {
   const rows = item.data[country], valid = rows.filter(row => row[1] != null);
-  const values = valid.map(row => row[1]);
-  const min = Math.min(...values, 0), max = Math.max(...values, 0), range = max - min || 1;
-  let previous = null;
-  const points = [];
-  const path = rows.map(row => {
-    const [period,value,flag] = row;
-    if (value == null) { previous = null; return ''; }
-    const x = 8 + (timeIndex(period,item.frequency) - timeIndex(rows[0][0],item.frequency)) * 284 /
-      Math.max(timeIndex(rows.at(-1)[0],item.frequency) - timeIndex(rows[0][0],item.frequency), 1);
-    const y = 88 - (value - min) * 70 / range;
-    points.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="var(--us-primary)"></circle>`);
-    const index = timeIndex(period,item.frequency);
-    const broken = previous == null || index - previous > 1 || flag.includes('b');
-    previous = index;
-    return `${broken ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ');
+  const graph = regionalTrend(rows, {
+    title: item.label, unit: item.unit,
+    formatValue: row => format(row[1], row[2] || ''),
+    timeIndex: period => timeIndex(period, item.frequency),
+    isBreak: row => (row[2] || '').includes('b'),
+    statusLabel: row => row[2] ? [...row[2]].map(code => flags[code] || code).join('、') : ''
+  });
   const latest = valid.at(-1);
   const table = [...rows].reverse().map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${format(row[1],row[2])}</td><td>${esc(describe(row))}${row[2] ? `（${esc(row[2])}）` : ''}</td></tr>`).join('');
-  return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? format(latest[1],latest[2]) : '缺數'} <small>${esc(item.unit)}</small></p><p>${latest ? `${esc(latest[0])} · ${esc(describe(latest))}` : '沒有可用數據'}</p><svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(item.label)}走勢；完整數值在下方表格"><path d="${path}"></path>${points.join('')}</svg><div class="state-range"><span>${esc(rows[0][0])}</span><span>${esc(rows.at(-1)[0])}</span></div><details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${table}</tbody></table></div><p><a href="${esc(item.source)}">Eurostat 官方資料 ↗</a> · 資料集更新：${esc(item.datasetUpdated)}</p></details></article>`;
+  return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? format(latest[1],latest[2]) : '缺數'} <small>${esc(item.unit)}</small></p><p>${latest ? `${esc(latest[0])} · ${esc(describe(latest))}` : '沒有可用數據'}</p>${graph}<details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${table}</tbody></table></div><p><a href="${esc(item.source)}">Eurostat 官方資料 ↗</a> · 資料集更新：${esc(item.datasetUpdated)}</p></details></article>`;
 }
 function renderMember() {
   const country = select.value;

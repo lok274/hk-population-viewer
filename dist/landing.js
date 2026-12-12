@@ -1,9 +1,10 @@
 import {compareEconomies, continentName, economies, economyHref, economyName} from './world/catalog.js?v=20261211-phase3-format';
-import {formatComparisonNumber, formatHeadlineNumber, sourceLinkText} from './world/indicators.js?v=20261212-unified-globe';
-import {observationNote} from './world-economy-ui.js?v=20261211-concise';
+import {formatComparisonNumber, formatHeadlineNumber, sourceLinkText} from './world/indicators.js?v=20261212-chart-values';
+import {observationNote} from './world-economy-ui.js?v=20261212-chart-values';
 
 const countries = new Map(economies.map(country => [country.code, country]));
 const map = document.querySelector('[data-world-map]');
+const mapReading = document.querySelector('[data-map-reading]');
 const legend = document.querySelector('[data-map-data-legend]');
 const preview = document.querySelector('[data-region-preview]');
 const title = document.querySelector('#preview-title');
@@ -32,6 +33,10 @@ function showSummary() {
   const {state, item, year, continent, coverage, provider, sourceUrl} = comparison;
   const ready = state === 'ready';
   const name = selected ? economyName(selected.code) : '';
+  mapReading.hidden = !selected || map.hidden;
+  mapReading.textContent = selected
+    ? [name, year && year + ' 年', item?.label, readingFor(selected.code)].filter(Boolean).join(' · ')
+    : '';
   title.textContent = name || item?.label || '全球同年比較';
   const scope = continent && continent !== 'all' ? continentName(continent) : '全球';
   description.textContent = [name && item?.label, year && year + ' 年', scope].filter(Boolean).join(' · ');

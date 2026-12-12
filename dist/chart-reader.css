@@ -1,0 +1,55 @@
+chart-reader {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin-block: .5rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.chart-reading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem;
+  border-radius: .6rem;
+  background: var(--bg-subtle);
+}
+.chart-reading-text, .chart-reading-text > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .15rem .6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.chart-reading-text > strong { color: var(--accent-primary); }
+chart-reader .chart-reading button {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--accent-primary);
+  font: 600 1.3rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+chart-reader .chart-reading button:disabled { opacity: .35; cursor: default; }
+chart-reader :is(button, svg):focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+chart-reader svg[role="slider"] { cursor: crosshair; }
+chart-reader svg .reading-cursor { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+chart-reader svg circle.reading-dot { fill: var(--bg-surface); stroke: var(--accent-primary); stroke-width: 2; vector-effect: non-scaling-stroke; }
+chart-reader svg .reading-labels .reading-point-label {
+  fill: var(--text-primary); stroke: var(--bg-surface); stroke-width: 3;
+  stroke-linejoin: round; paint-order: stroke fill; text-anchor: middle;
+  font-weight: 650; font-family: system-ui, sans-serif;
+}
+@media (pointer: coarse) {
+  chart-reader .chart-reading button { min-width: 2.75rem; min-height: 2.75rem; }
+}

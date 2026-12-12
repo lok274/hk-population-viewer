@@ -1,4 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
+import {regionalTrend} from './regional-trend.js?v=20261212-labels';
 
 const countries = {
   AT:'奧地利', BE:'比利時', BG:'保加利亞', HR:'克羅地亞', CY:'塞浦路斯', CZ:'捷克', DK:'丹麥',
@@ -39,28 +40,19 @@ function card(item) {
     : item.dataset === 'prc_hicp_minr' ? 'not-seasonally-adjusted' : 'unknown';
   const change = latest ? comparableChange(rows.map(([period, value, flag]) => ({period, value, flag})),
     item.unit, adjustment, latest[0]) : null;
-  const values = valid.map(row => row[1]);
-  const min = Math.min(...values,0), max = Math.max(...values,0), range = max-min || 1;
-  let previous = null;
-  const points = [];
-  const path = rows.map(row => {
-    const [period,value,flag=''] = row;
-    if (!Number.isFinite(value)) { previous = null; return ''; }
-    const index = timeIndex(period,item.frequency);
-    const x = 8 + (index-timeIndex(rows[0][0],item.frequency))*284 / Math.max(timeIndex(rows.at(-1)[0],item.frequency)-timeIndex(rows[0][0],item.frequency),1);
-    const y = 88-(value-min)*70/range;
-    points.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="var(--us-primary)"></circle>`);
-    const broken = previous === null || index-previous > 1 || flag.includes('b');
-    previous = index;
-    return `${broken ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ');
+  const graph = regionalTrend(rows, {
+    title: item.label, unit: item.unit,
+    formatValue: row => format(row[1], row[2] || ''),
+    timeIndex: period => timeIndex(period, item.frequency),
+    isBreak: row => (row[2] || '').includes('b'),
+    statusLabel: row => row[2] ? [...row[2]].map(code => flagLabels[code] || code).join('、') : ''
+  });
   const table = [...rows].reverse().map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${format(row[1],row[2] || '')}</td><td>${esc(describe(row))}</td></tr>`).join('');
   let sourceLink = '來源連結無法驗證';
   try {
     const source = new URL(item.source);
     if (source.protocol === 'https:' && source.hostname === 'ec.europa.eu') sourceLink = `<a href="${esc(source.href)}">Eurostat 官方資料 ↗</a>`;
   } catch { /* Retain the data table when a source URL is malformed. */ }
-  const graph = rows.length ? `<svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(item.label)}走勢；完整數值及旗標見下方數據表"><path d="${path}"></path>${points.join('')}</svg><div class="state-range"><span>${esc(rows[0][0])}</span><span>${esc(rows.at(-1)[0])}</span></div>` : '';
   return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? format(latest[1],latest[2] || '') : '缺數'} <small>${esc(item.unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? `最新可用：${esc(latest[0])} · ${esc(describe(latest))}` : '此國暫無可用數據'}</p>${graph}<details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">官方狀態</th></tr></thead><tbody>${table || '<tr><td colspan="3">沒有可用期間</td></tr>'}</tbody></table></div><p>${sourceLink} · 資料集更新：${esc(item.datasetUpdated || '未提供')}；結構版本：${esc(item.structureVersion || '未提供')}</p></details></article>`;
 }
 

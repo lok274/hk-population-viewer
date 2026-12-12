@@ -1,4 +1,5 @@
 import snapshot from './japan-prefectures-snapshot.js';
+import {regionalTrend} from './regional-trend.js?v=20261212-labels';
 import {unemploymentModel} from './japan-prefecture-unemployment.js';
 import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
 
@@ -31,24 +32,20 @@ document.querySelector('#snapshot-date').textContent = `快照核對日期：${s
 function chart(key, rows) {
   const [title, unit, description, source, interval] = metrics[key];
   const valid = rows.filter(row => row[1] !== null);
-  const latest = valid.at(-1), values = valid.map(row => row[1]);
+  const latest = valid.at(-1);
   const change = latest && !(key === 'population' && Number(latest[0]) % 5 === 0)
     ? comparableChange(rows.map(([period, value, flag]) => ({period, value, flag})), unit,
       key === 'unemploymentModel' ? 'not-seasonally-adjusted' : 'unknown', latest[0]) : null;
-  const min = Math.min(...values), range = Math.max(...values) - min || 1;
-  let previous = null;
-  const points = [];
-  const path = rows.map(([year, value]) => {
-    if (value === null) { previous = null; return ''; }
-    const x = 8 + (timeValue(key, year) - timeValue(key, rows[0][0])) * 284 / Math.max(timeValue(key, rows.at(-1)[0]) - timeValue(key, rows[0][0]),0.25);
-    const y = 88 - (value - min) / range * 70;
-    points.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="var(--us-primary)"></circle>`);
-    const breakLine = previous === null || timeValue(key, year) - previous > interval || (key === 'population' && Number(year) % 5 === 0);
-    previous = timeValue(key, year);
-    return `${breakLine ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ');
+  const graph = regionalTrend(rows, {
+    title, unit, interval, zeroBaseline: false,
+    formatValue: row => format(row[1]),
+    periodLabel: period => labelPeriod(key, period),
+    timeIndex: period => timeValue(key, period),
+    isBreak: row => key === 'population' && Number(row[0]) % 5 === 0,
+    statusLabel: row => row[1] !== null ? status(key, row) : ''
+  });
   const lines = [...rows].reverse().map(row => `<tr><th scope="row">${esc(labelPeriod(key,row[0]))}</th><td>${format(row[1])}</td><td>${esc(status(key,row))}</td></tr>`).join('');
-  return `<article class="state-card"><h3>${esc(title)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${esc(unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? esc(labelPeriod(key,latest[0])) + ' · ' + esc(status(key,latest)) : '沒有數據'}。${esc(description)}${key === 'unemploymentModel' ? ` 快照核對日期：${esc(unemploymentModel.checkedAt)}。` : ''}</p><svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(title)}走勢；詳細數據可在下方表格查看"><path d="${path}"></path>${points.join('')}</svg><div class="state-range"><span>${esc(labelPeriod(key,rows[0][0]))}</span><span>${esc(labelPeriod(key,rows.at(-1)[0]))}</span></div><details><summary>查看數據表和來源</summary><div class="state-table" role="region" aria-label="${esc(title)}數據表" tabindex="0"><table><caption>${esc(title)}（${esc(unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${lines}</tbody></table></div><p><a href="${esc(source)}">官方數據及定義 ↗</a></p></details></article>`;
+  return `<article class="state-card"><h3>${esc(title)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${esc(unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? esc(labelPeriod(key,latest[0])) + ' · ' + esc(status(key,latest)) : '沒有數據'}。${esc(description)}${key === 'unemploymentModel' ? ` 快照核對日期：${esc(unemploymentModel.checkedAt)}。` : ''}</p>${graph}<details><summary>查看數據表和來源</summary><div class="state-table" role="region" aria-label="${esc(title)}數據表" tabindex="0"><table><caption>${esc(title)}（${esc(unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${lines}</tbody></table></div><p><a href="${esc(source)}">官方數據及定義 ↗</a></p></details></article>`;
 }
 
 function renderPrefecture() {

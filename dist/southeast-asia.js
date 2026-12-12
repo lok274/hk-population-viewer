@@ -1,4 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
+import {regionalTrend} from './regional-trend.js?v=20261212-labels';
 
 const countries = {BN:'汶萊',KH:'柬埔寨',ID:'印尼',LA:'寮國',MY:'馬來西亞',MM:'緬甸',PH:'菲律賓',SG:'新加坡',TH:'泰國',TL:'東帝汶',VN:'越南'};
 const iso3 = {BN:'BRN',KH:'KHM',ID:'IDN',LA:'LAO',MY:'MYS',MM:'MMR',PH:'PHL',SG:'SGP',TH:'THA',TL:'TLS',VN:'VNM'};
@@ -68,22 +69,13 @@ function officialUrl(source, domains) {
   return '';
 }
 
-function chart(item, rows) {
-  const values = rows.filter(row => row[1] != null).map(row => row[1]);
-  if (!values.length) return '';
-  const min = Math.min(...values,0), max = Math.max(...values,0), range = max-min || 1;
-  let previous = null;
-  const dots = [];
-  const path = rows.map(([period,value,status]) => {
-    if (value == null) { previous = null; return ''; }
-    const year = Number(period), first = Number(rows[0][0]), last = Number(rows.at(-1)[0]);
-    const x = 8 + (year-first)*284/Math.max(last-first,1), y = 88-(value-min)*70/range;
-    dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="var(--us-primary)"></circle>`);
-    const broken = previous === null || year-previous !== 1 || /(^|[;, ])B($|[;, ])/.test(status || '');
-    previous = year;
-    return `${broken ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ');
-  return `<svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${escapeHtml(item.label)}走勢；完整數值見下方數據表"><path d="${path}"></path>${dots.join('')}</svg><div class="state-range"><span>${escapeHtml(rows[0][0])}</span><span>${escapeHtml(rows.at(-1)[0])}</span></div>`;
+function chart(item, rows, {showValue = format, describe = row => row[2], periodLabel} = {}) {
+  return regionalTrend(rows, {
+    title: item.label, unit: item.unit, periodLabel,
+    formatValue: row => showValue(row[1]),
+    isBreak: row => /(^|[;, ])B($|[;, ])/.test(row[2] || ''),
+    statusLabel: row => row[2] ? describe(row) : ''
+  });
 }
 
 function countryCard(item, code) {
@@ -99,7 +91,7 @@ function countryCard(item, code) {
       <td class="sea-footnote">${note}${url ? `<br><a href="${escapeHtml(url)}">該年官方來源 ↗</a>` : ''}</td></tr>`;
   }).join('');
   const latestFootnote = latest?.[3] ? `<p class="sea-footnote">最新數值的來源註記：${escapeHtml(latest[3])}</p>` : '';
-  return `<article class="state-card"><h3>${escapeHtml(item.label)}</h3><p class="state-value">${showValue(latest?.[1])} <small>${escapeHtml(item.unit)}</small></p>${change ? `<p class="metric-change">${escapeHtml(change)}</p>` : ''}<p>${latest ? `所列期間最新：${escapeHtml(latest[0])} · ${escapeHtml(statusText(latest,item))}` : '所列期間沒有數據'}</p>${chart(item,rows)}<details><summary>查看數據、口徑及來源</summary><p>${escapeHtml(item.description)}</p>${latestFootnote}<div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記</th></tr></thead><tbody>${table || '<tr><td colspan="4">沒有可用期間</td></tr>'}</tbody></table></div>${sourceDetails(item)}</details></article>`;
+  return `<article class="state-card"><h3>${escapeHtml(item.label)}</h3><p class="state-value">${showValue(latest?.[1])} <small>${escapeHtml(item.unit)}</small></p>${change ? `<p class="metric-change">${escapeHtml(change)}</p>` : ''}<p>${latest ? `所列期間最新：${escapeHtml(latest[0])} · ${escapeHtml(statusText(latest,item))}` : '所列期間沒有數據'}</p>${chart(item, rows, {showValue, describe: row => statusText(row, item)})}<details><summary>查看數據、口徑及來源</summary><p>${escapeHtml(item.description)}</p>${latestFootnote}<div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">年份</th><th scope="col">數值</th><th scope="col">來源狀態</th><th scope="col">來源註記</th></tr></thead><tbody>${table || '<tr><td colspan="4">沒有可用期間</td></tr>'}</tbody></table></div>${sourceDetails(item)}</details></article>`;
 }
 
 function setupCountry(code) {
@@ -547,7 +539,7 @@ function showCompanyHistory(history, code, container, nav) {
     const report = companyReportUrl(item.source);
     const change = latest ? comparableChange(rows.map(([period, value, flag]) => ({period, value, flag})),
       item.unit, 'unknown', latest[0]) : null;
-    article.innerHTML = `<h3>${escapeHtml(item.label)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${escapeHtml(item.unit)}</small></p>${change ? `<p class="metric-change">${escapeHtml(change)}</p>` : ''}<p>${latest ? `最新可用：${escapeHtml(latest[0])} 財政年度。` : '所列期間沒有數據。'} ${escapeHtml(item.note || '')}</p>${chart(item,rows)}<details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">財政年度</th><th scope="col">${escapeHtml(item.unit)}</th>${hasYearSources ? '<th scope="col">來源</th>' : ''}</tr></thead><tbody>${table}</tbody></table></div>${report ? `<a href="${escapeHtml(report)}">公司或交易所官方資料 ↗</a>` : ''}</details>`;
+    article.innerHTML = `<h3>${escapeHtml(item.label)}</h3><p class="state-value">${latest ? format(latest[1]) : '缺數'} <small>${escapeHtml(item.unit)}</small></p>${change ? `<p class="metric-change">${escapeHtml(change)}</p>` : ''}<p>${latest ? `最新可用：${escapeHtml(latest[0])} 財政年度。` : '所列期間沒有數據。'} ${escapeHtml(item.note || '')}</p>${chart(item, rows, {periodLabel: year => `${year} 財年`})}<details><summary>查看數據表及來源</summary><div class="sea-table" role="region" aria-label="${escapeHtml(item.label)}數據表" tabindex="0"><table><caption>${escapeHtml(item.label)}（${escapeHtml(item.unit)}）</caption><thead><tr><th scope="col">財政年度</th><th scope="col">${escapeHtml(item.unit)}</th>${hasYearSources ? '<th scope="col">來源</th>' : ''}</tr></thead><tbody>${table}</tbody></table></div>${report ? `<a href="${escapeHtml(report)}">公司或交易所官方資料 ↗</a>` : ''}</details>`;
     grid.append(article);
   }
   const link = document.createElement('a'); link.href = '#company-history'; link.textContent = '企業多年走勢'; nav.append(link);

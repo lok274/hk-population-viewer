@@ -78,7 +78,8 @@ def render(template, economy, profile, geography, histories, studies, events, cu
         'PROFILE': render_profile(economy, profile, histories) if profile else '',
         'EVENTS': render_events(events) if events else '',
         'CULTURE': render_culture(culture) if culture else '',
-        'HISTORY_SCRIPT': '<script type="module" src="./world-industry-history.js?v=20261210-read-world"></script>' if has_charts else '',
+        'HISTORY_STYLE': '\n  <link rel="stylesheet" href="./world-study-trends.css?v=20261212-point-labels">' if histories else '',
+        'HISTORY_SCRIPT': '<script type="module" src="./world-industry-history.js?v=20261212-chart-values"></script>' if has_charts else '',
     }
     for section, (anchor, label) in SECTION_LINKS.items():
         fields[section + '_LINK'] = f'<a href="#{anchor}">{label}</a>' if fields[section] else ''
@@ -98,7 +99,7 @@ def main():
     if any(template.count(field) == 0 for field in ('{{CODE}}', '{{NAME}}')):
         raise ValueError('Economy page template is missing placeholders')
     tokens = ['{{' + name + suffix + '}}' for name in SECTION_LINKS for suffix in ('', '_LINK')]
-    if any(template.count(token) != 1 for token in [*tokens, '{{HISTORY_SCRIPT}}']):
+    if any(template.count(token) != 1 for token in [*tokens, '{{HISTORY_SCRIPT}}', '{{HISTORY_STYLE}}']):
         raise ValueError('Economy page template must include each section placeholder once')
     economies = read_catalog()
     profiles = read_profiles(ROOT / 'scripts/world-industry-profiles')

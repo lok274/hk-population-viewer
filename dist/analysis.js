@@ -1,4 +1,5 @@
 import {comparableChange} from './metric-overview.js?v=20261211-phase3-format';
+import {chartReader} from './chart-reader.js?v=20261212-labels';
 import {getAnalysisReadings, readingFingerprint} from './analysis/readings.js?v=20261210-batch3-review';
 
 const region = document.body.dataset.region;
@@ -75,24 +76,27 @@ function miniTrend(series) {
   const path = document.createElementNS(svg.namespaceURI, 'path');
   const points = [];
   let previous = null;
-  rows.forEach((row, index) => {
-    if (!Number.isFinite(row.value)) { previous = null; return; }
+  const readings = rows.map((row, index) => {
     const x = 8 + index * 244 / Math.max(rows.length - 1, 1);
+    const period = periodLabel(row.period);
+    if (!Number.isFinite(row.value)) { previous = null; return {x, period, value: '缺數'}; }
     const y = 62 - (row.value - low) / span * 48;
     const broken = /\b[bd]\b|統計斷點|時間序列斷點/i.test(`${row.flag} ${row.status} ${row.note}`);
     const connected = previous && Number(row.period) - Number(previous.period) === 1 && !broken;
     points.push(`${connected ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`);
     previous = row;
+    const amount = exactNumber.format(row.value);
+    return {x, y, period, label: amount, value: amount + ' ' + series.unit};
   });
   path.setAttribute('d', points.join(' '));
   svg.append(path);
-  for (const [x, text, anchor] of [[8, valid[0].period, 'start'], [252, valid.at(-1).period, 'end']]) {
+  for (const [x, text, anchor] of [[8, rows[0].period, 'start'], [252, rows.at(-1).period, 'end']]) {
     const label = document.createElementNS(svg.namespaceURI, 'text');
     label.setAttribute('x', x); label.setAttribute('y', '80');
     label.setAttribute('text-anchor', anchor); label.setAttribute('class', 'analysis-mini-trend-year');
     label.textContent = text; svg.append(label);
   }
-  return svg;
+  return chartReader(svg, readings);
 }
 
 function paragraph(label, content) {
