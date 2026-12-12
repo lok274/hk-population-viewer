@@ -223,6 +223,28 @@
       "basis": {
         "exports": "e8bfaf1f",
         "industry": "5ed736ef"
+      },
+      "readTogether": "商品及服務出口是名義美元金額，工業生產是實物產出指數；並列時要保留各自月份與單位。要判斷製造業是否受出口帶動，仍需商品出口、國內訂單及行業產量。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "environment": {
@@ -247,6 +269,28 @@
       "basis": {
         "emissions": "4321dd7e",
         "infant-mortality": "e4d71a90"
+      },
+      "readTogether": "全國溫室氣體排放與嬰兒死亡率衡量不同現象；同期變化也不是個人污染暴露證據。應分別看排放部門、實際暴露與醫療及人口因素。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     }
   }

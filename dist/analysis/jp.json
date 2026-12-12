@@ -224,6 +224,25 @@
       "basis": {
         "exports": "c7f3fee3",
         "imports": "30e9b7d8"
+      },
+      "readTogether": "全年出口與進口同用海關名義日圓貨值，可看商品貿易方向；但不同商品價格與匯率會改變金額，不能用差額代表整體產業增加值。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "environment": {
@@ -248,6 +267,28 @@
       "basis": {
         "emissions": "43d5660d",
         "physicians": "2ddda93b"
+      },
+      "readTogether": "申報機構排放按財政年度，醫生人數按另一調查年度；兩項並列只供分別閱讀。排放來源與醫療服務可及性都需其他分項，不能由這兩個數字推斷關係。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     }
   }
