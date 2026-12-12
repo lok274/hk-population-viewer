@@ -1,0 +1,136 @@
+/* Role maps are HTML lists: the labels, companies and source links also work without scripting. */
+.world-study .role-map {
+  --role-gap: 2rem;
+  margin: 1rem 0;
+  padding: clamp(.85rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+.role-map figcaption { font-weight: 750; margin-bottom: 1rem; }
+.role-map .role-groups, .role-map .role-firms {
+  list-style: none; margin: 0; padding: 0;
+}
+.role-map .role-groups {
+  display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column;
+  gap: var(--role-gap);
+}
+.role-group { min-width: 0; position: relative; }
+.role-group h3 {
+  position: relative; margin: 0; padding: .6rem .75rem;
+  border-inline-start: 4px solid var(--accent-primary); border-radius: 4px;
+  color: var(--text-primary); background: var(--accent-soft); font-size: 1rem;
+}
+.role-map-sequence .role-group:not(:last-child) h3::before,
+.role-map-sequence .role-group:not(:last-child) h3::after {
+  content: ""; position: absolute; top: 50%; left: 100%; pointer-events: none;
+}
+.role-map-sequence .role-group:not(:last-child) h3::before { width: var(--role-gap); border-top: 2px solid var(--accent-primary); }
+.role-map-sequence .role-group:not(:last-child) h3::after {
+  width: .5rem; height: .5rem; margin-left: calc(var(--role-gap) - .75rem);
+  border: solid var(--accent-primary); border-width: 2px 2px 0 0; transform: translateY(-40%) rotate(45deg);
+}
+.role-firms > li {
+  position: relative; margin: .7rem 0 0 1.2rem; padding: .65rem .8rem;
+  border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface);
+  overflow-wrap: anywhere; scroll-margin-top: 7rem;
+}
+.role-firms > li::before {
+  content: ""; position: absolute; top: 1.1rem; right: 100%;
+  width: .7rem; border-top: 1px solid var(--border-strong);
+}
+.role-map .role-firms { position: relative; display: flow-root; }
+.role-firms::before {
+  content: ""; position: absolute; left: .5rem; top: 0; bottom: 0;
+  border-left: 1px solid var(--border-strong);
+}
+.role-firms > li:last-child::after {
+  content: ""; position: absolute; left: calc(-.7rem - 1px); top: calc(1.1rem + 1px); bottom: -1px;
+  width: 2px; background: var(--bg-subtle);
+}
+.role-firms h4 { margin: 0; font-size: 1rem; line-height: 1.45; }
+.role-firms .firm-role { margin: .2rem 0 .4rem; color: var(--text-secondary); font-size: .9rem; }
+.role-firms .history-link, .role-firms summary { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.role-firms summary { display: list-item; align-content: center; cursor: pointer; }
+.world-study :is(summary, a):focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
+.world-study .world-study-history { scroll-margin-top: 7rem; }
+@media (max-width: 760px) {
+  .role-map .role-groups { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .role-map-sequence .role-group:not(:last-child) { padding-bottom: 1rem; }
+  .role-map-sequence .role-group:not(:last-child)::after {
+    content: ""; position: absolute; left: 50%; bottom: -.35rem; width: .55rem; height: .55rem;
+    border: solid var(--accent-primary); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .role-map-sequence .role-group:not(:last-child) h3::before,
+  .role-map-sequence .role-group:not(:last-child) h3::after { display: none; }
+}
+
+.study-revenue-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem;
+  margin-block: .75rem 1rem;
+}
+
+.study-revenue-charts figure {
+  min-width: 0;
+  margin: 0;
+  padding: .875rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .75rem;
+  background: var(--bg-surface);
+}
+
+.study-revenue-charts figcaption {
+  color: var(--text-primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.study-revenue-charts ul {
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-revenue-charts li {
+  display: grid;
+  grid-template-columns: 10ch minmax(0, 1fr) 7ch;
+  align-items: center;
+  gap: .375rem;
+  min-height: 1.55em;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.revenue-period { color: var(--text-secondary); }
+.revenue-rate { text-align: right; white-space: nowrap; }
+.revenue-track { position: relative; height: 100%; }
+.revenue-track::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid var(--text-secondary);
+}
+
+.revenue-track > i {
+  position: absolute;
+  top: 50%;
+  height: .6rem;
+  transform: translateY(-50%);
+}
+.revenue-positive { left: 50%; background: var(--data-primary); }
+.revenue-negative { right: 50%; background: var(--data-secondary); }
+.revenue-track .revenue-zero {
+  left: 50%;
+  width: .4rem;
+  height: .4rem;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transform: translate(-50%, -50%);
+}
+
+@media (forced-colors: active) {
+  .revenue-track > i { background: CanvasText; forced-color-adjust: none; }
+}

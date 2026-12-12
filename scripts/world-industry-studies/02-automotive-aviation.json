@@ -2,6 +2,14 @@
   {
     "id": "automotive",
     "title": "汽車",
+    "roleMap": {
+      "kind": "parallel",
+      "groups": [
+        {"label": "整車開發與裝配", "companyIds": ["toyota-motor"]},
+        {"label": "新能源車與電池製造", "companyIds": ["byd"]},
+        {"label": "多品牌車輛生產與銷售", "companyIds": ["volkswagen-group"]}
+      ]
+    },
     "summary": "汽車企業由開發車型、供應零件到組裝和銷售。各集團的全球收入採財報口徑，日本的產量只計日本境內出廠車輛。",
     "background": {
       "label": "日本國內四輪車產量",
@@ -781,6 +789,13 @@
   {
     "id": "civil-aviation",
     "title": "民用航空",
+    "roleMap": {
+      "kind": "parallel",
+      "groups": [
+        {"label": "客機設計與交付", "companyIds": ["airbus"]},
+        {"label": "民航引擎與售後服務", "companyIds": ["rolls-royce"]}
+      ]
+    },
     "summary": "客機製造商整合機體、引擎及其他系統，引擎供應商亦可在交付後提供長期維修服務。專題用 Airbus 的民用飛機交付量描述一項實物活動。",
     "background": {
       "label": "Airbus 商用飛機交付",
