@@ -1,0 +1,111 @@
+name: Refresh UNdata world energy use
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-world-energy-use.yml'
+      - 'scripts/world_resource_energy_use.py'
+      - 'scripts/world_m49.py'
+      - 'scripts/world-m49-areas.json'
+      - 'scripts/world_snapshot.py'
+      - 'scripts/propose_snapshot_pr.sh'
+      - 'dist/world-economy-data/resource-energy-use.js'
+      - 'dist/world-economy-data/resource-energy-use-catalog.js'
+  schedule:
+    - cron: '53 5 * * 3'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-world-energy-use
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Prepare reviewed UN M49 lookup
+        id: m49
+        shell: bash
+        run: |
+          set -o pipefail
+          echo "WORLD_M49_SNAPSHOT=$RUNNER_TEMP/world-m49.json" >> "$GITHUB_ENV"
+          if ! python scripts/world_m49.py --prepare --runtime-only --output "$RUNNER_TEMP/world-m49.json" 2>&1 | tee "$RUNNER_TEMP/world-m49.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+            echo '::error::UN M49 official identity check failed; the UNdata snapshot will not be changed.'
+          fi
+          if grep -q '^m49_source=fallback$' "$RUNNER_TEMP/world-m49.log"; then
+            echo 'fallback=true' >> "$GITHUB_OUTPUT"
+            echo '::warning::UN M49 official page unavailable; using the reviewed mapping within its fallback window.'
+          fi
+      - name: Refresh official UNdata energy use
+        id: energy
+        if: steps.m49.outputs.source_failed != 'true'
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! python scripts/world_resource_energy_use.py --write 2>&1 | tee "$RUNNER_TEMP/world-energy-use.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$(git status --porcelain -- dist/world-economy-data/resource-energy-use.js dist/world-economy-data/resource-energy-use-catalog.js)" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep M49 and UNdata source logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-energy-use-source-logs
+          path: |
+            ${{ runner.temp }}/world-m49.log
+            ${{ runner.temp }}/world-energy-use.log
+          if-no-files-found: warn
+      - name: Keep validated energy candidate
+        if: steps.energy.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-energy-use-candidate
+          path: |
+            dist/world-economy-data/resource-energy-use.js
+            dist/world-economy-data/resource-energy-use-catalog.js
+          if-no-files-found: error
+      - name: Open or update draft energy review PR
+        if: steps.energy.outputs.changed == 'true' && steps.energy.outputs.source_failed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          DRAFT_PR: 'true'
+          M49_FALLBACK: ${{ steps.m49.outputs.fallback }}
+        shell: bash
+        run: |
+          review=$(sed -n 's/^review: /- /p' "$RUNNER_TEMP/world-energy-use.log")
+          description=$(printf '%s\n\n%s\n\n%s\n%s' \
+            '候選來自聯合國統計司 UNdata 能源 SDMX 原表，只更新全球能源使用快照與指標目錄。' \
+            '請核對 M49 地區身份、UNdata 資料流版本、商品／流量分類、期間、單位、估算註記、舊值修訂及缺數。受影響的舊數值不會自動刪除。' \
+            '系列變動：' "$review")
+          if [[ "$M49_FALLBACK" == 'true' ]]; then
+            description+=$'\n\nUN M49 官方頁暫時未能連線，本次使用仍在有效期內的已核對代碼對照；請查看來源日誌。'
+          fi
+          bash scripts/propose_snapshot_pr.sh \
+            automation/world-energy-use/ 'Refresh UNdata world energy use' \
+            '核對 UNdata 全球能源使用數據更新' world '' "$description" \
+            dist/world-economy-data/resource-energy-use.js \
+            dist/world-economy-data/resource-energy-use-catalog.js
+      - name: Report unavailable or invalid official source
+        if: steps.m49.outputs.source_failed == 'true' || steps.energy.outputs.source_failed == 'true'
+        run: |
+          echo '::error::UN M49 or UNdata energy validation failed. No energy PR was opened, so published snapshots remain unchanged; inspect the source-log artifact.'
+          exit 1

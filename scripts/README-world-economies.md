@@ -109,7 +109,7 @@ WDI 更新會為舊期間的數值或註記修訂，以及原本有值但新回�
 ## 資源用途
 
 - `#resources-use` 下有原油、天然氣、電力和取水分組。只有打開分組或選擇比較指標時才讀取相應快照。同年比較預設選擇覆蓋經濟體較多的年份。各地觀測年份、覆蓋及快照核對日期分開列明。
-- 執行 `python scripts/world_resource_energy_use.py --write`，核對 UNdata 能源流量。常規原油使用千公噸，天然氣使用太焦耳，電力使用吉瓦時。保留官方估算標記及十年窗口內的缺值。入口、出口、煉油、發電供熱投入及最終用途各依原表定義。各流程按原表獨立呈現。比較只涵蓋可按 UN M49 核對的經濟體。[UNdata 能源統計 API](https://unstats.un.org/unsd/energystats/api/)
+- 執行 `python scripts/world_resource_energy_use.py --write`，核對 UNdata 能源流量。常規原油使用千公噸，天然氣使用太焦耳，電力使用吉瓦時。保留官方估算標記及十年窗口內的缺值。入口、出口、煉油、發電供熱投入及最終用途各依原表定義。各流程按原表獨立呈現。比較只涵蓋可按 UN M49 核對的經濟體。`.github/workflows/refresh-world-energy-use.yml` 每週先核對官方 M49 對照，再獨立更新 `resource-energy-use.js` 及 `resource-energy-use-catalog.js`；有變動時保存兩檔候選、來源日誌並建立草稿待審 PR。此流程的 M49 對照只寫在執行器暫存檔；repo 內對照的定期複核仍由每日全球工作流提出 PR，避免能源候選漏掉對照變更。M49 或 UNdata API 失敗時保留已發布的兩檔並明示失敗，不阻擋每日 WDI 及其他全球數據更新。[UNdata 能源統計 API](https://unstats.un.org/unsd/energystats/api/)
 - WDI 的農業、生活及工業取水是各類用途佔總淡水取用量的比率。保留原表的缺項、註腳及大於 100% 的數值，並標出原表異常。生活用途涵蓋住戶、市政及部分商業用水。只有 WDI 官方匯總可從世界銀行匯總選單查看。[FAO AQUASTAT 取水定義](https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html)
 - 文字案例在 `dist/world/resource-use-cases.js` 依經濟體代碼維護，逐段連到支持事實的第一手來源。統計數字與個案說明各自保留其年份、範圍及來源，經人工覆核再發佈。
 

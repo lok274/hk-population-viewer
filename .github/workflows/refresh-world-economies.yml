@@ -48,7 +48,6 @@ on:
       - 'scripts/world_opportunity.py'
       - 'scripts/world_long_term_wealth.py'
       - 'scripts/world_resource_wdi.py'
-      - 'scripts/world_resource_energy_use.py'
       - 'scripts/world_resource_fuels.py'
       - 'scripts/world_resource_fuel_reserves.py'
       - 'scripts/world-development-events/**'
@@ -58,6 +57,8 @@ on:
       - 'dist/world-economies-catalog.js'
       - 'dist/world-economy-data/**'
       - '!dist/world-economy-data/physical-mineral-resources.js'
+      - '!dist/world-economy-data/resource-energy-use.js'
+      - '!dist/world-economy-data/resource-energy-use-catalog.js'
       - 'scripts/world-economy-template.html'
   schedule:
     - cron: '19 4 * * *'
@@ -269,9 +270,6 @@ jobs:
         id: resources
         shell: bash
         run: |
-          if ! python scripts/world_resource_energy_use.py --write | tee "$RUNNER_TEMP/world-energy-use.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
           if ! python scripts/world_resource_fuels.py --write | tee "$RUNNER_TEMP/world-fuels.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
@@ -282,7 +280,7 @@ jobs:
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,healthy-diet,health-outcomes,ict-prices,firm-obstacles,household-income,housing-burden,trade-exposure,value-chain,findex,migration,lpi-2,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,healthy-diet,health-outcomes,ict-prices,firm-obstacles,household-income,housing-burden,trade-exposure,value-chain,findex,migration,lpi-2,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,fuels,fuel-reserves}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi

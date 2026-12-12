@@ -141,6 +141,8 @@ def area_mapping(codes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare', action='store_true', required=True)
+    parser.add_argument('--runtime-only', action='store_true',
+                        help='Prepare only a run-time lookup; leave the reviewed repository cache to the global workflow')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     codes = {entry['code'] for entry in read_catalog()['economies']}
@@ -160,7 +162,7 @@ def main():
     if mode == 'fresh':
         age = (date.today() - date.fromisoformat(checked['checkedAt'])).days
         area_changed = snapshot['areas'] != checked['areas']
-        if age >= CACHE_REVIEW_DAYS or area_changed:
+        if not args.runtime_only and (age >= CACHE_REVIEW_DAYS or area_changed):
             snapshot['areas'] = dict(sorted(snapshot['areas'].items(), key=lambda item: int(item[0])))
             CHECKED.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             print('m49_review=refresh' if not area_changed else 'm49_review=external_codes')
