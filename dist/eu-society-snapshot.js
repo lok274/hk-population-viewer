@@ -1,5 +1,5 @@
 export const euSociety = {
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-11",
   "topics": [
     {
       "id": "living",
@@ -886,7 +886,7 @@ export const euSociety = {
             },
             {
               "period": "2020",
-              "value": 30.01,
+              "value": 30,
               "flag": "p"
             },
             {
@@ -896,7 +896,7 @@ export const euSociety = {
             },
             {
               "period": "2022",
-              "value": 26.72,
+              "value": 26.71,
               "flag": "p"
             },
             {
@@ -960,7 +960,7 @@ export const euSociety = {
             },
             {
               "period": "2022",
-              "value": 10.93,
+              "value": 10.92,
               "flag": "p"
             },
             {
