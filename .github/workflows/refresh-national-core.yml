@@ -1,0 +1,127 @@
+name: Refresh national official core data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-national-core.yml'
+      - 'scripts/national_core_*.py'
+      - 'dist/world-national-core*.js'
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-national-core
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install official workbook reader
+        run: python -m pip install openpyxl==3.1.5
+      - name: Refresh ONS, Statistics Canada, ABS and IBGE snapshots
+        id: refresh
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! python scripts/national_core_gbr_can_aus.py --write 2>&1 | tee "$RUNNER_TEMP/national-core-gbr-can-aus.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if ! python scripts/national_core_brazil.py --write \
+            --review-file "$RUNNER_TEMP/national-core-bra-review.json" 2>&1 | tee "$RUNNER_TEMP/national-core-bra.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -s "$RUNNER_TEMP/national-core-bra-review.json" ]]; then
+            echo 'bra_review=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$(git status --porcelain -- dist/world-national-core-gbr.js dist/world-national-core-can.js dist/world-national-core-aus.js dist/world-national-core-bra.js)" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep Brazil revision and withdrawal review
+        id: bra_review
+        if: steps.refresh.outputs.bra_review == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: national-core-brazil-review
+          path: ${{ runner.temp }}/national-core-bra-review.json
+          if-no-files-found: error
+      - name: Keep candidate and source review logs
+        if: steps.refresh.outputs.changed == 'true' || steps.refresh.outputs.source_failed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: national-official-core-candidate
+          path: |
+            dist/world-national-core-gbr.js
+            dist/world-national-core-can.js
+            dist/world-national-core-aus.js
+            dist/world-national-core-bra.js
+            ${{ runner.temp }}/national-core-gbr-can-aus.log
+            ${{ runner.temp }}/national-core-bra.log
+          if-no-files-found: error
+      - name: Open or update pending review PR
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed }}
+          DRAFT_PR: 'true'
+          BRA_REVIEW_URL: ${{ steps.bra_review.outputs['artifact-url'] }}
+        shell: bash
+        run: |
+          review=$(grep -hE '^review:|^(population|economy|prices|labour)/[0-9]{4}' \
+            "$RUNNER_TEMP/national-core-gbr-can-aus.log" "$RUNNER_TEMP/national-core-bra.log" || true)
+          if [[ -z "$review" ]]; then review='沒有偵測到重疊期間的數值修訂。'; fi
+          description=$(printf '%s\n\n%s\n\n%s\n%s' \
+            '候選數值分別從 ONS、Statistics Canada、ABS 和 IBGE 官方原表擷取；全球 WDI 比較數據沒有改動。' \
+            '請核對每國新期間、舊觀測修訂、原表口徑、單位、季調、基期、發布狀態與來源網址後再合併。任何來源失敗都保留該國上一份快照；工作流日誌及 artifact 記錄受影響來源。' \
+            '已偵測重疊期間修訂：' "$review")
+          if [[ -n "$BRA_REVIEW_URL" ]]; then
+            description+=$'\n\n'"[巴西修訂及疑似撤回審核檔]($BRA_REVIEW_URL)"
+          fi
+          bash scripts/propose_snapshot_pr.sh \
+            automation/national-core/ 'Refresh national official core data' \
+            '核對英國、加拿大、澳洲及巴西官方核心數據' world '' "$description" \
+            dist/world-national-core-gbr.js dist/world-national-core-can.js \
+            dist/world-national-core-aus.js dist/world-national-core-bra.js
+      - name: Link Brazil review to an existing candidate PR
+        if: steps.refresh.outputs.bra_review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BRA_REVIEW_URL: ${{ steps.bra_review.outputs['artifact-url'] }}
+        shell: bash
+        run: |
+          prs=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
+            --jq ".[] | select(.head.repo.full_name == \"$GITHUB_REPOSITORY\" and (.head.ref | startswith(\"automation/national-core/\"))) | .number")
+          if [[ -z "$prs" ]]; then exit 0; fi
+          if [[ "$prs" == *$'\n'* ]]; then
+            echo '::warning::Multiple national-core PRs are open; review the artifact in this run.'
+            exit 0
+          fi
+          body=$(gh pr view "$prs" --json body --jq .body)
+          if [[ "$body" != *"$BRA_REVIEW_URL"* ]]; then
+            printf '%s\n\n[巴西修訂及疑似撤回審核檔](%s)\n' "$body" "$BRA_REVIEW_URL" > "$RUNNER_TEMP/national-core-pr-review.md"
+            gh pr edit "$prs" --body-file "$RUNNER_TEMP/national-core-pr-review.md"
+          fi
+      - name: Report unavailable or withdrawn official data
+        if: steps.refresh.outputs.source_failed == 'true'
+        run: |
+          echo '::error::At least one official source failed or withdrew a published value. Its prior reviewed snapshot was retained; inspect the logs.'
+          exit 1
