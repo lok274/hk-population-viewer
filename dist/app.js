@@ -76,13 +76,24 @@ function renderAge() {
     counts[index]++;
   }
   const cells = counts.flatMap((count, group) => Array.from({length:count}, () => `<span class="waffle-cell group-${group}"></span>`)).join('');
+  let startCell = 0;
+  const waffleValues = counts.map((count, group) => {
+    if (!count) return '';
+    const endCell = startCell + count;
+    const row = Math.floor((startCell + endCell - 1) / 20);
+    const first = Math.max(startCell, row * 10);
+    const end = Math.min(endCell, row * 10 + 10);
+    const column = (first + end) / 2 - row * 10;
+    startCell = endCell;
+    return `<strong class="waffle-value" aria-hidden="true" style="--waffle-x:${column * 10}%;top:${row * 10 + 5}%">${numberFormat.format(shares[group])}%</strong>`;
+  }).join('');
   const labels = ageGroups.map(([field, label], index) => `<div class="age-legend-item"><i class="group-${index}"></i><span>${label}</span><strong>${numberFormat.format(shares[index])}%</strong></div>`).join('');
   const segments = shareChart(ageGroups.map(([field, label], index) => ({
     label, share: shares[index], color: 'group-' + index, detail: persons(latest.age[field]) + ' 人',
   })));
   const rows = all.flatMap(row => ageGroups.map(([field, label]) => [`${row.year} 年 · ${label}`, persons(row.age[field]), `${share(row.age[field], row.total.thousands)}%`, escapeHtml(row.age.status), `五歲組表列數字加總 ÷ ${row.year} 年總人口`, sourceAnchor(row.age.source)]));
   document.querySelector('#age-title').textContent = '年齡分布';
-  document.querySelector('#age-chart').innerHTML = `<div class="chart-panel visual-age"><div class="age-visual-head"><strong>${latest.year} 年中</strong>${status(latest.age)}</div><div class="age-visual-layout"><div class="waffle" role="img" aria-label="${latest.year} 年四個年齡組人口佔比：${ageGroups.map(([,label],i) => `${label} ${numberFormat.format(shares[i])}%`).join('；')}">${cells}</div><div class="age-legend">${labels}<p>每格約佔人口 1%</p></div></div>${segments}<div class="source-foot"><span>單位：人及百分比；五歲組相加可能有四捨五入差異。</span>${sourceAnchor(latest.age.source)}</div>${details(['年份／年齡組別', '人數（人）', '佔比', '資料狀態', '計算基準', '官方來源'], rows)}</div>`;
+  document.querySelector('#age-chart').innerHTML = `<div class="chart-panel visual-age"><div class="age-visual-head"><strong>${latest.year} 年中</strong>${status(latest.age)}</div><div class="age-visual-layout"><div class="waffle" role="img" aria-label="${latest.year} 年四個年齡組人口佔比：${ageGroups.map(([,label],i) => `${label} ${numberFormat.format(shares[i])}%`).join('；')}">${cells}${waffleValues}</div><div class="age-legend">${labels}<p>每格約佔人口 1%</p></div></div>${segments}<div class="source-foot"><span>單位：人及百分比；五歲組相加可能有四捨五入差異。</span>${sourceAnchor(latest.age.source)}</div>${details(['年份／年齡組別', '人數（人）', '佔比', '資料狀態', '計算基準', '官方來源'], rows)}</div>`;
 }
 
 function renderSex(year) {
@@ -180,14 +191,18 @@ function renderTrade(data) {
   const bottom = 230;
   const y = value => bottom - value / maximum * 180;
   const centre = i => 136 + i * 109;
+  const flows = [['imports', '進口', '#009b76', -23], ['exports', '整體出口', '#efb54c', 4]];
   const readings = data.monthly.map((pair, i) => ({
     x: centre(i), period: periodLabel(pair.imports.period),
-    value: ['進口 ' + formattedValue(pair.imports) + ' ' + pair.imports.unit, '整體出口 ' + formattedValue(pair.exports) + ' ' + pair.exports.unit],
+    value: flows.map(([key, label]) => label + ' ' + formattedValue(pair[key]) + ' ' + pair[key].unit),
+    points: flows.map(([key, , , offset]) => ({
+      x: centre(i) + offset + 10, y: y(pair[key].value), label: formattedValue(pair[key]),
+    })),
   }));
   const grid = Array.from({ length: 5 }, (_, index) => maximum * index / 4).map(value => `<line class="gridline" x1="80" x2="964" y1="${y(value)}" y2="${y(value)}"/><text class="axis-label" x="66" y="${y(value) + 4}" text-anchor="end">${countFormat.format(value)}</text>`).join('');
   const bars = data.monthly.map((pair, index) => {
     const x = centre(index);
-    return `${[['imports', '#009b76', -23], ['exports', '#efb54c', 4]].map(([key, color, offset]) => `<rect x="${x + offset}" y="${y(pair[key].value)}" width="20" height="${bottom - y(pair[key].value)}" rx="4" fill="${color}"/>`).join('')}<text class="${index === 0 || index === data.monthly.length - 1 ? '' : 'mobile-secondary-label'}" x="${x}" y="256" text-anchor="middle">${pair.imports.period.year}/${pair.imports.period.month}</text>`;
+    return `${flows.map(([key, , color, offset]) => `<rect x="${x + offset}" y="${y(pair[key].value)}" width="20" height="${bottom - y(pair[key].value)}" rx="4" fill="${color}"/>`).join('')}<text class="${index === 0 || index === data.monthly.length - 1 ? '' : 'mobile-secondary-label'}" x="${x}" y="256" text-anchor="middle">${pair.imports.period.year}/${pair.imports.period.month}</text>`;
   }).join('');
   document.querySelector('#trade-chart').innerHTML = `<div class="panel-heading"><h3>每月貨值</h3><div class="chart-legend"><span><i class="legend-dot" style="--legend-color:#009b76"></i>進口</span><span><i class="legend-dot" style="--legend-color:#efb54c"></i>整體出口</span></div></div><div class="chart-scroll trade-chart">${svg(`每月進口及整體出口貨值，單位百萬港元，兩系列共用0至${maximum}的刻度。`, 1000, 278, grid + bars, readings)}</div><p class="series-note">單位 · 百萬港元。</p>${observationDetails(data.monthly.flatMap(pair => [['進口', pair.imports], ['整體出口', pair.exports]].map(([label, row]) => [`${periodLabel(row.period)} · ${label}`, row])))}`;
   document.querySelector('#trade-latest').innerHTML = [indicatorCard('進口貨值按年變動', data.importYoY, signed(data.importYoY.value)), indicatorCard('整體出口貨值按年變動', data.exportYoY, signed(data.exportYoY.value)), indicatorCard('商品貿易差額（官方表列）', data.balance, `${data.balance.value < 0 ? '逆差' : data.balance.value > 0 ? '順差' : '平衡'} ${countFormat.format(Math.abs(data.balance.value))}`)].join('');

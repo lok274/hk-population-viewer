@@ -163,14 +163,18 @@ function lineChart(title, plots) {
   const periods = [...new Set(points.map(point => point.period))].sort();
   const pointsBySeries = plots.map(plot => new Map(plot.points.map(point => [point.period, point])));
   const readings = periods.map(period => {
+    const points = [];
     const value = plots.map((plot, i) => {
       const point = pointsBySeries[i].get(period);
       const reading = point ? formatted(point.value, plot.unit, plot.derived) : '該期未有數據';
+      if (plots.length > 1 && Number.isFinite(point?.value)) {
+        points.push({y: y(point.value), label: reading});
+      }
       return plots.length === 1 ? reading : plot.label + ' · ' + reading;
     });
     const singleValue = plots.length === 1 ? pointsBySeries[0].get(period).value : null;
     return {x: x(period), y: singleValue === null ? undefined : y(singleValue), label: singleValue === null ? undefined : value[0],
-      period: periodLabel(period, plots[0].frequency), value};
+      period: periodLabel(period, plots[0].frequency), value, points: plots.length > 1 ? points : undefined};
   });
   const svg = '<svg class="us-plot" viewBox="0 0 480 188" role="img" aria-label="' + escapeHtml(title) + '"><g class="us-axis">' + ticks + labels + '</g>' + seriesMarkup + '</svg>';
   return '<figure class="us-chart"><figcaption><h3>' + escapeHtml(title) + '</h3><p>單位 · ' + escapeHtml(plots[0].unit) + '</p></figcaption>'

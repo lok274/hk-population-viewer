@@ -60,10 +60,9 @@ class ChartReader extends HTMLElement {
     this.prepend(bar);
 
     this.cursor = svgNode(svg, 'line', 'reading-cursor');
-    this.dot = svgNode(svg, 'circle', 'reading-dot');
-    this.dot.setAttribute('r', '3.6');
+    this.markers = svgNode(svg, 'g', 'reading-markers');
     this.labels = svgNode(svg, 'g', 'reading-labels');
-    svg.append(this.cursor, this.dot, this.labels);
+    svg.append(this.cursor, this.markers, this.labels);
     svg.removeAttribute('aria-hidden');
     svg.removeAttribute('focusable');
     svg.setAttribute('role', 'slider');
@@ -130,11 +129,13 @@ class ChartReader extends HTMLElement {
     this.cursor.setAttribute('x2', cursorX);
     this.cursor.setAttribute('y1', '4%');
     this.cursor.setAttribute('y2', '89%');
-    this.dot.style.display = Number.isFinite(row.y) ? '' : 'none';
-    if (Number.isFinite(row.y)) {
-      this.dot.setAttribute('cx', row.x);
-      this.dot.setAttribute('cy', row.y);
-    }
+    this.markers.replaceChildren(...(row.points ?? [row]).filter(point => Number.isFinite(point.y)).map(point => {
+      const dot = svgNode(this.svg, 'circle', 'reading-dot');
+      dot.setAttribute('r', '3.6');
+      dot.setAttribute('cx', point.x ?? row.x);
+      dot.setAttribute('cy', point.y);
+      return dot;
+    }));
     if (redraw) this.drawLabels();
   }
 
@@ -145,9 +146,10 @@ class ChartReader extends HTMLElement {
     if (!chart.getClientRects().length || !scale) return;
     const box = chart.viewBox.baseVal;
     const shown = this.readings[this.index];
-    const candidates = this.readings.length <= 5 ? [shown, ...this.readings.filter(row => row !== shown)] : [shown];
-    const occupied = [];
-    for (const row of candidates) {
+    const candidates = this.readings.length <= 5 && !shown.points ? [shown, ...this.readings.filter(row => row !== shown)] : [shown];
+    const points = candidates.flatMap(row => row.points?.map(point => ({x: row.x, ...point})) ?? [row]);
+    const occupied = [...chart.querySelectorAll('text')].filter(text => text.getClientRects().length).map(text => text.getBBox());
+    for (const row of points) {
       if (!row.label || !Number.isFinite(row.y)) continue;
       const node = svgNode(chart, 'text', 'reading-point-label');
       node.textContent = row.label;
@@ -157,9 +159,13 @@ class ChartReader extends HTMLElement {
       const half = size.width / 2;
       const margin = 3 / scale;
       if (size.width + margin * 2 > box.width) { node.remove(); continue; }
-      const x = Math.max(half + margin, Math.min(row.x, box.width - half - margin));
-      node.setAttribute('x', x);
-      const placed = [row.y - 9 / scale, row.y + size.height + margin].some(y => {
+      const positions = [
+        [row.x, row.y - 9 / scale], [row.x, row.y + size.height + margin],
+        [row.x - half - 8 / scale, row.y + size.height / 3],
+        [row.x + half + 8 / scale, row.y + size.height / 3]
+      ];
+      const placed = positions.some(([x, y]) => {
+        node.setAttribute('x', Math.max(half + margin, Math.min(x, box.width - half - margin)));
         node.setAttribute('y', y);
         const rect = node.getBBox();
         if (rect.y < 0 || rect.y + rect.height > box.height * .88 ||
