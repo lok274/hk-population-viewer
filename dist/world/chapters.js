@@ -3,6 +3,7 @@ import {loadChapterSources} from './snapshots.js?v=20261210-outcomes';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-chart-values';
 import {createSeriesCard} from '../world-economy-ui.js?v=20261212-chart-values';
+import {createWorldReadingGuide} from './reading-guide.js?v=20261212-readings';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261212-chart-values';
 import {paymentChapter} from './fast-payments.js?v=20261208';
@@ -111,6 +112,8 @@ export function mountEconomyChapters(root, economy) {
       ? createYearReadings(readingSeries, economy.code, label, chapter.readingsLabel) : null;
     panel.replaceChildren(...messages);
     if (readings) panel.append(readings);
+    const guide = createWorldReadingGuide(topic, entries, economy.code);
+    if (guide) panel.append(guide);
     if (grid.childElementCount) {
       const count = document.createElement('p');
       count.className = 'world-featured-count';
