@@ -1,5 +1,5 @@
-import {createSeriesCard} from '../world-economy-ui.js?v=20261212-chart-values';
-import {createYearReadings} from './development-chapters.js?v=20261212-chart-values';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261212-primary-source';
+import {createYearReadings} from './development-chapters.js?v=20261212-primary-source';
 
 const scopes = {
   industry: {label: '行業', file: 'us-establishment-survival-industries.js'},

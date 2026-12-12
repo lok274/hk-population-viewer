@@ -1,4 +1,4 @@
-import {formatNumber, observationNote} from '../world-economy-ui.js?v=20261212-chart-values';
+import {formatNumber, observationNote} from '../world-economy-ui.js?v=20261212-primary-source';
 
 const externalDevelopment = item => item.topic === 'development';
 

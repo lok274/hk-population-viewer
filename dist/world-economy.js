@@ -1,6 +1,6 @@
 import {continentName, dataCheckedAt, economies, economyName, localDetail} from './world/catalog.js?v=20261211-phase3-format';
-import {mountEconomyChapters} from './world/chapters.js?v=20261212-readings2';
-import {renderWorldHighlights} from './world/highlights.js?v=20261212-chart-values';
+import {mountEconomyChapters} from './world/chapters.js?v=20261212-primary-source';
+import {renderWorldHighlights} from './world/highlights.js?v=20261212-primary-source';
 
 const code = document.body.dataset.economyCode;
 const economy = economies.find(item => item.code === code);
@@ -34,7 +34,7 @@ if (!economy) {
     const link = document.createElement('a');
     const [url, label] = detail;
     link.href = url;
-    link.textContent = '此經濟體備有當地官方深度專頁：前往' + label + ' ↗';
+    link.textContent = '此經濟體另有主題專頁：前往' + label + ' ↗';
     detailSlot.replaceChildren(link);
     detailSlot.hidden = false;
   }

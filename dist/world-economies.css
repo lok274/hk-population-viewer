@@ -646,6 +646,19 @@ body.world-data-page .world-panel {
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; background: var(--bg-subtle); }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 12px 12px; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
+.world-official-panel { margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--world-border); border-radius: 12px; background: var(--bg-subtle); color: var(--world-copy); }
+.world-official-panel h3 { margin: 0 0 .35rem; font-size: 1.08rem; }
+.world-official-note { margin: 0 0 .8rem; color: var(--world-muted); }
+.world-official-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.world-official-value { min-width: 0; padding: .8rem; border: 1px solid var(--world-border); border-radius: 9px; background: var(--world-panel); }
+.world-official-value strong, .world-official-value span, .world-official-value small { display: block; overflow-wrap: anywhere; }
+.world-official-value span { margin: .3rem 0; color: var(--accent-primary); font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.world-official-value small { margin-top: .2rem; color: var(--world-muted); }
+.world-official-source { margin: .5rem 0 0; }
+.world-official-panel details { margin-top: .7rem; }
+.world-official-panel details > summary { min-height: 44px; display: flex; align-items: center; width: fit-content; color: var(--accent-primary); font-weight: 700; cursor: pointer; }
+.world-official-panel details > .world-official-values { margin-top: .6rem; }
+.world-official-panel :focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px; }
 .world-reading-guide { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--world-border); border-left: 4px solid var(--accent-primary); border-radius: 10px; background: var(--bg-subtle); color: var(--world-copy); }
 .world-reading-guide p { margin: .45rem 0; }
 .world-reading-lead { font-weight: 700; text-wrap: pretty; }
@@ -661,7 +674,7 @@ body.world-data-page .world-panel {
 .world-reading-limit { color: var(--world-muted); }
 .world-reading-sources { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .world-reading-guide :focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px; }
-@media (max-width: 600px) { .world-reading-values { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .world-reading-values, .world-official-values { grid-template-columns: minmax(0, 1fr); } }
 .world-featured-count { margin: 0 0 .7rem; font-weight: 700; }
 .world-more-indicators { margin-block: 1rem; }
 .world-more-indicators > summary { min-height: 44px; padding: .7rem .9rem; border: 1px solid var(--world-border); border-radius: 10px; background: var(--bg-subtle); color: var(--accent-primary); cursor: pointer; font-weight: 700; }

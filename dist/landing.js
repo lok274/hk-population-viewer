@@ -1,6 +1,6 @@
 import {compareEconomies, continentName, economies, economyHref, economyName} from './world/catalog.js?v=20261211-phase3-format';
-import {formatComparisonNumber, formatHeadlineNumber, sourceLinkText} from './world/indicators.js?v=20261212-chart-values';
-import {observationNote} from './world-economy-ui.js?v=20261212-chart-values';
+import {formatComparisonNumber, formatHeadlineNumber, sourceLinkText} from './world/indicators.js?v=20261212-primary-source';
+import {observationNote} from './world-economy-ui.js?v=20261212-primary-source';
 
 const countries = new Map(economies.map(country => [country.code, country]));
 const map = document.querySelector('[data-world-map]');
