@@ -13,6 +13,7 @@ const economySearch = document.querySelector('#economy-preview-search');
 const economySearchStatus = document.querySelector('[data-economy-search-status]');
 const economyActions = document.querySelector('[data-economy-actions]');
 const economyActionsLabel = document.querySelector('[data-economy-actions-label]');
+let globe;
 /* 全頁只保留一個經濟體搜尋入口；揀咗經濟體之後，用下面三個動作
    分別去預覽、自選對照同目錄，唔再喺各面板重複搜尋框。 */
 const regionEconomyCodes = {hk: 'HKG', cn: 'CHN', us: 'USA', jp: 'JPN'};
@@ -261,7 +262,8 @@ async function selectRegion(id) {
       setMetrics(chinaMetrics(snapshot.chinaSnapshot, population.chinaPopulation));
       return;
     }
-    setMetrics(id === 'hk' ? hkMetrics() : id === 'us' ? await usMetrics() : []);
+    const cards = id === 'hk' ? hkMetrics() : id === 'us' ? await usMetrics() : [];
+    if (selectedVersion === selectionVersion) setMetrics(cards);
   } catch {
     if (selectedVersion !== selectionVersion) return;
     const p = document.createElement('p'); p.textContent = '摘要暫未能載入，可進入資料頁查看。'; metrics.replaceChildren(p);
@@ -287,7 +289,7 @@ async function selectEconomy(code) {
     officialLink.textContent = detail[1] + ' ↗';
   }
   officialLink.hidden = !detail;
-  document.querySelectorAll('[data-map-region]').forEach(link => link.classList.remove('is-selected'));
+  document.querySelectorAll('[data-map-region]').forEach(link => link.classList.toggle('is-selected', code === 'HKG' && link.dataset.mapRegion === 'hk'));
   document.querySelectorAll('[data-map-economy]').forEach(link => link.classList.toggle('is-selected', link.dataset.mapEconomy === code));
   metrics.replaceChildren(document.createTextNode('正在載入世界銀行數據…'));
   try {
@@ -319,8 +321,10 @@ function selectSearchedEconomy() {
   const matches = economies.filter(country =>
     [`${economyName(country.code)}（${country.code}）`, economyName(country.code), country.name, country.code, country.iso2]
       .some(value => value?.toLocaleLowerCase() === query));
-  if (matches.length === 1) selectEconomy(matches[0].code);
-  else economySearchStatus.textContent = '請從建議中選擇經濟體，或輸入完整名稱或代碼。';
+  if (matches.length === 1) {
+    selectEconomy(matches[0].code);
+    globe?.centerEconomy(matches[0].code);
+  } else economySearchStatus.textContent = '請從建議中選擇經濟體，或輸入完整名稱或代碼。';
 }
 economySearch.addEventListener('change', selectSearchedEconomy);
 economySearch.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); selectSearchedEconomy(); } });
@@ -355,7 +359,9 @@ document.querySelectorAll('[data-goto-economy-search]').forEach(button => {
    target.click() 會拋錯，令掣㩒完無反應（既有問題，非第二期回歸）。 */
 document.querySelector('[data-map-highlights]')?.addEventListener('click', event => {
   const item = event.target.closest('.map-highlight[data-map-region]');
-  if (item) selectRegion(item.dataset.mapRegion);
+  if (!item) return;
+  selectRegion(item.dataset.mapRegion);
+  globe?.centerRegion(item.dataset.mapRegion);
 });
 selectRegion('hk');
 document.querySelector('[data-world-map]').addEventListener('map-ready', () => {
@@ -411,88 +417,33 @@ document.querySelector('.map-mode').addEventListener('click', event => {
   if (mode) showMapMode(mode);
 });
 showMapMode('population');
-document.querySelector('[data-world-map]').addEventListener('click', event => {
+const mapViewport = document.querySelector('[data-world-map]');
+function selectFromMap(link) {
+  if (link.dataset.mapRegion) selectRegion(link.dataset.mapRegion);
+  else selectEconomy(link.dataset.mapEconomy);
+}
+mapViewport.addEventListener('click', event => {
   const link = event.target.closest('[data-map-region], [data-map-economy]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (link.dataset.mapRegion) selectRegion(link.dataset.mapRegion);
-  else selectEconomy(link.dataset.mapEconomy);
+  selectFromMap(link);
 });
-const mapViewport = document.querySelector('[data-world-map]');
-const mapControls = document.querySelector('[data-map-controls]');
-const mapScaleLabel = document.querySelector('[data-map-scale]');
-const mapPanControls = document.querySelector('[data-map-pan-controls]');
-const zoomLevels = [1, 1.5, 2, 3];
-let zoomIndex = 0, mapX = 0, mapY = 0;
-let drag = null, suppressMapClick = false;
-function paintMap() {
-  const content = mapViewport.querySelector('.world-map-content');
-  if (!content) return;
-  const scale = zoomLevels[zoomIndex], width = mapViewport.clientWidth, height = mapViewport.clientHeight;
-  mapX = Math.max(width * (1 - scale), Math.min(0, mapX));
-  mapY = Math.max(height * (1 - scale), Math.min(0, mapY));
-  content.style.transform = `translate(${mapX}px, ${mapY}px) scale(${scale})`;
-  content.style.setProperty('--marker-scale', String(1 / scale));
-  mapScaleLabel.textContent = `${Math.round(scale * 100)}%`;
-  mapControls.querySelector('[data-map-zoom="out"]').disabled = zoomIndex === 0;
-  mapControls.querySelector('[data-map-zoom="in"]').disabled = zoomIndex === zoomLevels.length - 1;
-  mapControls.querySelector('[data-map-zoom="reset"]').disabled = zoomIndex === 0;
-  mapPanControls.hidden = zoomIndex === 0;
-  if (zoomIndex === 0) mapPanControls.open = false;
-  document.querySelector('[data-map-hint]').hidden = zoomIndex === 0;
-  mapViewport.classList.toggle('is-zoomed', zoomIndex > 0);
-}
-function centerRegion(id) {
-  const region = window.siteRegions.find(item => item.id === id);
-  if (!region?.map) return;
-  const scale = zoomLevels[zoomIndex];
-  mapX = mapViewport.clientWidth * (0.5 - (region.map.longitude + 180) / 360 * scale);
-  mapY = mapViewport.clientHeight * (0.5 - (90 - region.map.latitude) / 180 * scale);
-  paintMap();
-}
-function initializeMapControls() { mapControls.hidden = false; paintMap(); }
-mapViewport.addEventListener('map-ready', initializeMapControls);
-if (!mapViewport.hidden) initializeMapControls();
-mapControls.addEventListener('click', event => {
-  const zoom = event.target.closest('[data-map-zoom]')?.dataset.mapZoom;
-  const pan = event.target.closest('[data-map-pan]')?.dataset.mapPan;
-  if (zoom) {
-    zoomIndex = zoom === 'reset' ? 0 : Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + (zoom === 'in' ? 1 : -1)));
-    centerRegion(preview.dataset.selectedRegion);
-  } else if (pan) {
-    const step = mapViewport.clientWidth * 0.25;
-    if (pan === 'left') mapX += step;
-    if (pan === 'right') mapX -= step;
-    if (pan === 'up') mapY += step;
-    if (pan === 'down') mapY -= step;
-    paintMap();
+mapViewport.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const link = event.target.closest('g[data-map-region], g[data-map-economy]');
+  if (!link) return;
+  event.preventDefault();
+  selectFromMap(link);
+});
+async function initializeGlobe() {
+  try {
+    const {enableGlobe} = await import('./home-globe.js?v=20261212-globe');
+    globe = enableGlobe(mapViewport, window.siteRegions);
+    if (preview.dataset.selectedEconomy) globe.centerEconomy(preview.dataset.selectedEconomy);
+    else if (preview.dataset.selectedRegion !== 'hk') globe.centerRegion(preview.dataset.selectedRegion);
+  } catch (error) {
+    console.warn('Globe unavailable, showing flat map', error);
   }
-});
-mapViewport.addEventListener('focusin', event => {
-  const region = event.target.closest('[data-map-region]');
-  if (region && zoomIndex) centerRegion(region.dataset.mapRegion);
-});
-mapViewport.addEventListener('pointerdown', event => {
-  suppressMapClick = false;
-  if (!zoomIndex || event.button !== 0) return;
-  drag = {id: event.pointerId, x: event.clientX, y: event.clientY, mapX, mapY, moved: false};
-});
-mapViewport.addEventListener('pointermove', event => {
-  if (!drag || drag.id !== event.pointerId) return;
-  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-  if (!drag.moved && Math.hypot(dx, dy) > 6) {
-    drag.moved = true;
-    mapViewport.setPointerCapture(event.pointerId);
-  }
-  if (drag.moved) { mapX = drag.mapX + dx; mapY = drag.mapY + dy; paintMap(); }
-});
-mapViewport.addEventListener('pointerup', event => {
-  if (drag?.id !== event.pointerId) return;
-  suppressMapClick = drag.moved;
-  drag = null;
-});
-mapViewport.addEventListener('pointercancel', () => { drag = null; });
-mapViewport.addEventListener('click', event => {
-  if (suppressMapClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressMapClick = false; }
-}, true);
-window.addEventListener('resize', paintMap);
+}
+if (mapViewport.hidden) mapViewport.addEventListener('map-ready', initializeGlobe, {once: true});
+else initializeGlobe();

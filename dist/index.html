@@ -13,14 +13,14 @@
   <link rel="stylesheet" href="./us-economy.css?v=20261211-phase3-format">
   <link rel="stylesheet" href="./us-states.css?v=20261211-phase1-tables">
   <link rel="stylesheet" href="./site-navigation.css?v=20261211-phase2-fix1">
-  <link rel="stylesheet" href="./landing.css?v=20261211-phase2-maps-sources">
+  <link rel="stylesheet" href="./landing.css?v=20261212-globe">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
   <link rel="stylesheet" href="./southeast-asia.css?v=20261211-phase1-tables">
   <link rel="stylesheet" href="./world-economies.css?v=20261211-phase1-tables">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-world">
   <link rel="stylesheet" href="./analysis.css?v=20261211-concise-pretty">
   <script defer src="./site-navigation.js?v=20261211-phase3-format"></script>
-  <script type="module" src="./landing.js?v=20261211-concise"></script>
+  <script type="module" src="./landing.js?v=20261212-globe"></script>
   <script type="module" src="./world-economies.js?v=20261211-phase2-maps-sources"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./analysis.js?v=20261211-concise-fix1"></script>
@@ -64,23 +64,24 @@
           <div class="map-canvas">
             <div class="world-map" data-world-map hidden role="group" aria-label="世界地圖：點選經濟體查看摘要，並用摘要下方按鈕進入完整資料頁"></div>
           </div>
+          <p class="map-hint" data-map-hint hidden><span class="map-hint-mouse">拖動或用方向鍵旋轉地球。</span><span class="map-hint-touch">左右滑動旋轉。顯示選項內可向上或向下旋轉。</span></p>
           <details class="map-advanced">
-            <summary>地圖顯示選項（色階指標、縮放及移動）</summary>
+            <summary>地圖顯示選項</summary>
           <div class="map-toolbar-row">
             <div class="map-mode" role="group" aria-label="地圖數據指標">
               <button type="button" data-map-mode="population" aria-pressed="true">人口</button>
               <button type="button" data-map-mode="growth" aria-pressed="false">GDP 增長</button>
               <button type="button" data-map-mode="unemployment" aria-pressed="false">失業率</button>
             </div>
-            <div class="map-controls" data-map-controls hidden role="group" aria-label="地圖縮放及移動">
+            <div class="map-controls" data-map-controls hidden role="group" aria-label="地球縮放及旋轉">
               <button type="button" data-map-zoom="in" aria-label="放大地圖">＋</button>
               <button type="button" data-map-zoom="out" aria-label="縮小地圖">−</button>
               <button type="button" data-map-zoom="reset">重設</button>
               <span data-map-scale role="status" aria-live="polite">100%</span>
-              <details class="map-pan-controls" data-map-pan-controls hidden>
-                <summary>移動</summary>
+              <details class="map-pan-controls">
+                <summary>旋轉</summary>
                 <span class="map-pan-buttons">
-                  <button type="button" data-map-pan="left" aria-label="向左查看地圖">←</button><button type="button" data-map-pan="up" aria-label="向上查看地圖">↑</button><button type="button" data-map-pan="down" aria-label="向下查看地圖">↓</button><button type="button" data-map-pan="right" aria-label="向右查看地圖">→</button>
+                  <button type="button" data-map-pan="left" aria-label="向西旋轉地球">←</button><button type="button" data-map-pan="up" aria-label="向北旋轉地球">↑</button><button type="button" data-map-pan="down" aria-label="向南旋轉地球">↓</button><button type="button" data-map-pan="right" aria-label="向東旋轉地球">→</button>
                 </span>
               </details>
             </div>
@@ -89,7 +90,6 @@
           <p class="map-data-caption" data-map-data-caption role="status">正在載入世界銀行數據…</p>
           <div class="map-data-legend" data-map-data-legend hidden aria-label="地圖相對色階"><span>較低</span><i></i><i></i><i></i><i></i><span>較高</span><span class="map-legend-note">重點地區相對色階</span></div>
           <div class="map-highlights" data-map-highlights aria-label="重點經濟體"></div>
-          <p class="map-hint" data-map-hint hidden>放大後可拖動地圖，或用箭嘴移動；在地圖外滑動可捲動頁面。</p>
           <p class="map-credit">地圖資料：<a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth ↗</a></p>
         </section>
 

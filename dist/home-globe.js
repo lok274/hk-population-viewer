@@ -1,0 +1,227 @@
+import {geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath} from './vendor/globe-geometry.js';
+
+const initialView = [108, 24];
+const zoomLevels = [1, 1.5, 2, 3];
+const directions = {left: [-22, 0], right: [22, 0], up: [0, 18], down: [0, -18]};
+
+function geographicShape(path, {x, y, width, height}) {
+  // The shared Natural Earth SVG is equirectangular, with clockwise outer rings and opposite winding for holes.
+  const polygons = [];
+  for (const ring of path.getAttribute('d').split('Z')) {
+    const points = [...ring.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)]
+      .map(([, px, py]) => [(Number(px) - x) / width * 360 - 180, 90 - (Number(py) - y) / height * 180]);
+    if (points.length < 3) continue;
+    const area = points.reduce((sum, [lon, lat], index) => {
+      const [nextLon, nextLat] = points[(index + 1) % points.length];
+      return sum + lon * nextLat - lat * nextLon;
+    }, 0);
+    if (Math.abs(area) < 1e-8) continue;
+    points.push(points[0]);
+    if (area < 0 || !polygons.length) polygons.push([points]);
+    else polygons.at(-1).push(points);
+  }
+  return {type: 'MultiPolygon', coordinates: polygons};
+}
+
+function outlineWithoutMapSeam(geometry) {
+  const lines = [];
+  let hasSeam = false;
+  for (const ring of geometry.coordinates.flat()) {
+    let line = [ring[0]];
+    for (let index = 1; index < ring.length; index++) {
+      const point = ring[index];
+      // The flat map closes split polygons along the antimeridian.
+      if (Math.abs(point[0]) === 180 && point[0] === ring[index - 1][0]) {
+        hasSeam = true;
+        if (line.length > 1) lines.push(line);
+        line = [];
+      }
+      line.push(point);
+    }
+    if (line.length > 1) lines.push(line);
+  }
+  return hasSeam ? {type: 'MultiLineString', coordinates: lines} : null;
+}
+
+export function enableGlobe(viewport, regions) {
+  const content = viewport.querySelector('.world-map-content');
+  const svg = content.querySelector('svg');
+  const viewBox = svg.viewBox.baseVal;
+  const regionsById = new Map(regions.filter(region => region.map).map(region => [region.id, region.map]));
+  const economiesByCode = new Map();
+  const shapes = [...svg.querySelectorAll('path.world-land')].map(path => {
+    const geometry = geographicShape(path, viewBox);
+    const group = path.closest('g[data-map-economy], g[data-map-region]');
+    if (group?.dataset.mapEconomy) economiesByCode.set(group.dataset.mapEconomy, geometry);
+    return {path, geometry, group, outline: outlineWithoutMapSeam(geometry)};
+  });
+  if (!shapes.some(({geometry}) => geometry.coordinates.length)) throw new Error('Globe geometry unavailable');
+
+  const markers = [...content.querySelectorAll('.world-marker')].map(button => {
+    const {longitude, latitude} = regionsById.get(button.dataset.mapRegion);
+    return {button, position: [longitude, latitude]};
+  });
+  const createSvg = (tag, attributes) => {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  };
+  const gradient = createSvg('radialGradient', {id: 'home-globe-ocean', cx: '34%', cy: '27%', r: '74%'});
+  gradient.append(createSvg('stop', {offset: '0%', class: 'globe-ocean-light'}),
+    createSvg('stop', {offset: '68%', class: 'globe-ocean-middle'}),
+    createSvg('stop', {offset: '100%', class: 'globe-ocean-edge'}));
+  const defs = createSvg('defs', {});
+  defs.append(gradient);
+  const ocean = createSvg('circle', {class: 'globe-ocean', fill: 'url(#home-globe-ocean)', 'aria-hidden': 'true'});
+  const grid = createSvg('path', {class: 'globe-grid', 'aria-hidden': 'true'});
+  svg.prepend(defs, ocean, grid);
+  for (const shape of shapes) {
+    if (!shape.outline) continue;
+    shape.path.classList.add('globe-split-fill');
+    shape.outlinePath = createSvg('path', {class: 'world-land globe-outline', 'aria-hidden': 'true'});
+    shape.path.after(shape.outlinePath);
+  }
+
+  const projection = geoOrthographic().clipAngle(90).precision(0.8);
+  const draw = geoPath(projection).digits(1);
+  const graticule = geoGraticule10();
+  const controls = document.querySelector('[data-map-controls]');
+  const scaleLabel = controls.querySelector('[data-map-scale]');
+  let [longitude, latitude] = initialView;
+  let zoomIndex = 0;
+  let frame = 0;
+  let drag = null;
+  let suppressClick = false;
+
+  function paint() {
+    frame = 0;
+    const width = viewport.clientWidth;
+    const height = viewport.clientHeight;
+    if (!width || !height) return;
+    const radius = (Math.min(width, height) / 2 - 14) * zoomLevels[zoomIndex];
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    projection.translate([width / 2, height / 2]).scale(radius).rotate([-longitude, -latitude]);
+    ocean.setAttribute('cx', width / 2);
+    ocean.setAttribute('cy', height / 2);
+    ocean.setAttribute('r', radius);
+    grid.setAttribute('d', draw(graticule));
+    for (const {path, geometry, group, outline, outlinePath} of shapes) {
+      const projected = draw(geometry);
+      path.setAttribute('d', projected || '');
+      if (outlinePath) outlinePath.setAttribute('d', draw(outline) || '');
+      group?.toggleAttribute('data-globe-hidden', !projected);
+    }
+    for (const {button, position} of markers) {
+      const [x, y] = projection(position);
+      button.hidden = geoDistance(position, [longitude, latitude]) >= Math.PI / 2
+        || x < 0 || x > width || y < 0 || y > height;
+      if (button.hidden && document.activeElement === button) viewport.focus({preventScroll: true});
+      if (button.hidden) continue;
+      button.style.left = `${x}px`;
+      button.style.top = `${y}px`;
+    }
+  }
+
+  function schedulePaint() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function lookAt(lon, lat) {
+    longitude = ((lon + 180) % 360 + 360) % 360 - 180;
+    latitude = Math.max(-90, Math.min(90, lat));
+    schedulePaint();
+  }
+
+  function turn(direction) {
+    const [dx, dy] = directions[direction];
+    lookAt(longitude + dx, latitude + dy);
+  }
+
+  function updateZoomControls() {
+    scaleLabel.textContent = `${zoomLevels[zoomIndex] * 100}%`;
+    controls.querySelector('[data-map-zoom="out"]').disabled = zoomIndex === 0;
+    controls.querySelector('[data-map-zoom="in"]').disabled = zoomIndex === zoomLevels.length - 1;
+  }
+
+  controls.addEventListener('click', event => {
+    const zoom = event.target.closest('[data-map-zoom]')?.dataset.mapZoom;
+    const direction = event.target.closest('[data-map-pan]')?.dataset.mapPan;
+    if (direction) turn(direction);
+    if (!zoom) return;
+    if (zoom === 'reset') {
+      zoomIndex = 0;
+      lookAt(...initialView);
+    } else {
+      zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + (zoom === 'in' ? 1 : -1)));
+      schedulePaint();
+    }
+    updateZoomControls();
+  });
+
+  viewport.addEventListener('keydown', event => {
+    if (!event.key.startsWith('Arrow') || event.target !== viewport || event.altKey || event.metaKey || event.ctrlKey) return;
+    const direction = event.key.slice(5).toLowerCase();
+    if (!directions[direction]) return;
+    event.preventDefault();
+    turn(direction);
+  });
+
+  viewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, longitude, latitude, moved: false};
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId || (event.pointerType === 'mouse' && !event.buttons)) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) <= 6) return;
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-rotating');
+      drag.moved = true;
+      suppressClick = true;
+    }
+    const degreesPerPixel = 180 / Math.max(160, Math.min(viewport.clientWidth, viewport.clientHeight)) / zoomLevels[zoomIndex];
+    lookAt(drag.longitude - dx * degreesPerPixel, drag.latitude + dy * degreesPerPixel);
+  });
+  const endDrag = event => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    viewport.classList.remove('is-rotating');
+  };
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) viewport.addEventListener(event, endDrag);
+  viewport.addEventListener('click', event => {
+    if (!suppressClick || !event.detail) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
+  viewport.classList.add('is-globe');
+  viewport.tabIndex = 0;
+  viewport.setAttribute('aria-label', '互動地球，可用方向鍵旋轉');
+  document.querySelector('[data-map-hint]').hidden = false;
+  controls.hidden = false;
+  updateZoomControls();
+  paint();
+  if (typeof ResizeObserver === 'function') new ResizeObserver(schedulePaint).observe(viewport);
+  else window.addEventListener('resize', schedulePaint);
+
+  return {
+    centerRegion(id) {
+      const position = regionsById.get(id);
+      if (position) lookAt(position.longitude, position.latitude);
+    },
+    centerEconomy(code) {
+      if (code === 'HKG' && regionsById.has('hk')) {
+        const {longitude, latitude} = regionsById.get('hk');
+        lookAt(longitude, latitude);
+        return;
+      }
+      const geometry = economiesByCode.get(code);
+      if (!geometry) return;
+      const point = geoCentroid(geometry);
+      if (point.every(Number.isFinite)) lookAt(...point);
+    }
+  };
+}
