@@ -213,6 +213,7 @@
 .landing-page .world-marker[data-map-level="3"] .world-marker-dot { background: var(--map-scale-3); }
 .landing-page .world-marker[data-map-level="4"] .world-marker-dot { background: var(--map-scale-4); }
 .map-stage .world-map.is-globe {
+  touch-action: none;
   --map-land: light-dark(#b8ccc5, #455c53);
   --map-border: light-dark(#f4f9f7, #253e35);
   aspect-ratio: auto;
@@ -256,7 +257,7 @@
 .preview-sources a { display: block; color: var(--accent-primary); }
 @media (min-width: 768px) and (max-width: 1199px) { .landing-page .preview-metric { grid-template-areas: "label label" "period period" "value visual" "change change"; grid-template-columns: minmax(0,1fr) minmax(56px,84px); padding-inline: 12px; } .landing-page .preview-metric:last-child { padding-right: 12px; } .landing-page .preview-metric > small { text-align: left; } }
 @media (max-width: 767px) { .landing-page .preview-metric { grid-template-columns: minmax(0,1fr) minmax(48px,84px); } }
-@media (max-width: 560px) { .landing-page .map-controls { position: static; margin: 0; } .landing-page .map-controls button, .landing-page .map-pan-controls summary { min-width: 36px; min-height: 36px; } .landing-page .map-controls [data-map-scale] { display: none; } .map-mode button { padding-inline: 5px; font-size: 11px; } }
+@media (max-width: 560px) { .landing-page .map-controls { position: static; margin: 0; } .landing-page .map-controls button, .landing-page .map-pan-controls summary { min-width: 36px; min-height: 36px; } .map-mode button { padding-inline: 5px; font-size: 11px; } }
 @media (pointer: coarse) {
   .world-map.is-globe .world-marker, .landing-page .map-controls button,
   .landing-page .map-pan-controls summary { min-width: 44px; min-height: 44px; }
