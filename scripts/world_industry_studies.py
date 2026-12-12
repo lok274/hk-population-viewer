@@ -77,6 +77,18 @@ def read_studies(directory, catalogue_codes, profiles):
                 if existing == bool(company.get('standalone')):
                     raise ValueError(f'{study["id"]}: company placement does not match profiles: {pair}')
                 company_ids.add(pair)
+            role_map = study['roleMap']
+            groups = role_map['groups']
+            if role_map['kind'] not in ('sequence', 'parallel') or not groups:
+                raise ValueError(f'{study["id"]}: invalid role diagram')
+            members = []
+            for group in groups:
+                require_text(group, 'label')
+                if not group['companyIds']:
+                    raise ValueError(f'{study["id"]}: empty role group')
+                members.extend(group['companyIds'])
+            if sorted(members) != sorted(company['id'] for company in study['companies']):
+                raise ValueError(f'{study["id"]}: role groups must include each company exactly once')
             studies.append(study)
     return studies
 
@@ -137,6 +149,47 @@ def company_href(company, local_study=False):
     return f'./world-economy-{company["economy"].lower()}.html#history-{company["id"]}'
 
 
+def revenue_chart(readings, years):
+    magnitudes = (
+        abs(change)
+        for _, values in readings
+        for year, (_, change) in values.items()
+        if year in years and change is not None
+    )
+    maximum = max(magnitudes, default=0)
+    charts = []
+    for company, values in readings:
+        bars = []
+        for year in years:
+            row, change = values.get(year, (None, None))
+            period = str(year)
+            if row:
+                end = escape(row['fiscalEnd'])
+                period = f'<time datetime="{end}">{end}</time>'
+
+            mark = ''
+            label = '缺數'
+            if change == 0:
+                mark = '<i class="revenue-zero"></i>'
+                label = '0.0%'
+            elif change is not None:
+                side = 'positive' if change > 0 else 'negative'
+                width = abs(change) * 50 / maximum
+                mark = f'<i class="revenue-{side}" style="width:{width:.4f}%"></i>'
+                label = f'{change:+.1f}%'
+
+            bars.append(
+                f'<li><span class="revenue-period">{period}</span>'
+                f'<span class="revenue-track" aria-hidden="true">{mark}</span>'
+                f'<span class="revenue-rate">{label}</span></li>'
+            )
+        charts.append(
+            f'<figure><figcaption>{escape(company["name"])}</figcaption>'
+            f'<ul role="list">{"".join(bars)}</ul></figure>'
+        )
+    return '<div class="study-revenue-charts">' + ''.join(charts) + '</div>'
+
+
 def comparison(study):
     readings = []
     display_years = set()
@@ -168,22 +221,39 @@ def comparison(study):
             f'<tr><th scope="row"><a href="{company_href(company, local_study=True)}">{escape(company["name"])}</a></th>'
             + ''.join(cells) + '</tr>'
         )
-    return table('收入按年變動（按財年結束曆年）', ['企業', *map(str, latest_years)], rows)
+    raw = table('收入按年變動（按財年結束曆年）', ['企業', *map(str, latest_years)], rows)
+    return (revenue_chart(readings, latest_years) +
+            '<details class="world-study-disclosure"><summary>完整比較表及財年截至日</summary>' + raw + '</details>')
+
+
+def role_diagram(study):
+    companies = {company['id']: company for company in study['companies']}
+    kind = study['roleMap']['kind']
+    tag = 'ol' if kind == 'sequence' else 'ul'
+    caption = '產業環節與企業分工' if kind == 'sequence' else '企業業務分布'
+    parts = [f'<figure class="role-map role-map-{kind}"><figcaption>{caption}</figcaption>',
+             f'<{tag} class="role-groups">']
+    for group in study['roleMap']['groups']:
+        parts.append(f'<li class="role-group"><h3>{escape(group["label"])}</h3><ul class="role-firms">')
+        for company_id in group['companyIds']:
+            company = companies[company_id]
+            name = escape(company['name'])
+            href = '#history-' + company_id if company.get('standalone') else company_href(company)
+            parts.append(
+                f'<li id="company-{company_id}"><h4>{name}</h4><p class="firm-role">{escape(company["role"])}</p>'
+                f'<details class="method-details"><summary>業務與來源</summary>'
+                f'<p>{escape(company["description"])}</p>{source_list(company["sources"])}</details>'
+                f'<a class="history-link" href="{href}" aria-label="{name}五年走勢">五年走勢</a></li>'
+            )
+        parts.append('</ul></li>')
+    parts.append(f'</{tag}></figure>')
+    return '\n'.join(parts)
 
 
 def render_study(study):
     lines = [f'<section class="us-topic world-study" id="{study["id"]}"><h2>{escape(study["title"])}</h2>',
-             f'<p>{escape(study["summary"])}</p>', '<h3>產業環節與企業</h3>', '<ol class="state-grid world-study-roles">']
-    for company in study['companies']:
-        name = escape(company['name'])
-        link = f'<a href="{company_href(company)}">{name}五年走勢</a>'
-        if company.get('standalone'):
-            link = history(company)
-        lines.append(
-            f'<li class="state-card" id="company-{company["id"]}"><h4>{escape(company["role"])} · {name}</h4>'
-            f'<p>{escape(company["description"])}</p>{source_list(company["sources"])}{link}</li>'
-        )
-    lines.append('</ol>')
+             role_diagram(study),
+             f'<details class="method-details"><summary>產業背景與統計口徑</summary><p>{escape(study["summary"])}</p></details>']
     background = study['background']
     rows = [
         f'<tr data-year="{r["year"]}" data-value="{escape(r["value"])}"><th scope="row">{r["year"]}</th>'
@@ -194,8 +264,12 @@ def render_study(study):
         '<h3>背景指標</h3>',
         chart_card(background['label'], background['unit'], table(background['label'], ['年份', '數值', '來源'], rows), background['scope']),
         '<h3>企業收入變動</h3>',
-        '<p>以各公司原幣的收入計算。表內保留財年截至日。橫線表示年份或可比數值不足。</p>',
+        '<p>按各公司原幣收入計算。以 0% 為中線，向右是增長，向左是跌幅。</p>',
         comparison(study),
-        '</section>',
     ])
+    standalone = [company for company in study['companies'] if company.get('standalone')]
+    if standalone:
+        lines.append('<h3>企業五年財務數據</h3>')
+        lines.extend(history(company) for company in standalone)
+    lines.append('</section>')
     return '\n    '.join(lines)

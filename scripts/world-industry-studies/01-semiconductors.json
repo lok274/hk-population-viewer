@@ -2,7 +2,15 @@
   {
     "id": "semiconductors",
     "title": "半導體",
-    "summary": "設計公司定義晶片的功能，設備供應商提供製造工具，製造商把設計變成晶片，測試商驗證產品。五個案例展示這些環節。韓國的出口數據按商品分類的貨物貿易統計，與各企業全球合併收入的範圍不同。",
+    "roleMap": {
+      "kind": "sequence",
+      "groups": [
+        {"label": "晶片設計與製造工具", "companyIds": ["nvidia", "asml"]},
+        {"label": "晶圓製造與記憶體", "companyIds": ["samsung-electronics", "sk-hynix"]},
+        {"label": "晶片功能測試", "companyIds": ["aem-holdings"]}
+      ]
+    },
+    "summary": "設計公司定義晶片功能，光刻設備支援晶圓製造，系統級測試設備用於驗證晶片功能。韓國半導體出口額按出口貨物的商品類別統計，各企業的合併收入則涵蓋全球業務。",
     "background": {
       "label": "韓國半導體出口額",
       "unit": "十億美元",

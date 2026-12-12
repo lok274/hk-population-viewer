@@ -2,6 +2,13 @@
   {
     "id": "energy",
     "title": "能源",
+    "roleMap": {
+      "kind": "parallel",
+      "groups": [
+        {"label": "油氣開採、煉製及化工", "companyIds": ["saudi-aramco"]},
+        {"label": "海上油氣開採", "companyIds": ["equinor"]}
+      ]
+    },
     "summary": "資源開採及天然氣供應牽涉產區、處理和運輸。挪威大陸架的天然氣數據涵蓋該統計區的企業，兩家企業報表各自涵蓋全球合併業務。",
     "background": {
       "label": "挪威大陸架可銷售天然氣淨產量",
@@ -550,6 +557,13 @@
   {
     "id": "biopharma",
     "title": "生物製藥",
+    "roleMap": {
+      "kind": "parallel",
+      "groups": [
+        {"label": "處方藥研發與銷售", "companyIds": ["novartis"]},
+        {"label": "神經科及免疫學用藥", "companyIds": ["ucb"]}
+      ]
+    },
     "summary": "研發、臨床試驗及監管審查是藥物上市過程的不同環節。FDA 新藥批准數顯示美國一項監管活動，兩間藥廠的收入和研發費用由各公司全球財報提供。",
     "background": {
       "label": "美國 FDA 藥物評估及研究中心初次批准的新藥",
@@ -1097,6 +1111,14 @@
   {
     "id": "exchanges",
     "title": "交易所",
+    "roleMap": {
+      "kind": "parallel",
+      "groups": [
+        {"label": "香港證券及期貨、倫敦金屬市場", "companyIds": ["hkex"]},
+        {"label": "日本現貨及衍生產品市場", "companyIds": ["japan-exchange-group"]},
+        {"label": "新加坡多資產市場", "companyIds": ["singapore-exchange"]}
+      ]
+    },
     "summary": "交易所提供上市、交易及市場基礎設施。成交額是投資者的成交金額，交易所收入則包括公司按報表列出的交易、上市、結算或其他服務收益。",
     "background": {
       "label": "香港證券市場日均成交額",
