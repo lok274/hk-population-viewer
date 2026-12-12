@@ -1,0 +1,25 @@
+.chapter-focus-rest > summary {
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .6rem;
+  background: var(--bg-surface);
+  color: var(--accent-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chapter-focus-rest { margin-block: 1rem; }
+.chapter-focus-rest > summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+.chapter-focus-rest[open] > div { padding-block: .75rem; }
+.chapter-focus-rest > summary:focus-visible {
+  outline: 3px solid var(--data-secondary);
+  outline-offset: 2px;
+}
+@media print {
+  .chapter-focus-rest > summary { display: none; }
+}
