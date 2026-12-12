@@ -1,0 +1,84 @@
+name: Refresh USGS world minerals
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-world-minerals.yml'
+      - 'scripts/world_resource_minerals.py'
+      - 'scripts/world_snapshot.py'
+      - 'scripts/propose_snapshot_pr.sh'
+      - 'dist/world-economy-data/physical-mineral-resources.js'
+  schedule:
+    - cron: '37 5 * * 2'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-world-minerals
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Refresh official USGS mineral release
+        id: minerals
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! python scripts/world_resource_minerals.py --write 2>&1 | tee "$RUNNER_TEMP/world-minerals.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$(git status --porcelain -- dist/world-economy-data/physical-mineral-resources.js)" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep USGS source log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-minerals-source-log
+          path: ${{ runner.temp }}/world-minerals.log
+          if-no-files-found: warn
+      - name: Keep validated mineral candidate
+        if: steps.minerals.outputs.changed == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-minerals-candidate
+          path: dist/world-economy-data/physical-mineral-resources.js
+          if-no-files-found: error
+      - name: Open or update draft mineral review PR
+        if: steps.minerals.outputs.changed == 'true' && steps.minerals.outputs.source_failed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          DRAFT_PR: 'true'
+        shell: bash
+        run: |
+          review=$(sed -n 's/^review: /- /p' "$RUNNER_TEMP/world-minerals.log")
+          description=$(printf '%s\n\n%s\n\n%s\n%s' \
+            '候選來自 USGS Mineral Commodity Summaries 官方 ScienceBase CSV；只更新全球礦產產量和儲量快照。' \
+            '請核對資料發布版次、ScienceBase item、CSV 原始網址、檔案大小及 MD5、各礦產單位、註記、舊觀測修訂和撤回。更新器已驗證來源身份及 checksum；合併前仍須人工核對。' \
+            '系列變動：' "$review")
+          bash scripts/propose_snapshot_pr.sh \
+            automation/world-minerals/ 'Refresh USGS world minerals' \
+            '核對 USGS 全球礦產數據更新' world '' "$description" \
+            dist/world-economy-data/physical-mineral-resources.js
+      - name: Report unavailable or invalid USGS source
+        if: steps.minerals.outputs.source_failed == 'true'
+        run: |
+          echo '::error::USGS ScienceBase download or validation failed. The reviewed mineral snapshot remains unchanged; inspect the source-log artifact.'
+          exit 1

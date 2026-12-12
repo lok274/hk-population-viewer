@@ -10,7 +10,8 @@ import math
 import re
 import sys
 
-from world_development_sdg import area_mapping, request
+from world_development_sdg import request
+from world_m49 import area_mapping
 from world_snapshot import DATA_DIR, _write_js, annual_window, read_catalog, read_topic, write_topic
 
 

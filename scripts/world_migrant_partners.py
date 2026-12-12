@@ -11,7 +11,8 @@ from urllib.request import Request, urlopen
 
 from openpyxl import load_workbook
 
-from world_development_sdg import area_mapping, request
+from world_development_sdg import request
+from world_m49 import area_mapping
 from world_snapshot import read_catalog, read_topic, write_topic
 
 

@@ -3,6 +3,7 @@ import argparse
 from datetime import date
 import json
 import math
+from pathlib import Path
 import re
 import sys
 import time
@@ -270,15 +271,76 @@ def backfill_series(series, start, end, target_codes, expected_version):
         series['data'][code] = [by_period[period] for period in sorted(by_period)]
 
 
-def has_regression(previous, incoming):
+def observation_changes(previous, incoming):
+    """Record comparable historical changes without treating a failed request as a withdrawal."""
     first_retained = min(row[0] for rows in incoming['data'].values() for row in rows)
+    changes = []
     for code, old_rows in previous.get('data', {}).items():
         new_by_period = {row[0]: row for row in incoming.get('data', {}).get(code, [])}
-        for period, value, *_ in old_rows:
-            row = new_by_period.get(period)
-            if value is not None and period >= first_retained and (row is None or row[1] is None):
-                return code, period
-    return None
+        for old_row in old_rows:
+            period = old_row[0]
+            if period < first_retained:
+                continue
+            new_row = new_by_period.get(period, [period, None, '', ''])
+            if old_row[1:] == new_row[1:]:
+                continue
+            withdrawal = old_row[1] is not None and new_row[1] is None
+            changes.append({
+                'kind': 'suspected_withdrawal' if withdrawal else 'revision',
+                'series': incoming['id'], 'indicator': incoming['indicator'], 'economy': code,
+                'period': period, 'oldValue': old_row[1], 'newValue': new_row[1],
+                'oldStatus': old_row[2], 'newStatus': new_row[2],
+                'oldFootnote': old_row[3], 'newFootnote': new_row[3],
+                'oldWdiVersion': previous.get('databaseUpdatedAt', ''),
+                'newWdiVersion': incoming['databaseUpdatedAt'],
+                'source': incoming['source'],
+            })
+    return changes
+
+
+def write_withdrawal_review(path, current, verified_series):
+    """Keep unresolved withdrawals until their series can be checked again."""
+    prior = []
+    if path.exists():
+        saved = json.loads(path.read_text(encoding='utf-8'))
+        if (not isinstance(saved, dict) or saved.get('source') != API
+                or not isinstance(saved.get('withdrawals'), list)):
+            raise ValueError('Existing WDI withdrawal review has an unexpected structure')
+        prior = saved['withdrawals']
+        required = {'kind', 'series', 'indicator', 'economy', 'period',
+                    'oldValue', 'newValue', 'oldWdiVersion', 'newWdiVersion', 'source'}
+        if any(not isinstance(row, dict) or not required.issubset(row)
+               or row['kind'] != 'suspected_withdrawal' or row['oldValue'] is None
+               or row['newValue'] is not None
+               or not isinstance(row['series'], str)
+               or row['source'] != f'https://data.worldbank.org/indicator/{row["indicator"]}'
+               for row in prior):
+            raise ValueError('Existing WDI withdrawal review has invalid records')
+    def identity(row):
+        return row['series'], row['economy'], row['period']
+
+    prior_by_identity = {identity(row): row for row in prior}
+    if len(prior_by_identity) != len(prior):
+        raise ValueError('Existing WDI withdrawal review contains duplicate observations')
+    unresolved = [row for row in prior if row['series'] not in verified_series]
+    for row in current:
+        earlier = prior_by_identity.get(identity(row))
+        # An updated WDI database date alone should not rewrite a pending PR
+        # every day. The stored version is the first one showing this change.
+        if (earlier and {k: v for k, v in earlier.items() if k != 'newWdiVersion'}
+                == {k: v for k, v in row.items() if k != 'newWdiVersion'}):
+            unresolved.append(earlier)
+        else:
+            unresolved.append(row)
+    unresolved.sort(key=lambda row: (row['indicator'], row['economy'], row['period']))
+    if unresolved:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({
+            'source': API, 'reviewState': 'pending', 'withdrawals': unresolved,
+        }, ensure_ascii=False, allow_nan=False, indent=2) + '\n', encoding='utf-8')
+    elif path.exists():
+        path.unlink()
+    return len(unresolved)
 
 
 def report_development_changes(old_topics, topics, economies):
@@ -307,6 +369,10 @@ def report_development_changes(old_topics, topics, economies):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--review-file', type=Path,
+                        help='Write changed historical WDI observations for human review.')
+    parser.add_argument('--withdrawal-file', type=Path,
+                        help='Track suspected withdrawals in a review-only PR candidate.')
     args = parser.parse_args()
     today = date.today()
     continent_map = read_continent_map()
@@ -398,6 +464,8 @@ def main():
                 batch_errors.append(([specs_by_key[key]], str(error)))
 
     errors = []
+    review_records = []
+    verified_series = set()
     for batch, message in batch_errors:
         errors.append(f'{batch[0][0]}–{batch[-1][0]}: {message}')
     topics = {}
@@ -423,9 +491,16 @@ def main():
                 errors.append(f'{key}: WDI database version moved backwards')
                 series[key] = old
                 continue
-            regression = has_regression(old, incoming) if old else None
-            if regression:
-                errors.append(f'{key}: published value disappeared for {regression[0]} in {regression[1]}')
+            changes = observation_changes(old, incoming) if old else []
+            verified_series.add(key)
+            withdrawals = [row for row in changes if row['kind'] == 'suspected_withdrawal']
+            for row in changes:
+                row['snapshotAction'] = 'retained' if withdrawals else 'candidate'
+            review_records.extend(changes)
+            if withdrawals:
+                first = withdrawals[0]
+                errors.append(f'{key}: {len(withdrawals)} published values may have been withdrawn; '
+                              f'first {first["economy"]}/{first["period"]}; old series retained for review')
                 series[key] = old
                 continue
             if old and {k: v for k, v in old.items() if k != 'databaseUpdatedAt'} == {k: v for k, v in incoming.items() if k != 'databaseUpdatedAt'}:
@@ -444,6 +519,24 @@ def main():
         }
 
     report_development_changes(old_topics, topics, {row['code'] for row in catalogue['economies']})
+
+    if args.review_file and review_records:
+        args.review_file.parent.mkdir(parents=True, exist_ok=True)
+        args.review_file.write_text(json.dumps({
+            'checkedAt': today.isoformat(), 'source': API, 'wdiVersion': database_version,
+            'changes': sorted(review_records, key=lambda row: (row['indicator'], row['economy'], row['period'])),
+        }, ensure_ascii=False, allow_nan=False, indent=2) + '\n', encoding='utf-8')
+    if review_records:
+        withdrawn = sum(row['kind'] == 'suspected_withdrawal' for row in review_records)
+        print(f'WDI historical review: revisions={len(review_records) - withdrawn}; '
+              f'suspected_withdrawals={withdrawn}; no suspected withdrawal was published as null')
+    if args.write and args.withdrawal_file:
+        pending = write_withdrawal_review(
+            args.withdrawal_file,
+            [row for row in review_records if row['kind'] == 'suspected_withdrawal'],
+            verified_series,
+        )
+        print(f'WDI tracked withdrawal review: pending={pending}')
 
     catalog_same = {k: old_catalog.get(k) for k in new_catalog} == new_catalog
     data_changed = any(old_topics.get(topic) != snapshot for topic, snapshot in topics.items())

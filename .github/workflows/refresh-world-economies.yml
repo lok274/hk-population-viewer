@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/refresh-world-economies.yml'
       - 'scripts/update_world_economies.py'
+      - 'scripts/reviews/world-wdi-withdrawals.json'
       - 'scripts/world_data_coverage.py'
       - 'scripts/world_snapshot.py'
       - 'scripts/generate_world_economy_pages.py'
@@ -18,6 +19,8 @@ on:
       - 'scripts/world-industry-studies-template.html'
       - 'scripts/world_development_context.py'
       - 'scripts/world_development_sdg.py'
+      - 'scripts/world_m49.py'
+      - 'scripts/world-m49-areas.json'
       - 'scripts/world_healthy_diet.py'
       - 'scripts/world_health_outcomes.py'
       - 'scripts/world_ict_prices.py'
@@ -48,13 +51,13 @@ on:
       - 'scripts/world_resource_energy_use.py'
       - 'scripts/world_resource_fuels.py'
       - 'scripts/world_resource_fuel_reserves.py'
-      - 'scripts/world_resource_minerals.py'
       - 'scripts/world-development-events/**'
       - 'scripts/world-culture-profiles/**'
       - 'scripts/world-economy-continents.json'
       - 'dist/southeast-asia-snapshot.js'
       - 'dist/world-economies-catalog.js'
       - 'dist/world-economy-data/**'
+      - '!dist/world-economy-data/physical-mineral-resources.js'
       - 'scripts/world-economy-template.html'
   schedule:
     - cron: '19 4 * * *'
@@ -86,11 +89,50 @@ jobs:
         id: refresh
         shell: bash
         run: |
-          if ! python scripts/update_world_economies.py --write | tee "$RUNNER_TEMP/world-wdi.log"; then
+          set -o pipefail
+          if ! python scripts/update_world_economies.py --write \
+            --review-file "$RUNNER_TEMP/world-wdi-review.json" \
+            --withdrawal-file scripts/reviews/world-wdi-withdrawals.json \
+            | tee "$RUNNER_TEMP/world-wdi.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -s "$RUNNER_TEMP/world-wdi-review.json" ]]; then
+            echo 'review=true' >> "$GITHUB_OUTPUT"
+            printf 'WDI 歷史觀測修訂或疑似撤回已另存核對檔；正式撤回須人工核對後才可將數值改為缺數。\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -s scripts/reviews/world-wdi-withdrawals.json ]]; then
+            echo 'withdrawal_pending=true' >> "$GITHUB_OUTPUT"
+            printf 'WDI 疑似撤回已保存為待審候選；舊數值仍保留於公開快照。\n' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Report WDI coverage
         run: python scripts/world_data_coverage.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep WDI observation review
+        if: steps.refresh.outputs.review == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: world-wdi-observation-review
+          path: ${{ runner.temp }}/world-wdi-review.json
+          if-no-files-found: error
+      - name: Prepare reviewed UN M49 lookup
+        id: m49
+        shell: bash
+        run: |
+          set -o pipefail
+          echo "WORLD_M49_SNAPSHOT=$RUNNER_TEMP/world-m49.json" >> "$GITHUB_ENV"
+          if ! python scripts/world_m49.py --prepare --output "$RUNNER_TEMP/world-m49.json" | tee "$RUNNER_TEMP/world-m49.log"; then
+            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
+            echo '::error::UN M49 官方地區代碼核對失敗；已保留上次審核的對照，請查看本步驟日誌。'
+            printf 'UN M49 官方地區代碼核對失敗；受影響更新須人工覆核，詳見本步驟日誌。\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if grep -q '^m49_source=fallback$' "$RUNNER_TEMP/world-m49.log"; then
+            echo 'fallback=true' >> "$GITHUB_OUTPUT"
+            printf 'UN M49 官方頁暫時未能取得；本次使用上次已核對的地理代碼對照，詳見工作流日誌。\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          m49_review=$(sed -n 's/^m49_review=//p' "$RUNNER_TEMP/world-m49.log")
+          if [[ -n "$m49_review" ]]; then
+            echo "review=$m49_review" >> "$GITHUB_OUTPUT"
+            printf 'UN M49 官方代碼對照已提出待審快照更新（%s）。\n' "$m49_review" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Refresh official SDG and WGI data
         id: development
         shell: bash
@@ -236,14 +278,11 @@ jobs:
           if ! python scripts/world_resource_fuel_reserves.py --write | tee "$RUNNER_TEMP/world-fuel-reserves.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
-          if ! python scripts/world_resource_minerals.py --write | tee "$RUNNER_TEMP/world-minerals.log"; then
-            echo 'source_failed=true' >> "$GITHUB_OUTPUT"
-          fi
       - name: Summarize development and resource data changes
         shell: bash
         run: |
           review="$RUNNER_TEMP/world-development-review.md"
-          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,healthy-diet,health-outcomes,ict-prices,firm-obstacles,household-income,housing-burden,trade-exposure,value-chain,findex,migration,lpi-2,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves,minerals}.log; do
+          for log in "$RUNNER_TEMP"/world-{wdi,sdg,wgi,healthy-diet,health-outcomes,ict-prices,firm-obstacles,household-income,housing-burden,trade-exposure,value-chain,findex,migration,lpi-2,enterprise,enterprise-us,us-establishment-survival,us-survival-industries,us-survival-states,europe-survival-industries,europe-survival-regions,uk-survival-industries,uk-survival-regions,australia-survival,new-zealand-survival,malaysia-survival,oecd-survival-industries,sector-credit,sector-service,regional-opportunity,intergenerational,wealth,energy-use,fuels,fuel-reserves}.log; do
             if [[ -f "$log" ]]; then
               sed -nE 's/^review: (- )?/- /p' "$log" >> "$review"
             fi
@@ -261,7 +300,7 @@ jobs:
       - name: Detect candidate changes
         id: candidate
         run: |
-          if [[ -n "$(git status --porcelain -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-highlights.js dist/world-economy-*.html dist/world-industry-studies.html)" ]]; then
+          if [[ -n "$(git status --porcelain -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-highlights.js dist/world-economy-*.html dist/world-industry-studies.html scripts/world-m49-areas.json scripts/reviews/world-wdi-withdrawals.json)" ]]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Keep validated candidate
@@ -275,6 +314,8 @@ jobs:
             dist/world-economy-highlights.js
             dist/world-economy-*.html
             dist/world-industry-studies.html
+            scripts/world-m49-areas.json
+            scripts/reviews/world-wdi-withdrawals.json
           if-no-files-found: error
       - name: Propose data update
         if: steps.candidate.outputs.changed == 'true'
@@ -283,7 +324,12 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
           PROFILES_MISSING: ${{ steps.pages.outputs.profiles_missing }}
           GEOGRAPHY_MISSING: ${{ steps.pages.outputs.geography_missing }}
-          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
+          SOURCE_FAILED: ${{ steps.refresh.outputs.source_failed == 'true' || steps.m49.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true' }}
+          M49_FALLBACK: ${{ steps.m49.outputs.fallback }}
+          M49_FAILED: ${{ steps.m49.outputs.source_failed }}
+          M49_REVIEW: ${{ steps.m49.outputs.review }}
+          WDI_REVIEW: ${{ steps.refresh.outputs.review }}
+          WDI_WITHDRAWAL_PENDING: ${{ steps.refresh.outputs.withdrawal_pending }}
         run: |
           if ! existing=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base="$BASE_BRANCH" -F per_page=100 \
@@ -312,13 +358,31 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-highlights.js dist/world-economy-*.html dist/world-industry-studies.html
+          git add -- dist/world-economies-catalog.js dist/world-economy-data dist/world-economy-highlights.js dist/world-economy-*.html dist/world-industry-studies.html scripts/world-m49-areas.json
+          if [[ -e scripts/reviews/world-wdi-withdrawals.json || -n "$(git ls-files -- scripts/reviews/world-wdi-withdrawals.json)" ]]; then
+            git add -A -- scripts/reviews/world-wdi-withdrawals.json
+          fi
           git commit -m 'Refresh global economy data'
           gh auth setup-git
           body="$RUNNER_TEMP/world-economy-pr.md"
           printf '%s\n' '更新候選來自全球經濟體頁的官方資料來源。請核對各系列的來源版本、定義、首末期、缺值及狀態。' > "$body"
           if [[ "$SOURCE_FAILED" == 'true' ]]; then
-            printf '\n部分來源更新失敗。候選資料沿用受影響系列的現有快照，詳見工作流記錄。\n' >> "$body"
+            printf '\n部分官方來源未通過核對或有疑似撤回；受影響系列沿用現有快照，詳見工作流記錄。\n' >> "$body"
+          fi
+          if [[ "$M49_FALLBACK" == 'true' ]]; then
+            printf '\nUN M49 官方頁暫時無法核對；今次以已核對的代碼對照處理既有經濟體，請留意來源日誌。\n' >> "$body"
+          fi
+          if [[ "$M49_FAILED" == 'true' ]]; then
+            printf '\nUN M49 地理代碼核對失敗；候選仍使用上次人工核對的對照，請先查看工作流日誌再審核。\n' >> "$body"
+          fi
+          if [[ -n "$M49_REVIEW" ]]; then
+            printf '\nUN M49 已與官方表核對，`scripts/world-m49-areas.json` 的日期或站外代碼變動待審（%s）；本網站現有經濟體的代碼身份已核對。\n' "$M49_REVIEW" >> "$body"
+          fi
+          if [[ "$WDI_REVIEW" == 'true' ]]; then
+            printf '\nWDI 歷史數值或註記有修訂／疑似撤回。逐筆舊值、新值或缺數、經濟體、期間、官方來源及版本見[本次工作流的 world-wdi-observation-review 檔案](https://github.com/%s/actions/runs/%s)；正式撤回須人工核對後才可改為缺數。\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$body"
+          fi
+          if [[ "$WDI_WITHDRAWAL_PENDING" == 'true' ]]; then
+            printf '\nWDI 疑似撤回的逐筆待審紀錄亦保存於本 PR 的 `scripts/reviews/world-wdi-withdrawals.json`；公開數值維持舊快照，請核對官方資料後再處理。\n' >> "$body"
           fi
           review="$RUNNER_TEMP/world-development-review.md"
           if [[ -s "$review" ]]; then
@@ -351,7 +415,7 @@ jobs:
             fi
           fi
       - name: Report source errors
-        if: steps.refresh.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
+        if: steps.refresh.outputs.source_failed == 'true' || steps.m49.outputs.source_failed == 'true' || steps.development.outputs.source_failed == 'true' || steps.outcomes.outputs.source_failed == 'true' || steps.five_indicators.outputs.source_failed == 'true' || steps.profile.outputs.source_failed == 'true' || steps.depth.outputs.source_failed == 'true' || steps.bls_detail.outputs.source_failed == 'true' || steps.other_survival.outputs.source_failed == 'true' || steps.resources.outputs.source_failed == 'true'
         run: |
           echo '::error::部分官方資料來源或驗證失敗；受影響系列沿用舊快照，請查看工作流記錄。'
           exit 1
