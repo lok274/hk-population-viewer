@@ -4,7 +4,7 @@
 .analysis-card p { text-wrap: pretty; }
 .analysis-quick { display: grid; gap: 6px; }
 .analysis-quick p { margin: 0; line-height: 1.55; }
-.analysis-quick p:last-child { color: var(--text-secondary, #4a5d55); }
+.analysis-quick > p:first-child { color: var(--text-secondary, #4a5d55); }
 .analysis-context { margin: 0 0 10px; color: var(--text-secondary, #4a5d55); font-size: .88rem; }
 .analysis-mini-trend { width: min(100%, 320px); height: auto; color: var(--accent-primary, #0d6046); }
 .analysis-mini-trend path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

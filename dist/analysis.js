@@ -148,6 +148,7 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   box.append(element('h3', entry.title));
   /* 世界 WLD 速覽定位已在匯總區標題下統一說明，每張卡不再重複同一句。 */
   const quick = element('div', undefined, 'analysis-quick');
+  quick.append(element('p', entry.takeaway));
   const metricSentences = [];
   for (const series of readings) {
     const sentence = metricSentence(series);
@@ -157,7 +158,6 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
       if (trend) quick.append(trend);
     }
   }
-  quick.append(element('p', entry.takeaway));
   box.append(quick);
   if (readings.some(series => entry.basis?.[series.id] !== readingFingerprint(series))) {
     box.append(element('p', '資料觀測已更新；以下人工解讀待覆核。', 'analysis-review-warning'));
