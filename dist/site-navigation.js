@@ -22,7 +22,6 @@ const regions = [
   },
   {
     id: 'hk', label: '香港', english: 'Hong Kong', summary: '人口、經濟、教育、行業、科技與生活負擔', href: './hk-population.html#total',
-    map: {longitude: 114.17, latitude: 22.32, labelOffset: {x: 16, y: 12}, narrowLabelOffset: {x: 8, y: 15}},
     topics: [
       ['香港人口結構', './hk-population.html#total', '人口 總人口 population'],
       ['年齡分布', './hk-population.html#age', '年齡 高齡 長者'],
@@ -65,7 +64,6 @@ const regions = [
   },
   {
     id: 'cn', label: '中國內地', english: 'Mainland China', summary: '人口、經濟、行業、生活負擔及社會數據', href: './china.html',
-    map: {longitude: 101, latitude: 39, shape: 'CHN', labelOffset: {x: -110, y: -43}, narrowLabelOffset: {x: -83, y: -31}},
     topics: [
       ['中國內地概覽', './china.html', '中國 內地 大陸 人口 經濟 社會'],
       ['中國行業總覽', './china-industry.html', '中國 行業 產業 製造 農業 工資 企業'],
@@ -89,7 +87,6 @@ const regions = [
   },
   {
     id: 'us', label: '美國', english: 'United States', summary: '全國經濟、各州比較、行業、人口及生活負擔', href: './us-economy.html',
-    map: {longitude: -98.58, latitude: 39.83, shape: 'USA', labelOffset: {x: -36, y: -39}, narrowLabelOffset: {x: -26, y: -31}},
     topics: [
       ['美國經濟', './us-economy.html', '經濟 GDP CPI 聯儲局'],
       ['美國各州經濟', './us-states.html', '州份 州 GDP 失業 價格 住宅 比較'],
@@ -128,7 +125,6 @@ const regions = [
   },
   {
     id: 'jp', label: '日本', english: 'Japan', summary: '人口、經濟細分、財政利率、行業及都道府縣', href: './japan.html',
-    map: {longitude: 138, latitude: 36, shape: 'JPN', labelOffset: {x: 16, y: -42}, narrowLabelOffset: {x: -45, y: -30}},
     topics: [
       ['日本概覽', './japan.html', '日本 全國 人口 經濟 社會 Japan'],
       ['日本人口及家庭', './japan-population-detail.html', '人口 家庭 出生 死亡 婚姻'],
@@ -168,7 +164,6 @@ const regions = [
   },
   {
     id: 'eu', label: '歐盟', english: 'European Union', summary: '歐盟 27 國、歐元區及成員國經濟與社會數據', href: './eu.html',
-    map: {longitude: 12, latitude: 52, labelOffset: {x: -25, y: -43}, narrowLabelOffset: {x: -42, y: 24}},
     topics: [
       ['歐盟概覽', './eu.html', '歐洲 聯盟 Europe EU'],
       ['歐元區概覽', './euro-area.html', '歐元 Euro area EA21 ECB'],
@@ -197,7 +192,6 @@ const regions = [
   },
   {
     id: 'sea', label: '東南亞', english: 'Southeast Asia', summary: '東南亞 11 國人口、經濟、貿易、行業及社會數據', href: './southeast-asia.html',
-    map: {longitude: 105, latitude: 6, labelOffset: {x: -112, y: 17}, narrowLabelOffset: {x: -94, y: 24}},
     topics: [
       ['東南亞各國比較', './southeast-asia.html#comparison', '東盟 ASEAN Southeast Asia 11 國 比較'],
       ...Object.entries(southeastAsiaCountries).map(([code, name]) => [`${name}（東南亞專頁）`, `./southeast-asia-${code.toLowerCase()}.html`, `${name} 東南亞 ASEAN ${code} 人口 經濟 民生 教育 行業 科技 健康 環境 能源`])
@@ -331,9 +325,13 @@ if (pageModules) {
     if (!isMergedWorldPage) return null;
     const hash = location.hash;
     const params = new URLSearchParams(location.search);
-    if (hash === '#countries' || hash === '#continents' || hash === '#ethnicity-coverage' || (!hash && params.has('continent'))) return './index.html#countries';
+    if (hash === '#countries' || hash === '#continents' || hash === '#ethnicity-coverage') return './index.html#countries';
     if (hash === '#aggregates') return './index.html#aggregates';
-    if (hash === '#comparison' || (!hash && (params.has('indicator') || params.has('category')))) return './index.html#comparison';
+    if (hash === '#comparison' || hash === '#world-economies') return './index.html#comparison';
+    if (!hash) {
+      const compare = ['indicator', 'year', 'view', 'category', 'compare'].some(key => params.has(key));
+      return params.has('continent') && !compare ? './index.html#countries' : './index.html#comparison';
+    }
     return null;
   }
 
@@ -348,7 +346,7 @@ if (pageModules) {
   if (activeModule && activeModule[0] !== currentRegionObj.label) crumbs.push([activeModule[0], activeModule[1]]);
   if (countryName) crumbs.push([countryName, null]);
 
-  const breadcrumb = buildBreadcrumbList(crumbs);
+  let breadcrumb = buildBreadcrumbList(crumbs);
   const nav = document.createElement('nav');
   nav.className = 'hk-module-nav';
   nav.setAttribute('aria-label', `${currentRegionObj.label}主題`);
@@ -380,6 +378,12 @@ if (pageModules) {
   if (isMergedWorldPage) {
     const syncWorldModuleCurrent = () => {
       const targetHref = resolveActiveWorldHref();
+      const module = pageModules.find(([, href]) => href === targetHref);
+      const trail = [crumbs[0]];
+      if (module) trail.push(module);
+      const next = buildBreadcrumbList(trail);
+      breadcrumb.replaceWith(next);
+      breadcrumb = next;
       nav.querySelectorAll('a[data-module-href]').forEach(a => {
         if (a.dataset.moduleHref === targetHref) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
@@ -757,14 +761,19 @@ if (worldMap) {
       const svgNs = 'http://www.w3.org/2000/svg';
       const mapContent = document.createElement('div');
       mapContent.className = 'world-map-content';
-      const byCode = new Map(economies.map(item => [item.code, item]));
-      const mapCodeAliases = {PSE: 'PSX', SSD: 'SDS'};
+      const catalogCodes = new Set(economies.map(item => item.code));
+      const mapCodeAliases = {PSX: 'PSE', SDS: 'SSD', KOS: 'XKX'};
+      svg.style.visibility = 'hidden';
       for (const shape of svg.querySelectorAll('[data-map-code]')) {
         const code = mapCodeAliases[shape.dataset.mapCode] || shape.dataset.mapCode;
-        if (!byCode.has(code)) continue;
+        if (!catalogCodes.has(code)) {
+          shape.dataset.mapStatus = 'unmapped';
+          continue;
+        }
         const button = document.createElementNS(svgNs, 'g');
         button.setAttribute('role', 'button');
-        button.setAttribute('aria-label', `選取${economyName(code)}，查看世界銀行數據摘要`);
+        button.setAttribute('aria-label', `選取${economyName(code)}，查看同年數據`);
+        button.setAttribute('aria-pressed', 'false');
         button.setAttribute('tabindex', '-1');
         button.dataset.mapEconomy = code;
         button.classList.add('world-economy-region');
@@ -774,80 +783,8 @@ if (worldMap) {
         shape.before(button);
         button.append(title, shape);
       }
-      const setCallout = (marker, name, offset) => {
-        marker.style.setProperty(`--${name}-callout-x`, `${offset.x}px`);
-        marker.style.setProperty(`--${name}-callout-y`, `${offset.y}px`);
-        marker.style.setProperty(`--${name}-leader-length`, `${Math.hypot(offset.x, offset.y)}px`);
-        marker.style.setProperty(`--${name}-leader-angle`, `${Math.atan2(offset.y, offset.x)}rad`);
-      };
-      for (const region of regions) {
-        if (!region.map) continue;
-        let hasShape = false;
-        if (region.map.shape) {
-          const shape = [...svg.querySelectorAll('[data-map-code]')].find(path => path.dataset.mapCode === region.map.shape);
-          if (shape) {
-            hasShape = true;
-            const button = shape.closest('[data-map-economy]') || document.createElementNS(svgNs, 'g');
-            button.setAttribute('role', 'button');
-            button.setAttribute('aria-label', `選取${region.label}，查看摘要`);
-            button.setAttribute('tabindex', '-1');
-            button.dataset.mapRegion = region.id;
-            button.classList.add('world-region');
-            shape.removeAttribute('aria-hidden');
-            if (!shape.closest('[data-map-economy]')) {
-              shape.before(button);
-              button.append(shape);
-            }
-          }
-        }
-        if (hasShape) continue;
-        const marker = document.createElement('button');
-        marker.type = 'button';
-        marker.className = 'world-marker';
-        marker.style.left = `${(region.map.longitude + 180) / 360 * 100}%`;
-        marker.style.top = `${(90 - region.map.latitude) / 180 * 100}%`;
-        setCallout(marker, 'desktop', region.map.labelOffset || {x: 14, y: -38});
-        setCallout(marker, 'narrow', region.map.narrowLabelOffset || region.map.labelOffset || {x: 10, y: -30});
-        const dot = document.createElement('span');
-        dot.className = 'world-marker-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        const label = document.createElement('span');
-        label.className = 'world-marker-label';
-        label.textContent = region.label;
-        label.setAttribute('aria-hidden', 'true');
-        marker.append(dot, label);
-        marker.setAttribute('aria-label', `選取${region.label}，查看摘要`);
-        marker.dataset.mapRegion = region.id;
-        mapContent.append(marker);
-      }
-      mapContent.prepend(document.importNode(svg, true));
-      const highlights = document.querySelector('[data-map-highlights]');
-      if (highlights) {
-        highlights.replaceChildren();
-        for (const region of regions) {
-          if (!region.map) continue;
-          const item = document.createElement('button');
-          item.type = 'button';
-          item.className = 'map-highlight';
-          item.dataset.mapRegion = region.id;
-          item.setAttribute('aria-label', `選取${region.label}，查看摘要`);
-          const name = document.createElement('span');
-          name.className = 'map-highlight-name';
-          name.textContent = region.label;
-          const value = document.createElement('span');
-          value.className = 'map-highlight-value';
-          value.dataset.mapHighlightValue = '';
-          value.textContent = '載入中…';
-          item.append(name, value);
-          /* 點擊由 landing.js 喺 [data-map-highlights] 容器委派處理，
-             直接 selectRegion；唔好代理 click 地圖 SVG <g>（無 click()）。 */
-          highlights.append(item);
-        }
-      }
+      mapContent.append(document.importNode(svg, true));
       worldMap.append(mapContent);
-      worldMap.hidden = false;
-      const mapStatus = document.querySelector('[data-map-status]');
-      if (mapStatus) mapStatus.hidden = true;
       worldMap.dispatchEvent(new Event('map-ready'));
     })
     .catch(() => {

@@ -1,6 +1,6 @@
-import {geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath} from './vendor/globe-geometry.js';
+import {geoCentroid, geoGraticule10, geoOrthographic, geoPath} from './vendor/globe-geometry.js';
 
-const initialView = [108, 24];
+const initialView = [10, 15];
 const zoomLevels = [1, 1.5, 2, 3];
 const directions = {left: [-22, 0], right: [22, 0], up: [0, 18], down: [0, -18]};
 
@@ -43,24 +43,19 @@ function outlineWithoutMapSeam(geometry) {
   return hasSeam ? {type: 'MultiLineString', coordinates: lines} : null;
 }
 
-export function enableGlobe(viewport, regions) {
+export function enableGlobe(viewport) {
   const content = viewport.querySelector('.world-map-content');
   const svg = content.querySelector('svg');
   const viewBox = svg.viewBox.baseVal;
-  const regionsById = new Map(regions.filter(region => region.map).map(region => [region.id, region.map]));
   const economiesByCode = new Map();
   const shapes = [...svg.querySelectorAll('path.world-land')].map(path => {
     const geometry = geographicShape(path, viewBox);
-    const group = path.closest('g[data-map-economy], g[data-map-region]');
-    if (group?.dataset.mapEconomy) economiesByCode.set(group.dataset.mapEconomy, geometry);
+    const group = path.closest('g[data-map-economy]');
+    if (group) economiesByCode.set(group.dataset.mapEconomy, geometry);
     return {path, geometry, group, outline: outlineWithoutMapSeam(geometry)};
   });
   if (!shapes.some(({geometry}) => geometry.coordinates.length)) throw new Error('Globe geometry unavailable');
 
-  const markers = [...content.querySelectorAll('.world-marker')].map(button => {
-    const {longitude, latitude} = regionsById.get(button.dataset.mapRegion);
-    return {button, position: [longitude, latitude]};
-  });
   const createSvg = (tag, attributes) => {
     const node = document.createElementNS(svg.namespaceURI, tag);
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
@@ -94,6 +89,16 @@ export function enableGlobe(viewport, regions) {
   const touches = new Map();
   let pinch = null;
   let suppressClick = false;
+  let visibleGroups = [];
+  let focusableGroup = null;
+
+  // Keep the map to two tab stops: rotate the globe, then explore visible economies.
+  function makeFocusable(group) {
+    if (group === focusableGroup) return;
+    focusableGroup?.setAttribute('tabindex', '-1');
+    group?.setAttribute('tabindex', '0');
+    focusableGroup = group;
+  }
 
   function paint() {
     frame = 0;
@@ -102,26 +107,25 @@ export function enableGlobe(viewport, regions) {
     if (!width || !height) return;
     const radius = (Math.min(width, height) / 2 - 14) * scale;
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    projection.translate([width / 2, height / 2]).scale(radius).rotate([-longitude, -latitude]);
+    projection.translate([width / 2, height / 2]).scale(radius).rotate([-longitude, -latitude])
+      .clipExtent([[0, 0], [width, height]]);
     ocean.setAttribute('cx', width / 2);
     ocean.setAttribute('cy', height / 2);
     ocean.setAttribute('r', radius);
     grid.setAttribute('d', draw(graticule));
+    visibleGroups = [];
     for (const {path, geometry, group, outline, outlinePath} of shapes) {
       const projected = draw(geometry);
       path.setAttribute('d', projected || '');
       if (outlinePath) outlinePath.setAttribute('d', draw(outline) || '');
-      group?.toggleAttribute('data-globe-hidden', !projected);
+      if (group) {
+        if (projected) visibleGroups.push(group);
+        else if (document.activeElement === group) viewport.focus({preventScroll: true});
+        group.toggleAttribute('data-globe-hidden', !projected);
+      }
     }
-    for (const {button, position} of markers) {
-      const [x, y] = projection(position);
-      button.hidden = geoDistance(position, [longitude, latitude]) >= Math.PI / 2
-        || x < 0 || x > width || y < 0 || y > height;
-      if (button.hidden && document.activeElement === button) viewport.focus({preventScroll: true});
-      if (button.hidden) continue;
-      button.style.left = `${x}px`;
-      button.style.top = `${y}px`;
-    }
+    if (!visibleGroups.includes(focusableGroup)) makeFocusable(visibleGroups[0] ?? null);
+    svg.style.visibility = 'visible';
   }
 
   function schedulePaint() {
@@ -168,11 +172,29 @@ export function enableGlobe(viewport, regions) {
   });
 
   viewport.addEventListener('keydown', event => {
-    if (!event.key.startsWith('Arrow') || event.target !== viewport || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const focusedGroup = event.target.closest('g[data-map-economy]');
+    if (focusedGroup) {
+      if (event.key === 'Escape') {
+        viewport.focus({preventScroll: true});
+        return;
+      }
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || !visibleGroups.length) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const index = (visibleGroups.indexOf(focusedGroup) + step + visibleGroups.length) % visibleGroups.length;
+      visibleGroups[index].focus({preventScroll: true});
+      return;
+    }
+    if (!event.key.startsWith('Arrow') || event.target !== viewport) return;
     const direction = event.key.slice(5).toLowerCase();
     if (!directions[direction]) return;
     event.preventDefault();
     turn(direction);
+  });
+  viewport.addEventListener('focusin', event => {
+    const group = event.target.closest('g[data-map-economy]');
+    if (group) makeFocusable(group);
   });
 
   function startDrag(id, x, y) {
@@ -255,26 +277,20 @@ export function enableGlobe(viewport, regions) {
   }, true);
 
   viewport.classList.add('is-globe');
+  viewport.hidden = false;
   viewport.tabIndex = 0;
   viewport.setAttribute('aria-label', '互動地球，可用方向鍵旋轉');
+  svg.setAttribute('aria-label', '經濟體，可用左右方向鍵切換，按 Enter 選取');
   document.querySelector('[data-map-hint]').hidden = false;
   controls.hidden = false;
   updateZoomControls();
   paint();
+  document.querySelector('[data-map-status]').hidden = true;
   if (typeof ResizeObserver === 'function') new ResizeObserver(schedulePaint).observe(viewport);
   else window.addEventListener('resize', schedulePaint);
 
   return {
-    centerRegion(id) {
-      const position = regionsById.get(id);
-      if (position) lookAt(position.longitude, position.latitude);
-    },
     centerEconomy(code) {
-      if (code === 'HKG' && regionsById.has('hk')) {
-        const {longitude, latitude} = regionsById.get('hk');
-        lookAt(longitude, latitude);
-        return;
-      }
       const geometry = economiesByCode.get(code);
       if (!geometry) return;
       const point = geoCentroid(geometry);

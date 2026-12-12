@@ -1,6 +1,6 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261211-phase3-format';
-import {mountWorldDirectory} from './world/directory.js?v=20261211-concise';
-import {mountWorldIndicators} from './world/indicators.js?v=20261211-concise';
+import {mountWorldDirectory} from './world/directory.js?v=20261212-unified-globe';
+import {mountWorldIndicators} from './world/indicators.js?v=20261212-unified-globe';
 import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261211-concise';
 
 const main = document.querySelector('#main');
@@ -20,9 +20,9 @@ function resolveTabFromUrl() {
   const hash = location.hash;
   if (hash === '#countries' || hash === '#continents' || hash === '#ethnicity-coverage') return 'countries';
   if (hash === '#aggregates') return 'aggregates';
-  if (hash === '#comparison') return 'comparison';
+  if (hash === '#comparison' || hash === '#world-economies') return 'comparison';
   const params = new URLSearchParams(location.search);
-  if (params.has('indicator') || params.has('category')) return 'comparison';
+  if (['indicator', 'category', 'year', 'compare', 'view'].some(key => params.has(key))) return 'comparison';
   if (params.has('continent')) return 'countries';
   return 'comparison';
 }
@@ -35,22 +35,26 @@ function activateTab(tabId) {
   window.dispatchEvent(new CustomEvent('world-tab-change', {detail: {tab: valid}}));
 }
 
-const panelHashes = ['#comparison', '#countries', '#continents', '#ethnicity-coverage', '#aggregates'];
+const panelHashes = ['#world-economies', '#comparison', '#countries', '#continents', '#ethnicity-coverage', '#aggregates'];
 window.addEventListener('hashchange', () => {
+  if (!location.hash) {
+    activateTab(resolveTabFromUrl());
+    return;
+  }
   if (!panelHashes.includes(location.hash)) return;
   const active = resolveTabFromUrl();
   activateTab(active);
-  const target = location.hash === '#ethnicity-coverage' ? main.querySelector('#ethnicity-coverage') : panels[active];
+  const target = main.querySelector(location.hash === '#continents' ? '#countries' : location.hash);
   requestAnimationFrame(() => {
     target.scrollIntoView({block: 'start'});
     target.focus({preventScroll: true});
   });
 });
 activateTab(resolveTabFromUrl());
-/* 合併頁頂部是地圖；只帶 ?continent=／?indicator= 而無 hash 時，捲到對應面板。 */
 if (!location.hash) {
   const params = new URLSearchParams(location.search);
-  const initialPanel = params.has('continent') ? panels.countries : (params.has('indicator') || params.has('category')) ? panels.comparison : null;
+  const initialPanel = ['continent','indicator','category','year','compare','view'].some(key => params.has(key))
+    ? panels[resolveTabFromUrl()] : null;
   if (initialPanel) requestAnimationFrame(() => initialPanel.scrollIntoView({block: 'start'}));
 }
 

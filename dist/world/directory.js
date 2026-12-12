@@ -1,11 +1,10 @@
-import {compareEconomies, continentCodes, continentName, economies, economyHref, economyName, incomeName, localDetail} from './catalog.js?v=20261211-phase3-format';
+import {compareEconomies, continentCodes, continentName, economies, economyName, incomeName} from './catalog.js?v=20261211-phase3-format';
 
 export function mountWorldDirectory(root, onContinentChange) {
   /* 目錄唔再有自己嘅經濟體搜尋框：全頁共用頁頂搜尋，
      撳「去目錄」會經 economy-show-directory 事件將目錄篩到嗰個經濟體。 */
   const clearButton = root.querySelector('[data-directory-clear]');
   const incomeFilter = root.querySelector('#income-filter');
-  const deepOnlyFilter = root.querySelector('#deep-only-filter');
   const directory = root.querySelector('[data-economy-list]');
   const directorySummary = root.querySelector('[data-directory-summary]');
 
@@ -13,44 +12,21 @@ export function mountWorldDirectory(root, onContinentChange) {
   let activeContinent = continentCodes.includes(requestedContinent) ? requestedContinent : 'all';
   let directoryCode = null;
 
-  function m49Link(subtitleEl) {
-    const existing = subtitleEl.querySelector('a');
-    if (existing) return existing;
-    const link = document.createElement('a');
-    link.href = 'https://unstats.un.org/unsd/methodology/m49/overview/';
-    link.textContent = '聯合國 M49';
-    return link;
+  function updateTitleForContinent() {
+    const global = activeContinent === 'all';
+    const heading = global ? '全球 ' + economies.length + ' 個經濟體目錄' : continentName(activeContinent) + '經濟體目錄';
+    root.querySelector('#countries-title').textContent = heading;
+    root.querySelector('.directory-header .panel-subtitle').textContent = global ? '按洲及收入組別瀏覽' : '按名稱排序';
+    document.title = (root.querySelector('#countries').hidden ? '全球' : heading) + '｜各地人口與經濟';
   }
 
-  function updateTitleForContinent() {
-    const titleEl = root.querySelector('#page-title');
-    const countriesTitleEl = root.querySelector('#countries-title');
-    const subtitleEl = root.querySelector('.directory-header .panel-subtitle');
-    /* 合併頁的大標題是 #landing-title，沒有舊全球頁的 #page-title；
-       這裡不可因找不到標題元素而拋錯，否則目錄清單、搜尋監聽和
-       其後掛載的族裔資料覆蓋都不會執行。 */
-    if (activeContinent !== 'all') {
-      if (titleEl) titleEl.textContent = continentName(activeContinent) + '經濟體';
-      document.title = continentName(activeContinent) + '經濟體｜各地人口與經濟';
-      if (countriesTitleEl) countriesTitleEl.textContent = continentName(activeContinent) + '經濟體目錄';
-      if (subtitleEl) subtitleEl.textContent = `${continentName(activeContinent)}經濟體 · 按名稱排序`;
-    } else {
-      if (titleEl) {
-        titleEl.textContent = '全球經濟體';
-        document.title = '全球經濟體｜各地人口與經濟';
-      }
-      if (countriesTitleEl) countriesTitleEl.textContent = '全球 217 個經濟體目錄';
-      if (subtitleEl) subtitleEl.textContent = '按洲／收入篩選；深度專頁 42 個';
-    }
-  }
+  window.addEventListener('world-tab-change', updateTitleForContinent);
 
   function renderCountryList() {
     const income = incomeFilter.value;
-    const deepOnly = Boolean(deepOnlyFilter?.checked);
     const filtered = economies.filter(country => {
       if (activeContinent !== 'all' && country.continent !== activeContinent) return false;
       if (income !== 'all' && country.income !== income) return false;
-      if (deepOnly && !localDetail(country.code)) return false;
       return !directoryCode || country.code === directoryCode;
     }).sort(compareEconomies);
 
@@ -60,26 +36,18 @@ export function mountWorldDirectory(root, onContinentChange) {
       const card = document.createElement('div');
       card.className = 'world-economy-card';
 
-      const link = document.createElement('a');
-      link.className = 'world-economy-link';
-      link.href = economyHref(country.code);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'world-economy-link';
+      button.dataset.previewEconomy = country.code;
+      button.setAttribute('aria-label', '選取' + economyName(country.code) + '，查看同年數據');
       const name = document.createElement('span');
       name.className = 'world-economy-name';
       name.textContent = economyName(country.code);
       const detail = document.createElement('small');
       detail.textContent = continentName(country.continent) + ' · ' + incomeName(country.income);
-      link.append(name, detail);
-      card.append(link);
-
-      const official = localDetail(country.code);
-      if (official) {
-        const badge = document.createElement('a');
-        badge.className = 'world-deep-badge';
-        badge.href = official[0];
-        badge.title = '前往' + official[1];
-        badge.textContent = (official[1].includes('歐盟成員國') ? '歐盟成員國專頁' : official[1].includes('東南亞') ? '東南亞專頁' : '完整資料專頁') + ' ↗';
-        card.append(badge);
-      }
+      button.append(name, detail);
+      card.append(button);
 
       li.append(card);
       directory.append(li);
@@ -94,8 +62,8 @@ export function mountWorldDirectory(root, onContinentChange) {
     directorySummary.textContent = directoryCode
       ? `顯示 ${filtered.length} / ${economies.length} 個經濟體`
       : activeContinent !== 'all'
-      ? `顯示 ${filtered.length} 個${continentName(activeContinent)}經濟體（共 ${economies.length} 個）${deepOnly ? ' · 含深度專頁' : ''}`
-      : `顯示 ${filtered.length} / ${economies.length} 個經濟體${deepOnly ? ' · 含深度專頁' : ''}`;
+      ? `顯示 ${filtered.length} 個${continentName(activeContinent)}經濟體（共 ${economies.length} 個）`
+      : `顯示 ${filtered.length} / ${economies.length} 個經濟體`;
   }
 
   function fillDirectoryFilters() {
@@ -106,6 +74,10 @@ export function mountWorldDirectory(root, onContinentChange) {
   }
 
   fillDirectoryFilters();
+  directory.addEventListener('click', event => {
+    const button = event.target.closest('[data-preview-economy]');
+    if (button) window.dispatchEvent(new CustomEvent('world-preview-economy', {detail: {code: button.dataset.previewEconomy}}));
+  });
   updateTitleForContinent();
   if (activeContinent !== 'all' && onContinentChange) onContinentChange(activeContinent);
   clearButton?.addEventListener('click', () => {
@@ -118,12 +90,9 @@ export function mountWorldDirectory(root, onContinentChange) {
     directoryCode = code;
     activeContinent = 'all';
     incomeFilter.value = 'all';
-    if (deepOnlyFilter) deepOnlyFilter.checked = false;
     updateTitleForContinent();
-    if (onContinentChange) onContinentChange('all');
     renderCountryList();
   });
   incomeFilter.addEventListener('change', renderCountryList);
-  deepOnlyFilter?.addEventListener('change', renderCountryList);
   renderCountryList();
 }
