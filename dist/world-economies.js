@@ -1,6 +1,6 @@
 import {dataCheckedAt, economies} from './world/catalog.js?v=20261211-phase3-format';
 import {mountWorldDirectory} from './world/directory.js?v=20261212-unified-globe';
-import {mountWorldIndicators} from './world/indicators.js?v=20261212-chart-values';
+import {mountWorldIndicators} from './world/indicators.js?v=20261212-unified-data';
 import {mountEthnicityCoverage} from './world/ethnicity.js?v=20261211-concise';
 
 const main = document.querySelector('#main');

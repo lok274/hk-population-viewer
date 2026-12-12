@@ -684,3 +684,6 @@ body[data-region="hk"] > main > .page-chapters:first-child {
 .metric-change { margin: 4px 0 10px; color: var(--text-secondary); font-size: .9rem; font-weight: 650; }
 .us-economy-page .us-headline > .metric-change { color: var(--text-secondary); font-size: .8rem; font-weight: 650; }
 .metric-empty { color: var(--text-secondary); }
+.comparable-data-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--border-subtle); border-radius: .75rem; background: var(--bg-subtle); color: var(--text-secondary); }
+.comparable-data-entry a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-primary); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.comparable-data-entry a:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 3px; }
