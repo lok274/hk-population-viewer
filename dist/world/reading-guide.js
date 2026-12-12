@@ -52,6 +52,22 @@ const guides = {
   }
 };
 
+const shortNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
+const populationNumber = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
+
+function summaryValue(item, value) {
+  if (item.id === 'population' && Math.abs(value) >= 1e8) return populationNumber.format(value / 1e8) + '億人';
+  if (item.id === 'population' && Math.abs(value) >= 1e4) return populationNumber.format(value / 1e4) + '萬人';
+  const amount = value !== 0 && Math.abs(value) < 0.005 ? formatNumber(value) : shortNumber.format(value);
+  if (item.unit === '%') return amount + '%';
+  if (item.unit === '佔 GDP %') return amount + '%（佔 GDP）';
+  if (item.unit === '0–100') return amount + '（0–100）';
+  if (item.unit === '百萬噸二氧化碳當量') return amount + '\u00a0百萬噸\u00a0CO₂e';
+  if (item.unit === '每人噸二氧化碳當量') return amount + '\u00a0噸\u00a0CO₂e／人';
+  if (item.unit === '每千名活產嬰兒') return amount + '／千名活產嬰兒';
+  return amount + '\u00a0' + item.unit;
+}
+
 function validRows(item, code) {
   const rows = item?.data?.[code];
   return (Array.isArray(rows) ? rows : [])
@@ -117,13 +133,13 @@ export function createWorldReadingGuide(topic, entries, economyCode) {
   section.dataset.guideMode = common ? 'same-year' : 'separate-years';
   const lead = document.createElement('p');
   lead.className = 'world-reading-lead';
-  lead.textContent = `${guide.lead} ${common ? `同年數值：${common[0]} 年。` : '未有同一年、同一資料版本的兩項數值。'}`;
+  lead.textContent = common ? guide.lead : `${guide.lead} 未有同一年、同一資料版本的兩項數值。`;
   if (stale) lead.append(' 這是較早的同年數值；較新的單項數值仍見各指標卡。');
   section.append(lead);
   const current = document.createElement('p');
   current.className = 'world-reading-current';
   current.textContent = selected.map((row, index) => row && series[index]
-    ? `${series[index].label}（${row[0]} 年）：${formatNumber(row[1])} ${series[index].unit}` : null)
+    ? `${series[index].label}（${row[0]} 年）：${summaryValue(series[index], row[1])}` : null)
     .filter(Boolean).join('；') + '。';
   section.append(current);
 

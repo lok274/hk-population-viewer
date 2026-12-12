@@ -3,7 +3,7 @@ import {loadChapterSources} from './snapshots.js?v=20261210-outcomes';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
 import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-chart-values';
 import {createSeriesCard} from '../world-economy-ui.js?v=20261212-chart-values';
-import {createWorldReadingGuide} from './reading-guide.js?v=20261212-readings';
+import {createWorldReadingGuide} from './reading-guide.js?v=20261212-readings2';
 
 import {developmentDepthChapters} from './development-depth.js?v=20261212-chart-values';
 import {paymentChapter} from './fast-payments.js?v=20261208';
