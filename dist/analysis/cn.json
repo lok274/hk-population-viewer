@@ -13,7 +13,7 @@
       "sources": [
         {
           "label": "國家統計局 2025 年國民經濟和社會發展統計公報",
-          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html"
         }
       ],
       "basis": {
@@ -52,7 +52,7 @@
       "sources": [
         {
           "label": "國家統計局 2025 年統計公報",
-          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html"
         }
       ],
       "basis": {
@@ -217,6 +217,28 @@
       "basis": {
         "exports": "92a1178b",
         "secondary-gdp": "47568d48"
+      },
+      "readTogether": "商品出口和第二產業增加值屬不同期間與範圍；把出口商品類別、內需與服務業數據分開查閱，才可追問產業動力。兩個總額不可相加，出口增長也不是第二產業的貢獻率。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "environment": {
@@ -231,7 +253,7 @@
       "sources": [
         {
           "label": "國家統計局 2025 年統計公報",
-          "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html"
         },
         {
           "label": "國家衛健委 2025 年衛生健康統計公報",
@@ -241,6 +263,28 @@
       "basis": {
         "pm25": "c9b4b0f5",
         "life-expectancy": "e42cc5cf"
+      },
+      "readTogether": "城市 PM2.5 與全國預期壽命的地理範圍、時間和分母不同；並列只顯示各自狀況。要研究健康影響仍需同地區的個人暴露、死亡及醫療資料。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     }
   }

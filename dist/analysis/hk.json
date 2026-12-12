@@ -219,6 +219,25 @@
       "basis": {
         "exports": "390142ed",
         "imports": "bf593051"
+      },
+      "readTogether": "同月出口與進口可對照官方貿易差額，但進口到岸價、出口離岸價，且出口包括轉口。貨值增加可能由數量或價格引起，不能當成本地製造業增加值。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "environment": {
@@ -243,6 +262,28 @@
       "basis": {
         "emissions": "0d7b0ebf",
         "infant-mortality": "258a474e"
+      },
+      "readTogether": "排放總量與嬰兒死亡率分屬環境清單及出生登記；即使兩者同年變動，也不能推出健康因果。應各自再查排放來源與婦幼健康資料。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     }
   }

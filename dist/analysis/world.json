@@ -209,6 +209,28 @@
       "basis": {
         "trade": "2d5f75f2",
         "manufacturing": "71b47de6"
+      },
+      "readTogether": "世界貿易佔 GDP 與製造業增加值佔 GDP 並列可問產業結構，卻不能相加或當作兩者同因變化。兩項 WLD 匯總的涵蓋與修訂可能不同，不能直接推到某國。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "environment": {
@@ -233,6 +255,28 @@
       "basis": {
         "emissions": "3b72a03d",
         "life-expectancy": "9356d2bf"
+      },
+      "readTogether": "世界排放總量與預期壽命各有年度及口徑；並列不構成健康因果證據。要研究影響，至少需要分地區排放來源、個人暴露和健康結果。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0,
+          1
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     }
   }
