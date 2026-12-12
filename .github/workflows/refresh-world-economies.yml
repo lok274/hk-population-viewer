@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/refresh-world-economies.yml'
       - 'scripts/update_world_economies.py'
+      - 'scripts/world_data_coverage.py'
       - 'scripts/world_snapshot.py'
       - 'scripts/generate_world_economy_pages.py'
       - 'scripts/world_industry_profiles.py'
@@ -88,6 +89,8 @@ jobs:
           if ! python scripts/update_world_economies.py --write | tee "$RUNNER_TEMP/world-wdi.log"; then
             echo 'source_failed=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Report WDI coverage
+        run: python scripts/world_data_coverage.py >> "$GITHUB_STEP_SUMMARY"
       - name: Refresh official SDG and WGI data
         id: development
         shell: bash
