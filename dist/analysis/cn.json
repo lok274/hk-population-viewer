@@ -17,7 +17,27 @@
         }
       ],
       "basis": {
-        "population": "662be669"
+        "population": "662be669",
+        "age-60-plus": "f4eaa8f1"
+      },
+      "readTogether": "把年末總人口與同頁年齡、城鄉分項並看：總數相近時，長者與兒童比例仍可向不同方向變動。這只指出服務需求可能轉移，不能算出出生、死亡或遷移各自的貢獻。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "economy": {
@@ -36,7 +56,27 @@
         }
       ],
       "basis": {
-        "gdp-growth": "dacdad00"
+        "gdp-growth": "dacdad00",
+        "gdp-nominal": "d72a8667"
+      },
+      "readTogether": "把全年實質增長與同年度名義總量及官方支出法分項分開看。名義金額可受價格影響，單月出口亦不能當成全年 GDP 增長貢獻。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "income": {
@@ -55,7 +95,27 @@
         }
       ],
       "basis": {
-        "disposable-income": "35dc9eba"
+        "disposable-income": "35dc9eba",
+        "income-median": "3749a4c3"
+      },
+      "readTogether": "把全國人均平均值、收入中位數及城鄉分項對照，先確認三者屬同一累計期間。平均值上升不表示中間住戶或每個地區都同幅受惠。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "employment": {

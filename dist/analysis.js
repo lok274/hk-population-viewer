@@ -105,6 +105,40 @@ function paragraph(label, content) {
   return p;
 }
 
+function citedParagraph(label, content, entry, key) {
+  const p = paragraph(label, content);
+  for (const index of entry.sourceRefs?.[key] || []) {
+    const source = entry.sources[index];
+    if (!source) throw new Error(`Analysis source missing: ${entry.title}/${key}/${index}`);
+    const link = officialLink(source);
+    link.textContent = `[${index + 1}]`;
+    link.setAttribute('aria-label', `來源 ${index + 1}：${source.label}`);
+    link.className = 'analysis-cite';
+    p.append(document.createTextNode(' '), link);
+  }
+  return p;
+}
+
+function pairedReadings(readings) {
+  const available = readings.map(series => ({series, row: latestObservation(series)}))
+    .filter(({row}) => row);
+  if (available.length < 2) return null;
+  const list = element('dl', undefined, 'analysis-evidence');
+  for (const {series, row} of available) {
+    const item = element('div');
+    item.append(element('dt', series.label));
+    const value = element('dd', `${exactNumber.format(row.value)}${series.unit === '%' ? '%' : ' ' + series.unit}`);
+    value.append(element('small', ` ${periodLabel(row.period)}${row.status ? ' · ' + row.status : ''}`));
+    const change = series.comparisonAllowed === false ? null
+      : comparableChange(series.observations, series.unit, series.adjustment, row.period, exactNumber);
+    if (change) value.append(element('small', change));
+    if (series.source) value.append(document.createTextNode(' · '), officialLink({label: '數據來源', url: series.source}));
+    item.append(value);
+    list.append(item);
+  }
+  return list;
+}
+
 function renderAnalysis(theme, entry, readings, checkedAt) {
   const section = document.getElementById(entry.section);
   if (!section) return;
@@ -114,20 +148,16 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   box.append(element('h3', entry.title));
   /* 世界 WLD 速覽定位已在匯總區標題下統一說明，每張卡不再重複同一句。 */
   const quick = element('div', undefined, 'analysis-quick');
-  /* 香港／全球解讀卡：可見只留一行短警告，數值句入「深入理解」，
-     不在卡面重述同頁圖表已有的 exact value。 */
-  const conciseCard = region === 'hk' || region === 'world';
+  quick.append(element('p', entry.takeaway));
   const metricSentences = [];
   for (const series of readings) {
     const sentence = metricSentence(series);
-    if (sentence && conciseCard) metricSentences.push(sentence);
-    else if (sentence) quick.append(element('p', sentence));
+    if (sentence) metricSentences.push(sentence);
     if (region === 'world') {
       const trend = miniTrend(series);
       if (trend) quick.append(trend);
     }
   }
-  quick.append(element('p', entry.takeaway));
   box.append(quick);
   if (readings.some(series => entry.basis?.[series.id] !== readingFingerprint(series))) {
     box.append(element('p', '資料觀測已更新；以下人工解讀待覆核。', 'analysis-review-warning'));
@@ -135,17 +165,24 @@ function renderAnalysis(theme, entry, readings, checkedAt) {
   const details = element('details');
   details.append(element('summary', '深入理解'));
   const body = element('div', undefined, 'analysis-detail');
-  if (metricSentences.length) body.append(paragraph('最新數字', metricSentences.join('')));
+  const paired = entry.readTogether && pairedReadings(readings);
+  if (!paired && metricSentences.length) body.append(paragraph('最新數字', metricSentences.join('')));
+  if (entry.readTogether) {
+    if (paired) body.append(paired);
+    body.append(citedParagraph('一同看', entry.readTogether, entry, 'readTogether'));
+  }
   body.append(
-    paragraph('觀察', entry.observation),
-    paragraph('背景與可能機制', entry.background),
-    paragraph('對生活／決策的意義', entry.impact),
-    paragraph('統計限制', entry.limitations),
-    element('p', `人工解讀核對：${checkedAt} · 依據指標：${readings.map(series => series.label).join('、')}`, 'analysis-meta')
+    citedParagraph('觀察', entry.observation, entry, 'observation'),
+    citedParagraph('背景與可能機制', entry.background, entry, 'background'),
+    citedParagraph('對生活／決策的意義', entry.impact, entry, 'impact'),
+    citedParagraph('統計限制', entry.limitations, entry, 'limitations'),
+    element('p', `人工解讀核對：${entry.reviewedAt || checkedAt} · 依據指標：${readings.map(series => series.label).join('、')}`, 'analysis-meta')
   );
   const sources = element('p', undefined, 'analysis-sources');
   sources.append(element('strong', '官方來源：'));
-  for (const source of entry.sources) sources.append(officialLink(source));
+  for (const [index, source] of entry.sources.entries()) {
+    sources.append(document.createTextNode(`[${index + 1}] `), officialLink(source));
+  }
   body.append(sources);
   details.append(body);
   box.append(details);

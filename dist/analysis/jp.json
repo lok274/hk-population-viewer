@@ -21,7 +21,28 @@
         }
       ],
       "basis": {
-        "population": "89ec4caf"
+        "population": "89ec4caf",
+        "age-65-plus": "8bacb310"
+      },
+      "readTogether": "把總人口與同頁 65 歲或以上分項並看，並確認兩者採同一人口估計基期。普查換基期前後的差額不能直接解作出生或遷移造成。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "economy": {
@@ -40,7 +61,27 @@
         }
       ],
       "basis": {
-        "gdp": "3dedbf4b"
+        "gdp": "3dedbf4b",
+        "gdp-growth": "41ceec24"
+      },
+      "readTogether": "年度名義 GDP 與季度實質增長的期間和價格口徑不同。先分別看名義規模及實質增長，再到官方國民帳檢查消費、投資等分項，不把兩條線直接相減。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "income": {
@@ -56,10 +97,35 @@
         {
           "label": "日本厚生勞動省每月勤勞統計",
           "url": "https://www.mhlw.go.jp/toukei/list/30-1.html"
+        },
+        {
+          "label": "日本統計局消費物價指數",
+          "url": "https://www.stat.go.jp/english/data/cpi/"
         }
       ],
       "basis": {
-        "earnings": "c509f20e"
+        "earnings": "c509f20e",
+        "cpi": "4c7ec9e6"
+      },
+      "readTogether": "現金工資要與同一資料源的工資分項和實質工資指數分開閱讀；名義金額增加不一定表示購買力提高。本站沒有足夠同口徑數值時，不計算實質工資變化。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "employment": {
