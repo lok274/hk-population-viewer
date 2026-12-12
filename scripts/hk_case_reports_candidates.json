@@ -18,12 +18,12 @@
     "section": "O"
   },
   "hospital-authority": {
-    "end_year": 2025,
+    "end_year": 2026,
     "index_url": "https://www.ha.org.hk/visitor/template106.asp?Change_Page=1&Content_ID=212441&Dimension=100&Lang=ENG&Parent_ID=10221&Ver=HTML",
     "name": "醫院管理局",
     "note": "The index points to each annual-report landing page; confirm the report and audited statements before changing the case.",
-    "report_label": "HA Annual Report 2024-2025",
-    "report_url": "https://www.ha.org.hk/visitor/ha_view_content.asp?Parent_ID=212441&Content_ID=282050&Ver=HTML",
+    "report_label": "HA Annual Report 2025-2026",
+    "report_url": "https://www.ha.org.hk/visitor/ha_view_content.asp?Parent_ID=212441&Content_ID=284417&Ver=HTML",
     "section": "Q"
   },
   "kfbg": {
@@ -36,12 +36,12 @@
     "section": "A"
   },
   "ocean-park": {
-    "end_year": 2025,
+    "end_year": 2026,
     "index_url": "https://corporate.oceanpark.com.hk/en/media-partnerships/annual-reports",
     "name": "海洋公園公司",
     "note": "Financial Report only; the separately published Business Review does not replace the financial statements.",
-    "report_label": "Annual Report 2024-2025 Financial Report",
-    "report_url": "https://api.oceanpark.com.hk/media/qblnfr4n/ophk_ar24-25_fr.pdf",
+    "report_label": "Annual Report 2025-2026 Financial Report",
+    "report_url": "https://api.oceanpark.com.hk/media/vzjpyuql/ophk_ar25-26_fr.pdf",
     "section": "R"
   },
   "polyu": {
