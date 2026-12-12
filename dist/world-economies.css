@@ -646,6 +646,22 @@ body.world-data-page .world-panel {
 .world-topic-details[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; background: var(--bg-subtle); }
 .world-topic-panel { padding: 1rem; border: 1px solid var(--world-border); border-top: 0; border-radius: 0 0 12px 12px; background: var(--world-panel); }
 .world-topic-panel > p { color: var(--world-muted); }
+.world-reading-guide { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--world-border); border-left: 4px solid var(--accent-primary); border-radius: 10px; background: var(--bg-subtle); color: var(--world-copy); }
+.world-reading-guide p { margin: .45rem 0; }
+.world-reading-lead { font-weight: 700; text-wrap: pretty; }
+.world-reading-current { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.world-reading-details { margin-top: .6rem; }
+.world-reading-details > summary { min-height: 44px; display: flex; align-items: center; width: fit-content; color: var(--accent-primary); font-weight: 700; cursor: pointer; }
+.world-reading-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .6rem 0; }
+.world-reading-values > div { min-width: 0; padding: .7rem; border: 1px solid var(--world-border); border-radius: 8px; background: var(--world-panel); }
+.world-reading-values dt { font-weight: 700; }
+.world-reading-values dd { margin: .3rem 0 0; overflow-wrap: anywhere; }
+.world-reading-values strong { font-variant-numeric: tabular-nums; }
+.world-reading-values small { display: block; color: var(--world-muted); }
+.world-reading-limit { color: var(--world-muted); }
+.world-reading-sources { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.world-reading-guide :focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px; }
+@media (max-width: 600px) { .world-reading-values { grid-template-columns: minmax(0, 1fr); } }
 .world-featured-count { margin: 0 0 .7rem; font-weight: 700; }
 .world-more-indicators { margin-block: 1rem; }
 .world-more-indicators > summary { min-height: 44px; padding: .7rem .9rem; border: 1px solid var(--world-border); border-radius: 10px; background: var(--bg-subtle); color: var(--accent-primary); cursor: pointer; font-weight: 700; }

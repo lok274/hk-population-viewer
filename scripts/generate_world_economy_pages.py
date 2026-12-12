@@ -84,6 +84,8 @@ def render(template, economy, profile, geography, histories, studies, events, cu
     for section, (anchor, label) in SECTION_LINKS.items():
         fields[section + '_LINK'] = f'<a href="#{anchor}">{label}</a>' if fields[section] else ''
     page = re.sub(r'\{\{([A-Z_]+)\}\}', lambda token: fields.get(token[1], token[0]), template)
+    if economy['code'] == 'LAO':
+        page = page.replace('老撾', '寮國')
     if economy['code'] == 'KOR':
         focus_assets = ('  <link rel="stylesheet" href="./korea-focus.css?v=20261212">\n'
                         '  <script type="module" src="./korea-focus.js?v=20261212"></script>\n')
