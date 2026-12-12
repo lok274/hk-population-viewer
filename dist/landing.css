@@ -30,6 +30,13 @@
 .economy-actions button { min-height: 38px; padding: 6px 12px; border: 1px solid var(--landing-line); border-radius: 999px; background: var(--landing-surface); color: var(--landing-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .economy-actions button:focus-visible { outline: 3px solid var(--data-secondary); outline-offset: 2px; }
 .map-canvas { position: relative; min-width: 0; margin-top: 14px; }
+.map-reading {
+  position: absolute; inset: auto auto .5rem .5rem;
+  max-width: calc(100% - 1rem); padding: .35rem .65rem;
+  border: 1px solid var(--border-subtle); border-radius: .5rem;
+  background: var(--bg-surface); color: var(--text-primary);
+  font-size: .875rem; font-weight: 650; pointer-events: none;
+}
 .map-toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .world-map-content { position: relative; width: 100%; transform-origin: 0 0; }
 .map-stage .world-map { aspect-ratio: 2 / 1; touch-action: pan-y pinch-zoom; }

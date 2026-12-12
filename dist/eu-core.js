@@ -30,12 +30,12 @@ const link = (url, text) => {
 
 function chart(item) {
   const rows = item.observations.slice(-12);
-  const chart = el('div', undefined, 'japan-chart');
-  chart.setAttribute('aria-hidden', 'true');
+  const chart = el('ul', undefined, 'japan-chart');
+  chart.setAttribute('aria-label', `${item.label}各期數值`);
   const signed = rows.some(row => row.value < 0);
   const max = Math.max(...rows.map(row => Math.abs(row.value || 0)), 1);
   for (const row of rows) {
-    const line = el('div', undefined, 'japan-row');
+    const line = el('li', undefined, 'japan-row');
     const track = el('div', undefined, `japan-track${signed ? ' signed' : ''}`);
     if (row.value !== null) {
       const fill = el('div', undefined, 'japan-fill');

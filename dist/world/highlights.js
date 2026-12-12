@@ -1,4 +1,5 @@
 import {worldEconomyHighlights} from '../world-economy-highlights.js?v=20261211-phase3-format';
+import {chartReader} from '../chart-reader.js?v=20261212-labels';
 
 const number = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 1});
 const smallPercent = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 2});
@@ -27,16 +28,18 @@ function trend(card) {
   svg.setAttribute('class', 'visual-mini-trend');
   svg.setAttribute('viewBox', '0 0 240 96');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${card.label}：${rows[0][0]} 至 ${rows.at(-1)[0]} 年走勢；縱軸按本指標調整，完整數值見對應章節。`);
+  svg.setAttribute('aria-label', card.label + '年度走勢');
   const path = document.createElementNS(svgNs, 'path');
   let previous = null;
   const commands = [];
-  rows.forEach(([year, value, status], index) => {
-    if (value === null) { previous = null; return; }
+  const readings = rows.map(([year, value, status], index) => {
     const x = 12 + index * 216 / Math.max(rows.length - 1, 1);
+    if (value === null) { previous = null; return {x, period: year, value: '缺數'}; }
     const broken = previous === null || Number(year) - Number(previous) !== 1 || /(^|[;, ])B($|[;, ])|統計斷點|時間序列斷點/.test(status || '');
     commands.push(`${broken ? 'M' : 'L'}${x.toFixed(1)} ${y(value).toFixed(1)}`);
     previous = year;
+    const display = valueText(value, card.unit);
+    return {x, y: y(value), period: year, label: display, value: display};
   });
   path.setAttribute('d', commands.join(' '));
   svg.append(path);
@@ -48,7 +51,7 @@ function trend(card) {
     label.textContent = text;
     svg.append(label);
   }
-  return svg;
+  return chartReader(svg, readings);
 }
 
 export function renderWorldHighlights(root, code) {

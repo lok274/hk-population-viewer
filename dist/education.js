@@ -1,3 +1,5 @@
+import {shareChart} from './hk-share-chart.js?v=20261212-labels';
+
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const fixed = value => value.toLocaleString('en-HK', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const integer = value => value.toLocaleString('en-HK');
@@ -37,8 +39,10 @@ function renderAttainment(distribution) {
   const change = latest.shares[degreeIndex].value - first.shares[degreeIndex].value;
   const rows = periods.flatMap(item => item.shares.map((observation, index) => ({ label: categories[index].label, observation })));
   return `<div class="education-definition"><h3>「讀過」與「畢業」有分別</h3><p>這裏統計 15 歲及以上陸上非住院人口，即不包括院舍住院人士及水上居民。數字表示最高曾就讀哪一級正式課程，包括未完成的課程。讀過大學但未完成課程，也可能列入學位課程組別；學位課程包括本地及非本地院校的學士及研究生課程。</p><a class="source-link" href="https://www.census2021.gov.hk/tc/terms_and_definitions.html" target="_blank" rel="noreferrer">人口普查教育程度定義 ↗</a><a class="source-link" href="https://www.censtatd.gov.hk/en/web_table.html?id=110-06812" target="_blank" rel="noreferrer">綜合住戶統計調查及人口範圍 ↗</a></div><p class="education-attainment-insight">最高曾就讀學位課程的比例，由 ${first.period.year} 年的 <strong>${fixed(first.shares[degreeIndex].value)}%</strong> 變為 ${latest.period.year} 年的 <strong>${fixed(latest.shares[degreeIndex].value)}%</strong>，${change < 0 ? '減少' : '增加'} <strong>${fixed(Math.abs(change))} 個百分點</strong>。</p><div class="education-attainment-legend">${categories.map((item, index) => `<span><i class="education-category-${index}" aria-hidden="true"></i>${escapeHtml(item.label)}</span>`).join('')}</div><div class="education-attainment-grid">${periods.map(({ period, shares }) => {
-    const sum = shares.reduce((total, row) => total + row.value, 0);
-    return `<article class="education-attainment-card"><h3>${period.year} 年 <small>15 歲及以上人口</small></h3><div class="education-stacked-bar" aria-hidden="true">${shares.map((row, index) => `<span class="education-category-${index}" style="width:${row.value / sum * 100}%"></span>`).join('')}</div><dl>${shares.map((row, index) => `<div><dt><i class="education-category-${index}" aria-hidden="true"></i>${escapeHtml(categories[index].label)}</dt><dd>${fixed(row.value)}%</dd></div>`).join('')}</dl></article>`;
+    const chart = shareChart(shares.map((row, index) => ({
+      label: categories[index].label, share: row.value, color: 'education-category-' + index,
+    })));
+    return `<article class="education-attainment-card"><h3>${period.year} 年 <small>15 歲及以上人口</small></h3>${chart}<dl>${shares.map((row, index) => `<div><dt><i class="education-category-${index}" aria-hidden="true"></i>${escapeHtml(categories[index].label)}</dt><dd>${fixed(row.value)}%</dd></div>`).join('')}</dl></article>`;
   }).join('')}</div><p class="education-chart-note">比例保留官方的一位小數。分項四捨五入後相加可能不等於 100%；色帶按各年分項總和換算寬度以填滿整條，標示數值保持不變。所有年份均為表列數字。</p><div class="source-foot">${sourceLink(rows[0].observation.source)}</div>${dataDetails('15歲及以上人口最高就讀程度，單位為百分比', rows)}`;
 }
 

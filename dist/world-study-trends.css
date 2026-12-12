@@ -1,0 +1,36 @@
+.study-trend {
+  container: study-trend / inline-size;
+  margin-block: .5rem;
+  font: .8125rem system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-trend svg {
+  display: block;
+  width: calc(100% - var(--label-gutter) - var(--label-gutter));
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.study-trend text { text-anchor: middle; }
+.trend-guide { stroke: var(--border-subtle); stroke-dasharray: 3 3; }
+.trend-zero { stroke: var(--border-strong); }
+.trend-segment { fill: none; stroke: var(--data-primary); stroke-width: 2.5; stroke-linecap: round; }
+.trend-dot { fill: var(--data-primary); stroke: var(--bg-surface); stroke-width: 1.5; }
+.trend-leader { display: none; stroke: var(--text-secondary); }
+.trend-value {
+  fill: var(--text-primary);
+  font-weight: 650;
+  paint-order: stroke fill;
+  stroke: var(--bg-surface);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.trend-year, .trend-missing { fill: var(--text-secondary); font-size: .75rem; }
+.study-trend-empty { color: var(--text-secondary); }
+
+@container study-trend (max-width: 29rem) {
+  .study-trend-long .trend-leader { display: inline; }
+  .study-trend-long .trend-value { transform: translateY(var(--narrow-offset)); }
+}

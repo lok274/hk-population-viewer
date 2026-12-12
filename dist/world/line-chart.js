@@ -1,3 +1,5 @@
+import {chartReader} from '../chart-reader.js?v=20261212-labels';
+
 export function isIncomeDistribution(series) {
   return series.id === 'income-share-bottom-20' || series.id === 'income-share-top-20';
 }
@@ -11,7 +13,7 @@ function formatTick(value) {
   return compactFmt.format(value);
 }
 
-export function createLineChart(series, rows, label = series.label, {wide = false} = {}) {
+export function createLineChart(series, rows, label = series.label, {wide = false, formatValue = compactFmt.format} = {}) {
   const valid = rows.filter(row => row[1] !== null);
   if (!valid.length) return null;
   const values = valid.map(row => row[1]);
@@ -32,7 +34,7 @@ export function createLineChart(series, rows, label = series.label, {wide = fals
   svg.setAttribute('class', wide ? 'state-chart aggregate-chart aggregate-chart-wide' : 'state-chart aggregate-chart');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', label + '走勢；完整數值見數據表');
+  svg.setAttribute('aria-label', label + '走勢');
 
   // Subtle horizontal gridlines
   const gridGroup = document.createElementNS(svgNs, 'g');
@@ -75,15 +77,18 @@ export function createLineChart(series, rows, label = series.label, {wide = fals
   const yearStep = series.yearStep ?? 1;
   let previous = null;
   let previousBasis;
-  let lastPoint = null;
+  const readings = [];
 
-  rows.forEach(([period, value, status, note], index) => {
+  rows.forEach(([period, value, status, note, reported], index) => {
+    const x = padL + index * plotW / Math.max(rows.length - 1, 1);
     if (value === null) {
+      readings.push({x, period, value: '缺數'});
       previous = null;
       return;
     }
-    const x = padL + index * plotW / Math.max(rows.length - 1, 1);
     const y = padT + (1 - (value - rawMin) / range) * plotH;
+    const amount = reported ?? formatValue(value, series.unit);
+    readings.push({x, y, period, label: amount, value: [amount, series.unit, status].filter(Boolean).join(' ')});
     const basis = distribution ? /unit-record (income|consumption) data/i.exec(note)?.[1] : undefined;
     const basisChanged = distribution && (!basis || basis !== previousBasis);
     const sourceBreak = /(^|[;, ])B($|[;, ])|統計斷點|時間序列斷點/.test(status || '');
@@ -91,30 +96,19 @@ export function createLineChart(series, rows, label = series.label, {wide = fals
     commands.push((broken ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
     previous = period;
     previousBasis = basis;
-    lastPoint = {x, y, period, value};
 
     const dot = document.createElementNS(svgNs, 'circle');
     dot.setAttribute('cx', x.toFixed(1));
     dot.setAttribute('cy', y.toFixed(1));
     dot.setAttribute('r', wide ? '3.5' : '2.7');
     const title = document.createElementNS(svgNs, 'title');
-    title.textContent = `${period}：${compactFmt.format(value)} ${series.unit || ''}`.trim();
+    title.textContent = `${period}：${amount} ${series.unit || ''}`.trim();
     dot.append(title);
     dots.push(dot);
   });
 
   path.setAttribute('d', commands.join(' '));
   svg.append(path, ...dots);
-
-  if (lastPoint && wide) {
-    const endVal = document.createElementNS(svgNs, 'text');
-    endVal.setAttribute('x', Math.min(W - padR, lastPoint.x).toFixed(1));
-    endVal.setAttribute('y', Math.max(17, lastPoint.y - 9).toFixed(1));
-    endVal.setAttribute('text-anchor', 'end');
-    endVal.setAttribute('class', 'chart-latest-label');
-    endVal.textContent = `${lastPoint.period}：${formatTick(lastPoint.value)}`;
-    svg.append(endVal);
-  }
 
   const start = document.createElementNS(svgNs, 'text');
   start.setAttribute('x', String(padL));
@@ -140,5 +134,5 @@ export function createLineChart(series, rows, label = series.label, {wide = fals
     mid.textContent = rows[midIdx][0];
     svg.append(mid);
   }
-  return svg;
+  return chartReader(svg, readings);
 }

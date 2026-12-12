@@ -106,12 +106,68 @@ def table(label, headers, rows):
     )
 
 
-def chart_card(label, unit, rows, note=''):
+def trend_chart(title, observations):
+    points = [(int(row.get('fiscalYear') or row['year']), row['value'], row.get('breakBefore'))
+              for row in observations]
+    values = [Decimal(value) for _, value, _ in points if value is not None]
+    if not values:
+        return f'<p class="study-trend-empty">{points[0][0]} 至 {points[-1][0]} 年均缺數。</p>'
+
+    low, high = min(min(values), 0), max(max(values), 0)
+
+    def height(value):
+        return 99 - float((value - low) / (high - low or 1)) * 64
+
+    guides = ['<line class="trend-guide" x2="100%" y1="35" y2="35"/>',
+              '<line class="trend-guide" x2="100%" y1="99" y2="99"/>']
+    if low < 0 < high:
+        zero = height(0)
+        guides.append(f'<line class="trend-zero" x2="100%" y1="{zero:.1f}" y2="{zero:.1f}"/>')
+    segments, marks, labels, readings = [], [], [], []
+    previous = None
+    widest = max(len(number(value)) for _, value, _ in points)
+    long_labels = widest >= 6
+    for index, (year, value, discontinuity) in enumerate(points):
+        x = f'{100 * index / (len(points) - 1):g}%'
+        formatted = number(value)
+        readings.append(f'{year} 年 {formatted}' + ('（統計斷點）' if discontinuity else ''))
+        labels.append(f'<text class="trend-year" x="{x}" y="145">{year}</text>')
+        if value is None:
+            labels.append(f'<text class="trend-missing" x="{x}" y="119">缺數</text>')
+            previous = None
+            continue
+        y = height(Decimal(value))
+        if previous and year == previous[0] + 1 and not discontinuity:
+            segments.append(f'<line class="trend-segment" x1="{previous[1]}" y1="{previous[2]:.1f}" '
+                            f'x2="{x}" y2="{y:.1f}"/>')
+        previous = (year, x, y)
+        marks.append(f'<circle class="trend-dot" cx="{x}" cy="{y:.1f}" r="3.5"/>')
+        baseline = y - 10
+        if long_labels:
+            # On narrow cards, alternate above and below the entire plot so adjacent values never share a row.
+            upper = index % 2 == 0
+            narrow_baseline = 18 if upper else 119
+            line_end = narrow_baseline + (4 if upper else -13)
+            labels.append(f'<g class="trend-callout"><line class="trend-leader" x1="{x}" y1="{y + (-4 if upper else 4):.1f}" '
+                          f'x2="{x}" y2="{line_end}"/><text class="trend-value" x="{x}" y="{baseline:.1f}" '
+                          f'style="--narrow-offset:{narrow_baseline - baseline:.1f}px">{formatted}</text></g>')
+        else:
+            labels.append(f'<text class="trend-value" x="{x}" y="{baseline:.1f}">{formatted}</text>')
+    description = escape('；'.join([title, *readings]))
+    chart_class = ' class="study-trend-long"' if long_labels else ''
+    gutter = max(4, widest) / 2 + .5
+    return (f'<div class="study-trend" style="--label-gutter:{gutter:g}ch">'
+            f'<svg{chart_class} width="100%" height="152" role="img" aria-label="{description}">'
+            + ''.join(guides + segments + marks + labels) + '</svg></div>')
+
+
+def chart_card(label, unit, rows, note='', *, observations=None):
     title = f'{label}（{unit}）'
     notes = f'<p>{escape(note)}</p>' if note else ''
+    chart = trend_chart(title, observations) if observations is not None else '<div data-world-trend-plot hidden></div>'
+    dynamic = '' if observations is not None else f' data-world-trend="{escape(title)}"'
     return (
-        f'<article class="state-card" data-world-trend="{escape(title)}"><h4>{escape(title)}</h4>'
-        f'{notes}<div data-world-trend-plot hidden></div>'
+        f'<article class="state-card"{dynamic}><h4>{escape(title)}</h4>{notes}{chart}'
         f'<details class="world-study-disclosure"><summary>數據表與來源 · {escape(label)}</summary>{rows}</details></article>'
     )
 
@@ -132,7 +188,7 @@ def history(company, study=None):
         label = f'{series["label"]}（{company["unit"]}）'
         cards.append(chart_card(series['label'], company['unit'],
                                 table(label, ['財年', '財年截至', '數值', '狀態', '來源'], rows),
-                                series.get('note', '')))
+                                series.get('note', ''), observations=series['observations']))
     notes = f'<p>{escape(company["note"])}</p>' if company.get('note') else ''
     link = f'<p><a href="./world-industry-studies.html#{study["id"]}">{escape(study["title"])}專題與比較</a></p>' if study else ''
     return (
@@ -262,7 +318,8 @@ def render_study(study):
     ]
     lines.extend([
         '<h3>背景指標</h3>',
-        chart_card(background['label'], background['unit'], table(background['label'], ['年份', '數值', '來源'], rows), background['scope']),
+        chart_card(background['label'], background['unit'], table(background['label'], ['年份', '數值', '來源'], rows),
+                   background['scope'], observations=background['observations']),
         '<h3>企業收入變動</h3>',
         '<p>按各公司原幣收入計算。以 0% 為中線，向右是增長，向左是跌幅。</p>',
         comparison(study),

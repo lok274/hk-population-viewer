@@ -1,5 +1,6 @@
 import snapshot from './us-states-snapshot.js';
 import {comparableChange} from './metric-overview.js?v=20261210-all-regions';
+import {chartReader} from './chart-reader.js?v=20261212-labels';
 
 const metrics = {
   realGdp: ['實質 GDP', '百萬鏈式美元（2017 年）', '年度實質產出', 'https://www.bea.gov/data/gdp/gdp-state'],
@@ -28,19 +29,24 @@ function chart(key, rows) {
   const values = available.map(row => row[1]);
   const min = Math.min(...values), max = Math.max(...values);
   const range = max - min || 1;
+  const x = i => 8 + i * 284 / Math.max(rows.length - 1, 1);
+  const y = value => 88 - (value - min) / range * 70;
   let started = false;
   const path = rows.map(([period, value], i) => {
     if (value === null) { started = false; return ''; }
-    const x = 8 + i * 284 / Math.max(rows.length - 1, 1);
-    const y = 88 - (value - min) / range * 70;
     const command = started ? 'L' : 'M';
     started = true;
-    return command + x.toFixed(1) + ' ' + y.toFixed(1);
+    return command + x(i).toFixed(1) + ' ' + y(value).toFixed(1);
   }).join(' ');
+  const readings = rows.map(([period, value, state], i) => ({
+    x: x(i), y: value === null ? undefined : y(value), label: value === null ? undefined : fmt(value), period: String(period),
+    value: value === null ? '缺數 · ' + status(state) : fmt(value) + ' ' + unit,
+  }));
+  const svg = `<svg class="state-chart" viewBox="0 0 300 100" role="img" aria-label="${esc(label)}（${esc(unit)}）"><path d="${path}"/></svg>`;
   const tableRows = [...rows].reverse().map(([period, value, state]) => `<tr><th scope="row">${esc(period)}</th><td>${fmt(value)}</td><td>${esc(status(state))}</td></tr>`).join('');
   return `<article class="state-card"><h3>${esc(label)}</h3><p class="state-value">${latest ? fmt(latest[1]) : '缺數'} <small>${esc(unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? esc(latest[0]) + ' · ' + esc(status(latest[2])) : '沒有數據'} · ${esc(explanation)}</p>
-    <svg class="state-chart" viewBox="0 0 300 100" aria-hidden="true" focusable="false"><path d="${path}" /></svg>
-    <p class="state-range">${esc(rows[0][0])} <span>${esc(rows.at(-1)[0])}</span></p><p>圖表範圍：${fmt(min)} 至 ${fmt(max)} ${esc(unit)}</p>
+    ${latest ? chartReader(svg, readings) : '<p>這段期間沒有公布數值。</p>'}
+    <p class="state-range">${esc(rows[0][0])} <span>${esc(rows.at(-1)[0])}</span></p>${latest ? `<p>圖表範圍：${fmt(min)} 至 ${fmt(max)} ${esc(unit)}</p>` : ''}
     <details><summary>查看數據與來源</summary><p><a href="${source}">官方資料及定義 ↗</a> · <a href="${rawSource}">官方原始資料 ↗</a></p>
       <div class="state-table" tabindex="0" role="region" aria-label="${esc(label)}數據"><table><caption>${esc(label)} · ${esc(unit)}</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">狀態</th></tr></thead><tbody>${tableRows}</tbody></table></div></details></article>`;
 }

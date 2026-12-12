@@ -1,7 +1,7 @@
 import {coveredEconomies} from '../world-economy-data/europe-enterprise-survival-coverage.js?v=20261203-other-survival';
 import {oecdIndustrySurvivalEconomies} from '../world-economy-data/oecd-industry-survival-coverage.js?v=20261203-other-survival';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261209-visual';
-import {createYearReadings} from './development-chapters.js?v=20261203-more-survival';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261212-chart-values';
+import {createYearReadings} from './development-chapters.js?v=20261212-chart-values';
 
 const sources = {
   GBR: {

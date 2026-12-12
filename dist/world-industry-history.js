@@ -1,10 +1,11 @@
-import {createLineChart} from './world/line-chart.js?v=20261210-read-world';
+import {createLineChart} from './world/line-chart.js?v=20261212-chart-values';
 
 function renderChart(card) {
   const plot = card.querySelector('[data-world-trend-plot]');
   if (!plot.hidden) return;
-  const rows = [...card.querySelectorAll('tr[data-year]')].map(({dataset}) => [
-    dataset.year, dataset.value === '' ? null : Number(dataset.value), dataset.break === 'true' ? 'B' : ''
+  const rows = [...card.querySelectorAll('tr[data-year]')].map(row => [
+    row.dataset.year, row.dataset.value === '' ? null : Number(row.dataset.value),
+    row.dataset.break === 'true' ? '統計斷點' : '', '', row.cells[1].textContent
   ]);
   const title = card.dataset.worldTrend;
   const chart = createLineChart({label: title}, rows);

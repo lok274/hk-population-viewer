@@ -1,0 +1,24 @@
+.hk-share-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hk-share-plot text {
+  fill: var(--text-primary);
+  stroke: var(--bg-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 700 14px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.hk-share-plot .group-0 { fill: var(--data-tertiary); }
+.hk-share-plot .group-1, .hk-share-plot .male { fill: var(--data-secondary); }
+.hk-share-plot .group-2, .hk-share-plot .female, .hk-share-plot .usual { fill: var(--data-primary); }
+.hk-share-plot .group-3 { fill: var(--data-highlight); }
+.hk-share-plot .mobile { fill: var(--data-neutral); }
+.hk-share-plot .education-category-0 { fill: #b9c9d8; }
+.hk-share-plot .education-category-1 { fill: #6ccaae; }
+.hk-share-plot .education-category-2 { fill: #5485c8; }
+.hk-share-plot .education-category-3 { fill: #d99a3f; }
+.hk-share-plot .education-category-4 { fill: #116d59; }

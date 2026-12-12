@@ -4,7 +4,7 @@
 
 ## 程式結構
 
-`dist/world-economies.js` 是全球總覽入口，`dist/world-economy.js` 是逐經濟體頁入口。兩個入口把畫面交給 `dist/world/` 的模組。地圖及目錄、同年比較及官方匯總、逐頁章節各自管理自己的畫面和操作。`catalog.js` 提供經濟體名稱、導覽網址和指標分類。`resource-sections.js` 集中定義自然資源章節的名稱、說明、資料來源及缺數顯示。`snapshots.js` 按需讀取本地快照。表格和官方來源卡片由 `dist/world-economy-ui.js` 繪製。`line-chart.js` 獨立繪製折線圖，全球數據頁和產業專題頁共用。
+`dist/world-economies.js` 是全球總覽入口，`dist/world-economy.js` 是逐經濟體頁入口。兩個入口把畫面交給 `dist/world/` 的模組。地圖及目錄、同年比較及官方匯總、逐頁章節各自管理自己的畫面和操作。`catalog.js` 提供經濟體名稱、導覽網址和指標分類。`resource-sections.js` 集中定義自然資源章節的名稱、說明、資料來源及缺數顯示。`snapshots.js` 按需讀取本地快照。表格和官方來源卡片由 `dist/world-economy-ui.js` 繪製。`line-chart.js` 繪製全球數據頁的折線圖。產業背景及企業五年財務走勢由 `scripts/world_industry_studies.py` 直接寫入 HTML，在圖上標示年份和原始數值。
 
 逐經濟體主題先顯示最多四項有值指標，其餘有值及缺數項目分別放在可展開區塊；所有原始表格、期間與來源仍在指標卡內。全球比較的地球、排行、表格及最多四地的自選對照共用指標、年份和洲別。切換洲別時保留已選名單，範圍外的經濟體會標明「篩選範圍外」。`?view=selected&indicator=<id>&year=<YYYY>&compare=<ISO3,ISO3>` 可直接開啟同一組對照。
 
