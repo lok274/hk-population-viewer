@@ -138,7 +138,28 @@
         }
       ],
       "basis": {
-        "unemployment": "c1bf092a"
+        "unemployment": "c1bf092a",
+        "participation": "653a1e4f"
+      },
+      "readTogether": "把 U-3 失業率與勞動參與率、非農職位變化各自讀取；前兩者來自住戶調查，非農職位來自機構調查。兩項調查不必同步，不能把職位增量直接代入失業率。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "affordability": {
@@ -157,7 +178,27 @@
         }
       ],
       "basis": {
-        "renter-burden": "91e41e76"
+        "renter-burden": "91e41e76",
+        "renter-computable": "b503bd54"
+      },
+      "readTogether": "同一 ACS 表要連同可計算比例的租戶分母與『不能計算』戶數看；只看達 30% 門檻的比例會忽略未列入分母者。租金或收入何者推動變化，仍需同口徑分項。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "industry": {
