@@ -16,6 +16,10 @@ const baseTopics = {population:'population',gdp:'economy',gdp_growth:'economy',u
 const country = document.body.dataset.country;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const format = (value, flag='') => value == null ? '缺數' : value === 0 && flag.includes('n') ? '接近零' : new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:10}).format(value);
+const cardFormat = new Intl.NumberFormat('zh-Hant-HK',{maximumFractionDigits:4});
+const tinyFormat = new Intl.NumberFormat('zh-Hant-HK',{maximumSignificantDigits:6});
+const formatCard = (value, flag='') => value == null ? '缺數' : value === 0 && flag.includes('n') ? '接近零'
+  : value !== 0 && Math.abs(value) < 0.00005 ? tinyFormat.format(value) : cardFormat.format(value);
 const flagLabels = {b:'序列中斷',c:'保密',d:'定義有差異',e:'估計',f:'預測',p:'暫定',n:'不顯著或接近零',u:'可靠性低',z:'不適用'};
 const describe = row => {
   const flag = row[2] || '';
@@ -42,7 +46,7 @@ function card(item) {
     item.unit, adjustment, latest[0]) : null;
   const graph = regionalTrend(rows, {
     title: item.label, unit: item.unit,
-    formatValue: row => format(row[1], row[2] || ''),
+    formatValue: row => formatCard(row[1], row[2] || ''),
     timeIndex: period => timeIndex(period, item.frequency),
     isBreak: row => (row[2] || '').includes('b'),
     statusLabel: row => row[2] ? [...row[2]].map(code => flagLabels[code] || code).join('、') : ''
@@ -53,7 +57,7 @@ function card(item) {
     const source = new URL(item.source);
     if (source.protocol === 'https:' && source.hostname === 'ec.europa.eu') sourceLink = `<a href="${esc(source.href)}">Eurostat 官方資料 ↗</a>`;
   } catch { /* Retain the data table when a source URL is malformed. */ }
-  return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? format(latest[1],latest[2] || '') : '缺數'} <small>${esc(item.unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? `最新可用：${esc(latest[0])} · ${esc(describe(latest))}` : '此國暫無可用數據'}</p>${graph}<details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">官方狀態</th></tr></thead><tbody>${table || '<tr><td colspan="3">沒有可用期間</td></tr>'}</tbody></table></div><p>${sourceLink} · 資料集更新：${esc(item.datasetUpdated || '未提供')}；結構版本：${esc(item.structureVersion || '未提供')}</p></details></article>`;
+  return `<article class="state-card"><h3>${esc(item.label)}</h3><p class="state-value">${latest ? formatCard(latest[1],latest[2] || '') : '缺數'} <small>${esc(item.unit)}</small></p>${change ? `<p class="metric-change">${esc(change)}</p>` : ''}<p>${latest ? `最新可用：${esc(latest[0])} · ${esc(describe(latest))}` : '此國暫無可用數據'}</p>${graph}<details><summary>查看數據、口徑及來源</summary><p>${esc(item.description)}</p><div class="state-table" role="region" aria-label="${esc(item.label)}數據表" tabindex="0"><table><caption>${esc(item.label)}（${esc(item.unit)}）</caption><thead><tr><th scope="col">期間</th><th scope="col">數值</th><th scope="col">官方狀態</th></tr></thead><tbody>${table || '<tr><td colspan="3">沒有可用期間</td></tr>'}</tbody></table></div><p>${sourceLink} · 資料集更新：${esc(item.datasetUpdated || '未提供')}；結構版本：${esc(item.structureVersion || '未提供')}</p></details></article>`;
 }
 
 function render(detail, companies, members) {

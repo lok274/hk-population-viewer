@@ -551,7 +551,9 @@ export function mountWorldIndicators(root) {
       else regionGrp.append(opt);
     }
     aggregateGroup.replaceChildren(incomeGrp, regionGrp);
-    aggregateGroup.value = aggregates.some(group => group.code === 'WLD') ? 'WLD' : aggregates[0]?.code;
+    const requestedAggregate = initialParams.get('aggregate');
+    aggregateGroup.value = aggregates.some(group => group.code === requestedAggregate)
+      ? requestedAggregate : aggregates.some(group => group.code === 'WLD') ? 'WLD' : aggregates[0]?.code;
 
   }
 
@@ -685,7 +687,13 @@ export function mountWorldIndicators(root) {
     renderComparison();
   });
   aggregateIndicator.addEventListener('change', renderAggregate);
-  aggregateGroup.addEventListener('change', renderAggregate);
+  aggregateGroup.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (aggregateGroup.value === 'WLD') url.searchParams.delete('aggregate');
+    else url.searchParams.set('aggregate', aggregateGroup.value);
+    history.replaceState(null, '', url);
+    renderAggregate();
+  });
   renderSelectedList();
   setComparisonView(activeComparisonView);
   renderComparison();

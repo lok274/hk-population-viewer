@@ -1087,4 +1087,39 @@ new MutationObserver(() => {
   scrollHintFrame = requestAnimationFrame(() => { scrollHintFrame = 0; registerScrollHints(); });
 }).observe(document.body, {childList: true, subtree: true});
 
+const overviewPage = location.pathname.split('/').pop();
+const comparableCode = {
+  'hk-population.html': 'HKG', 'us-economy.html': 'USA',
+  'china.html': 'CHN', 'japan.html': 'JPN'
+}[overviewPage];
+const aggregateCode = {'eu.html': 'EUU', 'euro-area.html': 'EMU'}[overviewPage];
+const countryOverview = /^(?:eu-country|southeast-asia)-[a-z]{2}\.html$/.test(overviewPage);
+if (comparableCode || aggregateCode || countryOverview) {
+  const hero = document.querySelector('#main > .us-hero, #main > .hero');
+  const addComparableEntry = (href, aggregate = false) => {
+    if (!hero || document.querySelector('[data-comparable-entry]')) return;
+    const entry = document.createElement('p');
+    entry.className = 'comparable-data-entry';
+    entry.dataset.comparableEntry = '';
+    const text = document.createElement('span');
+    text.textContent = aggregate
+      ? '世界銀行官方匯總另列，與本頁統計的範圍或期間可能不同。'
+      : '全球共同指標按各系列來源列出，與本頁數字的期間或定義可能不同。';
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = aggregate ? '查看官方匯總 →' : '查看全球可比資料 →';
+    entry.append(text, link);
+    hero.after(entry);
+  };
+  if (aggregateCode) addComparableEntry(`./index.html?aggregate=${aggregateCode}#aggregates`, true);
+  else if (comparableCode) addComparableEntry(`./world-economy-${comparableCode.toLowerCase()}.html`);
+  else {
+    import('./world/catalog.js?v=20261211-phase3-format').then(({economies, economyHref}) => {
+      const iso2 = document.body.dataset.country === 'EL' ? 'GR' : document.body.dataset.country;
+      const economy = economies.find(item => item.iso2 === iso2);
+      if (economy) addComparableEntry(economyHref(economy.code));
+    }).catch(error => console.error('全球可比資料入口未能載入', error));
+  }
+}
+
 if (['hk', 'us', 'cn', 'jp', 'eu', 'sea'].includes(document.body.dataset.region)) import('./metric-overview.js?v=20261211-phase3-format');
