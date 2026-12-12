@@ -13,14 +13,14 @@
   <link rel="stylesheet" href="./us-economy.css?v=20261211-phase3-format">
   <link rel="stylesheet" href="./us-states.css?v=20261211-phase1-tables">
   <link rel="stylesheet" href="./site-navigation.css?v=20261211-phase2-fix1">
-  <link rel="stylesheet" href="./landing.css?v=20261212-chart-values">
+  <link rel="stylesheet" href="./landing.css?v=20261212-mobile-reading">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
   <link rel="stylesheet" href="./southeast-asia.css?v=20261211-phase1-tables">
   <link rel="stylesheet" href="./world-economies.css?v=20261211-phase1-tables">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-world">
   <link rel="stylesheet" href="./analysis.css?v=20261211-concise-pretty">
   <script defer src="./site-navigation.js?v=20261212-unified-globe"></script>
-  <script type="module" src="./landing.js?v=20261212-chart-values"></script>
+  <script type="module" src="./landing.js?v=20261212-mobile-reading"></script>
   <script type="module" src="./world-economies.js?v=20261212-chart-values"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
   <script type="module" src="./analysis.js?v=20261212-chart-values"></script>
@@ -58,6 +58,11 @@
         <button type="button" data-economy-action="preview">查看預覽</button>
         <button type="button" data-economy-action="compare">加入對照</button>
         <button type="button" data-economy-action="directory">去目錄</button>
+      </div>
+      <div class="world-headline-reading" data-world-headline-reading hidden>
+        <span data-world-headline-label></span>
+        <strong data-world-headline-value></strong>
+        <a data-world-headline-source target="_blank" rel="noopener noreferrer">官方來源 ↗</a>
       </div>
     </section>
 

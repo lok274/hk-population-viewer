@@ -17,6 +17,10 @@ const searchStatus = document.querySelector('[data-economy-search-status]');
 const actions = document.querySelector('[data-economy-actions]');
 const actionsLabel = document.querySelector('[data-economy-actions-label]');
 const comparisonPanel = document.querySelector('#comparison');
+const headline = document.querySelector('[data-world-headline-reading]');
+const headlineLabel = document.querySelector('[data-world-headline-label]');
+const headlineValue = document.querySelector('[data-world-headline-value]');
+const headlineSource = document.querySelector('[data-world-headline-source]');
 
 let comparison = {state: 'loading', message: '正在載入同年比較數據…'};
 let selected = null;
@@ -33,12 +37,28 @@ function showSummary() {
   const {state, item, year, continent, coverage, provider, sourceUrl} = comparison;
   const ready = state === 'ready';
   const name = selected ? economyName(selected.code) : '';
+  const scope = continent && continent !== 'all' ? continentName(continent) : '全球';
+  const worldRow = item?.data?.WLD?.find(row => row[0] === year);
+  const showWorldReading = ready && !selected && continent === 'all' && provider === 'WDI' && Number.isFinite(worldRow?.[1]);
+  headline.hidden = !ready;
+  if (ready) {
+    headline.dataset.readingKind = selected ? 'selected' : showWorldReading ? 'aggregate' : 'coverage';
+    headlineLabel.textContent = selected
+      ? [name, item.label, year && year + ' 年'].filter(Boolean).join(' · ')
+      : showWorldReading
+        ? ['世界銀行世界匯總', item.label, year + ' 年'].join(' · ')
+        : ['本站快照統計', scope, item.label, year && year + ' 年', '有值經濟體'].filter(Boolean).join(' · ');
+    headlineValue.textContent = selected ? readingFor(selected.code) : showWorldReading ? formatHeadlineNumber(worldRow[1], item.unit) : coverage;
+    headlineSource.textContent = showWorldReading ? '官方來源 ↗' : '指標來源 ↗';
+    headlineSource.hidden = !sourceUrl;
+    if (sourceUrl) headlineSource.href = sourceUrl;
+    else headlineSource.removeAttribute('href');
+  }
   mapReading.hidden = !selected || map.hidden;
   mapReading.textContent = selected
     ? [name, year && year + ' 年', item?.label, readingFor(selected.code)].filter(Boolean).join(' · ')
     : '';
   title.textContent = name || item?.label || '全球同年比較';
-  const scope = continent && continent !== 'all' ? continentName(continent) : '全球';
   description.textContent = [name && item?.label, year && year + ' 年', scope].filter(Boolean).join(' · ');
 
   metrics.replaceChildren();

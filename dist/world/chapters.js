@@ -40,7 +40,7 @@ function governanceIntro(hasEvents) {
   if (hasEvents) {
     const link = document.createElement('a');
     link.href = '#major-events';
-    link.textContent = '查看近期重大事件與政策影響';
+    link.textContent = '查看發展事件選例';
     intro.append(' ', link);
   }
   return intro;

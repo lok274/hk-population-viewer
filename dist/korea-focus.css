@@ -1,0 +1,48 @@
+.world-data-page[data-economy-code="KOR"] .world-highlights .state-value {
+  white-space: normal;
+}
+
+.world-data-page[data-economy-code="KOR"] .world-highlights .visual-highlight-card:first-child .state-value {
+  font-size: clamp(1.2rem, 1.65vw, 1.55rem);
+}
+
+.world-data-page[data-economy-code="KOR"] .korea-focus .state-value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.15rem, 1.65vw, 1.5rem);
+}
+
+.world-data-page[data-economy-code="KOR"] .korea-focus {
+  min-width: 0;
+  margin-block: 1rem 1.5rem;
+}
+
+.world-data-page[data-economy-code="KOR"] .korea-focus > summary {
+  min-height: 52px;
+  padding: .9rem 1.2rem;
+  border: 1px solid var(--world-border);
+  border-radius: 12px;
+  background: var(--world-panel);
+  color: var(--accent-primary);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.world-data-page[data-economy-code="KOR"] .korea-focus > summary:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.world-data-page[data-economy-code="KOR"] .korea-focus[open] > summary {
+  margin-bottom: .8rem;
+}
+
+.world-data-page[data-economy-code="KOR"] .korea-focus-content {
+  min-width: 0;
+}
+
+@media print {
+  .world-data-page[data-economy-code="KOR"] .korea-focus > summary {
+    display: none;
+  }
+}

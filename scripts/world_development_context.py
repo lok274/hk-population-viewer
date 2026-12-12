@@ -84,7 +84,8 @@ def render_events(events):
         )
     return '\n    '.join([
         '<section class="us-topic world-context" id="major-events" tabindex="-1">',
-        '<h2>近期重大事件與政策影響</h2>',
+        '<h2>發展事件選例</h2>',
+        '<p>收錄自 2022 年起的部分發展事件，並非完整年表。</p>',
         f'<ol class="state-grid world-study-roles world-events">{"".join(items)}</ol>',
         '</section>',
     ])
