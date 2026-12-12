@@ -62,5 +62,7 @@ if [[ -n "$existing" ]]; then
   printf 'Updated pending data PR #%s\n' "$pr_number"
 else
   git push origin "HEAD:refs/heads/$branch"
-  gh pr create --base "$base" --head "$branch" --title "$title" --body-file "$body"
+  draft_args=()
+  if [[ "${DRAFT_PR:-false}" == 'true' ]]; then draft_args+=(--draft); fi
+  gh pr create --base "$base" --head "$branch" --title "$title" --body-file "$body" "${draft_args[@]}"
 fi

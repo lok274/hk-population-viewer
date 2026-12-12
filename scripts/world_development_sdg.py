@@ -3,7 +3,6 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from html import unescape
 import json
 import math
 import re
@@ -13,8 +12,8 @@ from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from world_snapshot import annual_window, read_catalog, read_topic, write_topic
+from world_m49 import area_mapping
 
-M49 = 'https://unstats.un.org/unsd/methodology/m49/overview/'
 API = 'https://unstats.un.org/SDGAPI/v1/sdg/Series/'
 METADATA = 'https://unstats.un.org/sdgs/metadata/files/'
 UIS_API = 'https://api.uis.unesco.org/api/public/'
@@ -91,31 +90,6 @@ def request(url):
             if attempt == 2:
                 raise ValueError(f'{urlparse(url).path}: {error}') from error
             time.sleep(2 ** attempt)
-
-
-def area_mapping(codes):
-    html = request(M49).decode('utf-8')
-    table = re.search(r'<table\b[^>]*\bid\s*=\s*"downloadTableEN"[^>]*>(.*?)</table>', html, re.S | re.I)
-    if not table:
-        raise ValueError('Official M49 country table is unavailable')
-    body = re.sub(r'<!--.*?-->', '', table.group(1), flags=re.S)
-    result = {}
-    for record in re.findall(r'<tr\b[^>]*>(.*?)</tr>', body, flags=re.S | re.I):
-        cells = [unescape(re.sub(r'<[^>]+>', '', cell)).strip()
-                 for cell in re.findall(r'<td\b[^>]*>(.*?)</td>', record, flags=re.S | re.I)]
-        if not cells or cells[9:12] == ['M49 Code', 'ISO-alpha2 Code', 'ISO-alpha3 Code']:
-            continue
-        if len(cells) < 12 or not re.fullmatch(r'[0-9]{3}', cells[9]) or not re.fullmatch(r'[A-Z]{3}', cells[11]):
-            raise ValueError('Unexpected M49 country row')
-        area, iso3 = str(int(cells[9])), cells[11]
-        if iso3 in codes:
-            if area in result or iso3 in result.values():
-                raise ValueError(f'Duplicate M49 code: {area} / {iso3}')
-            result[area] = iso3
-    unmapped = codes - set(result.values())
-    if unmapped - {'CHI', 'XKX'}:
-        raise ValueError('Unverified M49 geography: ' + ', '.join(sorted(unmapped)))
-    return result
 
 
 def observations(series_code, release):

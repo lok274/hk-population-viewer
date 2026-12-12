@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-from world_development_sdg import area_mapping
+from world_m49 import area_mapping
 from world_snapshot import read_catalog, read_topic, write_topic
 
 

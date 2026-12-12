@@ -1,6 +1,6 @@
 # 全球經濟體資料與更新
 
-全球頁有 132 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 28 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
+全球頁有 134 項世界銀行 World Development Indicators（WDI）系列。其中 104 項沿用 `update_southeast_asia.py` 的定義及中文說明，另有 30 項全球專用 WDI 系列。全球工作流直接核對專用系列的上游機構和原文定義。全球同年比較亦提供 14 項 UNdata 聯合國能源統計系列。逐經濟體頁另有聯合國 SDG、世界銀行 WGI、美國 EIA、USGS 及德國 BGR 資料。
 
 ## 程式結構
 
@@ -46,9 +46,13 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 
 ## 更新與審核
 
-執行 `python scripts/update_world_economies.py --write`，讀取 WDI 並寫入已驗證的候選快照。執行 `python scripts/generate_world_economy_pages.py --write`，按目錄及共用模板重建靜態經濟體頁面。每日 GitHub Actions 依次核對各官方來源再重建頁面。只有快照或頁面改變時才建立待審 PR。已存在同類 PR 時，工作流會保存新的候選檔案。
+執行 `python scripts/update_world_economies.py --write`，讀取 WDI 並寫入已驗證的候選快照。執行 `python scripts/generate_world_economy_pages.py --write`，按目錄及共用模板重建靜態經濟體頁面。每日 GitHub Actions 依次核對各官方來源再重建頁面。快照、頁面、M49 核對紀錄或 WDI 疑似撤回紀錄改變時會建立待審 PR。已存在同類 PR 時，工作流會保存新的候選檔案。
 
 更新器核對 217 個經濟體、M49 洲別對照、官方區域及收入組別、WDI 指標身份、API 分頁、單一資料庫版本、年份、單位、數值、狀態和腳註。若舊快照中非空的觀測在新回應中消失，受影響系列沿用舊值並令工作流失敗；其他已核實變更仍可產生候選 PR。任何沒有舊快照的設定系列若無法取得有效來源，拒絕寫入不完整初始快照。
+
+WDI 更新會為舊期間的數值或註記修訂，以及原本有值但新回應變成缺數的觀測，產生 `world-wdi-observation-review` 工作流核對檔。逐筆記錄來源、系列代碼、經濟體、期間、舊值、新值或缺數、狀態、註記及兩版 WDI 日期。疑似撤回時整條受影響系列保留舊快照並報錯；另在 `scripts/reviews/world-wdi-withdrawals.json` 保存不含每日核對日期的待審紀錄。同一疑似撤回若只更新 WDI 資料庫日期，紀錄保留首次偵測到該變動的版本，避免每日改寫。即使沒有其他數據變動，這份紀錄也能形成候選 PR。官方資料暫時失敗時保留尚未能重查的待審紀錄；成功重查後如數值恢復，會以待審 PR 移除紀錄。只有人工查明來源正式撤回後，才在待審 PR 把公開數值改成 `null`。請勿把 API 逾時或未完成分頁當作正式撤回。
+
+聯合國 M49 的數字地區代碼另存於 `scripts/world-m49-areas.json`，列明來源及上次經 PR 核對的日期。全球工作流在更新 SDG、FAOSTAT、UNCTAD、UN DESA 及 UNdata 前，只核對一次官方 M49 表（連線中斷時最多重試一次），將同一份已驗證對照交給各更新器。成功核對且距上次記錄至少 60 日時，會以待審 PR 更新對照日期；官方表出現不屬本站經濟體的新代碼或刪除這類代碼時，也會警告並提出可審核的差異。如官方頁暫時無法連線，只可沿用 180 日內已核對的對照，並在工作流警告和候選 PR 內註明；新經濟體代碼或缺少對照時會拒絕更新。本站使用中的代碼身份若被移除／改配，或官方表格式無法驗證，則保留原對照並令工作流失敗，須人工覆核。單獨執行上述更新器時會自行核對 M49；工作流則透過 `WORLD_M49_SNAPSHOT` 共用當次核對結果。
 
 合併 PR 前，對照各指標的發布版本、原始值和上游定義。GitHub Pages 在合併後發布。瀏覽器只讀取本地快照。
 
@@ -99,8 +103,8 @@ dist/world-economies-catalog.js 保存經濟體、洲別、世界銀行地區／
 - 資源收益列整體、石油、天然氣、煤、礦產與森林租值，單位為 GDP 比例。資源耗減採國民總收入比例，保留自己的分母。[世銀資源租值](https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS)
 - 執行 `python scripts/world_resource_fuels.py --write`，核對 EIA 國際能源資料的原油、乾天然氣及煤的產量，以及煤的已探明儲量。產量是統計期間的流量，儲量按該系列的參考期顯示。原始單位、估計狀態和缺值隨資料列保存。[EIA 國際能源數據](https://www.eia.gov/international/data/)
 - 安裝 `openpyxl==3.1.5` 後，執行 `python scripts/world_resource_fuel_reserves.py --write`。德國 BGR《Energiedaten 2025》A-8 及 A-15 表分別列截至 2024 年末石油與天然氣儲量，保留常規及非常規資源的統計範圍。每版只提供該參考年的儲量，歷年舊版數字按原有參考年保存。工作簿連線中斷時，更新器會重試 BGR 的官方下載網址。[BGR 官方工作簿](https://doi.org/10.25928/es-2025-tab)
-- 執行 `python scripts/world_resource_minerals.py --write`，核對 USGS 最新公開版礦產年報數據。逐項保留礦山產量、儲量參考年、原始單位及註記。保密、未報和下限按原狀態顯示。儲量是來源估計在當時技術和市場條件下可經濟開採的部分。[USGS 礦產報告](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries/)
-- WDI、EIA、BGR 及 USGS 分開驗證及更新。世界和地區匯總只採用來源直接公布的數值。來源異常時保留受影響的快照。工作流在有候選資料時建立待審 PR。
+- 執行 `python scripts/world_resource_minerals.py --write`，核對 USGS 最新公開版礦產年報數據。逐項保留礦山產量、儲量參考年、原始單位及註記。保密、未報和下限按原狀態顯示。儲量是來源估計在當時技術和市場條件下可經濟開採的部分。[USGS 礦產報告](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries/) · [官方數據發布](https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release)
+- USGS ScienceBase 礦產 CSV 每週由 `.github/workflows/refresh-world-minerals.yml` 獨立核對；有變動時保存候選及來源日誌，建立草稿待審 PR。更新器核對年度資料發布身份、CSV 大小及 MD5，並檢查舊值修訂或消失。來源逾時或驗證失敗時保留原有礦產快照，該工作流明示失敗，來源日誌仍可下載；每日 WDI 及其他全球數據更新不受 ScienceBase 故障阻擋。WDI、EIA、BGR 及 USGS 仍按各自官方定義分開呈現，世界和地區匯總只採用來源直接公布的數值。
 
 ## 資源用途
 
