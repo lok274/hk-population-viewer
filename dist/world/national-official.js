@@ -1,4 +1,4 @@
-import {getAnalysisReadings} from '../analysis/readings.js?v=20261212-primary-source';
+import {getAnalysisReadings} from '../analysis/readings.js?v=20261212-primary-source-fix';
 
 const regions = {HKG: 'hk', USA: 'us', CHN: 'cn', JPN: 'jp'};
 const themes = {
@@ -16,6 +16,30 @@ const sourceHosts = {
   USA: ['bea.gov', 'bls.gov', 'census.gov', 'federalreserve.gov', 'epa.gov', 'cdc.gov'],
   CHN: ['stats.gov.cn', 'nhc.gov.cn'],
   JPN: ['stat.go.jp', 'cao.go.jp', 'mhlw.go.jp', 'customs.go.jp', 'env.go.jp']
+};
+const sourceNames = {
+  'censtatd.gov.hk': '香港政府統計處',
+  'chp.gov.hk': '香港衞生防護中心',
+  'bea.gov': '美國經濟分析局',
+  'bls.gov': '美國勞工統計局',
+  'census.gov': '美國人口普查局',
+  'federalreserve.gov': '美國聯邦儲備局',
+  'epa.gov': '美國環境保護署',
+  'cdc.gov': '美國疾病控制與預防中心',
+  'stats.gov.cn': '中國國家統計局',
+  'nhc.gov.cn': '中國國家衛生健康委員會',
+  'stat.go.jp': '日本總務省統計局',
+  'cao.go.jp': '日本內閣府',
+  'mhlw.go.jp': '日本厚生勞動省',
+  'customs.go.jp': '日本海關',
+  'env.go.jp': '日本環境省'
+};
+const statusLabels = {published: '已公布', revised: '修訂數字', preliminary: '初步數字', provisional: '暫定數字', final: '最終數字'};
+const adjustmentLabels = {
+  'not-seasonally-adjusted': '未經季節調整',
+  'seasonally-adjusted': '經季節調整',
+  'rolling-quarter': '重疊三個月期間',
+  'overlapping-five-year': '重疊五年調查'
 };
 const numberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumFractionDigits: 4});
 const smallNumberFormat = new Intl.NumberFormat('zh-Hant-HK', {maximumSignificantDigits: 4});
@@ -44,6 +68,11 @@ function formattedValue(value) {
   return numberFormat.format(value);
 }
 
+function sourceName(source) {
+  const host = new URL(source).hostname.toLowerCase();
+  return Object.entries(sourceNames).find(([domain]) => host === domain || host.endsWith(`.${domain}`))?.[1] || '政府原表';
+}
+
 function makeValue(series, observation, source, derived) {
   const card = document.createElement('div');
   card.className = 'world-official-value';
@@ -53,16 +82,17 @@ function makeValue(series, observation, source, derived) {
   const value = document.createElement('span');
   value.textContent = `${formattedValue(observation.value)} ${series.unit || ''}`.trim();
   const meta = document.createElement('small');
-  meta.textContent = `${observation.period} · ${observation.status || '發布狀態未標示'}`;
+  const status = typeof observation.status === 'string' && observation.status ? observation.status : '發布狀態未標示';
+  meta.textContent = `${observation.period} · ${statusLabels[status.toLowerCase()] || status}`;
   if (series.adjustment && series.adjustment !== 'unknown') {
-    meta.append(` · ${series.adjustment}`);
+    meta.append(` · ${adjustmentLabels[series.adjustment] || series.adjustment}`);
   }
   if (derived) meta.append(' · 本站按官方原表計算');
   const sourceRow = document.createElement('p');
   sourceRow.className = 'world-official-source';
   const link = document.createElement('a');
   link.href = source;
-  link.textContent = '官方來源 ↗';
+  link.textContent = `來源：${sourceName(source)} ↗`;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   sourceRow.append(link);
