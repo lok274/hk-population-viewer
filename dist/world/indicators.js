@@ -1,6 +1,6 @@
 import {aggregateName, aggregates, compareEconomies, continentName, economies, economyHref, economyName, incomeName, indicators, indicatorTopics} from './catalog.js?v=20261211-phase3-format';
 import {loadIndicator} from './snapshots.js?v=20261210-world-five';
-import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261212-chart-values';
+import {createLineChart, createObservationTableElement, fillContinentSelect, formatNumber, observationNote, safeSourceUrl, sourceLinkText, statusLabel} from '../world-economy-ui.js?v=20261212-primary-source';
 export {sourceLinkText};
 
 const wdiIndicators = indicators.filter(item => item.comparable !== false);

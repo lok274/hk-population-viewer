@@ -1,4 +1,4 @@
-import {formatNumber, safeSourceUrl} from '../world-economy-ui.js?v=20261212-chart-values';
+import {formatNumber, safeSourceUrl} from '../world-economy-ui.js?v=20261212-primary-source';
 
 const guides = {
   population: {
@@ -101,10 +101,10 @@ function appendSource(container, item) {
   if (url) {
     const link = document.createElement('a');
     link.href = url;
-    link.textContent = `${item.label} · 官方指標 ↗`;
+    link.textContent = `${item.label} · 世界銀行 WDI 指標 ↗`;
     row.append(link);
   } else {
-    row.textContent = `${item.label}：官方來源連結未能驗證`;
+    row.textContent = `${item.label}：WDI 來源連結未能驗證`;
   }
   row.append(` · 資料庫更新：${item.databaseUpdatedAt || '未提供'}`);
   container.append(row);
@@ -133,7 +133,7 @@ export function createWorldReadingGuide(topic, entries, economyCode) {
   section.dataset.guideMode = common ? 'same-year' : 'separate-years';
   const lead = document.createElement('p');
   lead.className = 'world-reading-lead';
-  lead.textContent = common ? guide.lead : `${guide.lead} 未有同一年、同一資料版本的兩項數值。`;
+  lead.textContent = 'WDI 跨國彙編 · ' + (common ? guide.lead : `${guide.lead} 未有同一年、同一資料版本的兩項數值。`);
   if (stale) lead.append(' 這是較早的同年數值；較新的單項數值仍見各指標卡。');
   section.append(lead);
   const current = document.createElement('p');

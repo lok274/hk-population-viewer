@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem('economy-color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Peru 的全球可比人口、經濟及社會指標。">
+  <meta name="description" content="Peru 的人口、經濟及社會指標；跨國彙編與可用的本地政府數據分開顯示。">
   <title>Peru｜全球經濟體數據</title>
   <link rel="stylesheet" href="./styles.css?v=20261211-phase3-format">
   <link rel="stylesheet" href="./us-economy.css?v=20261211-phase3-format">
@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="./site-navigation.css?v=20261212-unified-data">
   <link rel="stylesheet" href="./dark-mode.css?v=20261210-unified-toc">
   <link rel="stylesheet" href="./southeast-asia.css?v=20261211-phase1-tables">
-  <link rel="stylesheet" href="./world-economies.css?v=20261212-readings">
+  <link rel="stylesheet" href="./world-economies.css?v=20261212-primary-source">
   <link rel="stylesheet" href="./visual-pages.css?v=20261210-read-world">
   <script defer src="./site-navigation.js?v=20261212-unified-data"></script>
   <script defer src="./theme.js?v=20261207-ui"></script>
-  <script type="module" src="./world-economy.js?v=20261212-readings2"></script>
+  <script type="module" src="./world-economy.js?v=20261212-primary-source"></script>
   <script type="module" src="./world-industry-history.js?v=20261212-chart-values"></script>
 </head>
 <body class="us-economy-page world-data-page" data-region="world" data-economy-code="PER" data-economy-name="Peru">
@@ -31,10 +31,10 @@
   <nav class="hk-module-nav" aria-label="全球主題"><span>主題</span><a href="./index.html">全球總覽</a><a href="./index.html#comparison">同年比較</a><a href="./index.html#continents">七大洲目錄</a><a href="./world-industry-studies.html">產業專題</a></nav>
   <main id="main" tabindex="-1">
     <section class="us-hero" aria-labelledby="page-title"><div class="us-hero-copy"><h1 id="page-title">Peru 數據</h1><p class="us-version" id="snapshot-date">正在載入資料快照…</p></div></section>
-    <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；請參閱各項官方來源。</p>
+    <p id="data-error" class="us-notice" role="status" hidden>部分資料未能載入；請參閱各項資料來源。</p>
     <p id="regional-detail-link" hidden></p>
     <nav class="page-chapters" id="country-chapters" aria-label="經濟體頁面章節"><span>主題</span><a href="#highlights">數據速覽</a><a href="#geography-development">地理與發展</a><a href="#major-events">發展事件選例</a><a href="#industry-profile">特色產業與企業</a><a href="#culture-development">文化與創意產業</a></nav>
-    <section class="us-topic world-highlights" id="highlights" aria-labelledby="highlights-title"><p class="us-kicker">四項指標</p><h2 id="highlights-title">數據速覽</h2><p>每張圖採用自己的縱軸範圍；最新年份可能不同，不能直接比較線條高度。</p><div class="state-grid" id="world-highlights"><p>正在載入數據速覽…</p></div></section>
+    <section class="us-topic world-highlights" id="highlights" aria-labelledby="highlights-title"><p class="us-kicker">四項 WDI 指標</p><h2 id="highlights-title">數據速覽</h2><p>速覽採世界銀行跨國彙編；有本地政府快照的經濟體會在相應主題另列。各圖縱軸與最新年份可能不同。</p><div class="state-grid" id="world-highlights"><p>正在載入數據速覽…</p></div></section>
     <section class="us-topic world-geography" id="geography-development" tabindex="-1">
     <h2>地理與發展</h2>
     <h3>乾燥海岸與農田灌溉</h3>
@@ -88,7 +88,7 @@
     </section>
     <div id="country-topics"></div>
     <noscript><p class="us-notice">圖表需要 JavaScript。請參閱世界銀行 <a href="https://databank.worldbank.org/source/world-development-indicators">WDI 官方資料庫</a>及 <a href="./index.html">全球經濟體目錄</a>。</p></noscript>
-    <section class="us-topic"><h2>主要來源</h2><p><a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI ↗</a> · <a href="https://unstats.un.org/sdgs/dataportal">聯合國 SDG ↗</a> · <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators">世界銀行 WGI ↗</a></p></section>
+    <section class="us-topic"><h2>主要來源</h2><p>WDI 是世界銀行的跨國彙編，上游可能來自政府統計、聯合國或其他機構；不能把每項 WDI 值當成當地政府原表。各卡列出自身來源與期間。</p><p><a href="https://databank.worldbank.org/source/world-development-indicators">世界銀行 WDI ↗</a> · <a href="https://unstats.un.org/sdgs/dataportal">聯合國 SDG ↗</a> · <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators">世界銀行 WGI ↗</a></p></section>
   </main>
 </body>
 </html>

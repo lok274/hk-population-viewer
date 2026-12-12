@@ -1,11 +1,12 @@
 import {indicatorTopics} from './catalog.js?v=20261210-world-five';
 import {loadChapterSources} from './snapshots.js?v=20261210-outcomes';
 import {resourceChapter} from './resource-sections.js?v=20261203-development-depth';
-import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-chart-values';
-import {createSeriesCard} from '../world-economy-ui.js?v=20261212-chart-values';
-import {createWorldReadingGuide} from './reading-guide.js?v=20261212-readings2';
+import {createYearReadings, developmentChapters} from './development-chapters.js?v=20261212-primary-source';
+import {createSeriesCard} from '../world-economy-ui.js?v=20261212-primary-source';
+import {createWorldReadingGuide} from './reading-guide.js?v=20261212-primary-source';
+import {createNationalOfficialPanel} from './national-official.js?v=20261212-primary-source';
 
-import {developmentDepthChapters} from './development-depth.js?v=20261212-chart-values';
+import {developmentDepthChapters} from './development-depth.js?v=20261212-primary-source';
 import {paymentChapter} from './fast-payments.js?v=20261208';
 import {migrationChapter} from './migration-chapter.js?v=20261210-world-five';
 import {ethnicityChapter} from './ethnicity.js?v=20261210-outcomes';
@@ -112,6 +113,18 @@ export function mountEconomyChapters(root, economy) {
       ? createYearReadings(readingSeries, economy.code, label, chapter.readingsLabel) : null;
     panel.replaceChildren(...messages);
     if (readings) panel.append(readings);
+    const officialAnchor = document.createComment('national-official');
+    panel.append(officialAnchor);
+    void createNationalOfficialPanel(topic, economy.code)
+      .then(officialPanel => {
+        if (!officialAnchor.parentNode) return;
+        if (officialPanel) officialAnchor.replaceWith(officialPanel);
+        else officialAnchor.remove();
+      })
+      .catch(error => {
+        officialAnchor.remove();
+        console.error('當地官方數據暫時未能載入。', error);
+      });
     const guide = createWorldReadingGuide(topic, entries, economy.code);
     if (guide) panel.append(guide);
     if (grid.childElementCount) {
@@ -190,7 +203,7 @@ export function mountEconomyChapters(root, economy) {
       if (example) panel.append(example);
       panel.append(...sections.map(createChapter));
     } else {
-      panel.textContent = '展開以載入走勢、數據表及官方來源。';
+      panel.textContent = '展開以載入走勢、數據表及各項來源。';
       bindChapter(chapter, details, panel);
     }
     return details;

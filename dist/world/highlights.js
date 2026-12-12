@@ -87,7 +87,7 @@ export function renderWorldHighlights(root, code) {
       if (url.protocol === 'https:' && url.hostname === 'data.worldbank.org') {
         const source = document.createElement('a');
         source.href = url.href;
-        source.textContent = '官方指標 ↗';
+        source.textContent = '世界銀行 WDI ↗';
         links.append(source);
       }
     } catch {}

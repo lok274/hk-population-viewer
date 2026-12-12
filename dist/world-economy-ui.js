@@ -120,6 +120,24 @@ const sourceHosts = {
   'World Bank Enterprise Surveys': ['www.enterprisesurveys.org', 'api.worldbank.org']
 };
 
+const nationalSourceProviders = new Set(['BLS', 'ONS', 'ABS', 'Stats NZ', 'DOSM', 'U.S. Census Bureau']);
+const foreignGovernmentProviders = new Set(['EIA', 'USGS', 'BGR']);
+const internationalSourceProviders = new Set(['聯合國 SDG', 'BIS', 'UNSD', 'OECD', 'UNCTAD', 'FAO', 'ITU', 'WHO']);
+const worldBankSourceProviders = new Set([
+  'WGI', 'CWON', 'World Bank GDIM', 'World Bank Enterprise Surveys',
+  '世界銀行 LPI 2.0', '世界銀行 Global Findex'
+]);
+
+function sourceTierLabel(provider) {
+  if (provider === 'WDI') return '世界銀行跨國彙編';
+  if (nationalSourceProviders.has(provider)) return '當地官方原表';
+  if (foreignGovernmentProviders.has(provider)) return '政府機構跨國資料（' + provider + '）';
+  if (provider === 'Eurostat') return '歐盟統計局資料';
+  if (worldBankSourceProviders.has(provider)) return '世界銀行專題資料';
+  if (internationalSourceProviders.has(provider)) return '國際機構資料（' + provider + '）';
+  return provider + ' 資料';
+}
+
 export function sourceLinkText(provider) {
   const labels = {
     UNSD: 'UNdata 聯合國能源統計',
@@ -186,6 +204,7 @@ export function createSeriesCard(series, code, provider = 'WDI') {
   }
   if (highFreshwaterShare(series, latest)) detail.append(' ' + freshwaterShareWarning);
   if (latest && isIncomeDistribution(series)) detail.append(' 折線只連接有註明相同口徑的相鄰年份。');
+  detail.append(' · 來源：' + sourceTierLabel(provider));
   article.append(heading, value, detail);
   if (latest && bounds?.[latest[0]]) {
     const interval = document.createElement('p');
@@ -232,8 +251,13 @@ export function createSeriesCard(series, code, provider = 'WDI') {
     extra.textContent = '下載 ' + version.label + '原表 ↗';
     source.append(' · ', extra);
   }
+  if (provider === 'WDI') {
+    const provenance = document.createElement('p');
+    provenance.textContent = 'WDI 是世界銀行的跨國彙編。下列指標上游機構是整項指標的來源清單，不代表已核對這個經濟體數值的國家官方原表或發布版本。';
+    source.append(provenance);
+  }
   const upstream = document.createElement('p');
-  upstream.textContent = '資料機構：' + (series.sourceOrganization || '未提供') + '。' + (series.sourceVersionLabel || '來源版本') + '：' +
+  upstream.textContent = (provider === 'WDI' ? '指標上游機構：' : '資料機構：') + (series.sourceOrganization || '未提供') + '。' + (series.sourceVersionLabel || '來源版本') + '：' +
     (series.databaseUpdatedAt || '未提供') + '。';
   const note = document.createElement('p');
   note.lang = series.sourceNoteLanguage || 'en';
