@@ -17,7 +17,27 @@
         }
       ],
       "basis": {
-        "population": "974e5b92"
+        "population": "974e5b92",
+        "age-65-plus": "ce254a80"
+      },
+      "readTogether": "同年度總人口要配合同頁 0–14 歲及 65 歲或以上人口分項；總量相近也可能對學額與安老服務有不同要求。這些分項不能單獨拆解出生、死亡與遷移。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "economy": {
@@ -33,10 +53,35 @@
         {
           "label": "政府統計處 GDP 表 310-30001",
           "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-30001"
+        },
+        {
+          "label": "政府統計處現價 GDP 表 310-31001",
+          "url": "https://www.censtatd.gov.hk/tc/web_table.html?id=310-31001"
         }
       ],
       "basis": {
-        "gdp-growth": "f9914e73"
+        "gdp-growth": "f9914e73",
+        "gdp-nominal": "fc007d96"
+      },
+      "readTogether": "年度實質 GDP 增長與同頁現價 GDP 金額回答不同問題；再看就業與家庭入息，才可討論居民處境。增長率、金額與入息不可直接相減。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          1
+        ]
       }
     },
     "income": {
@@ -55,7 +100,28 @@
         }
       ],
       "basis": {
-        "household-income": "858c5356"
+        "household-income": "858c5356",
+        "household-income-公營租住房屋": "9d6fa0da",
+        "household-income-私人永久性房屋": "6c11ddf6"
+      },
+      "readTogether": "先比較同一調查期各住屋類型的入息中位數，再對照住屋開支章節。入息是中位數、開支是平均數，兩者並非同一批住戶的成對資料，不可相除成負擔率。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "employment": {

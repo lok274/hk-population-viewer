@@ -13,6 +13,12 @@
 .analysis-card summary:focus-visible, .analysis-card a:focus-visible { outline: 3px solid var(--accent-primary, #0d6046); outline-offset: 3px; }
 .analysis-detail { max-width: 74ch; padding-top: 8px; }
 .analysis-detail p { margin: 8px 0; line-height: 1.65; }
+.analysis-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 8px; margin: 10px 0; }
+.analysis-evidence > div { padding: 10px; border: 1px solid var(--border-subtle, #dce4df); border-radius: 10px; }
+.analysis-evidence dt { color: var(--text-secondary, #4a5d55); }
+.analysis-evidence dd { margin: 4px 0 0; font-weight: 700; }
+.analysis-evidence small { display: block; font-weight: 400; }
+.analysis-cite { white-space: nowrap; font-size: .82em; }
 .analysis-meta { color: var(--text-secondary, #4a5d55); font-size: .88rem; }
 .analysis-sources { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .analysis-sources a { color: var(--accent-primary, #0d6046); }

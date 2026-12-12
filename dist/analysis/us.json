@@ -17,7 +17,27 @@
         }
       ],
       "basis": {
-        "population": "5d8861f9"
+        "population": "5d8861f9",
+        "age-65-plus": "7ef7ff35"
+      },
+      "readTogether": "同一版人口估計的總量、年齡分項與官方出生、死亡及國際遷移分項可以互相核對。總量增長不能說明是哪個年齡層增加，也不能只歸因於移民。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "economy": {
@@ -36,7 +56,27 @@
         }
       ],
       "basis": {
-        "gdp-growth": "b75c064d"
+        "gdp-growth": "b75c064d",
+        "gdp-nominal": "dd703fba"
+      },
+      "readTogether": "把年度實質增長與 BEA 公布的消費、投資、政府及淨出口貢獻並看；季度按季年率化增長另有基準。只看總增長率，無法指出哪個分項推動變化。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "income": {
@@ -55,7 +95,27 @@
         }
       ],
       "basis": {
-        "disposable-income": "f4d4a762"
+        "disposable-income": "f4d4a762",
+        "consumption": "7000e923"
+      },
+      "readTogether": "把同一 BEA 帳戶的實質可支配收入、實質個人消費與儲蓄率按各自月份對照。收入和消費的年率水平不是當月實收或實付，亦不能直接代表典型家庭。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          0
+        ]
       }
     },
     "employment": {

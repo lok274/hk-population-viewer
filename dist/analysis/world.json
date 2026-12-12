@@ -18,10 +18,36 @@
         {
           "label": "世界銀行匯總方法",
           "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906531-methodologies"
+        },
+        {
+          "label": "世界銀行 65 歲或以上人口比例",
+          "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
         }
       ],
       "basis": {
-        "population": "803e2d11"
+        "population": "803e2d11",
+        "age-older": "12e9a4f7"
+      },
+      "readTogether": "世界總量要配合同一年世界銀行的區域及年齡分項閱讀；有地區增加、另有地區減少時，世界淨變化會掩蓋兩者。只用官方匯總，不把本站經濟體自行加總。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1,
+          2
+        ],
+        "observation": [
+          0
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          2
+        ]
       }
     },
     "economy": {
@@ -50,6 +76,28 @@
       "basis": {
         "gdp": "051a208e",
         "gdp-per-capita": "45acbe94"
+      },
+      "readTogether": "並列世界官方 GDP 總量與人均 GDP：前者量度規模，後者還受人口分母影響。兩者皆為現價美元，不能由此分辨實際產量、價格及匯率各自的作用。",
+      "reviewedAt": "2026-12-12",
+      "sourceRefs": {
+        "readTogether": [
+          0,
+          1,
+          2
+        ],
+        "observation": [
+          0,
+          1
+        ],
+        "background": [
+          0
+        ],
+        "impact": [
+          0
+        ],
+        "limitations": [
+          2
+        ]
       }
     },
     "employment": {

@@ -46,18 +46,25 @@ async function societyCard(region, title, bars = false) {
 export async function getAnalysisReadings(region, theme) {
   if (region === 'hk' && theme === 'population') {
     const {records} = await import('../population-data.js');
-    return [reading('population', '年中總人口', '人', records.map(row => ({period: row.year, value: row.total.thousands * 1000, status: row.total.status})), 'unknown', records.at(-1).total.source.url)];
+    const source = records.at(-1).total.source.url;
+    return [reading('population', '年中總人口', '人', records.map(row => ({period: row.year, value: row.total.thousands * 1000, status: row.total.status})), 'unknown', source),
+      reading('age-65-plus', '65 歲或以上人口', '人', records.map(row => ({period: row.year, value: row.age.age65plus * 1000, status: row.age.status})), 'unknown', source)];
   }
   if (region === 'hk' && theme === 'economy') {
     const {economy} = await import('../economic-data.js');
-    return [reading('gdp-growth', '全年實質 GDP 增長率', '%', economy.annualRealGrowth.map(row => ({period: row.year, value: row.percent, status: row.status})), 'unknown', economy.annualRealGrowth.at(-1).source.url)];
+    return [reading('gdp-growth', '全年實質 GDP 增長率', '%', economy.annualRealGrowth.map(row => ({period: row.year, value: row.percent, status: row.status})), 'unknown', economy.annualRealGrowth.at(-1).source.url),
+      reading('gdp-nominal', '全年現價 GDP', economy.annualSnapshot.currentPriceGdp.unit,
+        [{period: economy.annualSnapshot.year, value: economy.annualSnapshot.currentPriceGdp.value, status: economy.annualSnapshot.currentPriceGdp.status}],
+        'unknown', economy.annualSnapshot.currentPriceGdp.source.url)];
   }
   if (region === 'hk' && theme === 'income') {
     globalThis.window ||= globalThis;
     await import('../hk-living-snapshot.js');
     const income = window.LIVING_SNAPSHOT.income;
-    const all = income.rows.find(row => row.label === '全部家庭住戶');
-    return [reading('household-income', '家庭住戶每月入息中位數', income.unit, [{period: income.period, value: all?.value ?? null, status: all?.status}], 'unknown', income.source)];
+    return income.rows.filter(row => ['全部家庭住戶', '公營租住房屋', '私人永久性房屋'].includes(row.label))
+      .map(row => reading(row.label === '全部家庭住戶' ? 'household-income' : `household-income-${row.label}`,
+        `${row.label}每月入息中位數`, income.unit,
+        [{period: income.period, value: row.value, status: row.status}], 'unknown', income.source));
   }
   if (region === 'hk' && theme === 'employment') {
     const {getIndicator} = await import('../indicator-data.js');
@@ -92,17 +99,25 @@ export async function getAnalysisReadings(region, theme) {
     globalThis.window ||= globalThis;
     await import('../us-population-snapshot.js');
     const population = window.US_POPULATION_SNAPSHOT.population;
-    return [reading('population', '7 月 1 日居住人口估計', '人', population.observations.map(row => ({period: row.year, value: row.total})), 'unknown', population.sourceUrl)];
+    return [reading('population', '7 月 1 日居住人口估計', '人', population.observations.map(row => ({period: row.year, value: row.total})), 'unknown', population.sourceUrl),
+      reading('age-65-plus', '65 歲或以上人口', '人', population.observations.map(row => ({
+        period: row.year, value: row.age.find(group => group.label === '65 歲或以上')?.value ?? null
+      })), 'unknown', population.sourceUrl)];
   }
   if (region === 'us' && theme === 'economy') {
     const {getTopic} = await import('../us-economy-data.js');
     const gdp = getTopic('output').series.gdpAnnual;
-    return [reading('gdp-growth', gdp.labelZh, gdp.unit, gdp.observations, 'unknown', gdp.source.url)];
+    const nominal = getTopic('output').series.gdpNominal;
+    return [reading('gdp-growth', gdp.labelZh, gdp.unit, gdp.observations, 'unknown', gdp.source.url),
+      reading('gdp-nominal', nominal.labelZh, nominal.unit, nominal.observations, 'unknown', nominal.source.url)];
   }
   if (region === 'us' && theme === 'income') {
     const {getTopic} = await import('../us-economy-data.js');
     const income = getTopic('households').series.disposableIncome;
-    return [reading('disposable-income', `${income.labelZh}（季調、年率水平）`, income.unit, income.observations, income.seasonalAdjustment, income.source.url)];
+    const consumption = getTopic('households').series.consumption;
+    return [reading('disposable-income', `${income.labelZh}（季調、年率水平）`, income.unit, income.observations, income.seasonalAdjustment, income.source.url),
+      reading('consumption', `${consumption.labelZh}（季調、年率水平）`, consumption.unit,
+        consumption.observations, consumption.seasonalAdjustment, consumption.source.url)];
   }
   if (region === 'us' && theme === 'employment') {
     const {getTopic} = await import('../us-economy-data.js');
@@ -135,18 +150,25 @@ export async function getAnalysisReadings(region, theme) {
   }
   if (region === 'cn' && theme === 'population') {
     const {chinaPopulation} = await import('../china-population-snapshot.js');
-    return [reading('population', '年末人口', '萬人', chinaPopulation.population, 'unknown', chinaPopulation.population.at(-1).sourceUrl)];
+    const {chinaSnapshot} = await import('../china-snapshot.js');
+    const older = chinaSnapshot.topics.find(topic => topic.id === 'population').series.find(item => item.id === 'age-60-plus');
+    return [reading('population', '年末人口', '萬人', chinaPopulation.population, 'unknown', chinaPopulation.population.at(-1).sourceUrl),
+      reading('age-60-plus', older.label, older.unit, [older], 'unknown', older.sourceUrl)];
   }
   if (region === 'cn' && theme === 'economy') {
     const {chinaSnapshot} = await import('../china-snapshot.js');
     const economy = chinaSnapshot.topics.find(topic => topic.id === 'economy').series;
     const growth = economy.find(item => item.id === 'gdp-annual-growth');
-    return [reading('gdp-growth', growth.label, growth.unit, [growth], 'unknown', growth.sourceUrl)];
+    const nominal = economy.find(item => item.id === 'gdp-annual');
+    return [reading('gdp-growth', growth.label, growth.unit, [growth], 'unknown', growth.sourceUrl),
+      reading('gdp-nominal', nominal.label, nominal.unit, [nominal], 'unknown', nominal.sourceUrl)];
   }
   if (region === 'cn' && theme === 'income') {
     const {chinaSnapshot} = await import('../china-snapshot.js');
     const income = chinaSnapshot.topics.find(topic => topic.id === 'living').series.find(item => item.id === 'income-national');
-    return [reading('disposable-income', income.label, income.unit, [income], 'unknown', income.sourceUrl)];
+    const median = chinaSnapshot.topics.find(topic => topic.id === 'living').series.find(item => item.id === 'income-median');
+    return [reading('disposable-income', income.label, income.unit, [income], 'unknown', income.sourceUrl),
+      reading('income-median', median.label, median.unit, [median], 'unknown', median.sourceUrl)];
   }
   if (region === 'cn' && theme === 'employment') {
     const {chinaSnapshot} = await import('../china-snapshot.js');
@@ -180,19 +202,25 @@ export async function getAnalysisReadings(region, theme) {
   if (region === 'jp' && theme === 'population') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
     const item = japanSnapshot.topics.find(topic => topic.id === 'population').items.find(row => row.id === 'population');
-    return [reading('population', item.label, item.unit, item.observations, 'unknown', item.sourceUrl)];
+    const older = japanSnapshot.topics.find(topic => topic.id === 'population').items.find(row => row.id === 'population-elderly');
+    return [reading('population', item.label, item.unit, item.observations, 'unknown', item.sourceUrl),
+      reading('age-65-plus', older.label, older.unit, older.observations, 'unknown', older.sourceUrl)];
   }
   if (region === 'jp' && theme === 'economy') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
     const topics = japanSnapshot.topics;
     const gdp = topics.find(topic => topic.id === 'economy').items.find(item => item.id === 'gdp-nominal');
-    return [reading('gdp', gdp.label, gdp.unit, gdp.observations, 'unknown', gdp.sourceUrl)];
+    const growth = topics.find(topic => topic.id === 'economy').items.find(item => item.id === 'gdp-growth');
+    return [reading('gdp', gdp.label, gdp.unit, gdp.observations, 'unknown', gdp.sourceUrl),
+      reading('gdp-growth', growth.label, growth.unit, growth.observations, 'unknown', growth.sourceUrl)];
   }
   if (region === 'jp' && theme === 'income') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
     const topics = japanSnapshot.topics;
     const wages = topics.find(topic => topic.id === 'living').items.find(item => item.id === 'earnings');
-    return [reading('earnings', wages.label, wages.unit, wages.observations, 'unknown', wages.sourceUrl)];
+    const cpi = japanSnapshot.topics.find(topic => topic.id === 'economy').items.find(item => item.id === 'cpi');
+    return [reading('earnings', wages.label, wages.unit, wages.observations, 'unknown', wages.sourceUrl),
+      reading('cpi', cpi.label, cpi.unit, cpi.observations, 'unknown', cpi.sourceUrl)];
   }
   if (region === 'jp' && theme === 'employment') {
     const {japanSnapshot} = await import('../japan-snapshot.js');
@@ -244,7 +272,7 @@ export async function getAnalysisReadings(region, theme) {
     const moduleName = {employment: 'labour', affordability: 'living'}[theme] || theme;
     const module = await import(`../world-economy-data/${moduleName}.js`);
     const series = module.worldEconomyTopics.series;
-    const ids = {population: ['population'], economy: ['gdp', 'gdp-per-capita'],
+    const ids = {population: ['population', 'age-older'], economy: ['gdp', 'gdp-per-capita'],
       employment: ['unemployment'], affordability: ['food-insecurity-moderate-severe']}[theme];
     return ids.map(id => {
       const item = series[id];
